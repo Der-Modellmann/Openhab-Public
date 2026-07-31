@@ -1,0 +1,33 @@
+// ============================================================================
+// Datei      : Stern.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Switch				Stern_PowerSwitch           		"Stern"     		{channel="mqtt:topic:tasmota:Stern:PowerSwitch"}  
+
+// device specific properties
+//Number 			Stern_Temp 						"Temperatur [%.1f degC]" <temperature> {channel="mqtt:topic:tasmota:Stern:Temperature"}
+//Number 			Stern_Hum 						"Luftfeuchtigkeit [%.1f %%]" <humidity> {channel="mqtt:topic:tasmota:Stern:Humidity"}
+Number 			Stern_Power          				"Power [%.1f W]"                      {channel="mqtt:topic:tasmota:Stern:Power"}
+//Number 			Stern_Power          				"Power [%.1f W]"                      {channel="mqtt:topic:tasmota:Stern:Power"}
+Number 			Stern_Voltage          				"Voltage [%.1f V]"                      {channel="mqtt:topic:tasmota:Stern:Voltage"}
+Number 			Stern_Current          				"Current [%.1f A]"                      {channel="mqtt:topic:tasmota:Stern:Current"}
+Number 			Stern_Total          				"Total [%.1f kWh]"                      {channel="mqtt:topic:tasmota:Stern:Total"}
+
+
+// Tasmota Status
+String             	Stern_TasmotaVersion   			"Tasmota Version [%s]" {channel="mqtt:topic:tasmota:Stern:Version", channel="mqtt:topic:tasmota:Stern:Version2"}
+Switch             	Stern_TasmotaReachable 			"Reachable"            {channel="mqtt:topic:tasmota:Stern:Reachable"}
+
+// Diagnostics
+String				Stern_Tasmota_RestartReason 		"Restart Reason [%s]"  {channel="mqtt:topic:tasmota:Stern:RestartReason"}
+Number	 			Stern_Tasmota_RSSI          		"Signal [%d %%]"       {channel="mqtt:topic:tasmota:Stern:RSSI"}
+String				Stern_Tasmota_WifiDowntime  		"Wifi Downtime [%s]"   {channel="mqtt:topic:tasmota:Stern:WifiDowntime"}
+Number				Stern_Tasmota_LoadAvg       		"Load [%d %%]"         {channel="mqtt:topic:tasmota:Stern:LoadAvg"}
+String				Stern_Tasmota_Result        		"Result [%s]"          {channel="mqtt:topic:tasmota:Stern:Result"}
+//Number				Stern_Tasmota_Uptime        		"Uptime [%.1f s]"      {channel="mqtt:topic:tasmota:Stern:Uptime"}
+
+// Maintenance (described below)
+//String Tasmota_Action "Tasmota Action"

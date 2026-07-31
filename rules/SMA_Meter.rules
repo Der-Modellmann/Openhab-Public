@@ -1,0 +1,185 @@
+// ============================================================================
+// Datei      : SMA_Meter.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Timer-Variablen
+// ----------------------------------------------------------------------------
+var Timer Timer1 = null
+var Timer Timer2 = null
+var Timer Timer3 = null
+
+// ----------------------------------------------------------------------------
+// Zustands-Cache fuer Log-Filterung
+// ----------------------------------------------------------------------------
+var String lastHeizstabState = ""
+var String lastPrio1State = ""
+var String lastPrio2State = ""
+var String lastPrio3State = ""
+
+
+// ----------------------------------------------------------------------------
+// SMA METER FILTER
+// ----------------------------------------------------------------------------
+rule "SMA_Meter_Filter"
+when
+    Item Netzbezug changed
+then
+    val double NetzbezugIn = (Netzbezug.state as DecimalType).doubleValue 
+    if (NetzbezugIn >= 0) {
+        Netzbezug_Filtered.postUpdate(Netzbezug.state as DecimalType)  
+    }
+end
+
+
+
+// ----------------------------------------------------------------------------
+// PRIORITAeTEN-STEUERUNG
+// ----------------------------------------------------------------------------
+rule "Einschalten Prio1"
+when
+    Item Einspeisung changed or
+    Item Netzbezug_Filtered changed
+then
+    val einspeisung = (Einspeisung.state as Number).intValue
+
+    // ----------------------------------------------------------------------------
+    // PRIO 1
+    // ----------------------------------------------------------------------------
+    if (einspeisung > 1300 && Anwesenheit.state == ON) {
+        if (Heizstab_PowerSwitch.state != ON && lastHeizstabState != "ON") {
+            Heizstab_PowerSwitch.sendCommand(ON)
+            logInfo("PRIO", "Prio1 -> Heizstab EIN")
+            lastHeizstabState = "ON"
+        }
+        if (Timer1 === null) {
+            Timer1 = createTimer(now.plusMinutes(1), [ |
+                if (Prio1Active.state != ON && lastPrio1State != "ON") {
+                    Prio1Active.sendCommand(ON)
+                    logInfo("PRIO", "Prio1Active = ON")
+                    lastPrio1State = "ON"
+                }
+                Timer1 = null
+            ])
+        }
+    }
+
+    if (einspeisung < 50 && Prio2Active.state == OFF && Prio3Active.state == OFF) {
+        if (Heizstab_PowerSwitch.state != OFF && lastHeizstabState != "OFF") {
+            Heizstab_PowerSwitch.sendCommand(OFF)
+            logInfo("PRIO", "Prio1 -> Heizstab AUS")
+            lastHeizstabState = "OFF"
+        }
+        if (Timer1 === null) {
+            Timer1 = createTimer(now.plusMinutes(1), [ |
+                if (Prio1Active.state != OFF && lastPrio1State != "OFF") {
+                    Prio1Active.sendCommand(OFF)
+                    logInfo("PRIO", "Prio1Active = OFF")
+                    lastPrio1State = "OFF"
+                }
+                Timer1 = null
+            ])
+        }
+    }
+
+
+    // ----------------------------------------------------------------------------
+    // PRIO 2
+    // ----------------------------------------------------------------------------
+    // TTK 66 E: real gemessen ca. 257 W Wirkleistung -> 500 W mit Reserve fuer Kompressorstart
+    if (einspeisung > 500 && Prio1Active.state == ON) {
+        if (KellerEntfeuchter_PowerSwitch.state != ON) {
+            KellerEntfeuchter_PowerSwitch.sendCommand(ON)
+            logInfo("PRIO", "Prio2 -> KellerEntfeuchter EIN")
+        }
+        if (Timer2 === null) {
+            Timer2 = createTimer(now.plusMinutes(1), [ |
+                if (Prio2Active.state != ON && lastPrio2State != "ON") {
+                    Prio2Active.sendCommand(ON)
+                    logInfo("PRIO", "Prio2Active = ON")
+                    lastPrio2State = "ON"
+                }
+                Timer2 = null
+            ])
+        }
+    }
+
+    if (einspeisung < 300 && Prio3Active.state == OFF) {
+        if (KellerEntfeuchter_HumidityDemand.state != ON && KellerEntfeuchter_PowerSwitch.state != OFF) {
+            KellerEntfeuchter_PowerSwitch.sendCommand(OFF)
+            logInfo("PRIO", "Prio2 -> KellerEntfeuchter AUS")
+        }
+        if (Timer2 === null) {
+            Timer2 = createTimer(now.plusMinutes(1), [ |
+                if (Prio2Active.state != OFF && lastPrio2State != "OFF") {
+                    Prio2Active.sendCommand(OFF)
+                    logInfo("PRIO", "Prio2Active = OFF")
+                    lastPrio2State = "OFF"
+                }
+                Timer2 = null
+            ])
+        }
+    }
+
+
+    // ----------------------------------------------------------------------------
+    // PRIO 3
+    // ----------------------------------------------------------------------------
+    if (einspeisung > 100 && Prio1Active.state == ON && Prio2Active.state == ON) {
+        if (Prio3Active.state != ON && lastPrio3State != "ON" && Timer3 === null) {
+            Timer3 = createTimer(now.plusMinutes(1), [ |
+                if (Prio3Active.state != ON) {
+                    Prio3Active.sendCommand(ON)
+                    logInfo("PRIO", "Prio3Active = ON")
+                    lastPrio3State = "ON"
+                }
+                Timer3 = null
+            ])
+        }
+    }
+
+    if (einspeisung < 50) {
+        if (Prio3Active.state != OFF && lastPrio3State != "OFF" && Timer3 === null) {
+            Timer3 = createTimer(now.plusMinutes(1), [ |
+                if (Prio3Active.state != OFF) {
+                    Prio3Active.sendCommand(OFF)
+                    logInfo("PRIO", "Prio3Active = OFF")
+                    lastPrio3State = "OFF"
+                }
+                Timer3 = null
+            ])
+        }
+    }
+end
+
+
+
+// ----------------------------------------------------------------------------
+// KOMBINIERTE LEISTUNG DER BATTERIE
+// ----------------------------------------------------------------------------
+
+rule "Netzpunkt kombiniert"
+when
+    Item SunnyIsland_GridDrawPower changed or
+    Item SunnyIsland_GridFeedInPower changed
+then
+    val PowerDrawn = (SunnyIsland_GridDrawPower.state as QuantityType<Number>).doubleValue
+    val PowerGridFeedIn = (SunnyIsland_GridFeedInPower.state as QuantityType<Number>).doubleValue
+    val newValue = if (PowerDrawn > 0) PowerDrawn * -1 else PowerGridFeedIn
+    SunnyIsland_GridPointPower.postUpdate(newValue)
+end
+
+
+rule "Batterie kombiniert"
+when
+    Item SunnyIsland_Battery_ChargePower changed or
+    Item SunnyIsland_Battery_DischargePower changed
+then
+    val PreBatCharge = (SunnyIsland_Battery_ChargePower.state as QuantityType<Number>).doubleValue
+    val PreBatDischarge = (SunnyIsland_Battery_DischargePower.state as QuantityType<Number>).doubleValue
+    val newValue = if (PreBatDischarge > 0) PreBatDischarge * -1 else PreBatCharge
+    SunnyIsland_Battery_Power.postUpdate(newValue)
+end

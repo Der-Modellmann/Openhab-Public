@@ -1,0 +1,26 @@
+// ============================================================================
+// Datei      : Gosund1.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-07-24
+// ============================================================================
+
+Group Gosund1_Group { ga="Light" [ useKelvin=true, colorTemperatureRange="2000,9000" ] }
+
+Switch Gosund1_Power       "Gosund1 LED Power"      { channel="mqtt:topic:tasmota:Gosund1:PowerSwitch" }
+Switch Gosund1_Reachable   "Gosund1 LED reachable"  { channel="mqtt:topic:tasmota:Gosund1:Reachable" }
+Dimmer Gosund1_Dimmer      "Gosund1 LED Dimmer"     { channel="mqtt:topic:tasmota:Gosund1:Dim" }
+Color  Gosund1_Color       "Gosund1 LED Color"      { channel="mqtt:topic:tasmota:Gosund1:Rgb" }
+Dimmer Gosund1_White       "Gosund1 Weiss"          { channel="mqtt:topic:tasmota:Gosund1:White" }
+Number Gosund1_ColorTemp   "Gosund1 LED Color Temp" { channel="mqtt:topic:tasmota:Gosund1:ColorTemp" }
+String Gosund1_ColorPreset "Gosund1 Color Preset"   { channel="mqtt:topic:tasmota:Gosund1:ColorPreset" }
+
+// Tasmota Status
+String Gosund1_TasmotaVersion "Tasmota Version [%s]" { channel="mqtt:topic:tasmota:Gosund1:Version", channel="mqtt:topic:tasmota:Gosund1:Version2" }
+
+// Diagnostics
+String Gosund1_Tasmota_RestartReason "Restart Reason [%s]" { channel="mqtt:topic:tasmota:Gosund1:RestartReason" }
+Number Gosund1_Tasmota_RSSI          "Signal [%d %%]"      { channel="mqtt:topic:tasmota:Gosund1:RSSI" }
+String Gosund1_Tasmota_WifiDowntime  "Wifi Downtime [%s]"  { channel="mqtt:topic:tasmota:Gosund1:WifiDowntime" }
+Number Gosund1_Tasmota_LoadAvg       "Load [%d %%]"        { channel="mqtt:topic:tasmota:Gosund1:LoadAvg" }
+String Gosund1_Tasmota_Result        "Result [%s]"         { channel="mqtt:topic:tasmota:Gosund1:Result" }

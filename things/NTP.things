@@ -1,0 +1,8 @@
+// ============================================================================
+// Datei      : NTP.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+ntp:ntp:date  [ hostname="de.pool.ntp.org", timeZone="Europe/Berlin", refreshInterval=60, refreshNtp=30 ]

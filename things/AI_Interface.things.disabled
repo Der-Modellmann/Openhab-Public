@@ -1,0 +1,13 @@
+// ============================================================================
+// Datei      : AI_Interface.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Thing mqtt:topic:aih_ki "KI Interface" (mqtt:broker:mosquitto) {
+    Channels:
+        Type string : status_raw     "KI Status JSON"       [ stateTopic="aih_ki/status" ]
+        Type string : relay1         "KI Relay Output"      [ stateTopic="aih_ki/relay1" ]
+        Type string : data_in        "Heizungsdaten Input"  [ commandTopic="AI_Heizung/data" ]
+}

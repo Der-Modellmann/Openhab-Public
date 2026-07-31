@@ -1,0 +1,194 @@
+// ============================================================================
+// Datei      : Tasmota_Update.rules
+// Bereich    : rules
+// Zweck      : Manuelles OTA-Update fuer freigegebene Standard-Tasmotas
+// Stand      : 2026-07-24
+// ============================================================================
+
+import java.util.Map
+
+val Map<String, String> tasmotaUpdateAllowedTargets = newHashMap(
+    "athom_lb01" -> "Athom_LB01",
+    "bigball" -> "BigBall",
+    "esp1" -> "Esp1",
+    "externegaragetor" -> "ExterneGarageTor",
+    "fridge" -> "fridge",
+    "gosund1" -> "Gosund1",
+    "kellerentfeuchter" -> "KellerEntfeuchter",
+    "heizstab" -> "Heizstab",
+    "kohleschuppen" -> "Kohleschuppen",
+    "oelstand" -> "Oelstand",
+    "rgb1" -> "Rgb1",
+    "serverschrank" -> "Serverschrank",
+    "shutteraz" -> "ShutterAZ",
+    "shuttersz" -> "ShutterSZ",
+    "smallball" -> "SmallBall",
+    "sonoff1" -> "sonoff1",
+    "sonoff2" -> "sonoff2",
+    "sonoff3" -> "sonoff3",
+    "sonoff4" -> "sonoff4",
+    "sonoff5" -> "sonoff5",
+    "sonoff6" -> "sonoff6",
+    "sonoff7" -> "sonoff7",
+    "sonoff8" -> "sonoff8",
+    "sonoff9" -> "sonoff9",
+    "sonoff10" -> "sonoff10",
+    "sonoff11" -> "sonoff11",
+    "sonoff12" -> "sonoff12",
+    "sonoff13" -> "sonoff13",
+    "sonoff14" -> "sonoff14",
+    "sonoff15" -> "sonoff15",
+    "sonoff16" -> "sonoff16",
+    "stern" -> "Stern",
+    "strahler1" -> "Strahler1",
+    "strahler2" -> "Strahler2",
+    "strahler3" -> "Strahler3",
+    "upsonoff1" -> "UpSonoff1",
+    "upsonoff2" -> "UpSonoff2",
+    "uvlicht" -> "UvLicht",
+    "zentralheizung" -> "Zentralheizung"
+)
+
+val Map<String, String> tasmotaUpdateBlockedTargets = newHashMap(
+    "ai_heizung" -> "ai_heizung",
+    "iot_klappe" -> "IoT_Klappe",
+    "irsonoff" -> "IrSonoff",
+    "kellerklimasensor" -> "KellerKlimaSensor",
+    "schwalben" -> "Schwalben",
+    "szthermostat" -> "SzThermostat",
+    "tasmota16ch" -> "tasmota16ch"
+)
+
+// Hinweis:
+// - Ziel bitte einfach als Topic/Boardname in Tasmota_Update_Target setzen.
+// - Gross-/Kleinschreibung ist egal, intern wird auf den echten Topic-Namen gemappt.
+// - Spezialboards sind absichtlich gesperrt und muessen bewusst in die Freigabeliste,
+//   falls sie spaeter doch OTA-faehig sein sollten.
+
+rule "Tasmota Firmware manuell abfragen"
+when
+    Item Tasmota_Firmware_Refresh received command ON
+then
+    val mqttActions = getActions("mqtt", "mqtt:broker:mosquitto")
+
+    if (mqttActions === null) {
+        Tasmota_Firmware_Status.postUpdate("MQTT-Aktion nicht verfuegbar")
+        logWarn("Tasmota_Update", "MQTT Actions fuer mqtt:broker:mosquitto nicht gefunden.")
+        Tasmota_Firmware_Refresh.postUpdate(OFF)
+        return
+    }
+
+    var Number counter = 0
+    tasmotaUpdateAllowedTargets.values.forEach[ mqttTopic |
+        mqttActions.publishMQTT("cmnd/" + mqttTopic + "/STATUS", "2")
+        counter = counter + 1
+    ]
+
+    Tasmota_Firmware_Status.postUpdate("Firmwareabfrage an " + counter + " Boards gesendet")
+    logInfo("Tasmota_Update", "Firmwareabfrage an {} Tasmota-Boards gesendet.", counter)
+    Tasmota_Firmware_Refresh.postUpdate(OFF)
+end
+
+rule "Tasmota OTA Update manuell senden"
+when
+    Item Tasmota_Update_Execute received command ON
+then
+    val mqttActions = getActions("mqtt", "mqtt:broker:mosquitto")
+
+    if (mqttActions === null) {
+        Tasmota_Update_Status.postUpdate("MQTT-Aktion nicht verfuegbar")
+        logWarn("Tasmota_Update", "MQTT Actions fuer mqtt:broker:mosquitto nicht gefunden.")
+        Tasmota_Update_Execute.postUpdate(OFF)
+        return
+    }
+
+    if (Tasmota_Update_Target.state == NULL || Tasmota_Update_Target.state == UNDEF) {
+        Tasmota_Update_Status.postUpdate("Kein Ziel gesetzt")
+        logWarn("Tasmota_Update", "Kein Tasmota-Ziel fuer OTA-Update gesetzt.")
+        Tasmota_Update_Execute.postUpdate(OFF)
+        return
+    }
+
+    val requestedTarget = Tasmota_Update_Target.state.toString.trim
+    if (requestedTarget.length == 0) {
+        Tasmota_Update_Status.postUpdate("Kein Ziel gesetzt")
+        logWarn("Tasmota_Update", "Leeres Tasmota-Ziel fuer OTA-Update.")
+        Tasmota_Update_Execute.postUpdate(OFF)
+        return
+    }
+
+    val normalizedTarget = requestedTarget.toLowerCase
+    val blockedTarget = tasmotaUpdateBlockedTargets.get(normalizedTarget)
+    if (blockedTarget !== null) {
+        Tasmota_Update_Status.postUpdate("Blockiert: " + blockedTarget)
+        logWarn("Tasmota_Update", "OTA-Update fuer gesperrtes Spezialboard '{}' verweigert.", blockedTarget)
+        Tasmota_Update_Execute.postUpdate(OFF)
+        return
+    }
+
+    val mqttTopic = tasmotaUpdateAllowedTargets.get(normalizedTarget)
+    if (mqttTopic === null) {
+        Tasmota_Update_Status.postUpdate("Nicht freigegeben: " + requestedTarget)
+        logWarn("Tasmota_Update", "OTA-Update fuer '{}' verweigert. Nicht in der Freigabeliste.", requestedTarget)
+        Tasmota_Update_Execute.postUpdate(OFF)
+        return
+    }
+
+    var String otaUrl = ""
+    if (Tasmota_Update_OtaUrl.state != NULL && Tasmota_Update_OtaUrl.state != UNDEF) {
+        otaUrl = Tasmota_Update_OtaUrl.state.toString.trim
+    }
+
+    if (otaUrl.length > 0) {
+        mqttActions.publishMQTT("cmnd/" + mqttTopic + "/Backlog", "OtaUrl " + otaUrl + "; Upgrade 1")
+        Tasmota_Update_Status.postUpdate("Update mit OTA-URL gesendet an " + mqttTopic)
+        logInfo("Tasmota_Update", "OTA-Update mit eigener URL an '{}' gesendet: {}", mqttTopic, otaUrl)
+    } else {
+        mqttActions.publishMQTT("cmnd/" + mqttTopic + "/Upgrade", "1")
+        Tasmota_Update_Status.postUpdate("Update gesendet an " + mqttTopic)
+        logInfo("Tasmota_Update", "OTA-Update an '{}' gesendet.", mqttTopic)
+    }
+
+    mqttActions.publishMQTT("cmnd/" + mqttTopic + "/Status", "0")
+    Tasmota_Update_Execute.postUpdate(OFF)
+end
+
+rule "Tasmota OTA Update an alle freigegebenen Boards senden"
+when
+    Item Tasmota_Update_All_Execute received command ON
+then
+    val mqttActions = getActions("mqtt", "mqtt:broker:mosquitto")
+
+    if (mqttActions === null) {
+        Tasmota_Update_Status.postUpdate("MQTT-Aktion nicht verfuegbar")
+        logWarn("Tasmota_Update", "MQTT Actions fuer mqtt:broker:mosquitto nicht gefunden.")
+        Tasmota_Update_All_Execute.postUpdate(OFF)
+        return
+    }
+
+    var String otaUrl = ""
+    if (Tasmota_Update_OtaUrl.state != NULL && Tasmota_Update_OtaUrl.state != UNDEF) {
+        otaUrl = Tasmota_Update_OtaUrl.state.toString.trim
+    }
+
+    var Number counter = 0
+    tasmotaUpdateAllowedTargets.values.forEach[ mqttTopic |
+        if (otaUrl.length > 0) {
+            mqttActions.publishMQTT("cmnd/" + mqttTopic + "/Backlog", "OtaUrl " + otaUrl + "; Upgrade 1")
+        } else {
+            mqttActions.publishMQTT("cmnd/" + mqttTopic + "/Upgrade", "1")
+        }
+        mqttActions.publishMQTT("cmnd/" + mqttTopic + "/Status", "0")
+        counter = counter + 1
+    ]
+
+    if (otaUrl.length > 0) {
+        Tasmota_Update_Status.postUpdate("Update mit OTA-URL an " + counter + " Boards gesendet")
+        logInfo("Tasmota_Update", "OTA-Update mit eigener URL an {} freigegebene Tasmota-Boards gesendet: {}", counter, otaUrl)
+    } else {
+        Tasmota_Update_Status.postUpdate("Update an " + counter + " Boards gesendet")
+        logInfo("Tasmota_Update", "OTA-Update an {} freigegebene Tasmota-Boards gesendet.", counter)
+    }
+
+    Tasmota_Update_All_Execute.postUpdate(OFF)
+end

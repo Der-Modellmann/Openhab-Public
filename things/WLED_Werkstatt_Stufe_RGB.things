@@ -1,0 +1,11 @@
+// ============================================================================
+// Datei      : WLED_Werkstatt_Stufe_RGB.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Bridge wled:json:w1 "WLED1 Bridge" [ address="http://192.0.2.10:80", pollTime=3, saturationThreshold=0]{
+    Thing segment segment0 "WLED1 Segment0"  [ segmentIndex = 0]
+    Thing segment segment1 "WLED1 Segment1"  [ segmentIndex = 1]
+}

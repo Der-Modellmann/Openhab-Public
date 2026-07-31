@@ -1,0 +1,26 @@
+// ============================================================================
+// Datei      : Tasmota_RGBCWWW.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-07-24
+// ============================================================================
+
+Thing mqtt:topic:tasmota:Athom_LB01 "Athom_LB01" (mqtt:broker:mosquitto) [ availabilityTopic="tele/Athom_LB01/LWT", payloadAvailable="Online", payloadNotAvailable="Offline" ]
+{
+    Channels:
+        Type switch : PowerSwitch  "Power"             [ stateTopic="stat/Athom_LB01/RESULT", commandTopic="cmnd/Athom_LB01/POWER", transformationPattern="JSONPATH:$.POWER" ]
+        Type switch : Reachable    "Reachable"         [ stateTopic="tele/Athom_LB01/LWT", on="Online", off="Offline" ]
+        Type dimmer : Dim          "Dimmer"            [ stateTopic="stat/Athom_LB01/RESULT", commandTopic="cmnd/Athom_LB01/DIMMER", transformationPattern="REGEX:(.*Dimmer.*)∩JSONPATH:$.Dimmer" ]
+        Type color : Rgb           "Color"             [ stateTopic="stat/Athom_LB01/RESULT", commandTopic="cmnd/Athom_LB01/HSBColor", transformationPattern="REGEX:(.*HSBColor.*)∩JSONPATH:$.HSBColor", rgb=true ]
+        Type number : ColorTemp    "Color Temperature" [ stateTopic="stat/Athom_LB01/RESULT", commandTopic="cmnd/Athom_LB01/CT", transformationPattern="REGEX:(.*CT.*)∩JSONPATH:$.CT" ]
+        Type number : ColorPreset  "Color Preset"      [ stateTopic="stat/Athom_LB01/RESULT", commandTopic="cmnd/Athom_LB01/Color", transformationPattern="REGEX:(.*Color.*)∩JSONPATH:$.Color" ]
+
+        // Tasmota Status
+        Type string : Version       "Version"          [ stateTopic="tele/Athom_LB01/INFO1", transformationPattern="JSONPATH:$.Info1.Version" ]
+        Type string : Version2      "Version2"         [ stateTopic="stat/Athom_LB01/STATUS2", transformationPattern="JSONPATH:$.StatusFWR.Version" ]
+        Type string : RestartReason "RestartReason"    [ stateTopic="tele/Athom_LB01/INFO3", transformationPattern="JSONPATH:$.Info3.RestartReason" ]
+        Type number : RSSI          "RSSI"             [ stateTopic="tele/Athom_LB01/STATE", transformationPattern="JSONPATH:$.Wifi.RSSI" ]
+        Type string : WifiDowntime  "WifiDowntime"     [ stateTopic="tele/Athom_LB01/STATE", transformationPattern="JSONPATH:$.Wifi.Downtime" ]
+        Type number : LoadAvg       "LoadAvg"          [ stateTopic="tele/Athom_LB01/STATE", transformationPattern="JSONPATH:$.LoadAvg" ]
+        Type string : Result        "Result"           [ stateTopic="stat/Athom_LB01/RESULT" ]
+}

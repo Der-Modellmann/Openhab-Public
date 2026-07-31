@@ -1,0 +1,24 @@
+
+Thing mqtt:topic:bilderkennung:monitor "Bilderkennung MQTT Topics" (mqtt:broker:mosquitto) {
+    Channels:
+        Type string : cam_reolink_test_dacia_det "reolink-test Dacia detection" [ stateTopic="bilderkennung/kameras/reolink-test/objekte/dacia/detection" ]
+        Type switch : cam_reolink_test_dacia_state "reolink-test Dacia anwesenheit" [ stateTopic="bilderkennung/kameras/reolink-test/objekte/dacia/state", on="ON", off="OFF" ]
+        Type string : cam_reolink_test_kanne_det "reolink-test Kanne detection" [ stateTopic="bilderkennung/kameras/reolink-test/objekte/kanne/detection" ]
+        Type switch : cam_reolink_test_kanne_state "reolink-test Kanne anwesenheit" [ stateTopic="bilderkennung/kameras/reolink-test/objekte/kanne/state", on="ON", off="OFF" ]
+        Type string : cam_reolink_test_robocock_det "reolink-test RoboCock detection" [ stateTopic="bilderkennung/kameras/reolink-test/objekte/robocock/detection" ]
+        Type switch : cam_reolink_test_robocock_state "reolink-test RoboCock anwesenheit" [ stateTopic="bilderkennung/kameras/reolink-test/objekte/robocock/state", on="ON", off="OFF" ]
+        Type string : cam_vorgarten_dacia_det "Vorgarten Dacia detection" [ stateTopic="bilderkennung/kameras/vorgarten/objekte/dacia/detection" ]
+        Type switch : cam_vorgarten_dacia_state "Vorgarten Dacia anwesenheit" [ stateTopic="bilderkennung/kameras/vorgarten/objekte/dacia/state", on="ON", off="OFF" ]
+        Type string : cam_vorgarten_kanne_det "Vorgarten Kanne detection" [ stateTopic="bilderkennung/kameras/vorgarten/objekte/kanne/detection" ]
+        Type switch : cam_vorgarten_kanne_state "Vorgarten Kanne anwesenheit" [ stateTopic="bilderkennung/kameras/vorgarten/objekte/kanne/state", on="ON", off="OFF" ]
+        Type string : cam_vorgarten_robocock_det "Vorgarten RoboCock detection" [ stateTopic="bilderkennung/kameras/vorgarten/objekte/robocock/detection" ]
+        Type switch : cam_vorgarten_robocock_state "Vorgarten RoboCock anwesenheit" [ stateTopic="bilderkennung/kameras/vorgarten/objekte/robocock/state", on="ON", off="OFF" ]
+        Type string : obj_dacia_absent "Dacia absent" [ stateTopic="bilderkennung/objekte/dacia/absent" ]
+        Type string : obj_dacia_present "Dacia present" [ stateTopic="bilderkennung/objekte/dacia/present" ]
+        Type string : obj_kanne_absent "Kanne absent" [ stateTopic="bilderkennung/objekte/kanne/absent" ]
+        Type string : obj_kanne_present "Kanne present" [ stateTopic="bilderkennung/objekte/kanne/present" ]
+        Type string : obj_robocock_absent "RoboCock absent" [ stateTopic="bilderkennung/objekte/robocock/absent" ]
+        Type string : obj_robocock_present "RoboCock present" [ stateTopic="bilderkennung/objekte/robocock/present" ]
+        Type string : bilderkennung_test "test" [ stateTopic="bilderkennung/test" ]
+        Type string : bilderkennung_tests_manual "test" [ stateTopic="bilderkennung/tests/manual" ]
+}

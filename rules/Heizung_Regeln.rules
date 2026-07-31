@@ -1,0 +1,136 @@
+// ============================================================================
+// Datei      : Heizung_Regeln.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+import org.openhab.core.library.types.QuantityType
+
+val toC = [ QuantityType<Number> st |
+    if (st !== null && st != UNDEF && st != NULL)
+        st.toUnit("\u00B0C").doubleValue
+    else 0.0
+]
+
+// ----------------------------------------------------------------------------
+// Regelbasierte Heizungssteuerung mit Eco, Notstart & Statuslog
+// ----------------------------------------------------------------------------
+rule "AIH - Relaybasierte Heizungssteuerung"
+when
+    Time cron "0 */2 * * * ?" // alle 2 Minuten prüfen
+then
+    // ----------------------------------------------------------------------------
+    // Regelbetrieb ist immer aktiv (KI-Pfad wurde entfernt)
+    // ----------------------------------------------------------------------------
+
+    // ----------------------------------------------------------------------------
+    // Sensorwerte einlesen
+    // ----------------------------------------------------------------------------
+    val missingRequiredValue =
+        WS3500InTempFiltered.state == NULL || WS3500InTempFiltered.state == UNDEF ||
+        KUE_Heizung_SetTemp.state == NULL || KUE_Heizung_SetTemp.state == UNDEF ||
+        AIH_Heating_VL.state == NULL || AIH_Heating_VL.state == UNDEF ||
+        AIH_Heating_BW.state == NULL || AIH_Heating_BW.state == UNDEF ||
+        AIH_Set_Hysterese.state == NULL || AIH_Set_Hysterese.state == UNDEF ||
+        AIH_Set_BW_Target.state == NULL || AIH_Set_BW_Target.state == UNDEF ||
+        AIH_Set_BW_Hysterese.state == NULL || AIH_Set_BW_Hysterese.state == UNDEF ||
+        AIH_Set_VL_Min.state == NULL || AIH_Set_VL_Min.state == UNDEF ||
+        AIH_Set_VL_Max.state == NULL || AIH_Set_VL_Max.state == UNDEF ||
+        AIH_Set_Indoor_Safety.state == NULL || AIH_Set_Indoor_Safety.state == UNDEF
+
+    if (missingRequiredValue) {
+        logDebug("AIH.RULES", "Pflichtwerte noch nicht verfuegbar, ueberspringe Lauf.")
+        return
+    }
+
+    val indoorT   = toC.apply(WS3500InTempFiltered.state as QuantityType<Number>)
+    val targetT   = toC.apply(KUE_Heizung_SetTemp.state as QuantityType<Number>)
+    val vlTemp    = toC.apply(AIH_Heating_VL.state as QuantityType<Number>)
+    val bwTemp    = toC.apply(AIH_Heating_BW.state as QuantityType<Number>)
+
+    val hysterese   = toC.apply(AIH_Set_Hysterese.state as QuantityType<Number>)
+    val bwTarget    = toC.apply(AIH_Set_BW_Target.state as QuantityType<Number>)
+    val bwHyst      = toC.apply(AIH_Set_BW_Hysterese.state as QuantityType<Number>)
+    val vlMin       = toC.apply(AIH_Set_VL_Min.state as QuantityType<Number>)
+    val vlMax       = toC.apply(AIH_Set_VL_Max.state as QuantityType<Number>)
+    val safetyLimit = toC.apply(AIH_Set_Indoor_Safety.state as QuantityType<Number>)
+    val ecoActive   = AIH_Set_Eco_Mode.state == ON
+
+    val heizt    = Zentralheizung_Run.state == ON   // echte Rückmeldung
+    val anwesend = Anwesenheit.state == ON
+
+    var effTarget = targetT
+    if (ecoActive && anwesend) {
+        effTarget = effTarget - 1.0 // Eco-Absenkung
+    }
+
+    // ----------------------------------------------------------------------------
+    // Kompaktlog der aktuellen Werte
+    // ----------------------------------------------------------------------------
+    logDebug("AIH.RULES",
+        "🏠 Raum={%.1f}°C (Ziel %.1f°C, Hyst %.1f°C, Eco=%s, Anwesend=%s) | 🔥 VL=%.1f°C (Min %.1f°C, Max %.1f°C) | 💧 BW=%.1f°C (Ziel %.1f°C)"
+            .format(indoorT, effTarget, hysterese, ecoActive, anwesend, vlTemp, vlMin, vlMax, bwTemp, bwTarget)
+    )
+
+    // ----------------------------------------------------------------------------
+    // Entscheidungslogik mit Prioritaeten
+    // ----------------------------------------------------------------------------
+    val lastRelay = AIH_Relay1.state // Zustand merken, um spätere Änderungen zu erkennen
+
+    // 1. Heizung laeuft bereits -> keine Aenderung noetig
+    if (heizt) {
+        AIH_StatusText.postUpdate("läuft – keine Änderung")
+        return
+    }
+
+    // 2. Notschaltung bei zu niedriger Raumtemperatur
+    if (indoorT <= safetyLimit) {
+        if (lastRelay != ON)
+            logDebug("AIH.RULES", "🚨 NOTSTART – Raum %.1f °C ≤ Sicherheitslimit %.1f °C".format(indoorT, safetyLimit))
+        AIH_Relay1.sendCommand(ON)
+        AIH_StatusText.postUpdate("NOTSTART – Raum " + indoorT + " °C")
+        return
+    }
+
+    // 3. Abwesenheit: Heizung aus, solange kein Notfall
+    if (!anwesend) {
+        if (lastRelay != OFF)
+            logDebug("AIH.RULES", "🏠 Niemand zuhause – Heizung AUS (Raum %.1f °C)".format(indoorT))
+        AIH_Relay1.sendCommand(OFF)
+        AIH_StatusText.postUpdate("Abwesend – Heizung AUS")
+        return
+    }
+
+    // 4. Warmwasser-Prioritaet
+    val bwNeed = bwTemp <= bwTarget - bwHyst
+    if (bwNeed) {
+        if (lastRelay != ON)
+            logDebug("AIH.RULES", "💧 Warmwasserbedarf: %.1f °C ≤ Soll %.1f °C → Heizung EIN".format(bwTemp, bwTarget))
+        AIH_Relay1.sendCommand(ON)
+        AIH_StatusText.postUpdate("Warmwasserbedarf")
+        return
+    }
+
+    // 5. Heizstart bei Bedarf (Raumtemperatur oder Vorlauf zu niedrig)
+    val roomNeed = indoorT <= effTarget - hysterese
+    val vlNeed   = vlTemp  <= vlMin
+
+    if (roomNeed || vlNeed) {
+        if (lastRelay != ON)
+            logDebug("AIH.RULES", "🔥 Heizstart: Raum %.1f °C (Soll %.1f °C) | VL %.1f °C (Min %.1f °C)"
+                .format(indoorT, effTarget, vlTemp, vlMin))
+        AIH_Relay1.sendCommand(ON)
+        AIH_StatusText.postUpdate("Heizstart – Raum " + indoorT + " °C, VL " + vlTemp + " °C")
+        return
+    }
+
+    // 6. Standby - alles im Sollbereich
+    if (!heizt && lastRelay != OFF) {
+        logDebug("AIH.RULES", "❄️ Standby – Raum %.1f °C, Soll %.1f °C, VL %.1f °C → Heizung AUS"
+            .format(indoorT, effTarget, vlTemp))
+        AIH_Relay1.sendCommand(OFF)
+    }
+
+    AIH_StatusText.postUpdate("Standby – keine Aktion")
+end

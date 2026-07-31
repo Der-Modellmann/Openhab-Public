@@ -1,0 +1,262 @@
+// ============================================================================
+// Datei      : ws3500.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+import java.time.ZonedDateTime
+import org.openhab.core.library.types.QuantityType
+
+// ----------------------------------------------------------------------------
+// Parameter
+// ----------------------------------------------------------------------------
+val double TEMP_MAX_JUMP_C  = 5.0       // maximaler Schritt (°C)
+val double HUM_MAX_JUMP_PCT = 10.0      // maximaler Schritt (%)
+
+val double TEMP_MIN_C = -40.0           // Plausibilitätsgrenze Temperatur min (°C)
+val double TEMP_MAX_C = 50.0            // Plausibilitätsgrenze Temperatur max (°C)
+
+val double HUM_MIN_PCT = 0.0            // Plausibilitätsgrenze Feuchte min (%)
+val double HUM_MAX_PCT = 100.0          // Plausibilitätsgrenze Feuchte max (%)
+
+
+// ----------------------------------------------------------------------------
+// Temperatur: Aussen
+// ----------------------------------------------------------------------------
+rule "Filter Außentemperatur (Plausibilität + Slew-Rate)"
+when
+    Item WS3500OutTemp received update
+then
+    if (WS3500OutTemp.state == NULL || WS3500OutTemp.state == UNDEF) return
+
+    val newC = (WS3500OutTemp.state as QuantityType<Number>).toUnit("°C").doubleValue
+    if (Double::isNaN(newC) || newC < TEMP_MIN_C || newC > TEMP_MAX_C) {
+        logWarn("WSFilter", "Außentemperatur verworfen: {}°C (erlaubt {}..{}°C)", newC, TEMP_MIN_C, TEMP_MAX_C)
+        return
+    }
+
+    val oldC =
+        if (WS3500OutTempFiltered.state != NULL && WS3500OutTempFiltered.state != UNDEF)
+            (WS3500OutTempFiltered.state as QuantityType<Number>).toUnit("°C").doubleValue
+        else
+            newC
+
+    val diff = newC - oldC
+    if (Math::abs(diff) <= TEMP_MAX_JUMP_C) {
+        WS3500OutTempFiltered.postUpdate(WS3500OutTemp.state)
+    } else {
+        val step = if (diff > 0) oldC + TEMP_MAX_JUMP_C else oldC - TEMP_MAX_JUMP_C
+        WS3500OutTempFiltered.postUpdate(step + " °C")   // als String, damit Einheit passt
+        logWarn("WSFilter", "Rate-Limit außen: neu={}°C, alt={}°C -> {}°C (max {}°C/Update)", newC, oldC, step, TEMP_MAX_JUMP_C)
+    }
+end
+
+
+// ----------------------------------------------------------------------------
+// Temperatur: Innen
+// ----------------------------------------------------------------------------
+rule "Filter Innentemperatur (Plausibilität + Slew-Rate)"
+when
+    Item WS3500InTemp received update
+then
+    if (WS3500InTemp.state == NULL || WS3500InTemp.state == UNDEF) return
+
+    val newC = (WS3500InTemp.state as QuantityType<Number>).toUnit("°C").doubleValue
+    if (Double::isNaN(newC) || newC < TEMP_MIN_C || newC > TEMP_MAX_C) {
+        logWarn("WSFilter", "Innentemperatur verworfen: {}°C (erlaubt {}..{}°C)", newC, TEMP_MIN_C, TEMP_MAX_C)
+        return
+    }
+
+    val oldC =
+        if (WS3500InTempFiltered.state != NULL && WS3500InTempFiltered.state != UNDEF)
+            (WS3500InTempFiltered.state as QuantityType<Number>).toUnit("°C").doubleValue
+        else
+            newC
+
+    val diff = newC - oldC
+    if (Math::abs(diff) <= TEMP_MAX_JUMP_C) {
+        WS3500InTempFiltered.postUpdate(WS3500InTemp.state)
+    } else {
+        val step = if (diff > 0) oldC + TEMP_MAX_JUMP_C else oldC - TEMP_MAX_JUMP_C
+        WS3500InTempFiltered.postUpdate(step + " °C")
+        logWarn("WSFilter", "Rate-Limit innen: neu={}°C, alt={}°C -> {}°C (max {}°C/Update)", newC, oldC, step, TEMP_MAX_JUMP_C)
+    }
+end
+
+
+// ----------------------------------------------------------------------------
+// Luftfeuchte: Aussen
+// ----------------------------------------------------------------------------
+rule "Filter Außen-Luftfeuchte (Plausibilität + Slew-Rate)"
+when
+    Item WS3500OutHum received update
+then
+    if (WS3500OutHum.state == NULL || WS3500OutHum.state == UNDEF) return
+
+    val double newV =
+        if (WS3500OutHum.state instanceof QuantityType)
+            (WS3500OutHum.state as QuantityType<Number>).toUnit("%").doubleValue
+        else
+            (WS3500OutHum.state as Number).doubleValue
+
+    if (Double::isNaN(newV) || newV < HUM_MIN_PCT || newV > HUM_MAX_PCT) {
+        logWarn("WSFilter", "Außen-Feuchte verworfen: {}% (erlaubt {}..{}%)", newV, HUM_MIN_PCT, HUM_MAX_PCT)
+        return
+    }
+
+    val double oldV =
+        if (WS3500OutHumFiltered.state != NULL && WS3500OutHumFiltered.state != UNDEF)
+            (if (WS3500OutHumFiltered.state instanceof QuantityType)
+                (WS3500OutHumFiltered.state as QuantityType<Number>).toUnit("%").doubleValue
+             else
+                (WS3500OutHumFiltered.state as Number).doubleValue)
+        else
+            newV
+
+    val diff = newV - oldV
+    if (Math::abs(diff) <= HUM_MAX_JUMP_PCT) {
+        WS3500OutHumFiltered.postUpdate(WS3500OutHum.state)
+    } else {
+        val step = if (diff > 0) oldV + HUM_MAX_JUMP_PCT else oldV - HUM_MAX_JUMP_PCT
+        if (WS3500OutHum.state instanceof QuantityType)
+            WS3500OutHumFiltered.postUpdate(step + " %")
+        else
+            WS3500OutHumFiltered.postUpdate(step)
+        logWarn("WSFilter", "Rate-Limit Außen-Feuchte: neu={}%, alt={}% -> {}% (max {}%/Update)", newV, oldV, step, HUM_MAX_JUMP_PCT)
+    }
+end
+
+
+// ----------------------------------------------------------------------------
+// Luftfeuchte: Innen
+// ----------------------------------------------------------------------------
+rule "Filter Innen-Luftfeuchte (Plausibilität + Slew-Rate)"
+when
+    Item WS3500InHum received update
+then
+    if (WS3500InHum.state == NULL || WS3500InHum.state == UNDEF) return
+
+    val double newV =
+        if (WS3500InHum.state instanceof QuantityType)
+            (WS3500InHum.state as QuantityType<Number>).toUnit("%").doubleValue
+        else
+            (WS3500InHum.state as Number).doubleValue
+
+    if (Double::isNaN(newV) || newV < HUM_MIN_PCT || newV > HUM_MAX_PCT) {
+        logWarn("WSFilter", "Innen-Feuchte verworfen: {}% (erlaubt {}..{}%)", newV, HUM_MIN_PCT, HUM_MAX_PCT)
+        return
+    }
+
+    val double oldV =
+        if (WS3500InHumFiltered.state != NULL && WS3500InHumFiltered.state != UNDEF)
+            (if (WS3500InHumFiltered.state instanceof QuantityType)
+                (WS3500InHumFiltered.state as QuantityType<Number>).toUnit("%").doubleValue
+             else
+                (WS3500InHumFiltered.state as Number).doubleValue)
+        else
+            newV
+
+    val diff = newV - oldV
+    if (Math::abs(diff) <= HUM_MAX_JUMP_PCT) {
+        WS3500InHumFiltered.postUpdate(WS3500InHum.state)
+    } else {
+        val step = if (diff > 0) oldV + HUM_MAX_JUMP_PCT else oldV - HUM_MAX_JUMP_PCT
+        if (WS3500InHum.state instanceof QuantityType)
+            WS3500InHumFiltered.postUpdate(step + " %")
+        else
+            WS3500InHumFiltered.postUpdate(step)
+        logWarn("WSFilter", "Rate-Limit Innen-Feuchte: neu={}%, alt={}% -> {}% (max {}%/Update)", newV, oldV, step, HUM_MAX_JUMP_PCT)
+    }
+end
+
+
+// ----------------------------------------------------------------------------
+// 5-Minuten-Mittel: Aussentemperatur
+// ----------------------------------------------------------------------------
+rule "Außentemperatur 5-Minuten-Mittel"
+when
+    Item WS3500OutTempFiltered received update or
+    Time cron "0 * * * * ?"
+then
+    if (WS3500OutTempFiltered.state instanceof QuantityType) {
+        val nowZ = ZonedDateTime.now
+        val avgState = WS3500OutTempFiltered.averageSince(nowZ.minusMinutes(5), "rrd4j")
+        if (avgState !== null) {
+            val avg = (avgState as QuantityType<Number>).toUnit("\u00B0C").doubleValue
+            WS3500OutTempSmoothed.postUpdate(avg.toString + " \u00B0C")
+        } else {
+            // Fallback, falls noch keine Historie vorhanden
+            WS3500OutTempSmoothed.postUpdate(WS3500OutTempFiltered.state)
+        }
+    }
+end
+
+// ----------------------------------------------------------------------------
+// 5-Minuten-Mittel: Innentemperatur
+// ----------------------------------------------------------------------------
+rule "Innentemperatur 5-Minuten-Mittel"
+when
+    Item WS3500InTempFiltered received update or
+    Time cron "0 * * * * ?"
+then
+    if (WS3500InTempFiltered.state instanceof QuantityType) {
+        val nowZ = ZonedDateTime.now
+        val avgState = WS3500InTempFiltered.averageSince(nowZ.minusMinutes(5), "rrd4j")
+        if (avgState !== null) {
+            val avg = (avgState as QuantityType<Number>).toUnit("\u00B0C").doubleValue
+            WS3500InTempSmoothed.postUpdate(avg.toString + " \u00B0C")
+        } else {
+            WS3500InTempSmoothed.postUpdate(WS3500InTempFiltered.state)
+        }
+    }
+end
+
+// ----------------------------------------------------------------------------
+// 5-Minuten-Mittel: Aussen-Feuchte
+// ----------------------------------------------------------------------------
+rule "Außen-Feuchte 5-Minuten-Mittel"
+when
+    Item WS3500OutHumFiltered received update or
+    Time cron "0 * * * * ?"
+then
+    if (WS3500OutHumFiltered.state != NULL && WS3500OutHumFiltered.state != UNDEF) {
+        val nowZ = ZonedDateTime.now
+        val avgState = WS3500OutHumFiltered.averageSince(nowZ.minusMinutes(5), "rrd4j")
+        if (avgState !== null) {
+            // Funktioniert fuer Number und Number:Dimensionless
+            if (avgState instanceof QuantityType) {
+                val avg = (avgState as QuantityType<Number>).toUnit("%").doubleValue
+                postUpdate("WS3500OutHumSmoothed", avg.toString + " %")
+            } else {
+                postUpdate("WS3500OutHumSmoothed", (avgState as Number).doubleValue.toString)
+            }
+        } else {
+            postUpdate("WS3500OutHumSmoothed", WS3500OutHumFiltered.state.toString)
+        }
+    }
+end
+
+// ----------------------------------------------------------------------------
+// 5-Minuten-Mittel: Innen-Feuchte
+// ----------------------------------------------------------------------------
+rule "Innen-Feuchte 5-Minuten-Mittel"
+when
+    Item WS3500InHumFiltered received update or
+    Time cron "0 * * * * ?"
+then
+    if (WS3500InHumFiltered.state != NULL && WS3500InHumFiltered.state != UNDEF) {
+        val nowZ = ZonedDateTime.now
+        val avgState = WS3500InHumFiltered.averageSince(nowZ.minusMinutes(5), "rrd4j")
+        if (avgState !== null) {
+            if (avgState instanceof QuantityType) {
+                val avg = (avgState as QuantityType<Number>).toUnit("%").doubleValue
+                WS3500InHumSmoothed.postUpdate(avg.toString + " %")
+            } else {
+                WS3500InHumSmoothed.postUpdate((avgState as Number).doubleValue)
+            }
+        } else {
+            WS3500InHumSmoothed.postUpdate(WS3500InHumFiltered.state)
+        }
+    }
+end

@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Google TV Dashboard Keep refresh every minute
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1min
+Unit=google-tv-dashboard-keep-refresh.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,12 @@
+// ============================================================================
+// Datei      : Kamera.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+// Snapshot (JPG, wird ueber Binding geholt)
+Image Reolink01_Image "Reolink Cam1" { channel="ipcamera:generic:reolink01:image" }
+
+// Nur die MJPEG-Proxy-URL als Text (optional, selten direkt gebraucht)
+String Reolink01_MJPEG "Reolink Cam1 MJPEG URL" { channel="ipcamera:generic:reolink01:mjpegUrl" }

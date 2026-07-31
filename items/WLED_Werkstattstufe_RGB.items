@@ -1,0 +1,20 @@
+// ============================================================================
+// Datei      : WLED_Werkstattstufe_RGB.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Color wStufe "Stufe RGB" ["Lighting"] {channel="wled:segment:w1:segment0:masterControls"}
+Switch wStufeSwitch   "Power"    {channel="wled:segment:w1:segment0:masterControls"}
+Dimmer wStufeDimmer   "Helligkeit"     {channel="wled:segment:w1:segment0:segmentBrightness"}
+
+String wStufeFX       "FX"      <text> {channel="wled:segment:w1:segment0:fx"}
+Number wStufePalette  "Palette"   <colorwheel>    {channel="wled:segment:w1:segment0:palettes"}
+Number wStufePresets  "Preset" <text> {channel="wled:segment:w1:segment0:presets"}
+Dimmer wStufeSpeed    "FX Speed"  <time>  {channel="wled:segment:w1:segment0:speed"}
+Dimmer wStufeIntensity "FX Intensity" {channel="wled:segment:w1:segment0:intensity"}
+Switch wStufePresetCycle "presetCycle" <time> {channel="wled:segment:w1:segment0:presetCycle"}
+Dimmer wStufePresetDuration "presetDuration" <time> {channel="wled:segment:w1:segment0:presetDuration"}
+Dimmer wStufePresetTime "presetTransformTime" <time> {channel="wled:segment:w1:segment0:presetTransformTime"}
+Switch wStufeSleep    "Sleep"     <moon> {channel="wled:segment:w1:segment0:sleep"}

@@ -1,0 +1,26 @@
+// ============================================================================
+// Datei      : IoT_Hundeklappe.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+// Gruppe fuer die Uebersicht
+Group gIot_Klappe "IoT Hundeklappe" <dog>
+
+// Items mit der exakten Thing-UID "Iot_Klappe"
+String RFID_Raw "RFID Rohwert [%s]" <keyring> (gIot_Klappe) {channel="mqtt:topic:tasmota:Iot_Klappe:rfid_raw"}
+String RFID_TierID "Hund erkannt: [%s]" <dog> (gIot_Klappe) 
+
+Number RFID_WiFi "WiFi Signal [%d %%]" <network> (gIot_Klappe) {channel="mqtt:topic:tasmota:Iot_Klappe:wifi_signal"}
+Number RFID_Heap "ESP Speicher [%d KB]" <chip> (gIot_Klappe) {channel="mqtt:topic:tasmota:Iot_Klappe:heap"}
+String RFID_Uptime "Uptime [%s]" <time> (gIot_Klappe) {channel="mqtt:topic:tasmota:Iot_Klappe:uptime"}
+String RFID_Status "Status [%s]" <presence> (gIot_Klappe) {channel="mqtt:topic:tasmota:Iot_Klappe:lwt"}
+
+
+
+
+// for rules
+
+String RFID_Land "Herkunftsland [%s]" (gIot_Klappe)
+String RFID_TierID_Lang "Vollständige ID [%s]" (gIot_Klappe)

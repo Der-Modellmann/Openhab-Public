@@ -1,0 +1,60 @@
+// ============================================================================
+// Datei      : demo.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Gruppen
+// ----------------------------------------------------------------------------
+Group loc
+Group loc1
+Group Bad
+Group:Switch:OR(ON, OFF) schummerlicht 
+Group alle_lichter "Alle Lichter" {ga="Light"}
+Group chromec
+Group AlleHeizungen
+Group baustelle
+
+// ----------------------------------------------------------------------------
+// Zusatz
+// ----------------------------------------------------------------------------
+Switch  SchummerlichtOn  "Schummerlicht"	  {ga="Light"}
+Switch  SchummerlichtCmd "Schummerlicht Cmd"
+Switch  nachtmodus
+
+// ----------------------------------------------------------------------------
+// Zeit Datum
+// ----------------------------------------------------------------------------
+// Die aktive Date-Definition liegt in NTP.items.
+// Diese Alt-Definition verwies auf das nicht vorhandene Thing ntp:ntp:local
+// und kollidierte zusaetzlich mit dem gleichnamigen Item.
+
+// ----------------------------------------------------------------------------
+// SONOFF
+// ----------------------------------------------------------------------------
+
+
+// ----------------------------------------------------------------------------
+// Schlafzimmer
+// ----------------------------------------------------------------------------
+
+//Number	Esp1_Temp 			"Temperatur [%.1f degC]"		<temperature>											{channel="mqtt:topic:tasmota:Esp1:Temperature"}
+//Number	Esp1_Temp 			"Luftfeuchtigkeit [%d %%]"	<humidity>												{channel="mqtt:topic:tasmota:Esp1:Humidity"}
+
+// ----------------------------------------------------------------------------
+// Wohnzimmer
+// ----------------------------------------------------------------------------
+//Switch sonoff_2                     	"Device02"                      	(alle_lichter, schummerlicht) 		{ga="Light",channel="mqtt:topic:tasmota:sonoff2:PowerSwitch"}    
+//Switch sonoff_3              			"Device03"           			(alle_lichter, schummerlicht)		{ga="Light",channel="mqtt:topic:tasmota:sonoff3:PowerSwitch"}   
+//Switch sonoff_7                     	"Device07"               		(alle_lichter, schummerlicht)  		{ga="Light",channel="mqtt:topic:tasmota:sonoff7:PowerSwitch"}
+//Switch sonoff_8                 		"Brunnen"            			  									{ga="Switch",channel="mqtt:topic:tasmota:sonoff8:PowerSwitch"}  
+//Switch sonoff_9                     	"9"            					(alle_lichter, schummerlicht)   	{ga="Light",channel="mqtt:topic:tasmota:sonoff9:PowerSwitch"}   
+//Switch sonoff_10                    	"10"           					(alle_lichter, schummerlicht)   	{ga="Light",channel="mqtt:topic:tasmota:sonoff10:PowerSwitch"}   
+//Switch sonoff_13 	"Device13" 			(alle_lichter, schummerlicht) 	{ga="Light",channel="mqtt:topic:tasmota:sonoff13:PowerSwitch"}
+//Switch sonoff_15                		"Device15"                      (alle_lichter, schummerlicht) 		{ga="Light",channel="mqtt:topic:tasmota:sonoff15:PowerSwitch"}    
+
+//Switch UpSonoff_1                   	"Wohnzimmer Deckenlampe"        (alle_lichter)			   			{ga="Light",channel="mqtt:topic:tasmota:UpSonoff1:PowerSwitch"}   
+//Switch UpSonoff_2 				"Baerbel" 	(alle_lichter, schummerlicht)		{ga="Light",channel="mqtt:topic:tasmota:UpSonoff2:PowerSwitch"}
+

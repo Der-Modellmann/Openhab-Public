@@ -1,0 +1,67 @@
+// ============================================================================
+// Datei      : Lymow.items
+// Bereich    : items
+// Zweck      : Auto-generierte Items fuer Lymow
+// Quelle     : lymow-openhab-gateway
+// ============================================================================
+
+Group gLymow "Lymow" <robot>
+Group gLymowOverview "Uebersicht" <status> (gLymow)
+Group gLymowActions "Aktionen" <settings> (gLymow)
+Group gLymowStatus "Status" <status> (gLymow)
+Group gLymowDiag "Diagnose" <settings> (gLymow)
+Group gLymowProfile "Maehprofil" <settings> (gLymow)
+Group gLymowUpdates "Firmware" <settings> (gLymow)
+Group gLymowZones "Zonen" <floorplan> (gLymow)
+Group gLymowMeta "Meta" <text> (gLymow)
+
+String Lymow_Action "Aktion [%s]" <robot> (gLymowActions) { channel="mqtt:topic:lymow:main:action" }
+String Lymow_StartZones "Zonenstart [%s]" <movecontrol> (gLymowActions) { channel="mqtt:topic:lymow:main:start_zones" }
+Switch Lymow_AutoRecharge "Auto Recharge [%s]" <battery> (gLymowActions, gLymowOverview) { channel="mqtt:topic:lymow:main:auto_recharge" }
+Number Lymow_RechargeThreshold "Dock bei [%.0f %%]" <battery> (gLymowActions) { channel="mqtt:topic:lymow:main:recharge_threshold" }
+Number Lymow_ResumeThreshold "Weiter bei [%.0f %%]" <battery> (gLymowActions) { channel="mqtt:topic:lymow:main:resume_threshold" }
+
+Switch Lymow_Online "Online [%s]" <network> (gLymowStatus, gLymowOverview) { channel="mqtt:topic:lymow:main:online" }
+Switch Lymow_Charging "Laden [%s]" <battery> (gLymowStatus, gLymowOverview) { channel="mqtt:topic:lymow:main:charging" }
+Switch Lymow_Recharging "Zwischenladen [%s]" <battery> (gLymowStatus) { channel="mqtt:topic:lymow:main:recharging" }
+Number Lymow_Battery "Batterie [%.0f %%]" <battery> (gLymowStatus, gLymowOverview) { channel="mqtt:topic:lymow:main:battery" }
+String Lymow_WorkStatus "Arbeitsstatus [%s]" <robot> (gLymowStatus, gLymowOverview) { channel="mqtt:topic:lymow:main:work_status" }
+String Lymow_RobotStatus "Roboterstatus [%s]" <status> (gLymowStatus) { channel="mqtt:topic:lymow:main:robot_status" }
+String Lymow_CurrentZone "Aktuelle Zone [%s]" <floorplan> (gLymowStatus, gLymowOverview) { channel="mqtt:topic:lymow:main:current_zone" }
+String Lymow_TaskZones "Auftragzonen [%s]" <text> (gLymowStatus) { channel="mqtt:topic:lymow:main:task_zones" }
+Number Lymow_TaskProgress "Fortschritt [%.0f %%]" <line> (gLymowStatus, gLymowOverview) { channel="mqtt:topic:lymow:main:task_progress" }
+Number Lymow_MowTime "Maehzeit [%.0f min]" <time> (gLymowStatus) { channel="mqtt:topic:lymow:main:mow_time" }
+DateTime Lymow_NextSchedule "Naechster Plan [%1$tF %1$tR]" <time> (gLymowStatus) { channel="mqtt:topic:lymow:main:next_schedule" }
+String Lymow_ErrorMessage "Fehler [%s]" <error> (gLymowStatus, gLymowOverview) { channel="mqtt:topic:lymow:main:error_message" }
+Number Lymow_ErrorCode "Fehlercode [%.0f]" <error> (gLymowDiag) { channel="mqtt:topic:lymow:main:error_code" }
+Number Lymow_WarningCode "Warncode [%.0f]" <error> (gLymowDiag) { channel="mqtt:topic:lymow:main:warning_code" }
+String Lymow_RtkQuality "RTK [%s]" <qualityofservice> (gLymowDiag, gLymowOverview) { channel="mqtt:topic:lymow:main:rtk_quality" }
+Number Lymow_HorizontalAccuracy "Horiz. Genauigkeit [%.2f m]" <qualityofservice> (gLymowDiag) { channel="mqtt:topic:lymow:main:horizontal_accuracy" }
+Number Lymow_WifiSignal "Wifi [%.0f dBm]" <qualityofservice> (gLymowDiag) { channel="mqtt:topic:lymow:main:wifi_signal" }
+Number Lymow_LteSignal "LTE [%.0f dBm]" <qualityofservice> (gLymowDiag) { channel="mqtt:topic:lymow:main:lte_signal" }
+String Lymow_Firmware "Firmware [%s]" <settings> (gLymowDiag) { channel="mqtt:topic:lymow:main:firmware" }
+String Lymow_IpAddress "IP [%s]" <network> (gLymowDiag) { channel="mqtt:topic:lymow:main:ip_address" }
+Number Lymow_TaskArea "Auftragsflaeche [%.0f m2]" <floorplan> (gLymowDiag) { channel="mqtt:topic:lymow:main:task_area" }
+Number Lymow_TotalMappedArea "Kartierte Flaeche [%.0f m2]" <floorplan> (gLymowDiag) { channel="mqtt:topic:lymow:main:total_mapped_area" }
+Number Lymow_LastMowDuration "Letzte Maehzeit [%.0f min]" <time> (gLymowDiag) { channel="mqtt:topic:lymow:main:last_mow_duration" }
+Number Lymow_LastMowBatteryUsed "Letzter Akkuverbrauch [%.0f %%]" <battery> (gLymowDiag) { channel="mqtt:topic:lymow:main:last_mow_battery_used" }
+String Lymow_LastMowZones "Letzte Zonen [%s]" <text> (gLymowDiag) { channel="mqtt:topic:lymow:main:last_mow_zones" }
+String Lymow_LastMowEndType "Letztes Ende [%s]" <text> (gLymowDiag) { channel="mqtt:topic:lymow:main:last_mow_end_type" }
+String Lymow_AvailableZones "Verfuegbare Zonen [%s]" <text> (gLymowDiag) { channel="mqtt:topic:lymow:main:available_zones" }
+String Lymow_CutSpeed "Schnittmodus [%s]" <settings> (gLymowProfile, gLymowDiag) { channel="mqtt:topic:lymow:main:cut_speed" }
+Number Lymow_CutHeight "Schnitthoehe [%.0f mm]" <settings> (gLymowProfile, gLymowDiag) { channel="mqtt:topic:lymow:main:cut_height" }
+Number Lymow_MoveSpeed "Fahrtempo [%.1f m/s]" <settings> (gLymowProfile, gLymowDiag) { channel="mqtt:topic:lymow:main:move_speed" }
+Switch Lymow_FirmwareUpdateAvailable "Firmware Update [%s]" <settings> (gLymowUpdates, gLymowDiag) { channel="mqtt:topic:lymow:main:firmware_update_available" }
+Switch Lymow_FirmwareUpdateInProgress "Firmware Update laeuft [%s]" <settings> (gLymowUpdates, gLymowDiag) { channel="mqtt:topic:lymow:main:firmware_update_in_progress" }
+String Lymow_FirmwareInstalledVersion "Installiert [%s]" <settings> (gLymowUpdates, gLymowDiag) { channel="mqtt:topic:lymow:main:firmware_installed_version" }
+String Lymow_FirmwareLatestVersion "Verfuegbar [%s]" <settings> (gLymowUpdates, gLymowDiag) { channel="mqtt:topic:lymow:main:firmware_latest_version" }
+Number Lymow_MowerLatitude "Maeher Breite [%.6f]" <text> (gLymowDiag) { channel="mqtt:topic:lymow:main:mower_latitude" }
+Number Lymow_MowerLongitude "Maeher Laenge [%.6f]" <text> (gLymowDiag) { channel="mqtt:topic:lymow:main:mower_longitude" }
+Number Lymow_RtkBaseLatitude "RTK Basis Breite [%.6f]" <text> (gLymowDiag) { channel="mqtt:topic:lymow:main:rtk_base_latitude" }
+Number Lymow_RtkBaseLongitude "RTK Basis Laenge [%.6f]" <text> (gLymowDiag) { channel="mqtt:topic:lymow:main:rtk_base_longitude" }
+String Lymow_LastCommand "Letzter Befehl [%s]" <text> (gLymowDiag) { channel="mqtt:topic:lymow:main:action" }
+
+String Lymow_Region "Region [%s]" <text> (gLymowMeta) { channel="mqtt:topic:lymow:main:region" }
+String Lymow_ThingName "Thing [%s]" <text> (gLymowMeta) { channel="mqtt:topic:lymow:main:thing_name" }
+String Lymow_DeviceName "Gerat [%s]" <text> (gLymowMeta) { channel="mqtt:topic:lymow:main:device_name" }
+String Lymow_StateJson "State JSON [%s]" <text> (gLymowMeta) { channel="mqtt:topic:lymow:main:state_json" }

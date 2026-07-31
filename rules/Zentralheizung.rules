@@ -1,0 +1,138 @@
+// ============================================================================
+// Datei      : Zentralheizung.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// GLOBALS (MUeSSEN GANZ OBEN STEHEN!)
+// ----------------------------------------------------------------------------
+var Timer stuckTimer = null
+// =====================================================================
+
+
+// ----------------------------------------------------------------------------
+// Heizung laeuft
+// ----------------------------------------------------------------------------
+rule "ZentralHeizung heizt"
+when
+    Item Zentralheizung_Power changed
+then
+    if (Zentralheizung_Power.state == NULL ||
+        Zentralheizung_Power.state == UNDEF) return
+
+    val pow =
+        (Zentralheizung_Power.state as DecimalType).doubleValue
+
+    if (pow >= 20.0) { 
+        Zentralheizung_Run.postUpdate(ON)
+    } else {                   
+        Zentralheizung_Run.postUpdate(OFF)
+    }
+end
+
+
+// ----------------------------------------------------------------------------
+// Zaehlt Starts
+// ----------------------------------------------------------------------------
+rule "Zentralheizung Einschaltzaehler"
+when
+    Item Zentralheizung_Run changed from OFF to ON
+then
+    val currentCount =
+        (Zentralheizung_Starts_Today.state as Number).intValue
+
+    Zentralheizung_Starts_Today.postUpdate(currentCount + 1)
+    logInfo("Heizung",
+        "Heizung eingeschaltet – heutige Starts: " + (currentCount + 1))
+end
+
+
+// ----------------------------------------------------------------------------
+// Speichert Tageswert & Reset
+// ----------------------------------------------------------------------------
+rule "Zentralheizung Tageszähler Reset"
+when
+    Time is midnight
+then
+    Zentralheizung_Starts_Daily.postUpdate(
+        Zentralheizung_Starts_Today.state)
+
+    logInfo("Heizung",
+        "Tageswert gespeichert: " + Zentralheizung_Starts_Today.state)
+
+    Zentralheizung_Starts_Today.postUpdate(0)
+    logInfo("Heizung", "Tageszähler zurückgesetzt.")
+end
+
+
+// ----------------------------------------------------------------------------
+// WATCHDOG
+// ----------------------------------------------------------------------------
+rule "Zentralheizung Watchdog 110W Reset"
+when
+    Item Zentralheizung_Power changed or
+    Time cron "0 * * * * ?"
+then
+    if (Zentralheizung_Power.state == NULL ||
+        Zentralheizung_Power.state == UNDEF) return
+
+    val w =
+        (Zentralheizung_Power.state as Number).doubleValue
+
+    if (w >= 90 && w <= 130) {
+
+        if (stuckTimer === null) {
+            logInfo("HEIZUNG_WD",
+                "110W erkannt → 15-Minuten-Watchdog gestartet")
+
+            stuckTimer = createTimer(now.plusMinutes(15), [ |
+                stuckTimer = null
+
+                if (Zentralheizung_Power.state == NULL ||
+                    Zentralheizung_Power.state == UNDEF) return
+
+                val w2 =
+                    (Zentralheizung_Power.state as Number).doubleValue
+
+                if (w2 >= 90 && w2 <= 130) {
+                    logWarn("HEIZUNG_WD",
+                        "110W >15 Min → Heizung RESET")
+
+                    val telegramAction =
+                        getActions("telegram",
+                            "telegram:telegramBot:Telegram_Bot")
+
+                    telegramAction.sendTelegram(
+                        "⚠️ *Heizungs-Reset*\n" +
+                        "Leistung ~110 W seit >15 Min\n" +
+                        "→ Heizung wird neu gestartet"
+                    )
+
+                    Zentralheizung_PowerSwitch.sendCommand(OFF)
+
+                    createTimer(now.plusSeconds(30), [ |
+                        Zentralheizung_PowerSwitch.sendCommand(ON)
+
+                        telegramAction.sendTelegram(
+                            "✅ *Heizung wieder eingeschaltet*\n" +
+                            "Reset abgeschlossen"
+                        )
+
+                        logWarn("HEIZUNG_WD",
+                            "Heizung wieder EIN")
+                    ])
+                }
+            ])
+        }
+
+    } else {
+        if (stuckTimer !== null) {
+            stuckTimer.cancel
+            stuckTimer = null
+            logInfo("HEIZUNG_WD",
+                "Leistung normal → Watchdog zurückgesetzt")
+        }
+    }
+end

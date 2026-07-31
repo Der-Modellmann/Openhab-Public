@@ -1,0 +1,9 @@
+// ============================================================================
+// Datei      : EpsonDrucker.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Switch Print_Test "Testdruck starten" { channel="exec:command:print_test:run" }
+String Print_Test_Output "Druckerstatus [%s]" { channel="exec:command:print_test:output" }

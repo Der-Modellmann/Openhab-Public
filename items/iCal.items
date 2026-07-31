@@ -1,0 +1,261 @@
+// ============================================================================
+// Datei      : iCal.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// ResidentB Status Items (vollstaendig mit Kanaelen)
+// ----------------------------------------------------------------------------
+
+// ----------------------------------------------------------------------------
+// Kalender: Heute
+// ----------------------------------------------------------------------------
+String   current_first_event_name   "erster aktueller Termin [%s]"          <calendar> { channel="icalendar:eventfilter:feedd0d0:result_0#title" }
+DateTime current_first_event_until  "geht bis [%1$tT, %1$tY-%1$tm-%1$td]"   <calendar> { channel="icalendar:eventfilter:feedd0d0:result_0#end" }
+
+String   current_second_event_name  "zweiter aktueller Termin [%s]"         <calendar> { channel="icalendar:eventfilter:feedd0d0:result_1#title" }
+DateTime current_second_event_until "geht bis [%1$tT, %1$tY-%1$tm-%1$td]"   <calendar> { channel="icalendar:eventfilter:feedd0d0:result_1#end" }
+
+String   current_third_event_name   "dritter aktueller Termin [%s]"         <calendar> { channel="icalendar:eventfilter:feedd0d0:result_2#title" }
+DateTime current_third_event_until  "geht bis [%1$tT, %1$tY-%1$tm-%1$td]"   <calendar> { channel="icalendar:eventfilter:feedd0d0:result_2#end" }
+
+
+// ----------------------------------------------------------------------------
+// Kalender: Morgen (erweitert auf 3 Termine)
+// ----------------------------------------------------------------------------
+String   first_event_name_tomorrow   "erster morgiger Termin [%s]"  <calendar> { channel="icalendar:eventfilter:feedd1d1:result_0#title" }
+DateTime first_event_at_tomorrow     "startet um [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:feedd1d1:result_0#begin" }
+
+String   second_event_name_tomorrow  "zweiter morgiger Termin [%s]" <calendar> { channel="icalendar:eventfilter:feedd1d1:result_1#title" }
+DateTime second_event_at_tomorrow    "startet um [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:feedd1d1:result_1#begin" }
+
+String   third_event_name_tomorrow   "dritter morgiger Termin [%s]" <calendar> { channel="icalendar:eventfilter:feedd1d1:result_2#title" }
+DateTime third_event_at_tomorrow     "startet um [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:feedd1d1:result_2#begin" }
+
+// ----------------------------------------------------------------------------
+// Kalender: Primary Calendar - Heute
+// ----------------------------------------------------------------------------
+String   gb_current_first_event_name   "resident_a erster aktueller Termin [%s]"            <calendar> { channel="icalendar:eventfilter:resident_a_calendar_today:result_0#title" }
+DateTime gb_current_first_event_until  "resident_a geht bis [%1$tT, %1$tY-%1$tm-%1$td]"    <calendar> { channel="icalendar:eventfilter:resident_a_calendar_today:result_0#end" }
+
+String   gb_current_second_event_name  "resident_a zweiter aktueller Termin [%s]"           <calendar> { channel="icalendar:eventfilter:resident_a_calendar_today:result_1#title" }
+DateTime gb_current_second_event_until "resident_a geht bis [%1$tT, %1$tY-%1$tm-%1$td]"    <calendar> { channel="icalendar:eventfilter:resident_a_calendar_today:result_1#end" }
+
+String   gb_current_third_event_name   "resident_a dritter aktueller Termin [%s]"           <calendar> { channel="icalendar:eventfilter:resident_a_calendar_today:result_2#title" }
+DateTime gb_current_third_event_until  "resident_a geht bis [%1$tT, %1$tY-%1$tm-%1$td]"    <calendar> { channel="icalendar:eventfilter:resident_a_calendar_today:result_2#end" }
+
+
+// ----------------------------------------------------------------------------
+// Kalender: Primary Calendar - Morgen
+// ----------------------------------------------------------------------------
+String   gb_first_event_name_tomorrow   "resident_a erster morgiger Termin [%s]"            <calendar> { channel="icalendar:eventfilter:resident_a_calendar_tomorrow:result_0#title" }
+DateTime gb_first_event_at_tomorrow     "resident_a startet um [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_tomorrow:result_0#begin" }
+
+String   gb_second_event_name_tomorrow  "resident_a zweiter morgiger Termin [%s]"           <calendar> { channel="icalendar:eventfilter:resident_a_calendar_tomorrow:result_1#title" }
+DateTime gb_second_event_at_tomorrow    "resident_a startet um [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_tomorrow:result_1#begin" }
+
+String   gb_third_event_name_tomorrow   "resident_a dritter morgiger Termin [%s]"           <calendar> { channel="icalendar:eventfilter:resident_a_calendar_tomorrow:result_2#title" }
+DateTime gb_third_event_at_tomorrow     "resident_a startet um [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_tomorrow:result_2#begin" }
+
+// ----------------------------------------------------------------------------
+// Kalender: Primary Calendar - Naechste Termine
+// ----------------------------------------------------------------------------
+String   gb_upcoming_1_title "resident_a Termin 1 [%s]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_0#title" }
+DateTime gb_upcoming_1_begin "resident_a Termin 1 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_0#begin" }
+DateTime gb_upcoming_1_end   "resident_a Termin 1 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_0#end" }
+
+String   gb_upcoming_2_title "resident_a Termin 2 [%s]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_1#title" }
+DateTime gb_upcoming_2_begin "resident_a Termin 2 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_1#begin" }
+DateTime gb_upcoming_2_end   "resident_a Termin 2 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_1#end" }
+
+String   gb_upcoming_3_title "resident_a Termin 3 [%s]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_2#title" }
+DateTime gb_upcoming_3_begin "resident_a Termin 3 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_2#begin" }
+DateTime gb_upcoming_3_end   "resident_a Termin 3 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_2#end" }
+
+String   gb_upcoming_4_title "resident_a Termin 4 [%s]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_3#title" }
+DateTime gb_upcoming_4_begin "resident_a Termin 4 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_3#begin" }
+DateTime gb_upcoming_4_end   "resident_a Termin 4 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_3#end" }
+
+String   gb_upcoming_5_title "resident_a Termin 5 [%s]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_4#title" }
+DateTime gb_upcoming_5_begin "resident_a Termin 5 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_4#begin" }
+DateTime gb_upcoming_5_end   "resident_a Termin 5 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_4#end" }
+
+String   gb_upcoming_6_title "resident_a Termin 6 [%s]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_5#title" }
+DateTime gb_upcoming_6_begin "resident_a Termin 6 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_5#begin" }
+DateTime gb_upcoming_6_end   "resident_a Termin 6 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_5#end" }
+
+String   gb_upcoming_7_title "resident_a Termin 7 [%s]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_6#title" }
+DateTime gb_upcoming_7_begin "resident_a Termin 7 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_6#begin" }
+DateTime gb_upcoming_7_end   "resident_a Termin 7 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_6#end" }
+
+String   gb_upcoming_8_title "resident_a Termin 8 [%s]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_7#title" }
+DateTime gb_upcoming_8_begin "resident_a Termin 8 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_7#begin" }
+DateTime gb_upcoming_8_end   "resident_a Termin 8 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_7#end" }
+
+String   gb_upcoming_9_title "resident_a Termin 9 [%s]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_8#title" }
+DateTime gb_upcoming_9_begin "resident_a Termin 9 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_8#begin" }
+DateTime gb_upcoming_9_end   "resident_a Termin 9 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_8#end" }
+
+String   gb_upcoming_10_title "resident_a Termin 10 [%s]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_9#title" }
+DateTime gb_upcoming_10_begin "resident_a Termin 10 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_9#begin" }
+DateTime gb_upcoming_10_end   "resident_a Termin 10 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_a_calendar_upcoming:result_9#end" }
+
+// ----------------------------------------------------------------------------
+// Kalender: Muellkalender - Naechste Termine (Blau)
+// ----------------------------------------------------------------------------
+String   blue_upcoming_1_title "Blau Termin 1 [%s]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_0#title" }
+DateTime blue_upcoming_1_begin "Blau Termin 1 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_0#begin" }
+DateTime blue_upcoming_1_end   "Blau Termin 1 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_0#end" }
+
+String   blue_upcoming_2_title "Blau Termin 2 [%s]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_1#title" }
+DateTime blue_upcoming_2_begin "Blau Termin 2 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_1#begin" }
+DateTime blue_upcoming_2_end   "Blau Termin 2 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_1#end" }
+
+String   blue_upcoming_3_title "Blau Termin 3 [%s]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_2#title" }
+DateTime blue_upcoming_3_begin "Blau Termin 3 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_2#begin" }
+DateTime blue_upcoming_3_end   "Blau Termin 3 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_2#end" }
+
+String   blue_upcoming_4_title "Blau Termin 4 [%s]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_3#title" }
+DateTime blue_upcoming_4_begin "Blau Termin 4 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_3#begin" }
+DateTime blue_upcoming_4_end   "Blau Termin 4 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_3#end" }
+
+String   blue_upcoming_5_title "Blau Termin 5 [%s]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_4#title" }
+DateTime blue_upcoming_5_begin "Blau Termin 5 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_4#begin" }
+DateTime blue_upcoming_5_end   "Blau Termin 5 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_4#end" }
+
+String   blue_upcoming_6_title "Blau Termin 6 [%s]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_5#title" }
+DateTime blue_upcoming_6_begin "Blau Termin 6 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_5#begin" }
+DateTime blue_upcoming_6_end   "Blau Termin 6 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_5#end" }
+
+String   blue_upcoming_7_title "Blau Termin 7 [%s]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_6#title" }
+DateTime blue_upcoming_7_begin "Blau Termin 7 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_6#begin" }
+DateTime blue_upcoming_7_end   "Blau Termin 7 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_6#end" }
+
+String   blue_upcoming_8_title "Blau Termin 8 [%s]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_7#title" }
+DateTime blue_upcoming_8_begin "Blau Termin 8 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_7#begin" }
+DateTime blue_upcoming_8_end   "Blau Termin 8 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_7#end" }
+
+String   blue_upcoming_9_title "Blau Termin 9 [%s]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_8#title" }
+DateTime blue_upcoming_9_begin "Blau Termin 9 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_8#begin" }
+DateTime blue_upcoming_9_end   "Blau Termin 9 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_8#end" }
+
+String   blue_upcoming_10_title "Blau Termin 10 [%s]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_9#title" }
+DateTime blue_upcoming_10_begin "Blau Termin 10 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_9#begin" }
+DateTime blue_upcoming_10_end   "Blau Termin 10 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:deadbeef_upcoming:result_9#end" }
+
+// ----------------------------------------------------------------------------
+// Kalender: Resident B resident_b - Naechste Termine (Orange)
+// ----------------------------------------------------------------------------
+String   orange_upcoming_1_title "Orange Termin 1 [%s]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_0#title" }
+DateTime orange_upcoming_1_begin "Orange Termin 1 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_0#begin" }
+DateTime orange_upcoming_1_end   "Orange Termin 1 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_0#end" }
+
+String   orange_upcoming_2_title "Orange Termin 2 [%s]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_1#title" }
+DateTime orange_upcoming_2_begin "Orange Termin 2 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_1#begin" }
+DateTime orange_upcoming_2_end   "Orange Termin 2 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_1#end" }
+
+String   orange_upcoming_3_title "Orange Termin 3 [%s]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_2#title" }
+DateTime orange_upcoming_3_begin "Orange Termin 3 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_2#begin" }
+DateTime orange_upcoming_3_end   "Orange Termin 3 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_2#end" }
+
+String   orange_upcoming_4_title "Orange Termin 4 [%s]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_3#title" }
+DateTime orange_upcoming_4_begin "Orange Termin 4 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_3#begin" }
+DateTime orange_upcoming_4_end   "Orange Termin 4 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_3#end" }
+
+String   orange_upcoming_5_title "Orange Termin 5 [%s]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_4#title" }
+DateTime orange_upcoming_5_begin "Orange Termin 5 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_4#begin" }
+DateTime orange_upcoming_5_end   "Orange Termin 5 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_4#end" }
+
+String   orange_upcoming_6_title "Orange Termin 6 [%s]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_5#title" }
+DateTime orange_upcoming_6_begin "Orange Termin 6 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_5#begin" }
+DateTime orange_upcoming_6_end   "Orange Termin 6 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_5#end" }
+
+String   orange_upcoming_7_title "Orange Termin 7 [%s]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_6#title" }
+DateTime orange_upcoming_7_begin "Orange Termin 7 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_6#begin" }
+DateTime orange_upcoming_7_end   "Orange Termin 7 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_6#end" }
+
+String   orange_upcoming_8_title "Orange Termin 8 [%s]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_7#title" }
+DateTime orange_upcoming_8_begin "Orange Termin 8 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_7#begin" }
+DateTime orange_upcoming_8_end   "Orange Termin 8 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_7#end" }
+
+String   orange_upcoming_9_title "Orange Termin 9 [%s]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_8#title" }
+DateTime orange_upcoming_9_begin "Orange Termin 9 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_8#begin" }
+DateTime orange_upcoming_9_end   "Orange Termin 9 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_8#end" }
+
+String   orange_upcoming_10_title "Orange Termin 10 [%s]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_9#title" }
+DateTime orange_upcoming_10_begin "Orange Termin 10 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_9#begin" }
+DateTime orange_upcoming_10_end   "Orange Termin 10 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:resident_b_calendar_upcoming:result_9#end" }
+
+// ----------------------------------------------------------------------------
+// Kalender: Family Green - Naechste Termine (Gruen)
+// ----------------------------------------------------------------------------
+String   green_upcoming_1_title "Gruen Termin 1 [%s]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_0#title" }
+DateTime green_upcoming_1_begin "Gruen Termin 1 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_0#begin" }
+DateTime green_upcoming_1_end   "Gruen Termin 1 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_0#end" }
+
+String   green_upcoming_2_title "Gruen Termin 2 [%s]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_1#title" }
+DateTime green_upcoming_2_begin "Gruen Termin 2 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_1#begin" }
+DateTime green_upcoming_2_end   "Gruen Termin 2 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_1#end" }
+
+String   green_upcoming_3_title "Gruen Termin 3 [%s]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_2#title" }
+DateTime green_upcoming_3_begin "Gruen Termin 3 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_2#begin" }
+DateTime green_upcoming_3_end   "Gruen Termin 3 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_2#end" }
+
+String   green_upcoming_4_title "Gruen Termin 4 [%s]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_3#title" }
+DateTime green_upcoming_4_begin "Gruen Termin 4 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_3#begin" }
+DateTime green_upcoming_4_end   "Gruen Termin 4 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_3#end" }
+
+String   green_upcoming_5_title "Gruen Termin 5 [%s]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_4#title" }
+DateTime green_upcoming_5_begin "Gruen Termin 5 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_4#begin" }
+DateTime green_upcoming_5_end   "Gruen Termin 5 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_4#end" }
+
+String   green_upcoming_6_title "Gruen Termin 6 [%s]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_5#title" }
+DateTime green_upcoming_6_begin "Gruen Termin 6 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_5#begin" }
+DateTime green_upcoming_6_end   "Gruen Termin 6 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_5#end" }
+
+String   green_upcoming_7_title "Gruen Termin 7 [%s]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_6#title" }
+DateTime green_upcoming_7_begin "Gruen Termin 7 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_6#begin" }
+DateTime green_upcoming_7_end   "Gruen Termin 7 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_6#end" }
+
+String   green_upcoming_8_title "Gruen Termin 8 [%s]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_7#title" }
+DateTime green_upcoming_8_begin "Gruen Termin 8 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_7#begin" }
+DateTime green_upcoming_8_end   "Gruen Termin 8 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_7#end" }
+
+String   green_upcoming_9_title "Gruen Termin 9 [%s]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_8#title" }
+DateTime green_upcoming_9_begin "Gruen Termin 9 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_8#begin" }
+DateTime green_upcoming_9_end   "Gruen Termin 9 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_8#end" }
+
+String   green_upcoming_10_title "Gruen Termin 10 [%s]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_9#title" }
+DateTime green_upcoming_10_begin "Gruen Termin 10 Beginn [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_9#begin" }
+DateTime green_upcoming_10_end   "Gruen Termin 10 Ende [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:eventfilter:familygreen_upcoming:result_9#end" }
+
+
+
+
+
+
+
+
+// ----------------------------------------------------------------------------
+// Kalender: Naechster genereller Termin
+// ----------------------------------------------------------------------------
+String   next_event_name "nächster Termin [%s]" <calendar> { channel="icalendar:calendar:deadbeef:next_title" }
+DateTime next_event_at   "um [%1$tT, %1$tY-%1$tm-%1$td]" <calendar> { channel="icalendar:calendar:deadbeef:next_start" }
+
+
+// ----------------------------------------------------------------------------
+// Abfalltonnen
+// ----------------------------------------------------------------------------
+Group gAbfall "Abfallkalender"
+Switch Papiertonne    "Papiertonne ist dran"    (gAbfall)
+Switch Restmuelltonne "Restmülltonne ist dran"  (gAbfall)
+Switch Gelbetonne     "Gelbe Tonne ist dran"    (gAbfall)
+
+
+// ----------------------------------------------------------------------------
+// Lichtsteuerung
+// ----------------------------------------------------------------------------
+// Bitte Channel an dein tatsaechliches Tasmota- oder Gosund-Geraet anpassen:
+//Number Gosund1_ColorPreset "Gosund Farbe [%d]" { channel="tasmota:rgbwlight:gosund1:colorpreset" }

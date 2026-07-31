@@ -1,0 +1,32 @@
+// ============================================================================
+// Datei      : Heizstab.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Switch				Heizstab_PowerSwitch           		"Heizstab"     		{channel="mqtt:topic:tasmota:Heizstab:PowerSwitch"}  
+
+// device specific properties
+//Number 			Heizstab_Temp 						"Temperatur [%.1f degC]" <temperature> {channel="mqtt:topic:tasmota:Heizstab:Temperature"}
+//Number 			Heizstab_Hum 						"Luftfeuchtigkeit [%.1f %%]" <humidity> {channel="mqtt:topic:tasmota:Heizstab:Humidity"}
+Number 			Heizstab_Power          				"Power [%.1f W]"                      {channel="mqtt:topic:tasmota:Heizstab:Power"}
+Number 			Heizstab_Voltage          				"Voltage [%.1f V]"                      {channel="mqtt:topic:tasmota:Heizstab:Voltage"}
+Number 			Heizstab_Current          				"Current [%.1f A]"                      {channel="mqtt:topic:tasmota:Heizstab:Current"}
+Number 			Heizstab_Total          				"Total [%.1f kWh]"                      {channel="mqtt:topic:tasmota:Heizstab:Total"}
+
+
+// Tasmota Status
+String             	Heizstab_TasmotaVersion   			"Tasmota Version [%s]" {channel="mqtt:topic:tasmota:Heizstab:Version", channel="mqtt:topic:tasmota:Heizstab:Version2"}
+Switch             	Heizstab_TasmotaReachable 			"Reachable"            {channel="mqtt:topic:tasmota:Heizstab:Reachable"}
+
+// Diagnostics
+String				Heizstab_Tasmota_RestartReason 		"Restart Reason [%s]"  {channel="mqtt:topic:tasmota:Heizstab:RestartReason"}
+Number	 			Heizstab_Tasmota_RSSI          		"Signal [%d %%]"       {channel="mqtt:topic:tasmota:Heizstab:RSSI"}
+String				Heizstab_Tasmota_WifiDowntime  		"Wifi Downtime [%s]"   {channel="mqtt:topic:tasmota:Heizstab:WifiDowntime"}
+Number				Heizstab_Tasmota_LoadAvg       		"Load [%d %%]"         {channel="mqtt:topic:tasmota:Heizstab:LoadAvg"}
+String				Heizstab_Tasmota_Result        		"Result [%s]"          {channel="mqtt:topic:tasmota:Heizstab:Result"}
+//Number				Heizstab_Tasmota_Uptime        		"Uptime [%.1f s]"      {channel="mqtt:topic:tasmota:Heizstab:Uptime"}
+
+// Maintenance (described below)
+//String Tasmota_Action "Tasmota Action"

@@ -1,0 +1,8 @@
+// ============================================================================
+// Datei      : unifi.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+network:pingdevice:ResidentBPhone  [ hostname="192.0.2.10", macAddress="02:00:00:00:00:01", retry=1, timeout=5000, refreshInterval=60000]

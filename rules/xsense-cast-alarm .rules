@@ -1,0 +1,230 @@
+// ============================================================================
+// Datei      : xsense-cast-alarm .rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// X-Sense Feueralarm -> Audiogruppe "Alle_Group" // Abwechselnd: 10s Sirene (firealarm.mp3) <-> Durchsage // - Start extrem schnell: sofort Gruppe abspielen // - Devices werden 1s spaeter auf 100% gesetzt (blockiert Start nicht) // - Keine Volume-Kommandos beim Wechsel MP3<->TTS // - Optional: Nachziehen alle 30s nur wenn jemand runterdreht
+// ----------------------------------------------------------------------------
+
+val String ALARM_SINK  = "chromecast:audiogroup:Alle_Group"
+val String ALARM_SOUND = "AlarmAlarm.mp3"
+val int SIREN_SECONDS  = 5
+val int TTS_GAP_SECONDS = 5
+val int ENFORCE_SECONDS = 30   // 0 = aus (empfohlen zum Testen)
+
+var Timer alarmTimer = null
+var Timer kickTimer = null
+var Timer enforceTimer = null
+var boolean alarmRunning = false
+var int phase = 0               // 0=Sirene, 1=TTS
+var int runId = 0
+
+// saved group
+var int savedGroupVolume = -1
+var boolean savedGroupMute = false
+
+// saved device volumes
+var int v_bad_dot = -1
+var int v_baustelle_dot = -1
+var int v_garage_dot = -1
+var int v_hwr_dot = -1
+var int v_hz_tv = -1
+var int v_kuecheDisplay = -1
+var int v_fernseherKueche = -1
+var int v_sz_display = -1
+var int v_WohnzimmerDot = -1
+
+// saved device mutes
+var boolean m_bad_dot = false
+var boolean m_baustelle_dot = false
+var boolean m_garage_dot = false
+var boolean m_hwr_dot = false
+var boolean m_hz_tv = false
+var boolean m_kuecheDisplay = false
+var boolean m_fernseherKueche = false
+var boolean m_sz_display = false
+var boolean m_WohnzimmerDot = false
+
+
+rule "XSense Alarm START (Audiogruppe, ohne Volume-Rampen)"
+when
+  Item SBS50_AnyAlarm changed to ON
+then
+  if (!alarmRunning) {
+
+    alarmRunning = true
+    phase = 1
+    runId = runId + 1
+    val int myRun = runId
+
+    // ----------------------------------------------------------------------------
+    // Gruppe merken
+    // ----------------------------------------------------------------------------
+    try { savedGroupVolume = (CC_AlleGroup_Volume.state as Number).intValue } catch(Throwable t) { savedGroupVolume = 30 }
+    try { savedGroupMute = (CC_AlleGroup_Mute.state == ON) } catch(Throwable t) { savedGroupMute = false }
+
+    // ----------------------------------------------------------------------------
+    // Devices merken (Fallback 30)
+    // ----------------------------------------------------------------------------
+    try { v_bad_dot = (CC_bad_dot_Volume.state as Number).intValue } catch(Throwable t) { v_bad_dot = 30 }
+    try { v_baustelle_dot = (CC_baustelle_dot_Volume.state as Number).intValue } catch(Throwable t) { v_baustelle_dot = 30 }
+    try { v_garage_dot = (CC_garage_dot_Volume.state as Number).intValue } catch(Throwable t) { v_garage_dot = 30 }
+    try { v_hwr_dot = (CC_hwr_dot_Volume.state as Number).intValue } catch(Throwable t) { v_hwr_dot = 30 }
+    try { v_hz_tv = (CC_hz_tv_Volume.state as Number).intValue } catch(Throwable t) { v_hz_tv = 30 }
+    try { v_kuecheDisplay = (CC_kuecheDisplay_Volume.state as Number).intValue } catch(Throwable t) { v_kuecheDisplay = 30 }
+    try { v_fernseherKueche = (CC_fernseherKueche_Volume.state as Number).intValue } catch(Throwable t) { v_fernseherKueche = 30 }
+    try { v_sz_display = (CC_sz_display_Volume.state as Number).intValue } catch(Throwable t) { v_sz_display = 30 }
+    try { v_WohnzimmerDot = (CC_WohnzimmerDot_Volume.state as Number).intValue } catch(Throwable t) { v_WohnzimmerDot = 30 }
+
+    try { m_bad_dot = (CC_bad_dot_Mute.state == ON) } catch(Throwable t) { m_bad_dot = false }
+    try { m_baustelle_dot = (CC_baustelle_dot_Mute.state == ON) } catch(Throwable t) { m_baustelle_dot = false }
+    try { m_garage_dot = (CC_garage_dot_Mute.state == ON) } catch(Throwable t) { m_garage_dot = false }
+    try { m_hwr_dot = (CC_hwr_dot_Mute.state == ON) } catch(Throwable t) { m_hwr_dot = false }
+    try { m_hz_tv = (CC_hz_tv_Mute.state == ON) } catch(Throwable t) { m_hz_tv = false }
+    try { m_kuecheDisplay = (CC_kuecheDisplay_Mute.state == ON) } catch(Throwable t) { m_kuecheDisplay = false }
+    try { m_fernseherKueche = (CC_fernseherKueche_Mute.state == ON) } catch(Throwable t) { m_fernseherKueche = false }
+    try { m_sz_display = (CC_sz_display_Mute.state == ON) } catch(Throwable t) { m_sz_display = false }
+    try { m_WohnzimmerDot = (CC_WohnzimmerDot_Mute.state == ON) } catch(Throwable t) { m_WohnzimmerDot = false }
+
+    // ----------------------------------------------------------------------------
+    // Gruppe sofort: 100% + unmute + stop (nur einmal)
+    // ----------------------------------------------------------------------------
+    try { CC_AlleGroup_Stop.sendCommand(ON) } catch(Throwable t) {}
+    try { CC_AlleGroup_Mute.sendCommand(OFF) } catch(Throwable t) {}
+    try { CC_AlleGroup_Volume.sendCommand(100) } catch(Throwable t) {}
+
+    // ----------------------------------------------------------------------------
+    // SOFORT Sirene starten (ohne volume-Parameter => kein weiteres "rampen")
+    // ----------------------------------------------------------------------------
+    try { playSound(ALARM_SINK, ALARM_SOUND) } catch(Throwable t) { logWarn("XSENSE","playSound failed: " + t.toString) }
+
+    // ----------------------------------------------------------------------------
+    // Devices 1s spaeter nachziehen (damit Start nicht blockiert)
+    // ----------------------------------------------------------------------------
+    kickTimer = createTimer(now.plusSeconds(1)) [ |
+      if (alarmRunning && myRun == runId) {
+        try { CC_bad_dot_Mute.sendCommand(OFF); CC_bad_dot_Volume.sendCommand(100) } catch(Throwable t) {}
+        try { CC_baustelle_dot_Mute.sendCommand(OFF); CC_baustelle_dot_Volume.sendCommand(100) } catch(Throwable t) {}
+        try { CC_garage_dot_Mute.sendCommand(OFF); CC_garage_dot_Volume.sendCommand(100) } catch(Throwable t) {}
+        try { CC_hwr_dot_Mute.sendCommand(OFF); CC_hwr_dot_Volume.sendCommand(100) } catch(Throwable t) {}
+        try { CC_hz_tv_Mute.sendCommand(OFF); CC_hz_tv_Volume.sendCommand(100) } catch(Throwable t) {}
+        try { CC_kuecheDisplay_Mute.sendCommand(OFF); CC_kuecheDisplay_Volume.sendCommand(100) } catch(Throwable t) {}
+        try { CC_fernseherKueche_Mute.sendCommand(OFF); CC_fernseherKueche_Volume.sendCommand(100) } catch(Throwable t) {}
+        try { CC_sz_display_Mute.sendCommand(OFF); CC_sz_display_Volume.sendCommand(100) } catch(Throwable t) {}
+        try { CC_WohnzimmerDot_Mute.sendCommand(OFF); CC_WohnzimmerDot_Volume.sendCommand(100) } catch(Throwable t) {}
+      }
+    ]
+
+    // ----------------------------------------------------------------------------
+    // Optional: Nachziehen alle 30s, aber NUR wenn nicht (mehr) 100%
+    // ----------------------------------------------------------------------------
+    if (ENFORCE_SECONDS > 0) {
+      enforceTimer = createTimer(now.plusSeconds(ENFORCE_SECONDS)) [ |
+        if (alarmRunning && myRun == runId) {
+
+          // Gruppe checken
+          try {
+            val gv = (CC_AlleGroup_Volume.state as Number).intValue
+            if (gv < 99) CC_AlleGroup_Volume.sendCommand(100)
+          } catch(Throwable t) {}
+          try { if (CC_AlleGroup_Mute.state == ON) CC_AlleGroup_Mute.sendCommand(OFF) } catch(Throwable t) {}
+
+          // Devices checken (nur wenn wirklich runtergedreht)
+          try { if ((CC_bad_dot_Volume.state as Number).intValue < 99) CC_bad_dot_Volume.sendCommand(100) } catch(Throwable t) {}
+          try { if ((CC_baustelle_dot_Volume.state as Number).intValue < 99) CC_baustelle_dot_Volume.sendCommand(100) } catch(Throwable t) {}
+          try { if ((CC_garage_dot_Volume.state as Number).intValue < 99) CC_garage_dot_Volume.sendCommand(100) } catch(Throwable t) {}
+          try { if ((CC_hwr_dot_Volume.state as Number).intValue < 99) CC_hwr_dot_Volume.sendCommand(100) } catch(Throwable t) {}
+          try { if ((CC_hz_tv_Volume.state as Number).intValue < 99) CC_hz_tv_Volume.sendCommand(100) } catch(Throwable t) {}
+          try { if ((CC_kuecheDisplay_Volume.state as Number).intValue < 99) CC_kuecheDisplay_Volume.sendCommand(100) } catch(Throwable t) {}
+          try { if ((CC_fernseherKueche_Volume.state as Number).intValue < 99) CC_fernseherKueche_Volume.sendCommand(100) } catch(Throwable t) {}
+          try { if ((CC_sz_display_Volume.state as Number).intValue < 99) CC_sz_display_Volume.sendCommand(100) } catch(Throwable t) {}
+          try { if ((CC_WohnzimmerDot_Volume.state as Number).intValue < 99) CC_WohnzimmerDot_Volume.sendCommand(100) } catch(Throwable t) {}
+
+          if (enforceTimer !== null) enforceTimer.reschedule(now.plusSeconds(ENFORCE_SECONDS))
+        }
+      ]
+    }
+
+    // ----------------------------------------------------------------------------
+    // Haupttimer: alternierend TTS/Sirene (wir haben Sirene schon gestartet)
+    // ----------------------------------------------------------------------------
+    alarmTimer = createTimer(now.plusSeconds(SIREN_SECONDS)) [ |
+      if (alarmRunning && myRun == runId) {
+
+        // aktive Alarm-Raeume
+        var String rooms = ""
+        gXSense_AlarmItems.members.forEach[ i |
+          if (i.state == ON) {
+            var String r = i.name
+            if (r.startsWith("RM_")) r = r.substring(3)
+            if (r.contains("_")) r = r.substring(0, r.lastIndexOf("_"))
+            if (r == "Kueche") r = "Küche"
+            else if (r == "KellerEG") r = "Keller EG"
+            else if (r == "ExterneGarage") r = "Externe Garage"
+            if (rooms.length > 0) rooms = rooms + " und "
+            rooms = rooms + r
+          }
+        ]
+        if (rooms.length == 0) rooms = "Unbekannt"
+
+        if (phase == 1) {
+          val msg = "ACHTUNG. FEUERALARM IN " + rooms + ". BITTE SOFORT PRÜFEN."
+          try { say(msg, null, ALARM_SINK) } catch(Throwable t) { logWarn("XSENSE","say failed: " + t.toString) }
+          phase = 0
+          if (alarmTimer !== null) alarmTimer.reschedule(now.plusSeconds(TTS_GAP_SECONDS))
+        } else {
+          try { playSound(ALARM_SINK, ALARM_SOUND) } catch(Throwable t) { logWarn("XSENSE","playSound failed: " + t.toString) }
+          phase = 1
+          if (alarmTimer !== null) alarmTimer.reschedule(now.plusSeconds(SIREN_SECONDS))
+        }
+      }
+    ]
+  }
+end
+
+
+rule "XSense Alarm STOP + Restore"
+when
+  Item SBS50_AnyAlarm changed to OFF
+then
+  if (alarmRunning) {
+    alarmRunning = false
+    phase = 0
+    runId = runId + 1
+
+    if (alarmTimer !== null) { alarmTimer.cancel; alarmTimer = null }
+    if (kickTimer !== null) { kickTimer.cancel; kickTimer = null }
+    if (enforceTimer !== null) { enforceTimer.cancel; enforceTimer = null }
+
+    // Stop Gruppe
+    try { CC_AlleGroup_Stop.sendCommand(ON) } catch(Throwable t) {}
+
+    // Restore Gruppe
+    try { if (savedGroupVolume >= 0) CC_AlleGroup_Volume.sendCommand(savedGroupVolume) } catch(Throwable t) {}
+    try { CC_AlleGroup_Mute.sendCommand(if (savedGroupMute) ON else OFF) } catch(Throwable t) {}
+
+    // Restore Devices
+    try { if (v_bad_dot >= 0) CC_bad_dot_Volume.sendCommand(v_bad_dot) } catch(Throwable t) {}
+    try { if (v_baustelle_dot >= 0) CC_baustelle_dot_Volume.sendCommand(v_baustelle_dot) } catch(Throwable t) {}
+    try { if (v_garage_dot >= 0) CC_garage_dot_Volume.sendCommand(v_garage_dot) } catch(Throwable t) {}
+    try { if (v_hwr_dot >= 0) CC_hwr_dot_Volume.sendCommand(v_hwr_dot) } catch(Throwable t) {}
+    try { if (v_hz_tv >= 0) CC_hz_tv_Volume.sendCommand(v_hz_tv) } catch(Throwable t) {}
+    try { if (v_kuecheDisplay >= 0) CC_kuecheDisplay_Volume.sendCommand(v_kuecheDisplay) } catch(Throwable t) {}
+    try { if (v_fernseherKueche >= 0) CC_fernseherKueche_Volume.sendCommand(v_fernseherKueche) } catch(Throwable t) {}
+    try { if (v_sz_display >= 0) CC_sz_display_Volume.sendCommand(v_sz_display) } catch(Throwable t) {}
+    try { if (v_WohnzimmerDot >= 0) CC_WohnzimmerDot_Volume.sendCommand(v_WohnzimmerDot) } catch(Throwable t) {}
+
+    try { CC_bad_dot_Mute.sendCommand(if (m_bad_dot) ON else OFF) } catch(Throwable t) {}
+    try { CC_baustelle_dot_Mute.sendCommand(if (m_baustelle_dot) ON else OFF) } catch(Throwable t) {}
+    try { CC_garage_dot_Mute.sendCommand(if (m_garage_dot) ON else OFF) } catch(Throwable t) {}
+    try { CC_hwr_dot_Mute.sendCommand(if (m_hwr_dot) ON else OFF) } catch(Throwable t) {}
+    try { CC_hz_tv_Mute.sendCommand(if (m_hz_tv) ON else OFF) } catch(Throwable t) {}
+    try { CC_kuecheDisplay_Mute.sendCommand(if (m_kuecheDisplay) ON else OFF) } catch(Throwable t) {}
+    try { CC_fernseherKueche_Mute.sendCommand(if (m_fernseherKueche) ON else OFF) } catch(Throwable t) {}
+    try { CC_sz_display_Mute.sendCommand(if (m_sz_display) ON else OFF) } catch(Throwable t) {}
+    try { CC_WohnzimmerDot_Mute.sendCommand(if (m_WohnzimmerDot) ON else OFF) } catch(Throwable t) {}
+  }
+end

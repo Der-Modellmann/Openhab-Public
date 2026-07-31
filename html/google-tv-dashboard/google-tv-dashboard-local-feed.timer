@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Google TV Dashboard local feed refresh every 30 seconds
+
+[Timer]
+OnBootSec=20s
+OnUnitActiveSec=30s
+Unit=google-tv-dashboard-local-feed.service
+
+[Install]
+WantedBy=timers.target

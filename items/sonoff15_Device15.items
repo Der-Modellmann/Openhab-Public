@@ -1,0 +1,25 @@
+// ============================================================================
+// Datei      : sonoff15.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Switch				sonoff15_PowerSwitch           		"Device15"  (alle_lichter, schummerlicht)   		{ga="Light",channel="mqtt:topic:tasmota:sonoff15:PowerSwitch"}  
+
+// device specific properties
+//Number 			sonoff15_Temp 						"Temperatur [%.1f degC]" <temperature> 	{channel="mqtt:topic:tasmota:sonoff15:Temperature"}
+//Number 			sonoff15_Hum 						"Luftfeuchtigkeit [%.1f %%]" <humidity> {channel="mqtt:topic:tasmota:sonoff15:Humidity"}
+//Number 			sonoff15_Power          			"Power [%.1f W]"                      	{channel="mqtt:topic:tasmota:sonoff15:Power"}
+
+// Tasmota Status
+String             	sonoff15_TasmotaVersion   			"Tasmota Version [%s]" 		{channel="mqtt:topic:tasmota:sonoff15:Version"}
+//Switch             	sonoff15_TasmotaReachable 			"Reachable"            	{channel="mqtt:topic:tasmota:sonoff15:Reachable"}
+
+// Diagnostics
+String				sonoff15_Tasmota_RestartReason 		"Restart Reason [%s]"  {channel="mqtt:topic:tasmota:sonoff15:RestartReason"}
+Number	 			sonoff15_Tasmota_RSSI          		"Signal [%d %%]"       {channel="mqtt:topic:tasmota:sonoff15:RSSI"}
+String				sonoff15_Tasmota_WifiDowntime  		"Wifi Downtime [%s]"   {channel="mqtt:topic:tasmota:sonoff15:WifiDowntime"}
+Number				sonoff15_Tasmota_LoadAvg       		"Load [%d %%]"         {channel="mqtt:topic:tasmota:sonoff15:LoadAvg"}
+String				sonoff15_Tasmota_Result        		"Result [%s]"          {channel="mqtt:topic:tasmota:sonoff15:Result"}
+//String				sonoff15_Tasmota_Uptime        		"Uptime [%s]"      		{channel="mqtt:topic:tasmota:sonoff15:Uptime"}

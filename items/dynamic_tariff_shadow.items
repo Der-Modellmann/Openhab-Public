@@ -1,0 +1,69 @@
+// ============================================================================
+// Datei      : dynamic_tariff_shadow.items
+// Bereich    : items
+// Zweck      : Dynamischer Stromtarif und 30-kWh-Schattenakku im Simulationsbetrieb
+// Stand      : 2026-07-21
+// ============================================================================
+
+Group gDynamicTariff "Dynamischer Tarif"
+Group gShadowBattery "Schattenakku"
+
+Switch ShadowBattery_Enabled                  "Schattenakku aktiv [%s]"                 <battery> (gShadowBattery)
+Switch ShadowBattery_GridCharge_Enabled       "Netzladung erlaubt [%s]"                 <poweroutlet> (gShadowBattery)
+Switch ShadowTariff_AutoRefresh               "Tarif-Abruf aktiv [%s]"                  <price> (gDynamicTariff)
+
+String ShadowTariff_Source                    "Preisquelle [%s]"                        <price> (gDynamicTariff)
+String ShadowTariff_ApiUrl                    "Tarif-API URL [%s]"                      <text> (gDynamicTariff)
+String ShadowTariff_Status                    "Tarifstatus [%s]"                        <status> (gDynamicTariff)
+String ShadowTariff_LastRefresh               "Letztes Tarifupdate [%s]"                <time> (gDynamicTariff)
+String ShadowTariff_CurrentBand               "Preisband [%s]"                          <price> (gDynamicTariff)
+String ShadowTariff_NextCheapWindow           "Naechste guenstige Stunden [%s]"         <time> (gDynamicTariff)
+
+Number ShadowTariff_SpotCurrent_Ct            "Boersenpreis aktuell [%.2f ct/kWh]"      <price> (gDynamicTariff)
+Number ShadowTariff_CurrentImport_Ct          "Importpreis aktuell [%.2f ct/kWh]"       <price> (gDynamicTariff)
+Number ShadowTariff_MinNext12h_Ct             "Minimum naechste 24 h [%.2f ct/kWh]"     <price> (gDynamicTariff)
+Number ShadowTariff_MaxNext12h_Ct             "Maximum naechste 24 h [%.2f ct/kWh]"     <price> (gDynamicTariff)
+Number ShadowTariff_AvgNext12h_Ct             "Mittelwert naechste 24 h [%.2f ct/kWh]"  <price> (gDynamicTariff)
+Number ShadowTariff_FixedImport_Ct            "Fixpreis Vergleich [%.2f ct/kWh]"        <price> (gDynamicTariff)
+Number ShadowTariff_Markup_Ct                 "Aufschlag dynamisch [%.2f ct/kWh]"       <price> (gDynamicTariff)
+Number ShadowTariff_VAT_Pct                   "MwSt [%.0f %%]"                          <price> (gDynamicTariff)
+Number ShadowTariff_FeedIn_Ct                 "Einspeiseverguetung [%.2f ct/kWh]"       <price> (gDynamicTariff)
+Number ShadowTariff_ManualImport_Ct           "Manueller Importpreis [%.2f ct/kWh]"     <price> (gDynamicTariff)
+
+Number ShadowBattery_Capacity_kWh             "Kapazitaet [%.1f kWh]"                   <battery> (gShadowBattery)
+Number ShadowBattery_MinSOC_Pct               "Min SOC [%.0f %%]"                       <batterylevel> (gShadowBattery)
+Number ShadowBattery_TargetSOC_Pct            "Ziel SOC guenstige Stunden [%.0f %%]"    <batterylevel> (gShadowBattery)
+Number ShadowBattery_MaxCharge_W              "Max Ladeleistung [%.0f W]"               <energy> (gShadowBattery)
+Number ShadowBattery_MaxDischarge_W           "Max Entladeleistung [%.0f W]"            <energy> (gShadowBattery)
+Number ShadowBattery_RoundtripEff_Pct         "Wirkungsgrad gesamt [%.0f %%]"           <energy> (gShadowBattery)
+Number ShadowBattery_PriceSpreadTrigger_Ct    "Min Preisspreizung [%.1f ct/kWh]"        <price> (gShadowBattery)
+
+Number ShadowBattery_SOC_Pct                  "Schattenakku SOC [%.1f %%]"              <batterylevel> (gShadowBattery)
+Number ShadowBattery_Energy_kWh               "Gespeicherte Energie [%.2f kWh]"         <battery> (gShadowBattery)
+Number ShadowBattery_NetLoad_W                "Netto Last ohne Akku [%.0f W]"           <energy> (gShadowBattery)
+Number ShadowBattery_Power_W                  "Akkuleistung gesamt [%.0f W]"            <battery> (gShadowBattery)
+Number ShadowBattery_PVChargePower_W          "PV-Ladung [%.0f W]"                       <solarplant> (gShadowBattery)
+Number ShadowBattery_GridChargePower_W        "Netzladung [%.0f W]"                      <poweroutlet> (gShadowBattery)
+Number ShadowBattery_DischargePower_W         "Entladung [%.0f W]"                       <energy> (gShadowBattery)
+String ShadowBattery_Mode                     "Schattenakku Modus [%s]"                  <status> (gShadowBattery)
+String ShadowBattery_DecisionReason           "Entscheidung [%s]"                        <status> (gShadowBattery)
+String ShadowBattery_DataFreshness           "Datenstatus [%s]"                         <status> (gShadowBattery)
+DateTime ShadowBattery_WeatherLastUpdate     "Letztes Wetterupdate [%1$td.%1$tm.%1$tY %1$tH:%1$tM]" <time> (gShadowBattery)
+DateTime ShadowBattery_ForecastLastUpdate    "Letztes PV-Forecast-Update [%1$td.%1$tm.%1$tY %1$tH:%1$tM]" <time> (gShadowBattery)
+Switch ShadowBattery_WeatherStaleAlarmActive "Wetterdaten stale [%s]"                  <status> (gShadowBattery)
+Switch ShadowBattery_ForecastStaleAlarmActive "PV-Forecast stale [%s]"                 <status> (gShadowBattery)
+
+Number ShadowBattery_BaselineImportToday_kWh  "Import heute ohne Akku [%.2f kWh]"       <line> (gShadowBattery)
+Number ShadowBattery_BaselineExportToday_kWh  "Export heute ohne Akku [%.2f kWh]"       <line> (gShadowBattery)
+Number ShadowBattery_ShadowImportToday_kWh    "Import heute mit Akku [%.2f kWh]"        <line> (gShadowBattery)
+Number ShadowBattery_ShadowExportToday_kWh    "Export heute mit Akku [%.2f kWh]"        <line> (gShadowBattery)
+Number ShadowBattery_GridChargeToday_kWh      "Netzladung heute [%.2f kWh]"             <line> (gShadowBattery)
+Number ShadowBattery_PVChargeToday_kWh        "PV-Ladung heute [%.2f kWh]"              <line> (gShadowBattery)
+Number ShadowBattery_DischargeToday_kWh       "Entladung heute [%.2f kWh]"              <line> (gShadowBattery)
+Number ShadowBattery_BaselineCostToday_EUR    "Kosten heute ohne Akku [%.2f EUR]"       <price> (gShadowBattery)
+Number ShadowBattery_ShadowCostToday_EUR      "Kosten heute mit Akku [%.2f EUR]"        <price> (gShadowBattery)
+Number ShadowBattery_SavingsToday_EUR         "Ersparnis heute gg. Fixpreis [%.2f EUR]" <price> (gShadowBattery)
+Number ShadowBattery_SavingsTotal_EUR         "Ersparnis gesamt gg. Fixpreis [%.2f EUR]" <price> (gShadowBattery)
+
+String ShadowBattery_Internal_DayKey          "Interner Tagesmarker [%s]"
+String ShadowBattery_Internal_SavingsVersion  "Interne Ersparnis-Version [%s]"

@@ -1,0 +1,123 @@
+// ============================================================================
+// Datei      : AI_Interface.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+import java.time.ZonedDateTime
+
+// ----------------------------------------------------------------------------
+// KI AN/AUS-SCHALTER
+// ----------------------------------------------------------------------------
+// AIH_Mode == ON -> KI-Automatik aktiv
+// ----------------------------------------------------------------------------
+// AIH_Mode == OFF -> Regelbasierte Steuerung aktiv
+// Beispiel in Sitemap:
+// Switch item=AIH_Mode mappings=[ON=" KI EIN", OFF=" Regelbetrieb"]
+// ----------------------------------------------------------------------------
+
+
+// ----------------------------------------------------------------------------
+// KI-STATUSVERARBEITUNG (nur aktiv, wenn KI eingeschaltet)
+// ----------------------------------------------------------------------------
+rule "KI Status Verarbeitung"
+when
+    Item AIH_KI_StatusRaw received update
+then
+    if (AIH_Mode.state != ON) {
+        logInfo("AIH.KI", "🚫 KI-Regel deaktiviert (AIH_Mode=OFF)")
+        return
+    }
+
+    val raw = AIH_KI_StatusRaw.state.toString
+    if (raw === null || raw.trim.isEmpty) {
+        logWarn("AIH.KI", "⚠️ Leeres KI-JSON empfangen – übersprungen")
+        return
+    }
+
+    logInfo("AIH.KI", "Empfangenes KI-JSON: " + raw)
+
+    val alive    = transform("JSONPATH", "$.alive", raw)
+    val decision = transform("JSONPATH", "$.last_decision.relay1", raw)
+    val reason   = transform("JSONPATH", "$.last_decision.reason", raw)
+    val conf     = transform("JSONPATH", "$.last_decision.confidence", raw)
+    val reward   = transform("JSONPATH", "$.last_decision.reward", raw)
+
+    // Statuswerte in Items schreiben
+    AIH_KI_Alive.postUpdate(if (alive == "true") ON else OFF)
+    if (decision !== null) AIH_KI_Decision.postUpdate(decision)
+    if (reason !== null)   AIH_KI_Reason.postUpdate(reason)
+    if (conf !== null)     AIH_KI_Confidence.postUpdate(conf)
+    if (reward !== null)   AIH_KI_Reward.postUpdate(reward)
+    AIH_KI_LastUpdate.postUpdate(now.toString)
+
+    // ----------------------------------------------------------------------------
+    // Nur schalten, wenn Heizung aktuell AUS
+    // ----------------------------------------------------------------------------
+    if (Zentralheizung_Run.state == OFF) {
+        if (decision == "ON") {
+            logInfo("AIH.KI", "🔥 KI schaltet Heizung EIN (da aktuell aus)")
+            AIH_Relay1.sendCommand(ON)
+        } else if (decision == "OFF") {
+            logInfo("AIH.KI", "❄️ KI schaltet Heizung AUS (da aktuell aus)")
+            AIH_Relay1.sendCommand(OFF)
+        } else {
+            logWarn("AIH.KI", "⚠️ Unbekannte Entscheidung: " + decision)
+        }
+    } else {
+        logInfo("AIH.KI", "🕒 Heizung läuft – KI-Schaltung unterdrückt (Decision=" + decision + ")")
+    }
+
+    logInfo("AIH.KI", "↳ Entscheidung=" + decision + " | Grund=" + reason +
+        " | conf=" + conf + " | reward=" + reward)
+end
+
+
+
+// ----------------------------------------------------------------------------
+// FALLBACK (wenn KI nicht mehr reagiert)
+// ----------------------------------------------------------------------------
+rule "Fallback Heizung wenn KI nicht reagiert"
+when
+  Time cron "0 */1 * * * ?"
+then
+  if (AIH_Mode.state != ON) {
+    // KI deaktiviert -> keine Eingriffe!
+    return
+  }
+
+  if (AIH_KI_LastUpdate.state !== NULL) {
+    val last = (AIH_KI_LastUpdate.state as DateTimeType).zonedDateTime
+    val now  = ZonedDateTime.now
+    val diffMin = java.time.Duration.between(last, now).toMinutes
+
+    if (diffMin > 10) {
+      logWarn("AIH", "⚠️ KI-Timeout (" + diffMin + " min) → Fallback: Heizung EIN")
+      logInfo("AIH", "🕒 Letztes KI-Update=" + last.toString +
+                     ", Jetzt=" + now.toString +
+                     ", Diff=" + diffMin + " min")
+      AIH_Relay1.sendCommand(ON)
+    }
+  } else {
+    logWarn("AIH","⚠️ Noch kein KI-Status → Fallback EIN")
+    AIH_Relay1.sendCommand(ON)
+  }
+end
+
+
+
+// ----------------------------------------------------------------------------
+// LOGGING BEI MODUSWECHSEL
+// ----------------------------------------------------------------------------
+rule "Moduswechsel protokollieren"
+when
+    Item AIH_Mode changed
+then
+    if (AIH_Mode.state == ON) {
+        logInfo("AIH.Mode", "🤖 KI-Automatik aktiviert – KI-Regeln laufen")
+    } else {
+        logInfo("AIH.Mode", "⚙️ Regelbetrieb aktiviert – KI-Regeln deaktiviert")
+        AIH_KI_Alive.postUpdate(OFF)
+    }
+end

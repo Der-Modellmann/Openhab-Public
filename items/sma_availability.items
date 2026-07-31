@@ -1,0 +1,18 @@
+// ============================================================================
+// Datei      : sma_availability.items
+// Bereich    : items
+// Zweck      : Ueberwachung fuer SMA-Geraete / Home Manager
+// Stand      : 2026-07-22
+// ============================================================================
+
+DateTime SMA_Tripower_LastSeen              "Tripower letztes Lebenszeichen [%1$td.%1$tm.%1$tY %1$tH:%1$tM:%1$tS]"
+Switch   SMA_Tripower_OfflineAlarmActive    "Tripower Offline-Alarm aktiv [%s]"
+
+DateTime SMA_SunnyIsland_LastSeen           "Sunny Island letztes Lebenszeichen [%1$td.%1$tm.%1$tY %1$tH:%1$tM:%1$tS]"
+Switch   SMA_SunnyIsland_OfflineAlarmActive "Sunny Island Offline-Alarm aktiv [%s]"
+
+DateTime SMA_HomeManager_LastSeen           "Home Manager letztes Lebenszeichen [%1$td.%1$tm.%1$tY %1$tH:%1$tM:%1$tS]"
+Switch   SMA_HomeManager_OfflineAlarmActive "Home Manager Offline-Alarm aktiv [%s]"
+
+String   SMA_Availability_TelegramMessage   "SMA Verfuegbarkeit Telegram Nachricht [%s]"
+Switch   SMA_Availability_TestTelegram      "SMA Verfuegbarkeit Telegram-Test [%s]"

@@ -1,0 +1,17 @@
+// ============================================================================
+// Datei      : ExampleVillage_webcam.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Thing http:url:webcamExampleVillage2 "Webcam ExampleVillage" [
+    baseURL="https://example.invalid/webcam.jpg",
+    refresh=60
+] {
+    Channels:
+        Type image : image "Aktuelles Webcam-Bild" [
+            statePath="cam_current",
+            stateExtension=".jpg"
+        ]
+}

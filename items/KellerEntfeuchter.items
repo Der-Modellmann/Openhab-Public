@@ -1,0 +1,39 @@
+// ============================================================================
+// Datei      : KellerEntfeuchter.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Switch				KellerEntfeuchter_PowerSwitch     "Luftentfeuchter Keller"   {channel="mqtt:topic:tasmota:KellerEntfeuchter:PowerSwitch"}  
+
+// device specific properties
+//Number 			KellerEntfeuchter_Temp 			"Temperatur [%.1f degC]" <temperature> {channel="mqtt:topic:tasmota:KellerEntfeuchter:Temperature"}
+//Number 			KellerEntfeuchter_Hum 			"Luftfeuchtigkeit [%.1f %%]" <humidity> {channel="mqtt:topic:tasmota:KellerEntfeuchter:Humidity"}
+Number 			KellerEntfeuchter_Power            "Leistung [%.0f W]"         {channel="mqtt:topic:tasmota:KellerEntfeuchter:Power"}
+Number 			KellerEntfeuchter_Voltage          "Spannung [%.0f V]"         {channel="mqtt:topic:tasmota:KellerEntfeuchter:Voltage"}
+Number 			KellerEntfeuchter_Current          "Strom [%.2f A]"            {channel="mqtt:topic:tasmota:KellerEntfeuchter:Current"}
+Number 			KellerEntfeuchter_Total            "Gesamtaufnahme [%.3f kWh]" {channel="mqtt:topic:tasmota:KellerEntfeuchter:Total"}
+Number 			KellerEntfeuchter_Today            "Heute [%.3f kWh]"          {channel="mqtt:topic:tasmota:KellerEntfeuchter:Today"}
+Number 			KellerEntfeuchter_Yesterday        "Gestern [%.3f kWh]"        {channel="mqtt:topic:tasmota:KellerEntfeuchter:Yesterday"}
+Number 			KellerEntfeuchter_ApparentPower    "Scheinleistung [%.0f VA]"  {channel="mqtt:topic:tasmota:KellerEntfeuchter:ApparentPower"}
+Number 			KellerEntfeuchter_ReactivePower    "Blindleistung [%.0f var]"  {channel="mqtt:topic:tasmota:KellerEntfeuchter:ReactivePower"}
+Number 			KellerEntfeuchter_PowerFactor      "Leistungsfaktor [%.2f]"    {channel="mqtt:topic:tasmota:KellerEntfeuchter:Factor"}
+Switch             KellerEntfeuchter_HumidityDemand   "Feuchteforderung [%s]"
+Number             KellerEntfeuchter_HumidityThreshold "Feuchte Schwellwert [%.0f %%]"
+String             KellerEntfeuchter_AutoReason       "Automatik [%s]"
+
+// Tasmota Status
+String             	KellerEntfeuchter_TasmotaVersion  "Tasmota Version [%s]" {channel="mqtt:topic:tasmota:KellerEntfeuchter:VersionInfo1"}
+Switch             	KellerEntfeuchter_TasmotaReachable "Reachable"           {channel="mqtt:topic:tasmota:KellerEntfeuchter:Reachable"}
+
+// Diagnostics
+String				KellerEntfeuchter_Tasmota_RestartReason "Restart Reason [%s]"  {channel="mqtt:topic:tasmota:KellerEntfeuchter:RestartReason"}
+Number	 			KellerEntfeuchter_Tasmota_RSSI    "Signal [%d %%]"       {channel="mqtt:topic:tasmota:KellerEntfeuchter:RSSI"}
+String				KellerEntfeuchter_Tasmota_WifiDowntime "Wifi Downtime [%s]"   {channel="mqtt:topic:tasmota:KellerEntfeuchter:WifiDowntime"}
+Number				KellerEntfeuchter_Tasmota_LoadAvg "Load [%d %%]"         {channel="mqtt:topic:tasmota:KellerEntfeuchter:LoadAvg"}
+String				KellerEntfeuchter_Tasmota_Result  "Result [%s]"          {channel="mqtt:topic:tasmota:KellerEntfeuchter:Result"}
+//Number				KellerEntfeuchter_Tasmota_Uptime  "Uptime [%.1f s]"      {channel="mqtt:topic:tasmota:KellerEntfeuchter:Uptime"}
+
+// Maintenance (described below)
+//String Tasmota_Action "Tasmota Action"

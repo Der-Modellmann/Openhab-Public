@@ -1,0 +1,47 @@
+// ============================================================================
+// Datei      : Tasmota16Ch.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Thing mqtt:topic:tasmota:tasmota16ch "tasmota16ch" (mqtt:broker:mosquitto) [ availabilityTopic="tele/tasmota16ch/LWT", payloadAvailable="Online", payloadNotAvailable="Offline" ] 
+{
+    Channels:
+        // Sonoff Basic / Sonoff S20 Smart Socket (Read and switch on-state)
+        Type switch : PowerSwitch1  		[stateTopic="stat/tasmota16ch/POWER1",   commandTopic="cmnd/tasmota16ch/POWER1", on="ON", off="OFF"]
+		Type switch : PowerSwitch2  		[stateTopic="stat/tasmota16ch/POWER2",   commandTopic="cmnd/tasmota16ch/POWER2", on="ON", off="OFF"]
+		Type switch : PowerSwitch3  		[stateTopic="stat/tasmota16ch/POWER3",   commandTopic="cmnd/tasmota16ch/POWER3", on="ON", off="OFF"]
+		Type switch : PowerSwitch4  		[stateTopic="stat/tasmota16ch/POWER4",   commandTopic="cmnd/tasmota16ch/POWER4", on="ON", off="OFF"]
+		Type switch : PowerSwitch5  		[stateTopic="stat/tasmota16ch/POWER5",   commandTopic="cmnd/tasmota16ch/POWER5", on="ON", off="OFF"]
+		Type switch : PowerSwitch6  		[stateTopic="stat/tasmota16ch/POWER6",   commandTopic="cmnd/tasmota16ch/POWER6", on="ON", off="OFF"]
+		Type switch : PowerSwitch7  		[stateTopic="stat/tasmota16ch/POWER7",   commandTopic="cmnd/tasmota16ch/POWER7", on="ON", off="OFF"]
+		Type switch : PowerSwitch8  		[stateTopic="stat/tasmota16ch/POWER8",   commandTopic="cmnd/tasmota16ch/POWER8", on="ON", off="OFF"]
+		Type switch : PowerSwitch9  		[stateTopic="stat/tasmota16ch/POWER9",   commandTopic="cmnd/tasmota16ch/POWER9", on="ON", off="OFF"]
+		Type switch : PowerSwitch10  		[stateTopic="stat/tasmota16ch/POWER10",   commandTopic="cmnd/tasmota16ch/POWER10", on="ON", off="OFF"]
+		Type switch : PowerSwitch11 		[stateTopic="stat/tasmota16ch/POWER11",   commandTopic="cmnd/tasmota16ch/POWER11", on="ON", off="OFF"]
+		Type switch : PowerSwitch12 		[stateTopic="stat/tasmota16ch/POWER12",   commandTopic="cmnd/tasmota16ch/POWER12", on="ON", off="OFF"]
+		Type switch : PowerSwitch13 		[stateTopic="stat/tasmota16ch/POWER13",   commandTopic="cmnd/tasmota16ch/POWER13", on="ON", off="OFF"]
+		Type switch : PowerSwitch14 		[stateTopic="stat/tasmota16ch/POWER14",   commandTopic="cmnd/tasmota16ch/POWER14", on="ON", off="OFF"]
+		Type switch : PowerSwitch15 		[stateTopic="stat/tasmota16ch/POWER15",   commandTopic="cmnd/tasmota16ch/POWER15", on="ON", off="OFF"]
+		Type switch : PowerSwitch16 		[stateTopic="stat/tasmota16ch/POWER16",   commandTopic="cmnd/tasmota16ch/POWER16", on="ON", off="OFF"]
+
+        // Sonoff Pow (read current wattage; for read and switch on-state see above)
+        //Type number : Power        	[stateTopic="tele/tasmota16ch/SENSOR", transformationPattern="JSONPATH:$.ENERGY.Power"]
+
+        // devices including AM2301 temperature sensor
+        //Type number : Temperature  	[stateTopic="tele/tasmota16ch/SENSOR",  transformationPattern="JSONPATH:$.AM2301.Temperature"]
+		//Type number : Humidity  		[stateTopic="tele/tasmota16ch/SENSOR",  transformationPattern="JSONPATH:$.AM2301.Humidity"]
+        // Tasmota Status
+		
+        Type switch : Reachable    		[stateTopic="tele/tasmota16ch/LWT",     transformationPattern="MAP:tasmota-reachable.map"]
+
+        // Diagnostics: Define specific for what you really need on a regular basis, use standalone MQTT client for troubleshooting
+        Type string : RestartReason 	[stateTopic="tele/tasmota16ch/INFO3", transformationPattern="JSONPATH:$.Info3.RestartReason"]
+        Type string : Version       	[stateTopic="tele/tasmota16ch/INFO1", transformationPattern="JSONPATH:$.Info1.Version"]
+        Type number : RSSI          	[stateTopic="tele/tasmota16ch/STATE", transformationPattern="JSONPATH:$.Wifi.RSSI"]
+        Type string : WifiDowntime  	[stateTopic="tele/tasmota16ch/STATE", transformationPattern="JSONPATH:$.Wifi.Downtime"]
+        Type number : LoadAvg       	[stateTopic="tele/tasmota16ch/STATE", transformationPattern="JSONPATH:$.LoadAvg"]
+        Type string : Uptime        	[stateTopic="tele/tasmota16ch/STATE", transformationPattern="JSONPATH:$.Uptime"]
+        Type string : Result        	[stateTopic="stat/tasmota16ch/RESULT"]
+}

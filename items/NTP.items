@@ -1,0 +1,8 @@
+// ============================================================================
+// Datei      : NTP.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+DateTime Date  "Datum [%1$tA, %1$td.%1$tm.%1$tY %1$tH:%1$tM]" <calendar> { channel="ntp:ntp:date:dateTime" }

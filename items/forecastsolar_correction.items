@@ -1,0 +1,25 @@
+// ============================================================================
+// Datei      : forecastsolar_correction.items
+// Bereich    : items
+// Zweck      : Korrigierte PV-Vorhersage und Tuning-Parameter
+// Stand      : 2026-07-30
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Tuning-Parameter
+// ----------------------------------------------------------------------------
+Number PV_Forecast_Config_InstalledKwp      "PV installiert [%.1f kWp]"              <settings>
+Number PV_Forecast_Config_ModelKwp          "PV im Forecast-Modell [%.1f kWp]"       <settings>
+Number PV_Forecast_Config_BaseFactor        "Basisfaktor [%.3f]"                      <settings>
+Number PV_Forecast_Config_TempCoeffPerDeg   "Temperaturkoeffizient [%.4f /C]"        <settings>
+Number PV_Forecast_Config_ModuleTempOffset  "Modultemperatur-Offset [%.1f C]"         <settings>
+Number PV_Forecast_Config_LiveWeight        "Live-Anteil [%.2f]"                      <settings>
+
+// ----------------------------------------------------------------------------
+// Berechnete Werte
+// ----------------------------------------------------------------------------
+Number Forecast_Correction_Factor_Today     "Korrekturfaktor heute [%.2f]"            <solarplant>
+Number Forecast_Correction_Factor_Tomorrow  "Korrekturfaktor morgen [%.2f]"           <solarplant>
+Number:Energy Forecast_Energy_Today_Corrected    "Heute korrigiert [%.1f %unit%]"     <solarplant> { unit="kWh" }
+Number:Energy Forecast_Energy_Tomorrow_Corrected "Morgen korrigiert [%.1f %unit%]"    <solarplant> { unit="kWh" }
+String Forecast_Correction_Reason           "Korrekturinfo [%s]"                      <text>

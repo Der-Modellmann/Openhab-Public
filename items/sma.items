@@ -1,0 +1,151 @@
+// ============================================================================
+// Datei      : sma.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-06-22
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// openHAB-Konfiguration fuer SMA Tripower 10.0 + Sunny Island 8.0H-13
+// Alle Kommentare auf Deutsch; technische Channels unveraendert belassen.
+// ----------------------------------------------------------------------------
+
+// ----------------------------------------------------------------------------
+// Wechselrichter 1 - SMA Sunny Tripower 10.0
+// ----------------------------------------------------------------------------
+
+String  Tripower_DeviceType              "Geraetetyp [MAP(sma.map):%s]"                    <inverter>     (Inverter1)  ["Status","Power"]        {channel="modbus:data:inverter1:DevType:type:string"}
+String  Tripower_Status                  "Geraetestatus [MAP(sma.map):%s]"                 <status>       (Inverter1)  ["Status","Power"]        {channel="modbus:data:inverter1:Tripower_StatusCore:status:string"}
+String  Tripower_GridContactor           "Netzschuetz [MAP(sma.map):%s]"                   <status>       (Inverter1)  ["Status","Power"]        {channel="modbus:data:inverter1:Tripower_GridRelay:Grid_Contactor:string"}
+
+Number:Power  Tripower_MaxPower          "Maximale Leistung [%.0f W]"                      <energy>       (Inverter1)  ["Measurement","Power"]   {channel="modbus:data:inverter1:Tripower_PowerLimits:Max_Power:number"}
+Number:Power  Tripower_SetMaxPower       "Maximalleistung Sollwert [%.0f W]"               <energy>       (Inverter1)  ["Measurement","Power"]   {channel="modbus:data:inverter1:Tripower_PowerLimits:Set_Max_Power:number"}
+
+Number:Power  Tripower_GridDrawPower     "Leistung Bezug aus Netz [%.0f W]"                <energy>       (Inverter1)  ["Measurement","Power"]   {channel="modbus:data:inverter1:PowerDrawn:PowerDrawn:number"}
+Number:Power  Tripower_GridFeedInPower   "Leistung Einspeisung ins Netz [%.0f W]"          <energy>       (Inverter1)  ["Measurement","Power"]   {channel="modbus:data:inverter1:PowerDrawn:PowerGridFeedIn:number"}
+
+Number:Energy Tripower_Yield_Daily       "Tagesertrag [%.1f kWh]"                          <line>         (Inverter1)  ["Measurement","Energy"]  {channel="modbus:data:inverter1:Tripower_Yield_Daily:Day_Yield:number"}
+Number:Energy Tripower_Yield_Total       "Gesamtertrag [%.1f kWh]"                         <line>         (Inverter1)  ["Measurement","Energy"]  {channel="modbus:data:inverter1:Tripower_Yield_Total:Total_Yield:number"}
+
+// ----------------------------------------------------------------------------
+// DC-Eingang A
+// ----------------------------------------------------------------------------
+Number:ElectricCurrent   Tripower_DC_A_Current   "DC-Strom Eingang A [%.2f A]"            <solarplant>   (Inverter1)  ["Measurement","Energy"]  {channel="modbus:data:inverter1:power_a_dc:currentA_input:number"}
+Number:ElectricPotential Tripower_DC_A_Voltage   "DC-Spannung Eingang A [%.2f V]"         <solarplant>   (Inverter1)  ["Measurement","Energy"]  {channel="modbus:data:inverter1:power_a_dc:voltageA_input:number"}
+Number:Power             Tripower_DC_A_Power     "PV-Leistung Strang A [%.0f W]"          <solarplant>   (Inverter1)  ["Measurement","Power"]   {channel="modbus:data:inverter1:power_a_dc:powerA_input:number"}
+
+// ----------------------------------------------------------------------------
+// AC-Seite / Phasen
+// ----------------------------------------------------------------------------
+Number:Power             Tripower_AC_ActivePower "PV-Produktion [%.0f W]"                 <solarplant>   (Inverter1)  ["Measurement","Power"]   {channel="modbus:data:inverter1:power_a_dc:active_power:number"}
+Number:Power             Tripower_AC_L1_Power    "Leistung Phase L1 [%.0f W]"             <solarplant>   (Inverter1)  ["Measurement","Power"]   {channel="modbus:data:inverter1:power_a_dc:power_L1:number"}
+Number:Power             Tripower_AC_L2_Power    "Leistung Phase L2 [%.0f W]"             <solarplant>   (Inverter1)  ["Measurement","Power"]   {channel="modbus:data:inverter1:power_a_ac:power_L2:number"}
+Number:Power             Tripower_AC_L3_Power    "Leistung Phase L3 [%.0f W]"             <solarplant>   (Inverter1)  ["Measurement","Power"]   {channel="modbus:data:inverter1:power_a_ac:power_L3:number"}
+
+Number:ElectricPotential Tripower_Grid_L1_Voltage "Netzspannung L1 [%.2f V]"              <solarplant>   (Inverter1)  ["Measurement","Energy"]  {channel="modbus:data:inverter1:power_a_ac:volt_G1:number"}
+Number:ElectricPotential Tripower_Grid_L2_Voltage "Netzspannung L2 [%.2f V]"              <solarplant>   (Inverter1)  ["Measurement","Energy"]  {channel="modbus:data:inverter1:power_a_ac:volt_G2:number"}
+Number:ElectricPotential Tripower_Grid_L3_Voltage "Netzspannung L3 [%.2f V]"              <solarplant>   (Inverter1)  ["Measurement","Energy"]  {channel="modbus:data:inverter1:power_a_ac:volt_G3:number"}
+
+// ----------------------------------------------------------------------------
+// DC-Eingang B
+// ----------------------------------------------------------------------------
+Number:ElectricCurrent   Tripower_DC_B_Current   "DC-Strom Eingang B [%.3f A]"            <solarplant>   (Inverter1)  ["Measurement","Energy"]  {channel="modbus:data:inverter1:power_b:currentB_input:number"}
+Number:ElectricPotential Tripower_DC_B_Voltage   "DC-Spannung Eingang B [%.2f V]"         <solarplant>   (Inverter1)  ["Measurement","Energy"]  {channel="modbus:data:inverter1:power_b:voltageB_input:number"}
+Number:Power             Tripower_DC_B_Power     "PV-Leistung Strang B [%.0f W]"          <solarplant>   (Inverter1)  ["Measurement","Power"]   {channel="modbus:data:inverter1:power_b:powerB_input:number"}
+
+// ----------------------------------------------------------------------------
+// Betriebszustand / Temperatur
+// ----------------------------------------------------------------------------
+String  Tripower_OperationMode          "Betriebsmodus [MAP(sma.map):%s]"                  <status>       (Inverter1)  ["Status","Power"]        {channel="modbus:data:inverter1:SMA_Status_Operate:operatestatus:string"}
+Number:Temperature Tripower_InternalTemperature "Innere Temperatur [%.1f °C]"             <temperature>  (Inverter1)  ["Measurement","Temperature"] {channel="modbus:data:inverter1:InternalTemperature:InternalTemperature:number"}
+
+
+// ----------------------------------------------------------------------------
+// Wechselrichter 2 - SMA Sunny Island 8.0H-13
+// ----------------------------------------------------------------------------
+
+String  SunnyIsland_DeviceType              "Geraetetyp [MAP(sma.map):%s]"                 <inverter>      (Inverter2) ["Status","Power"]        {channel="modbus:data:inverter2:device_typ:device_typ:string"}
+String  SunnyIsland_Status                  "Geraetestatus [MAP(sma.map):%s]"              <status>        (Inverter2) ["Status","Power"]        {channel="modbus:data:inverter2:status:status:string"}
+String  SunnyIsland_GridRelay               "Netz-Relais [MAP(sma.map):%s]"                <status>        (Inverter2) ["Status","Power"]        {channel="modbus:data:inverter2:GridRelay:GridRelay:string"}
+
+Number:Energy SunnyIsland_Yield_Total       "Gesamtertrag [%.0f kWh]"                      <line>          (Inverter2) ["Measurement","Energy"]  {channel="modbus:data:inverter2:TotalYield:TotalYield:number"}
+Number:Energy SunnyIsland_Yield_Daily       "Tagesertrag [%.0f kWh]"                       <line>          (Inverter2) ["Measurement","Energy"]  {channel="modbus:data:inverter2:DayYield:DayYield:number"}
+Number:Power  SunnyIsland_Power_Total       "Gesamtleistung [%.0f W]"                      <energy>        (Inverter2) ["Measurement","Power"]   {channel="modbus:data:inverter2:Power:Power:number"}
+Number:Power  SunnyIsland_Power_L1          "Leistung Phase L1 [%.0f W]"                   <energy>        (Inverter2) ["Measurement","Power"]   {channel="modbus:data:inverter2:Power:PowerL1:number"}
+Number:ElectricPotential SunnyIsland_Grid_L1_Voltage "Netzspannung L1 [%.2f V]"           <energy>        (Inverter2) ["Measurement","Energy"]  {channel="modbus:data:inverter2:GVoltageL1:GVoltageL1:number"}
+
+// ----------------------------------------------------------------------------
+// Batterieueberwachung
+// ----------------------------------------------------------------------------
+Number  SunnyIsland_Battery_SOC             "Batterieladezustand [%.0f %%]"                <batterylevel>  (Inverter2) ["Measurement","Level"]   {channel="modbus:data:inverter2:CurrentBatStatCharge:CurrentBatStatCharge:number"}
+Number  SunnyIsland_Battery_CapacityPct     "Verfuegbare Batteriekapazitaet [%.1f %%]"    <status>        (Inverter2) ["Status","Level"]        {channel="modbus:data:inverter2:CurrentBatStatCharge:CurrentBatcapacity:number"}
+Number:Temperature SunnyIsland_Battery_Temperature "Batterietemperatur [%.1f °C]"         <temperature>   (Inverter2) ["Measurement","Temperature"] {channel="modbus:data:inverter2:CurrentBatStatCharge:CurrentBatTemp:number"}
+
+// ----------------------------------------------------------------------------
+// Netzbezug / Einspeisung
+// ----------------------------------------------------------------------------
+Number:Power SunnyIsland_GridDrawPower       "Leistung Netzbezug [%.0f W]"                 <energy>        (Inverter2) ["Measurement","Power"]   {channel="modbus:data:inverter2:PowerDrawn:PowerDrawn:number"}
+Number:Power SunnyIsland_GridFeedInPower     "Leistung Netzeinspeisung [%.0f W]"           <energy>        (Inverter2) ["Measurement","Power"]   {channel="modbus:data:inverter2:PowerDrawn:PowerGridFeedIn:number"}
+Number:Power SunnyIsland_GridPointPower      "Netzanschlusspunkt (+ Einspeisung / - Bezug) [%.0f W]" <energy>        (Inverter2)
+
+// ----------------------------------------------------------------------------
+// Batteriestatus
+// ----------------------------------------------------------------------------
+String SunnyIsland_Battery_Status            "Batteriestatus [MAP(sma.map):%s]"            <status>        (Inverter2) ["Status","Power"]        {channel="modbus:data:inverter2:BatteryStatus:BatteryStatus:string"}
+String SunnyIsland_Battery_AppArea           "Batterie-Anwendungsbereich [MAP(sma.map):%s]" <status>      (Inverter2) ["Status","Power"]        {channel="modbus:data:inverter2:BatteryAppArea:BatteryAppArea:string"}
+String SunnyIsland_Generator_Status          "Generatorstatus [MAP(sma.map):%s]"           <status>        (Inverter2) ["Status","Power"]        {channel="modbus:data:inverter2:GeneratorStatus:GeneratorStatus:string"}
+String SunnyIsland_Operating_Status          "Betriebsart [MAP(sma.map):%s]"               <status>        (Inverter2) ["Status","Power"]        {channel="modbus:data:inverter2:OperatingStatus:OperatingStatus:string"}
+Number SunnyIsland_LowerDischargeLimit       "Entladegrenze Eigenverbrauch [%.0f %%]"      <status>        (Inverter2) ["Status","Level"]        {channel="modbus:data:inverter2:LowerDischargeLimit:LowerDischargeLimit:number"}
+
+// ----------------------------------------------------------------------------
+// Phasenweise Netzleistung
+// ----------------------------------------------------------------------------
+Number:Power SunnyIsland_GridFeedIn_L1       "Einspeiseleistung L1 [%.0f W]"               <energy>        (Inverter2) ["Measurement","Power"]   {channel="modbus:data:inverter2:PowerDrawnGridL1:PowerGridFeedL1:number"}
+Number:Power SunnyIsland_GridFeedIn_L2       "Einspeiseleistung L2 [%.0f W]"               <energy>        (Inverter2) ["Measurement","Power"]   {channel="modbus:data:inverter2:PowerDrawnGridL1:PowerGridFeedL2:number"}
+Number:Power SunnyIsland_GridFeedIn_L3       "Einspeiseleistung L3 [%.0f W]"               <energy>        (Inverter2) ["Measurement","Power"]   {channel="modbus:data:inverter2:PowerDrawnGridL1:PowerGridFeedL3:number"}
+Number:Power SunnyIsland_GridDraw_L1         "Bezugsleistung L1 [%.0f W]"                  <energy>        (Inverter2) ["Measurement","Power"]   {channel="modbus:data:inverter2:PowerDrawnGridL1:PowerDrawnGridL1:number"}
+Number:Power SunnyIsland_GridDraw_L2         "Bezugsleistung L2 [%.0f W]"                  <energy>        (Inverter2) ["Measurement","Power"]   {channel="modbus:data:inverter2:PowerDrawnGridL1:PowerDrawnGridL2:number"}
+Number:Power SunnyIsland_GridDraw_L3         "Bezugsleistung L3 [%.0f W]"                  <energy>        (Inverter2) ["Measurement","Power"]   {channel="modbus:data:inverter2:PowerDrawnGridL1:PowerDrawnGridL3:number"}
+
+// ----------------------------------------------------------------------------
+// Batterie-Lade-/Entladeleistung
+// ----------------------------------------------------------------------------
+Number:Power SunnyIsland_Battery_ChargePower    "Aktuelle Batterieladung [%.0f W]"         <batterylevel>  (Inverter2) ["Measurement","Power"]   {channel="modbus:data:inverter2:PresBatCharge:PresBatCharge:number"}
+Number:Power SunnyIsland_Battery_DischargePower "Aktuelle Batterieentladung [%.0f W]"      <batterylevel>  (Inverter2) ["Measurement","Power"]   {channel="modbus:data:inverter2:PresBatCharge:PresBattDischarge:number"}
+Number:Power SunnyIsland_Battery_Power          "Batterieleistung gesamt (+ Ladung / - Entladung) [%.0f W]" <batterylevel>  (Inverter2)
+Number:ElectricCurrent SunnyIsland_Battery_Current "Batteriestrom [%.2f A]"               <energy>        (Inverter2) ["Measurement","Current"] {channel="modbus:data:inverter2:CurrentBatElectrical:CurrentBatCurrent:number"}
+Number:ElectricPotential SunnyIsland_Battery_Voltage "Batteriespannung [%.2f V]"          <energy>        (Inverter2) ["Measurement","Voltage"] {channel="modbus:data:inverter2:CurrentBatElectrical:CurrentBatVoltage:number"}
+
+// ----------------------------------------------------------------------------
+// Temperatur & Kapazitaet
+// ----------------------------------------------------------------------------
+Number:Temperature SunnyIsland_InternalTemperature "Innere Temperatur [%.1f °C]"           <temperature>   (Inverter2) ["Measurement","Temperature"] {channel="modbus:data:inverter2:InternalTemperature:InternalTemperature:number"}
+Number:Energy SunnyIsland_Battery_NominalCapacity "Nennkapazitaet Batterie [%.0f Wh]"      <text>          (Inverter2) ["Measurement","Energy"]  {channel="modbus:data:inverter2:BattNormCap:BattNorminalcapac:number"}
+
+// ----------------------------------------------------------------------------
+// Gesamtverbrauch
+// ----------------------------------------------------------------------------
+Number:Power TotalPowerConsumption    "Gesamtverbrauch [%.0f W]"                            <house>        (Inverter1) ["Measurement","Power"]
+Number:Power PowerConsumptionBatIncl  "Verbrauch inkl. Batterieladung [%.0f W]"             <house>        (Inverter1) ["Measurement","Power"]
+
+// ----------------------------------------------------------------------------
+// Sunny Island - SOC- und Leistungssteuerung (Modbus RW/WO)
+// ----------------------------------------------------------------------------
+Number SunnyIsland_Control_SOC_Upper         "Oberer Ladezustand [%.0f %%]"                 {channel="modbus:data:inverter2:SI_SOC_Limits:SOC_Upper:number"}
+Number SunnyIsland_Control_SOC_Lower         "Unterer Ladezustand [%.0f %%]"                {channel="modbus:data:inverter2:SI_SOC_Limits:SOC_Lower:number"}
+String SunnyIsland_Control_FeedAllowed       "Einspeisung erlaubt [%s]"                     {channel="modbus:data:inverter2:SI_SOC_Limits:Feed_Allowed:string"}
+String SunnyIsland_Control_WCtrlFallback     "Wirkleistungs-Rueckfall [%s]"                 {channel="modbus:data:inverter2:SI_WCtrl_Config:WCtrl_Fallback_RW:string"}
+Number SunnyIsland_Control_WCtrlTimeout      "Wirkleistungs-Zeitueberschreitung [%.0f s]"   {channel="modbus:data:inverter2:SI_WCtrl_Config:WCtrl_Timeout_RW:number"}
+
+Switch SunnyIsland_Control_GridGuardSession  "Sunny Island Grid Guard [%s]"
+Number SunnyIsland_Control_GridGuardLogin    "Sunny Island Grid Guard Register"             {channel="modbus:data:inverter2:GridGuard:number"}
+Number SunnyIsland_Control_Mode              "Wirkleistungs-Betriebsmodus [%.0f]"           {channel="modbus:data:inverter2:SI_ModeCtrl:PCTRL_Mode:number"}
+Number SunnyIsland_Control_SelfConsumption   "Eigenverbrauch aktiv [%.0f]"                  {channel="modbus:data:inverter2:SI_SelfConsumption:SelfConsumption:number"}
+Number SunnyIsland_Control_PowerEnable       "Leistungsregelung aktiv [%.0f]"               {channel="modbus:data:inverter2:SI_PowerCtrl_1:PCTRL_Enable:number"}
+Number:Power SunnyIsland_Control_PowerSetpoint "Wirkleistungsvorgabe [%.0f W]"              {channel="modbus:data:inverter2:SI_PowerCtrl_1:PCTRL_SetW:number"}
+Number SunnyIsland_Control_RampLimit         "Rampenbegrenzung aktiv [%.0f]"                {channel="modbus:data:inverter2:SI_PowerCtrl_2:PCTRL_RampLimit:number"}
+Number SunnyIsland_Control_RampUp            "Ramp-Up Rate [%.2f %%/s]"                     {channel="modbus:data:inverter2:SI_PowerCtrl_2:PCTRL_RampUp:number"}
+Number SunnyIsland_Control_RampDown          "Ramp-Down Rate [%.2f %%/s]"                   {channel="modbus:data:inverter2:SI_PowerCtrl_2:PCTRL_RampDown:number"}
+Number:Power SunnyIsland_Control_FallbackW   "Fallback Maximalleistung [%.2f W]"            {channel="modbus:data:inverter2:SI_PowerCtrl_2:PCTRL_FallbackW:number"}
+Switch SunnyIsland_Control_TestCharge500W    "Sunny Island Testladung 500 W [%s]"
+Switch SunnyIsland_Control_TestStopExternal  "Sunny Island Test stoppen [%s]"

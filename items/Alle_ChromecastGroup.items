@@ -1,0 +1,145 @@
+// ============================================================================
+// Datei      : Alle_ChromecastGroup.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Chromecast Audio Group Items (openHAB 5) // Thing: chromecast:audiogroup:Alle_Group
+// ----------------------------------------------------------------------------
+
+Group gCC_Alle_Group "Chromecast Audiogruppe: Alle_Group" <soundvolume>
+
+// ----------------------------------------------------------------------------
+// Grundfunktionen
+// ----------------------------------------------------------------------------
+Player CC_AlleGroup_Control "Alle_Group: Steuerung [%s]" <player> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:control"
+}
+
+Switch CC_AlleGroup_Stop "Alle_Group: Stop [%s]" <stop> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:stop"
+}
+
+Dimmer CC_AlleGroup_Volume "Alle_Group: Lautstärke [%.0f %%]" <soundvolume> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:volume"
+}
+
+Switch CC_AlleGroup_Mute "Alle_Group: Mute [%s]" <mute> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:mute"
+}
+
+String CC_AlleGroup_PlayURI "Alle_Group: Play URI [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:playuri"
+}
+
+// ----------------------------------------------------------------------------
+// Status / Playback
+// ----------------------------------------------------------------------------
+String CC_AlleGroup_AppName "Alle_Group: App-Name [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:appName"
+}
+
+String CC_AlleGroup_AppId "Alle_Group: App-ID [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:appId"
+}
+
+Switch CC_AlleGroup_Idling "Alle_Group: Idling [%s]" <time> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:idling"
+}
+
+String CC_AlleGroup_StatusText "Alle_Group: StatusText [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:statustext"
+}
+
+Number:Time CC_AlleGroup_CurrentTime "Alle_Group: Position [%s]" <time> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:currentTime"
+}
+
+Number:Time CC_AlleGroup_Duration "Alle_Group: Dauer [%s]" <time> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:duration"
+}
+
+// ----------------------------------------------------------------------------
+// Metadaten (je nach metadataType sind viele Felder evtl. leer)
+// ----------------------------------------------------------------------------
+String CC_AlleGroup_MetadataType "Alle_Group: MetadataType [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:metadataType"
+}
+
+String CC_AlleGroup_AlbumArtist "Alle_Group: Album-Artist [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:albumArtist"
+}
+
+String CC_AlleGroup_AlbumName "Alle_Group: Album [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:albumName"
+}
+
+String CC_AlleGroup_Artist "Alle_Group: Artist [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:artist"
+}
+
+DateTime CC_AlleGroup_BroadcastDate "Alle_Group: BroadcastDate [%s]" <time> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:broadcastDate"
+}
+
+String CC_AlleGroup_Composer "Alle_Group: Composer [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:composer"
+}
+
+DateTime CC_AlleGroup_CreationDate "Alle_Group: CreationDate [%s]" <time> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:creationDate"
+}
+
+Number CC_AlleGroup_DiscNumber "Alle_Group: DiscNumber [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:discNumber"
+}
+
+Number CC_AlleGroup_EpisodeNumber "Alle_Group: EpisodeNumber [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:episodeNumber"
+}
+
+Image CC_AlleGroup_Image "Alle_Group: Cover" (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:image"
+}
+
+String CC_AlleGroup_ImageSrc "Alle_Group: Cover URL [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:imageSrc"
+}
+
+String CC_AlleGroup_LocationName "Alle_Group: LocationName [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:locationName"
+}
+
+Location CC_AlleGroup_Location "Alle_Group: Location [%s]" <position> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:location"
+}
+
+DateTime CC_AlleGroup_ReleaseDate "Alle_Group: ReleaseDate [%s]" <time> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:releaseDate"
+}
+
+Number CC_AlleGroup_SeasonNumber "Alle_Group: SeasonNumber [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:seasonNumber"
+}
+
+String CC_AlleGroup_SeriesTitle "Alle_Group: SeriesTitle [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:seriesTitle"
+}
+
+String CC_AlleGroup_Studio "Alle_Group: Studio [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:studio"
+}
+
+String CC_AlleGroup_Subtitle "Alle_Group: Subtitle [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:subtitle"
+}
+
+String CC_AlleGroup_Title "Alle_Group: Title [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:title"
+}
+
+Number CC_AlleGroup_TrackNumber "Alle_Group: TrackNumber [%s]" <text> (gCC_Alle_Group) {
+  channel="chromecast:audiogroup:Alle_Group:trackNumber"
+}

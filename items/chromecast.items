@@ -1,0 +1,336 @@
+// ============================================================================
+// Datei      : chromecast.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Chromecast - Items (Maximal-Ausbau: alle Channels aus der Binding-Doku) // Datei: conf/items/chromecast.items
+// ----------------------------------------------------------------------------
+
+Group gChromecast "Chromecast" <speaker>
+
+// ----------------------------------------------------------------------------
+// Kueche Display (chromecast:kuecheDisplay)
+// ----------------------------------------------------------------------------
+Group gCC_kuecheDisplay "Küche Display" (gChromecast) 
+Player CC_kuecheDisplay_Control "Küche Display Wiedergabe [%s]" <player> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:control" }
+Switch CC_kuecheDisplay_Stop "Küche Display Stop [%s]" <stop> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:stop" }
+Dimmer CC_kuecheDisplay_Volume "Küche Display Lautstärke [%d %%]" <soundvolume> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:volume" }
+Switch CC_kuecheDisplay_Mute "Küche Display Mute [%s]" <soundvolume_mute> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:mute" }
+String CC_kuecheDisplay_PlayUri "Küche Display Play-URL [%s]" (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:playuri" }
+String CC_kuecheDisplay_AppName "Küche Display App-Name [%s]" <text> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:appName" }
+String CC_kuecheDisplay_AppId "Küche Display App-ID [%s]" (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:appId" }
+Switch CC_kuecheDisplay_Idling "Küche Display Idle [%s]" (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:idling" }
+String CC_kuecheDisplay_StatusText "Küche Display Status [%s]" <text> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:statustext" }
+Number:Time CC_kuecheDisplay_CurrentTime "Küche Display Position [%s]" <time> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:currentTime" }
+Number:Time CC_kuecheDisplay_Duration "Küche Display Dauer [%s]" <time> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:duration" }
+String CC_kuecheDisplay_MetadataType "Küche Display Metadaten-Typ [%s]" <text> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:metadataType" }
+String CC_kuecheDisplay_AlbumArtist "Küche Display Album-Artist [%s]" <text> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:albumArtist" }
+String CC_kuecheDisplay_AlbumName "Küche Display Album [%s]" <text> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:albumName" }
+String CC_kuecheDisplay_Artist "Küche Display Artist [%s]" <text> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:artist" }
+DateTime CC_kuecheDisplay_BroadcastDate "Küche Display Ausstrahlung [%s]" <calendar> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:broadcastDate" }
+String CC_kuecheDisplay_Composer "Küche Display Komponist [%s]" (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:composer" }
+DateTime CC_kuecheDisplay_CreationDate "Küche Display Aufnahmedatum [%s]" <calendar> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:creationDate" }
+Number CC_kuecheDisplay_DiscNumber "Küche Display Disc-Nr. [%s]" (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:discNumber" }
+Number CC_kuecheDisplay_EpisodeNumber "Küche Display Episode [%s]" (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:episodeNumber" }
+Image CC_kuecheDisplay_Image "Küche Display Cover" <image> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:image" }
+String CC_kuecheDisplay_ImageSrc "Küche Display Cover-URL [%s]" (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:imageSrc" }
+String CC_kuecheDisplay_LocationName "Küche Display Ort (Text) [%s]" (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:locationName" }
+Location CC_kuecheDisplay_Location "Küche Display Ort (Geo) [%s]" <location> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:location" }
+DateTime CC_kuecheDisplay_ReleaseDate "Küche Display Release [%s]" <calendar> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:releaseDate" }
+Number CC_kuecheDisplay_SeasonNumber "Küche Display Staffel [%s]" (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:seasonNumber" }
+String CC_kuecheDisplay_SeriesTitle "Küche Display Serie [%s]" (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:seriesTitle" }
+String CC_kuecheDisplay_Studio "Küche Display Studio [%s]" (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:studio" }
+String CC_kuecheDisplay_Subtitle "Küche Display Untertitel [%s]" <text> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:subtitle" }
+String CC_kuecheDisplay_Title "Küche Display Titel [%s]" <text> (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:title" }
+Number CC_kuecheDisplay_TrackNumber "Küche Display Track-Nr. [%s]" (gCC_kuecheDisplay) { channel="chromecast:chromecast:kuecheDisplay:trackNumber" }
+
+// ----------------------------------------------------------------------------
+// Kueche TV (chromecast:fernseherKueche)
+// ----------------------------------------------------------------------------
+Group gCC_fernseherKueche "Küche TV" (gChromecast) 
+Player CC_fernseherKueche_Control "Küche TV Wiedergabe [%s]" <player> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:control" }
+Switch CC_fernseherKueche_Stop "Küche TV Stop [%s]" <stop> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:stop" }
+Dimmer CC_fernseherKueche_Volume "Küche TV Lautstärke [%d %%]" <soundvolume> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:volume" }
+Switch CC_fernseherKueche_Mute "Küche TV Mute [%s]" <soundvolume_mute> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:mute" }
+String CC_fernseherKueche_PlayUri "Küche TV Play-URL [%s]" (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:playuri" }
+String CC_fernseherKueche_AppName "Küche TV App-Name [%s]" <text> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:appName" }
+String CC_fernseherKueche_AppId "Küche TV App-ID [%s]" (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:appId" }
+Switch CC_fernseherKueche_Idling "Küche TV Idle [%s]" (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:idling" }
+String CC_fernseherKueche_StatusText "Küche TV Status [%s]" <text> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:statustext" }
+Number:Time CC_fernseherKueche_CurrentTime "Küche TV Position [%s]" <time> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:currentTime" }
+Number:Time CC_fernseherKueche_Duration "Küche TV Dauer [%s]" <time> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:duration" }
+String CC_fernseherKueche_MetadataType "Küche TV Metadaten-Typ [%s]" <text> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:metadataType" }
+String CC_fernseherKueche_AlbumArtist "Küche TV Album-Artist [%s]" <text> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:albumArtist" }
+String CC_fernseherKueche_AlbumName "Küche TV Album [%s]" <text> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:albumName" }
+String CC_fernseherKueche_Artist "Küche TV Artist [%s]" <text> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:artist" }
+DateTime CC_fernseherKueche_BroadcastDate "Küche TV Ausstrahlung [%s]" <calendar> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:broadcastDate" }
+String CC_fernseherKueche_Composer "Küche TV Komponist [%s]" (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:composer" }
+DateTime CC_fernseherKueche_CreationDate "Küche TV Aufnahmedatum [%s]" <calendar> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:creationDate" }
+Number CC_fernseherKueche_DiscNumber "Küche TV Disc-Nr. [%s]" (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:discNumber" }
+Number CC_fernseherKueche_EpisodeNumber "Küche TV Episode [%s]" (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:episodeNumber" }
+Image CC_fernseherKueche_Image "Küche TV Cover" <image> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:image" }
+String CC_fernseherKueche_ImageSrc "Küche TV Cover-URL [%s]" (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:imageSrc" }
+String CC_fernseherKueche_LocationName "Küche TV Ort (Text) [%s]" (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:locationName" }
+Location CC_fernseherKueche_Location "Küche TV Ort (Geo) [%s]" <location> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:location" }
+DateTime CC_fernseherKueche_ReleaseDate "Küche TV Release [%s]" <calendar> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:releaseDate" }
+Number CC_fernseherKueche_SeasonNumber "Küche TV Staffel [%s]" (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:seasonNumber" }
+String CC_fernseherKueche_SeriesTitle "Küche TV Serie [%s]" (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:seriesTitle" }
+String CC_fernseherKueche_Studio "Küche TV Studio [%s]" (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:studio" }
+String CC_fernseherKueche_Subtitle "Küche TV Untertitel [%s]" <text> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:subtitle" }
+String CC_fernseherKueche_Title "Küche TV Titel [%s]" <text> (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:title" }
+Number CC_fernseherKueche_TrackNumber "Küche TV Track-Nr. [%s]" (gCC_fernseherKueche) { channel="chromecast:chromecast:fernseherKueche:trackNumber" }
+
+// ----------------------------------------------------------------------------
+// HWR Dot (chromecast:hwr_dot)
+// ----------------------------------------------------------------------------
+Group gCC_hwr_dot "HWR Dot" (gChromecast)
+Player CC_hwr_dot_Control "HWR Dot Wiedergabe [%s]" <player> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:control" }
+Switch CC_hwr_dot_Stop "HWR Dot Stop [%s]" <stop> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:stop" }
+Dimmer CC_hwr_dot_Volume "HWR Dot Lautstärke [%d %%]" <soundvolume> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:volume" }
+Switch CC_hwr_dot_Mute "HWR Dot Mute [%s]" <soundvolume_mute> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:mute" }
+String CC_hwr_dot_PlayUri "HWR Dot Play-URL [%s]" (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:playuri" }
+String CC_hwr_dot_AppName "HWR Dot App-Name [%s]" <text> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:appName" }
+String CC_hwr_dot_AppId "HWR Dot App-ID [%s]" (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:appId" }
+Switch CC_hwr_dot_Idling "HWR Dot Idle [%s]" (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:idling" }
+String CC_hwr_dot_StatusText "HWR Dot Status [%s]" <text> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:statustext" }
+Number:Time CC_hwr_dot_CurrentTime "HWR Dot Position [%s]" <time> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:currentTime" }
+Number:Time CC_hwr_dot_Duration "HWR Dot Dauer [%s]" <time> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:duration" }
+String CC_hwr_dot_MetadataType "HWR Dot Metadaten-Typ [%s]" <text> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:metadataType" }
+String CC_hwr_dot_AlbumArtist "HWR Dot Album-Artist [%s]" <text> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:albumArtist" }
+String CC_hwr_dot_AlbumName "HWR Dot Album [%s]" <text> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:albumName" }
+String CC_hwr_dot_Artist "HWR Dot Artist [%s]" <text> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:artist" }
+DateTime CC_hwr_dot_BroadcastDate "HWR Dot Ausstrahlung [%s]" <calendar> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:broadcastDate" }
+String CC_hwr_dot_Composer "HWR Dot Komponist [%s]" (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:composer" }
+DateTime CC_hwr_dot_CreationDate "HWR Dot Aufnahmedatum [%s]" <calendar> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:creationDate" }
+Number CC_hwr_dot_DiscNumber "HWR Dot Disc-Nr. [%s]" (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:discNumber" }
+Number CC_hwr_dot_EpisodeNumber "HWR Dot Episode [%s]" (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:episodeNumber" }
+Image CC_hwr_dot_Image "HWR Dot Cover" <image> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:image" }
+String CC_hwr_dot_ImageSrc "HWR Dot Cover-URL [%s]" (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:imageSrc" }
+String CC_hwr_dot_LocationName "HWR Dot Ort (Text) [%s]" (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:locationName" }
+Location CC_hwr_dot_Location "HWR Dot Ort (Geo) [%s]" <location> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:location" }
+DateTime CC_hwr_dot_ReleaseDate "HWR Dot Release [%s]" <calendar> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:releaseDate" }
+Number CC_hwr_dot_SeasonNumber "HWR Dot Staffel [%s]" (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:seasonNumber" }
+String CC_hwr_dot_SeriesTitle "HWR Dot Serie [%s]" (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:seriesTitle" }
+String CC_hwr_dot_Studio "HWR Dot Studio [%s]" (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:studio" }
+String CC_hwr_dot_Subtitle "HWR Dot Untertitel [%s]" <text> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:subtitle" }
+String CC_hwr_dot_Title "HWR Dot Titel [%s]" <text> (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:title" }
+Number CC_hwr_dot_TrackNumber "HWR Dot Track-Nr. [%s]" (gCC_hwr_dot) { channel="chromecast:chromecast:hwr_dot:trackNumber" }
+
+// ----------------------------------------------------------------------------
+// Herrenzimmer TV (chromecast:hz_tv)
+// ----------------------------------------------------------------------------
+Group gCC_hz_tv "Herrenzimmer TV" (gChromecast) 
+Player CC_hz_tv_Control "Herrenzimmer TV Wiedergabe [%s]" <player> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:control" }
+Switch CC_hz_tv_Stop "Herrenzimmer TV Stop [%s]" <stop> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:stop" }
+Dimmer CC_hz_tv_Volume "Herrenzimmer TV Lautstärke [%d %%]" <soundvolume> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:volume" }
+Switch CC_hz_tv_Mute "Herrenzimmer TV Mute [%s]" <soundvolume_mute> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:mute" }
+String CC_hz_tv_PlayUri "Herrenzimmer TV Play-URL [%s]" (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:playuri" }
+String CC_hz_tv_AppName "Herrenzimmer TV App-Name [%s]" <text> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:appName" }
+String CC_hz_tv_AppId "Herrenzimmer TV App-ID [%s]" (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:appId" }
+Switch CC_hz_tv_Idling "Herrenzimmer TV Idle [%s]" (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:idling" }
+String CC_hz_tv_StatusText "Herrenzimmer TV Status [%s]" <text> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:statustext" }
+Number:Time CC_hz_tv_CurrentTime "Herrenzimmer TV Position [%s]" <time> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:currentTime" }
+Number:Time CC_hz_tv_Duration "Herrenzimmer TV Dauer [%s]" <time> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:duration" }
+String CC_hz_tv_MetadataType "Herrenzimmer TV Metadaten-Typ [%s]" <text> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:metadataType" }
+String CC_hz_tv_AlbumArtist "Herrenzimmer TV Album-Artist [%s]" <text> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:albumArtist" }
+String CC_hz_tv_AlbumName "Herrenzimmer TV Album [%s]" <text> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:albumName" }
+String CC_hz_tv_Artist "Herrenzimmer TV Artist [%s]" <text> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:artist" }
+DateTime CC_hz_tv_BroadcastDate "Herrenzimmer TV Ausstrahlung [%s]" <calendar> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:broadcastDate" }
+String CC_hz_tv_Composer "Herrenzimmer TV Komponist [%s]" (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:composer" }
+DateTime CC_hz_tv_CreationDate "Herrenzimmer TV Aufnahmedatum [%s]" <calendar> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:creationDate" }
+Number CC_hz_tv_DiscNumber "Herrenzimmer TV Disc-Nr. [%s]" (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:discNumber" }
+Number CC_hz_tv_EpisodeNumber "Herrenzimmer TV Episode [%s]" (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:episodeNumber" }
+Image CC_hz_tv_Image "Herrenzimmer TV Cover" <image> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:image" }
+String CC_hz_tv_ImageSrc "Herrenzimmer TV Cover-URL [%s]" (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:imageSrc" }
+String CC_hz_tv_LocationName "Herrenzimmer TV Ort (Text) [%s]" (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:locationName" }
+Location CC_hz_tv_Location "Herrenzimmer TV Ort (Geo) [%s]" <location> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:location" }
+DateTime CC_hz_tv_ReleaseDate "Herrenzimmer TV Release [%s]" <calendar> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:releaseDate" }
+Number CC_hz_tv_SeasonNumber "Herrenzimmer TV Staffel [%s]" (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:seasonNumber" }
+String CC_hz_tv_SeriesTitle "Herrenzimmer TV Serie [%s]" (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:seriesTitle" }
+String CC_hz_tv_Studio "Herrenzimmer TV Studio [%s]" (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:studio" }
+String CC_hz_tv_Subtitle "Herrenzimmer TV Untertitel [%s]" <text> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:subtitle" }
+String CC_hz_tv_Title "Herrenzimmer TV Titel [%s]" <text> (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:title" }
+Number CC_hz_tv_TrackNumber "Herrenzimmer TV Track-Nr. [%s]" (gCC_hz_tv) { channel="chromecast:chromecast:hz_tv:trackNumber" }
+
+// ----------------------------------------------------------------------------
+// Bad Dot (chromecast:bad_dot)
+// ----------------------------------------------------------------------------
+Group gCC_bad_dot "Bad Dot" (gChromecast) 
+Player CC_bad_dot_Control "Bad Dot Wiedergabe [%s]" <player> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:control" }
+Switch CC_bad_dot_Stop "Bad Dot Stop [%s]" <stop> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:stop" }
+Dimmer CC_bad_dot_Volume "Bad Dot Lautstärke [%d %%]" <soundvolume> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:volume" }
+Switch CC_bad_dot_Mute "Bad Dot Mute [%s]" <soundvolume_mute> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:mute" }
+String CC_bad_dot_PlayUri "Bad Dot Play-URL [%s]" (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:playuri" }
+String CC_bad_dot_AppName "Bad Dot App-Name [%s]" <text> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:appName" }
+String CC_bad_dot_AppId "Bad Dot App-ID [%s]" (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:appId" }
+Switch CC_bad_dot_Idling "Bad Dot Idle [%s]" (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:idling" }
+String CC_bad_dot_StatusText "Bad Dot Status [%s]" <text> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:statustext" }
+Number:Time CC_bad_dot_CurrentTime "Bad Dot Position [%s]" <time> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:currentTime" }
+Number:Time CC_bad_dot_Duration "Bad Dot Dauer [%s]" <time> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:duration" }
+String CC_bad_dot_MetadataType "Bad Dot Metadaten-Typ [%s]" <text> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:metadataType" }
+String CC_bad_dot_AlbumArtist "Bad Dot Album-Artist [%s]" <text> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:albumArtist" }
+String CC_bad_dot_AlbumName "Bad Dot Album [%s]" <text> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:albumName" }
+String CC_bad_dot_Artist "Bad Dot Artist [%s]" <text> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:artist" }
+DateTime CC_bad_dot_BroadcastDate "Bad Dot Ausstrahlung [%s]" <calendar> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:broadcastDate" }
+String CC_bad_dot_Composer "Bad Dot Komponist [%s]" (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:composer" }
+DateTime CC_bad_dot_CreationDate "Bad Dot Aufnahmedatum [%s]" <calendar> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:creationDate" }
+Number CC_bad_dot_DiscNumber "Bad Dot Disc-Nr. [%s]" (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:discNumber" }
+Number CC_bad_dot_EpisodeNumber "Bad Dot Episode [%s]" (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:episodeNumber" }
+Image CC_bad_dot_Image "Bad Dot Cover" <image> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:image" }
+String CC_bad_dot_ImageSrc "Bad Dot Cover-URL [%s]" (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:imageSrc" }
+String CC_bad_dot_LocationName "Bad Dot Ort (Text) [%s]" (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:locationName" }
+Location CC_bad_dot_Location "Bad Dot Ort (Geo) [%s]" <location> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:location" }
+DateTime CC_bad_dot_ReleaseDate "Bad Dot Release [%s]" <calendar> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:releaseDate" }
+Number CC_bad_dot_SeasonNumber "Bad Dot Staffel [%s]" (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:seasonNumber" }
+String CC_bad_dot_SeriesTitle "Bad Dot Serie [%s]" (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:seriesTitle" }
+String CC_bad_dot_Studio "Bad Dot Studio [%s]" (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:studio" }
+String CC_bad_dot_Subtitle "Bad Dot Untertitel [%s]" <text> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:subtitle" }
+String CC_bad_dot_Title "Bad Dot Titel [%s]" <text> (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:title" }
+Number CC_bad_dot_TrackNumber "Bad Dot Track-Nr. [%s]" (gCC_bad_dot) { channel="chromecast:chromecast:bad_dot:trackNumber" }
+
+// ----------------------------------------------------------------------------
+// Baustelle Dot (chromecast:baustelle_dot)
+// ----------------------------------------------------------------------------
+Group gCC_baustelle_dot "Baustelle Dot" (gChromecast) 
+Player CC_baustelle_dot_Control "Baustelle Dot Wiedergabe [%s]" <player> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:control" }
+Switch CC_baustelle_dot_Stop "Baustelle Dot Stop [%s]" <stop> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:stop" }
+Dimmer CC_baustelle_dot_Volume "Baustelle Dot Lautstärke [%d %%]" <soundvolume> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:volume" }
+Switch CC_baustelle_dot_Mute "Baustelle Dot Mute [%s]" <soundvolume_mute> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:mute" }
+String CC_baustelle_dot_PlayUri "Baustelle Dot Play-URL [%s]" (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:playuri" }
+String CC_baustelle_dot_AppName "Baustelle Dot App-Name [%s]" <text> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:appName" }
+String CC_baustelle_dot_AppId "Baustelle Dot App-ID [%s]" (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:appId" }
+Switch CC_baustelle_dot_Idling "Baustelle Dot Idle [%s]" (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:idling" }
+String CC_baustelle_dot_StatusText "Baustelle Dot Status [%s]" <text> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:statustext" }
+Number:Time CC_baustelle_dot_CurrentTime "Baustelle Dot Position [%s]" <time> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:currentTime" }
+Number:Time CC_baustelle_dot_Duration "Baustelle Dot Dauer [%s]" <time> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:duration" }
+String CC_baustelle_dot_MetadataType "Baustelle Dot Metadaten-Typ [%s]" <text> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:metadataType" }
+String CC_baustelle_dot_AlbumArtist "Baustelle Dot Album-Artist [%s]" <text> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:albumArtist" }
+String CC_baustelle_dot_AlbumName "Baustelle Dot Album [%s]" <text> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:albumName" }
+String CC_baustelle_dot_Artist "Baustelle Dot Artist [%s]" <text> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:artist" }
+DateTime CC_baustelle_dot_BroadcastDate "Baustelle Dot Ausstrahlung [%s]" <calendar> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:broadcastDate" }
+String CC_baustelle_dot_Composer "Baustelle Dot Komponist [%s]" (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:composer" }
+DateTime CC_baustelle_dot_CreationDate "Baustelle Dot Aufnahmedatum [%s]" <calendar> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:creationDate" }
+Number CC_baustelle_dot_DiscNumber "Baustelle Dot Disc-Nr. [%s]" (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:discNumber" }
+Number CC_baustelle_dot_EpisodeNumber "Baustelle Dot Episode [%s]" (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:episodeNumber" }
+Image CC_baustelle_dot_Image "Baustelle Dot Cover" <image> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:image" }
+String CC_baustelle_dot_ImageSrc "Baustelle Dot Cover-URL [%s]" (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:imageSrc" }
+String CC_baustelle_dot_LocationName "Baustelle Dot Ort (Text) [%s]" (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:locationName" }
+Location CC_baustelle_dot_Location "Baustelle Dot Ort (Geo) [%s]" <location> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:location" }
+DateTime CC_baustelle_dot_ReleaseDate "Baustelle Dot Release [%s]" <calendar> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:releaseDate" }
+Number CC_baustelle_dot_SeasonNumber "Baustelle Dot Staffel [%s]" (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:seasonNumber" }
+String CC_baustelle_dot_SeriesTitle "Baustelle Dot Serie [%s]" (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:seriesTitle" }
+String CC_baustelle_dot_Studio "Baustelle Dot Studio [%s]" (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:studio" }
+String CC_baustelle_dot_Subtitle "Baustelle Dot Untertitel [%s]" <text> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:subtitle" }
+String CC_baustelle_dot_Title "Baustelle Dot Titel [%s]" <text> (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:title" }
+Number CC_baustelle_dot_TrackNumber "Baustelle Dot Track-Nr. [%s]" (gCC_baustelle_dot) { channel="chromecast:chromecast:baustelle_dot:trackNumber" }
+
+// ----------------------------------------------------------------------------
+// Schlafzimmer Display (chromecast:sz_display)
+// ----------------------------------------------------------------------------
+Group gCC_sz_display "Schlafzimmer Display" (gChromecast) 
+Player CC_sz_display_Control "Schlafzimmer Display Wiedergabe [%s]" <player> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:control" }
+Switch CC_sz_display_Stop "Schlafzimmer Display Stop [%s]" <stop> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:stop" }
+Dimmer CC_sz_display_Volume "Schlafzimmer Display Lautstärke [%d %%]" <soundvolume> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:volume" }
+Switch CC_sz_display_Mute "Schlafzimmer Display Mute [%s]" <soundvolume_mute> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:mute" }
+String CC_sz_display_PlayUri "Schlafzimmer Display Play-URL [%s]" (gCC_sz_display) { channel="chromecast:chromecast:sz_display:playuri" }
+String CC_sz_display_AppName "Schlafzimmer Display App-Name [%s]" <text> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:appName" }
+String CC_sz_display_AppId "Schlafzimmer Display App-ID [%s]" (gCC_sz_display) { channel="chromecast:chromecast:sz_display:appId" }
+Switch CC_sz_display_Idling "Schlafzimmer Display Idle [%s]" (gCC_sz_display) { channel="chromecast:chromecast:sz_display:idling" }
+String CC_sz_display_StatusText "Schlafzimmer Display Status [%s]" <text> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:statustext" }
+Number:Time CC_sz_display_CurrentTime "Schlafzimmer Display Position [%s]" <time> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:currentTime" }
+Number:Time CC_sz_display_Duration "Schlafzimmer Display Dauer [%s]" <time> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:duration" }
+String CC_sz_display_MetadataType "Schlafzimmer Display Metadaten-Typ [%s]" <text> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:metadataType" }
+String CC_sz_display_AlbumArtist "Schlafzimmer Display Album-Artist [%s]" <text> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:albumArtist" }
+String CC_sz_display_AlbumName "Schlafzimmer Display Album [%s]" <text> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:albumName" }
+String CC_sz_display_Artist "Schlafzimmer Display Artist [%s]" <text> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:artist" }
+DateTime CC_sz_display_BroadcastDate "Schlafzimmer Display Ausstrahlung [%s]" <calendar> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:broadcastDate" }
+String CC_sz_display_Composer "Schlafzimmer Display Komponist [%s]" (gCC_sz_display) { channel="chromecast:chromecast:sz_display:composer" }
+DateTime CC_sz_display_CreationDate "Schlafzimmer Display Aufnahmedatum [%s]" <calendar> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:creationDate" }
+Number CC_sz_display_DiscNumber "Schlafzimmer Display Disc-Nr. [%s]" (gCC_sz_display) { channel="chromecast:chromecast:sz_display:discNumber" }
+Number CC_sz_display_EpisodeNumber "Schlafzimmer Display Episode [%s]" (gCC_sz_display) { channel="chromecast:chromecast:sz_display:episodeNumber" }
+Image CC_sz_display_Image "Schlafzimmer Display Cover" <image> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:image" }
+String CC_sz_display_ImageSrc "Schlafzimmer Display Cover-URL [%s]" (gCC_sz_display) { channel="chromecast:chromecast:sz_display:imageSrc" }
+String CC_sz_display_LocationName "Schlafzimmer Display Ort (Text) [%s]" (gCC_sz_display) { channel="chromecast:chromecast:sz_display:locationName" }
+Location CC_sz_display_Location "Schlafzimmer Display Ort (Geo) [%s]" <location> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:location" }
+DateTime CC_sz_display_ReleaseDate "Schlafzimmer Display Release [%s]" <calendar> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:releaseDate" }
+Number CC_sz_display_SeasonNumber "Schlafzimmer Display Staffel [%s]" (gCC_sz_display) { channel="chromecast:chromecast:sz_display:seasonNumber" }
+String CC_sz_display_SeriesTitle "Schlafzimmer Display Serie [%s]" (gCC_sz_display) { channel="chromecast:chromecast:sz_display:seriesTitle" }
+String CC_sz_display_Studio "Schlafzimmer Display Studio [%s]" (gCC_sz_display) { channel="chromecast:chromecast:sz_display:studio" }
+String CC_sz_display_Subtitle "Schlafzimmer Display Untertitel [%s]" <text> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:subtitle" }
+String CC_sz_display_Title "Schlafzimmer Display Titel [%s]" <text> (gCC_sz_display) { channel="chromecast:chromecast:sz_display:title" }
+Number CC_sz_display_TrackNumber "Schlafzimmer Display Track-Nr. [%s]" (gCC_sz_display) { channel="chromecast:chromecast:sz_display:trackNumber" }
+
+// ----------------------------------------------------------------------------
+// Garage Dot (chromecast:garage_dot)
+// ----------------------------------------------------------------------------
+Group gCC_garage_dot "Garage Dot" (gChromecast) 
+Player CC_garage_dot_Control "Garage Dot Wiedergabe [%s]" <player> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:control" }
+Switch CC_garage_dot_Stop "Garage Dot Stop [%s]" <stop> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:stop" }
+Dimmer CC_garage_dot_Volume "Garage Dot Lautstärke [%d %%]" <soundvolume> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:volume" }
+Switch CC_garage_dot_Mute "Garage Dot Mute [%s]" <soundvolume_mute> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:mute" }
+String CC_garage_dot_PlayUri "Garage Dot Play-URL [%s]" (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:playuri" }
+String CC_garage_dot_AppName "Garage Dot App-Name [%s]" <text> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:appName" }
+String CC_garage_dot_AppId "Garage Dot App-ID [%s]" (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:appId" }
+Switch CC_garage_dot_Idling "Garage Dot Idle [%s]" (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:idling" }
+String CC_garage_dot_StatusText "Garage Dot Status [%s]" <text> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:statustext" }
+Number:Time CC_garage_dot_CurrentTime "Garage Dot Position [%s]" <time> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:currentTime" }
+Number:Time CC_garage_dot_Duration "Garage Dot Dauer [%s]" <time> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:duration" }
+String CC_garage_dot_MetadataType "Garage Dot Metadaten-Typ [%s]" <text> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:metadataType" }
+String CC_garage_dot_AlbumArtist "Garage Dot Album-Artist [%s]" <text> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:albumArtist" }
+String CC_garage_dot_AlbumName "Garage Dot Album [%s]" <text> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:albumName" }
+String CC_garage_dot_Artist "Garage Dot Artist [%s]" <text> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:artist" }
+DateTime CC_garage_dot_BroadcastDate "Garage Dot Ausstrahlung [%s]" <calendar> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:broadcastDate" }
+String CC_garage_dot_Composer "Garage Dot Komponist [%s]" (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:composer" }
+DateTime CC_garage_dot_CreationDate "Garage Dot Aufnahmedatum [%s]" <calendar> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:creationDate" }
+Number CC_garage_dot_DiscNumber "Garage Dot Disc-Nr. [%s]" (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:discNumber" }
+Number CC_garage_dot_EpisodeNumber "Garage Dot Episode [%s]" (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:episodeNumber" }
+Image CC_garage_dot_Image "Garage Dot Cover" <image> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:image" }
+String CC_garage_dot_ImageSrc "Garage Dot Cover-URL [%s]" (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:imageSrc" }
+String CC_garage_dot_LocationName "Garage Dot Ort (Text) [%s]" (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:locationName" }
+Location CC_garage_dot_Location "Garage Dot Ort (Geo) [%s]" <location> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:location" }
+DateTime CC_garage_dot_ReleaseDate "Garage Dot Release [%s]" <calendar> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:releaseDate" }
+Number CC_garage_dot_SeasonNumber "Garage Dot Staffel [%s]" (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:seasonNumber" }
+String CC_garage_dot_SeriesTitle "Garage Dot Serie [%s]" (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:seriesTitle" }
+String CC_garage_dot_Studio "Garage Dot Studio [%s]" (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:studio" }
+String CC_garage_dot_Subtitle "Garage Dot Untertitel [%s]" <text> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:subtitle" }
+String CC_garage_dot_Title "Garage Dot Titel [%s]" <text> (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:title" }
+Number CC_garage_dot_TrackNumber "Garage Dot Track-Nr. [%s]" (gCC_garage_dot) { channel="chromecast:chromecast:garage_dot:trackNumber" }
+
+// ----------------------------------------------------------------------------
+// Wohnzimmer Dot (audio:WohnzimmerDot)
+// ----------------------------------------------------------------------------
+Group gCC_WohnzimmerDot "Wohnzimmer Dot" (gChromecast) 
+Player CC_WohnzimmerDot_Control "Wohnzimmer Dot Wiedergabe [%s]" <player> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:control" }
+Switch CC_WohnzimmerDot_Stop "Wohnzimmer Dot Stop [%s]" <stop> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:stop" }
+Dimmer CC_WohnzimmerDot_Volume "Wohnzimmer Dot Lautstärke [%d %%]" <soundvolume> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:volume" }
+Switch CC_WohnzimmerDot_Mute "Wohnzimmer Dot Mute [%s]" <soundvolume_mute> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:mute" }
+String CC_WohnzimmerDot_PlayUri "Wohnzimmer Dot Play-URL [%s]" (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:playuri" }
+String CC_WohnzimmerDot_AppName "Wohnzimmer Dot App-Name [%s]" <text> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:appName" }
+String CC_WohnzimmerDot_AppId "Wohnzimmer Dot App-ID [%s]" (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:appId" }
+Switch CC_WohnzimmerDot_Idling "Wohnzimmer Dot Idle [%s]" (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:idling" }
+String CC_WohnzimmerDot_StatusText "Wohnzimmer Dot Status [%s]" <text> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:statustext" }
+Number:Time CC_WohnzimmerDot_CurrentTime "Wohnzimmer Dot Position [%s]" <time> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:currentTime" }
+Number:Time CC_WohnzimmerDot_Duration "Wohnzimmer Dot Dauer [%s]" <time> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:duration" }
+String CC_WohnzimmerDot_MetadataType "Wohnzimmer Dot Metadaten-Typ [%s]" <text> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:metadataType" }
+String CC_WohnzimmerDot_AlbumArtist "Wohnzimmer Dot Album-Artist [%s]" <text> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:albumArtist" }
+String CC_WohnzimmerDot_AlbumName "Wohnzimmer Dot Album [%s]" <text> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:albumName" }
+String CC_WohnzimmerDot_Artist "Wohnzimmer Dot Artist [%s]" <text> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:artist" }
+DateTime CC_WohnzimmerDot_BroadcastDate "Wohnzimmer Dot Ausstrahlung [%s]" <calendar> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:broadcastDate" }
+String CC_WohnzimmerDot_Composer "Wohnzimmer Dot Komponist [%s]" (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:composer" }
+DateTime CC_WohnzimmerDot_CreationDate "Wohnzimmer Dot Aufnahmedatum [%s]" <calendar> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:creationDate" }
+Number CC_WohnzimmerDot_DiscNumber "Wohnzimmer Dot Disc-Nr. [%s]" (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:discNumber" }
+Number CC_WohnzimmerDot_EpisodeNumber "Wohnzimmer Dot Episode [%s]" (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:episodeNumber" }
+Image CC_WohnzimmerDot_Image "Wohnzimmer Dot Cover" <image> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:image" }
+String CC_WohnzimmerDot_ImageSrc "Wohnzimmer Dot Cover-URL [%s]" (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:imageSrc" }
+String CC_WohnzimmerDot_LocationName "Wohnzimmer Dot Ort (Text) [%s]" (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:locationName" }
+Location CC_WohnzimmerDot_Location "Wohnzimmer Dot Ort (Geo) [%s]" <location> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:location" }
+DateTime CC_WohnzimmerDot_ReleaseDate "Wohnzimmer Dot Release [%s]" <calendar> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:releaseDate" }
+Number CC_WohnzimmerDot_SeasonNumber "Wohnzimmer Dot Staffel [%s]" (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:seasonNumber" }
+String CC_WohnzimmerDot_SeriesTitle "Wohnzimmer Dot Serie [%s]" (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:seriesTitle" }
+String CC_WohnzimmerDot_Studio "Wohnzimmer Dot Studio [%s]" (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:studio" }
+String CC_WohnzimmerDot_Subtitle "Wohnzimmer Dot Untertitel [%s]" <text> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:subtitle" }
+String CC_WohnzimmerDot_Title "Wohnzimmer Dot Titel [%s]" <text> (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:title" }
+Number CC_WohnzimmerDot_TrackNumber "Wohnzimmer Dot Track-Nr. [%s]" (gCC_WohnzimmerDot) { channel="chromecast:audio:WohnzimmerDot:trackNumber" }

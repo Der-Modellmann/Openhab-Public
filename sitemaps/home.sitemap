@@ -1,0 +1,2575 @@
+// ============================================================================
+// Datei      : home.sitemap
+// Bereich    : sitemaps
+// Zweck      : Sitemap und Benutzeroberfläche
+// Stand      : 2026-03-16
+// Hinweis    : Datei in UTF-8 ohne BOM pflegen, sonst werden Umlaute in
+//              Basic UI schnell als Mojibake dargestellt.
+// ============================================================================
+
+sitemap home label="Resident A & Resident B Zuhause" 
+{
+
+// ----------------------------------------------------------------------------
+// WETTER
+// ----------------------------------------------------------------------------
+Frame label="Zeit & Wetter" icon="sun_clouds"
+	{	Switch item=Doorbell_Event
+		Text item=Date icon="calendar"
+		Text item=Sonnenaufgang icon="sunrise"
+		Text item=Sonnenuntergang icon="sunset"
+		Text item=Abenddaemmerung icon="moon"
+		Switch item=WLED_WarmWipe icon="light"
+		Switch item=bk_cam_vorgarten_dacia_state icon="camera"
+		Image item=WebcamExampleRegionPriorityUrl url="http://192.0.2.10:8080/static/webcam-exampleregion-priority.jpg" refresh=30000
+		
+Text label="Wettervorhersage" icon="sun_clouds" {
+
+    // ----------------------------------------------------------------------------
+    // STÜNDLICHE WETTERVORHERSAGE (3 Stunden)
+    // ----------------------------------------------------------------------------
+    Text label="Kurzfristige Vorhersage (3 Stunden)" icon="clock" {
+        Text item=Weather_Forecast3h_Time label="Vorhersagezeit" icon="clock"
+        Text item=Weather_Forecast3h_Cond label="Wetterlage" icon="sun_clouds"
+        Image item=Weather_Forecast3h_Icon
+
+        Text label="Temperaturen" icon="temperature" {
+            Text item=Weather_Forecast3h_Temp icon="temperature"
+            Text item=Weather_Forecast3h_AppTemp icon="temperature"
+        }
+        Text label="Luft & Wind" icon="wind" {
+            Text item=Weather_Forecast3h_Humidity icon="humidity"
+            Text item=Weather_Forecast3h_Pressure icon="pressure"
+            Text item=Weather_Forecast3h_WindSpeed icon="wind"
+            Text item=Weather_Forecast3h_WindDir icon="compass"
+        }
+        Text label="Bewölkung & Niederschlag" icon="rain" {
+            Text item=Weather_Forecast3h_Clouds icon="clouds"
+            Text item=Weather_Forecast3h_PrecipProb icon="rain"
+            Text item=Weather_Forecast3h_Rain icon="rain"
+            Text item=Weather_Forecast3h_Snow icon="snow"
+        }
+    }
+
+    // ----------------------------------------------------------------------------
+    // HEUTE
+    // ----------------------------------------------------------------------------
+    Text label="Wetter heute" icon=[Weather_Today_IconId=="01d"=sun, Weather_Today_IconId=="01n"=weather-night-clear, Weather_Today_IconId=="02d"=weather-partly-cloudy, Weather_Today_IconId=="02n"=weather-night-cloudy, Weather_Today_IconId=="03d"=weather-cloudy, Weather_Today_IconId=="03n"=weather-cloudy, Weather_Today_IconId=="04d"=weather-cloudy, Weather_Today_IconId=="04n"=weather-cloudy, Weather_Today_IconId=="09d"=weather-rain, Weather_Today_IconId=="09n"=weather-rain, Weather_Today_IconId=="10d"=weather-rain, Weather_Today_IconId=="10n"=weather-rain, Weather_Today_IconId=="11d"=weather-storm, Weather_Today_IconId=="11n"=weather-night-storm, Weather_Today_IconId=="13d"=weather-snow, Weather_Today_IconId=="13n"=weather-snow, Weather_Today_IconId=="50d"=weather-fog, Weather_Today_IconId=="50n"=weather-night-fog, weather-partly-cloudy] {
+        Text item=Weather_Today_Condition icon=[Weather_Today_IconId=="01d"=sun, Weather_Today_IconId=="01n"=weather-night-clear, Weather_Today_IconId=="02d"=weather-partly-cloudy, Weather_Today_IconId=="02n"=weather-night-cloudy, Weather_Today_IconId=="03d"=weather-cloudy, Weather_Today_IconId=="03n"=weather-cloudy, Weather_Today_IconId=="04d"=weather-cloudy, Weather_Today_IconId=="04n"=weather-cloudy, Weather_Today_IconId=="09d"=weather-rain, Weather_Today_IconId=="09n"=weather-rain, Weather_Today_IconId=="10d"=weather-rain, Weather_Today_IconId=="10n"=weather-rain, Weather_Today_IconId=="11d"=weather-storm, Weather_Today_IconId=="11n"=weather-night-storm, Weather_Today_IconId=="13d"=weather-snow, Weather_Today_IconId=="13n"=weather-snow, Weather_Today_IconId=="50d"=weather-fog, Weather_Today_IconId=="50n"=weather-night-fog, weather-partly-cloudy]
+        Image item=Weather_Today_Icon
+        Text item=Weather_Today_Time icon="calendar"
+
+        Text label="Temperaturen" icon="temperature" {
+            Text item=Weather_Today_MorningTemp icon="temperature"
+            Text item=Weather_Today_DayTemp icon="temperature"
+            Text item=Weather_Today_EveningTemp icon="temperature"
+            Text item=Weather_Today_NightTemp icon="temperature"
+            Text item=Weather_Today_MinTemp icon="temperature"
+            Text item=Weather_Today_MaxTemp icon="temperature"
+        }
+        Text label="Gefühlte Temperaturen" icon="temperature" {
+            Text item=Weather_Today_ApparentMorning icon="temperature"
+            Text item=Weather_Today_ApparentDay icon="temperature"
+            Text item=Weather_Today_ApparentEvening icon="temperature"
+            Text item=Weather_Today_ApparentNight icon="temperature"
+        }
+        Text label="Luft & Wind" icon="wind" {
+            Text item=Weather_Today_Humidity icon="humidity"
+            Text item=Weather_Today_Pressure icon="pressure"
+            Text item=Weather_Today_WindSpeed icon="wind"
+            Text item=Weather_Today_WindDir icon="compass"
+        }
+        Text label="Bewölkung & Niederschlag" icon="rain" {
+            Text item=Weather_Today_Clouds icon="clouds"
+            Text item=Weather_Today_PrecipProb icon="rain"
+            Text item=Weather_Today_Rain icon="rain"
+            Text item=Weather_Today_Snow icon="snow"
+        }
+        Text label="Sonne & Mond" icon="moon" {
+            Text item=Weather_Today_Sunrise icon="sunrise"
+            Text item=Weather_Today_Sunset icon="sunset"
+            Text item=Weather_Today_Moonrise icon="moon"
+            Text item=Weather_Today_Moonset icon="moon"
+            Text item=Weather_Today_Moonphase icon="moon"
+        }
+        Text item=Weather_Today_UV label="UV-Index" icon="sun"
+    }
+
+    // ----------------------------------------------------------------------------
+    // MORGEN
+    // ----------------------------------------------------------------------------
+    Text label="Wetter morgen" icon="rain" {
+        Text item=Weather_Tomorrow_Condition icon="sun_clouds"
+        Image item=Weather_Tomorrow_Icon
+        Text item=Weather_Tomorrow_Time icon="calendar"
+
+        Text label="Temperaturen" icon="temperature" {
+            Text item=Weather_Tomorrow_MorningTemp icon="temperature"
+            Text item=Weather_Tomorrow_DayTemp icon="temperature"
+            Text item=Weather_Tomorrow_EveningTemp icon="temperature"
+            Text item=Weather_Tomorrow_NightTemp icon="temperature"
+            Text item=Weather_Tomorrow_MinTemp icon="temperature"
+            Text item=Weather_Tomorrow_MaxTemp icon="temperature"
+        }
+        Text label="Gefühlte Temperaturen" icon="temperature" {
+            Text item=Weather_Tomorrow_ApparentMorning icon="temperature"
+            Text item=Weather_Tomorrow_ApparentDay icon="temperature"
+            Text item=Weather_Tomorrow_ApparentEvening icon="temperature"
+            Text item=Weather_Tomorrow_ApparentNight icon="temperature"
+        }
+        Text label="Luft & Wind" icon="wind" {
+            Text item=Weather_Tomorrow_Humidity icon="humidity"
+            Text item=Weather_Tomorrow_Pressure icon="pressure"
+            Text item=Weather_Tomorrow_WindSpeed icon="wind"
+            Text item=Weather_Tomorrow_WindDir icon="compass"
+        }
+        Text label="Bewölkung & Niederschlag" icon="rain" {
+            Text item=Weather_Tomorrow_Clouds icon="clouds"
+            Text item=Weather_Tomorrow_PrecipProb icon="rain"
+            Text item=Weather_Tomorrow_Rain icon="rain"
+            Text item=Weather_Tomorrow_Snow icon="snow"
+        }
+        Text label="Sonne & Mond" icon="moon" {
+            Text item=Weather_Tomorrow_Sunrise icon="sunrise"
+            Text item=Weather_Tomorrow_Sunset icon="sunset"
+            Text item=Weather_Tomorrow_Moonrise icon="moon"
+            Text item=Weather_Tomorrow_Moonset icon="moon"
+            Text item=Weather_Tomorrow_Moonphase icon="moon"
+        }
+        Text item=Weather_Tomorrow_UV label="UV-Index" icon="sun"
+    }
+}
+
+
+
+	
+		
+	Text label="PV-Vorhersage gesamt (Site)" icon="solarplant" {
+        Text item=Forecast_Energy_Today    label="Heute gesamt [%.1f %unit%]" icon="solarplant" {
+            Chart item=Forecast_Energy_Estimate refresh=120000 period=h service="rrd4j" legend=true
+            Chart item=Forecast_Energy_Estimate refresh=120000 period=D service="rrd4j" legend=true
+            Chart item=Forecast_Energy_Estimate refresh=120000 period=W service="rrd4j" legend=true
+        }
+        Text item=Forecast_Energy_Today_Corrected label="Heute korrigiert [%.1f %unit%]" icon="solarplant"
+        Text item=Forecast_Energy_Tomorrow label="Morgen gesamt [%.1f %unit%]" icon="solarplant"
+        Text item=Forecast_Energy_Tomorrow_Corrected label="Morgen korrigiert [%.1f %unit%]" icon="solarplant"
+        Text item=Forecast_Energy_Actual   label="Heute bisher [%.1f %unit%]" icon="energy" {
+            Chart item=Forecast_Energy_Actual refresh=120000 period=h service="rrd4j" legend=true
+            Chart item=Forecast_Energy_Actual refresh=120000 period=D service="rrd4j" legend=true
+            Chart item=Forecast_Energy_Actual refresh=120000 period=W service="rrd4j" legend=true
+        }
+        Text item=Forecast_Energy_Remain   label="Heute Rest [%.1f %unit%]" icon="energy"
+        Text item=Forecast_Power_Now       label="Prognose jetzt [%.0f %unit%]" icon="energy"
+    }
+
+	
+		
+	Text item=WS3500OutTemp	label="Wetterstation" icon="sun_clouds"
+	{	
+	
+	Text label="Verlauf (gefiltert)" icon="line"
+    {
+        Text item=WS3500OutTempFiltered icon="temperature" {
+            Chart item=WS3500OutTempFiltered refresh=120000 period=h service="rrd4j" legend=true
+            Chart item=WS3500OutTempFiltered refresh=120000 period=D service="rrd4j" legend=true
+            Chart item=WS3500OutTempFiltered refresh=120000 period=W service="rrd4j" legend=true
+        }
+        Text item=WS3500OutHumFiltered icon="humidity" {
+            Chart item=WS3500OutHumFiltered  refresh=120000 period=h service="rrd4j" legend=true
+            Chart item=WS3500OutHumFiltered  refresh=120000 period=D service="rrd4j" legend=true
+            Chart item=WS3500OutHumFiltered  refresh=120000 period=W service="rrd4j" legend=true
+        }
+    }
+    
+       // ----------------------------------------------------------------------------
+       // Charts: geglättet (Standard-Ansicht)
+       // ----------------------------------------------------------------------------
+    Text label="Verlauf (geglättet)" icon="line"
+    {
+        Text item=WS3500OutTempSmoothed icon="temperature" {
+            Chart item=WS3500OutTempSmoothed refresh=120000 period=h service="rrd4j" legend=true
+            Chart item=WS3500OutTempSmoothed refresh=120000 period=D service="rrd4j" legend=true
+            Chart item=WS3500OutTempSmoothed refresh=120000 period=W service="rrd4j" legend=true
+        }
+        Text item=WS3500OutHumSmoothed icon="humidity" {
+            Chart item=WS3500OutHumSmoothed  refresh=120000 period=h service="rrd4j" legend=true
+            Chart item=WS3500OutHumSmoothed  refresh=120000 period=D service="rrd4j" legend=true
+            Chart item=WS3500OutHumSmoothed  refresh=120000 period=W service="rrd4j" legend=true
+        }
+    }
+
+	
+		Text item=WS3500OutTemp icon="temperature"  {
+			Chart item=WS3500OutTemp 	refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=WS3500OutTemp 	refresh=120000	period=D 	service="rrd4j"	legend=true
+			Chart item=WS3500OutTemp 	refresh=120000	period=W	service="rrd4j"	legend=true
+		}
+		
+		Text item=WS3500OutHum icon="humidity" {
+			Chart item=WS3500OutHum	refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=WS3500OutHum	refresh=120000	period=D 	service="rrd4j"	legend=true
+			Chart item=WS3500OutHum	refresh=120000	period=W	service="rrd4j"	legend=true
+		}
+		Text item=Esp1_dPoint icon="temperature"  {
+			Chart item=Esp1_dPoint 	refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=Esp1_dPoint 	refresh=120000	period=D 	service="rrd4j"	legend=true
+			Chart item=Esp1_dPoint 	refresh=120000	period=W	service="rrd4j"	legend=true
+		}
+		Text item=Esp1_absHum icon="humidity" {
+			Chart item=Esp1_absHum	refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=Esp1_absHum	refresh=120000	period=D 	service="rrd4j"	legend=true
+			Chart item=Esp1_absHum	refresh=120000	period=W	service="rrd4j"	legend=true
+		}
+		Text item=WS3500WindSpd icon="wind" {
+			Chart item=WS3500WindSpd	refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=WS3500WindSpd	refresh=120000	period=D 	service="rrd4j"	legend=true
+			Chart item=WS3500WindSpd	refresh=120000	period=W	service="rrd4j"	legend=true
+		}
+		Text item=WS3500WindDir icon="wind"{
+			Chart item=WS3500WindDir 	refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=WS3500WindDir 	refresh=120000	period=D 	service="rrd4j"	legend=true
+			Chart item=WS3500WindDir 	refresh=120000	period=W	service="rrd4j"	legend=true
+		}
+		Text item=WS3500RainPerDay icon="rain"{
+			Chart item=WS3500RainPerDay 	refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=WS3500RainPerDay 	refresh=120000	period=D 	service="rrd4j"	legend=true
+			Chart item=WS3500RainPerDay 	refresh=120000	period=W	service="rrd4j"	legend=true
+		}
+	}
+		Text item=ShowMessageLueften  icon="window"
+		
+	}
+	
+Frame label="Kalender" icon="calendar" {
+	Text label="Heute" icon="calendar" {
+        Text item=current_first_event_name label="erster aktueller Termin [%s]" icon="calendar"
+        Text item=current_first_event_until label="geht bis [%1$tT, %1$tY-%1$tm-%1$td]" icon="time"
+        Text item=current_second_event_name label="zweiter aktueller Termin [%s]" icon="calendar"
+        Text item=current_second_event_until label="geht bis [%1$tT, %1$tY-%1$tm-%1$td]" icon="time"		
+    }
+    Text label="Morgen" icon="calendar" {
+        Text item=first_event_name_tomorrow label="erster morgiger Termin [%s]" icon="calendar"
+        Text item=first_event_at_tomorrow label="startet um [%1$tT, %1$tY-%1$tm-%1$td]" icon="time"
+    }
+	Text label="Nächstes" icon="calendar" {
+        Text item=next_event_name label="nächster Termin [%s]" icon="calendar"
+        Text item=next_event_at label="um [%1$tT, %1$tY-%1$tm-%1$td]" icon="time"
+    }
+	}
+// ----------------------------------------------------------------------------
+// Gruppen
+// ----------------------------------------------------------------------------
+	
+Frame label="Globale Einstellungen" icon="settings"
+	{
+	Text label="Globale Einstellungen" icon="settings"
+	{
+	Text label="Temperatureinstellungen" icon="radiator"
+	{
+	Text label="Wohnzimmer" icon="radiator"
+	{
+    Setpoint item=WohnzimmerTagesTemp_setpoint label="Wohnzimmer Tagestemperatur 		[%.1f °C]" minValue=10 maxValue=28 step=1 icon="radiator"
+	Setpoint item=WohnzimmerNachtTemp_setpoint label="Wohnzimmer Nachttemperatur 		[%.1f °C]" minValue=10 maxValue=28 step=1 icon="radiator"
+    }
+	Text label="Küche" icon="radiator"
+	{
+	Setpoint item=KuecheTagesTemp_setpoint label="Küche Tagestemperatur 			[%.1f °C]" minValue=10 maxValue=28 step=1 icon="radiator"
+	Setpoint item=KuecheNachtTemp_setpoint label="Küche Nachttemperatur 			[%.1f °C]" minValue=10 maxValue=28 step=1 icon="radiator"
+	}
+	Text label="Fernsehzimmer" icon="radiator"
+	{
+	Setpoint item=FernsehzimmerTagesTemp_setpoint label="Fernsehzimmer Tagestemperatur 	[%.1f °C]" minValue=10 maxValue=28 step=1 icon="radiator"
+	Setpoint item=FernsehzimmerNachtTemp_setpoint label="Fernsehzimmer Nachttemperatur 	[%.1f °C]" minValue=10 maxValue=28 step=1 icon="radiator"
+	}
+	Text label="Schlafzimmer" icon="radiator"
+	{
+	Setpoint item=SchlafzimmerTagesTemp_setpoint label="Schlafzimmer Tagestemperatur 	[%.1f °C]" minValue=10 maxValue=28 step=1 icon="radiator"
+	Setpoint item=SchlafzimmerNachtTemp_setpoint label="Schlafzimmer Nachttemperatur 	[%.1f °C]" minValue=10 maxValue=28 step=1 icon="radiator"
+	}
+	Text label="Werkstatt" icon="radiator"
+	{
+	Setpoint item=WerkstattTagesTemp_setpoint label="Werkstatt Tagestemperatur 		[%.1f °C]" minValue=10 maxValue=28 step=1 icon="radiator"
+	Setpoint item=WerkstattNachtTemp_setpoint label="Werkstatt Nachttemperatur 		[%.1f °C]" minValue=10 maxValue=28 step=1 icon="radiator"
+	}
+	Text label="Bad" icon="radiator"
+	{
+	Setpoint item=BadTagesTemp_setpoint label="Bad Tagestemperatur 				[%.1f °C]" minValue=10 maxValue=28 step=1 icon="radiator"
+	Setpoint item=BadNachtTemp_setpoint label="Bad Nachttemperatur 				[%.1f °C]" minValue=10 maxValue=28 step=1 icon="radiator"
+	}
+	Switch	item=TempInterlock  icon="x" 
+    }
+	Text label="Licht" icon="light"
+	{
+	Switch item=alle_lichter label="Alle Lampen" icon="light"
+	Switch item=baustelle label="Baustelle" icon="light"
+	Switch item=SchummerlichtOn label="Schummerlicht" icon="light"
+	}
+	
+Text label="Rauchmelder" icon="smoke"
+	{
+	Text label="Küche" icon="kitchen"
+	{
+	Text item=KuecheRauchmelderBatterie icon="battery"
+	Text item=KuecheRauchmelderSpannung icon="energy"
+	Text item=KuecheRauchmelderLink icon="network"
+	Switch item=KuecheRauchmelderAlarm icon="siren"
+    }
+	Text label="Wohnzimmer" icon="sofa"
+	{
+	Text item=WohnzimmerRauchmelderBatterie icon="battery"
+	Text item=WohnzimmerRauchmelderSpannung icon="energy"
+	Text item=WohnzimmerRauchmelderLink icon="network"
+	Switch item=WohnzimmerRauchmelderAlarm icon="siren"
+    }
+	Text label="Schlafzimmer" icon="bedroom"
+	{
+	Text item=SchlafzimmerRauchmelderBatterie icon="battery"
+	Text item=SchlafzimmerRauchmelderSpannung icon="energy"
+	Text item=SchlafzimmerRauchmelderLink icon="network"
+	Switch item=SchlafzimmerRauchmelderAlarm icon="siren"
+    }
+	Text label="Herrenzimmer" icon="office"
+	{
+	Text item=HerrenzimmerRauchmelderBatterie icon="battery"
+	Text item=HerrenzimmerRauchmelderSpannung icon="energy"
+	Text item=HerrenzimmerRauchmelderLink icon="network"
+	Switch item=HerrenzimmerRauchmelderAlarm icon="siren"
+    }
+	}
+		Text label="Zigbee" icon="network"
+		{
+		Text label="Router1" icon="network"
+		{
+		Switch 	item=Router1State icon="network"
+		Switch 	item=Router1LedState icon="light"
+		Text 	item=Router1Link icon="network"
+		}
+		Text label="Herrenzimmer Router" icon="network"
+		{
+		Switch 	item=HerrenzimmerRouterState icon="network"
+		Switch 	item=HerrenzimmerRouterLedState icon="light"
+		Text 	item=HerrenzimmerRouterLink icon="network"
+		}
+		Switch 	item=ZigbeeBridgeState icon="network"
+		}
+	
+		Text label="Rolladen ALLE" icon="rollershutter"
+		{
+		Frame label="Rolladen" icon="rollershutter" {
+			//Slider item=Shutter_All icon="rollershutter"
+			Switch item=ShutterAll mappings=[0="ZU ", 15="Schlitze",  70="HALB" , 100=" AUF "] icon="rollershutter"
+			}
+			}
+	
+	
+	}
+	
+	}
+
+// ----------------------------------------------------------------------------
+// Schlafzimmer
+// ----------------------------------------------------------------------------
+
+Frame label="Schlafzimmer" icon="bedroom"
+	{
+		Text label="Schlafzimmer" icon="bedroom"
+		{
+		Text item=FensterKontakt_Schlafzimmer1 icon="window"
+		Text item=FensterKontakt_Schlafzimmer2 icon="window"
+		Text label="Jalousien" icon="blinds" {
+			Slider item=ShutterSZ_Percentage icon="rollershutter"
+			Switch item=ShutterSZ_Percentage mappings=[0="ZU ", 15="Schlitze",  70="HALB" , 100=" AUF "] icon="rollershutter"
+			}
+		
+	Text label="Licht" icon="light"
+		{		
+		
+		Switch item=sonoff1_PowerSwitch icon="light"
+		Switch item=SmallBall icon="light"
+		}
+
+		//Default item=schlafzimmerLinks_kontakt icon="window"
+		//Default item=schlafzimmerRechts_kontakt icon="window"
+		
+   		
+		
+		
+		Text label="Thermostat" icon="temperatur"
+		{		
+		Setpoint item=SzThermostat_SetTemp label="Solltemperatur[%.0f °C]" minValue=10 maxValue=30 step=1 icon="temperature"
+		
+		Text item=SzThermostat_Temp icon="temperature" {
+			Chart item=SzThermostat_Temp	refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=SzThermostat_Temp	refresh=120000	period=D	service="rrd4j"	legend=true
+			Chart item=SzThermostat_Temp	refresh=120000	period=W	service="rrd4j"	legend=true
+		}	
+		
+
+		//Default item=schlafzimmerLinks_kontakt icon="window"
+		//Default item=schlafzimmerRechts_kontakt icon="window"
+		
+   		
+		}
+	}	
+}
+
+// ----------------------------------------------------------------------------
+// Werkstatt
+// ----------------------------------------------------------------------------
+
+Frame label="Werkstatt" icon="settings"
+	{
+
+Text label="Werkstatt" icon="settings"{
+            Switch item=wStufeSwitch icon="light"
+            Slider item=wStufeDimmer icon="light"
+            Default item=wStufe 
+			Selection item=wStufeFX icon="colorwheel" mappings=[0="Solid", 1="Blink", 2="Breathe", 3="Wipe", 4="Random Wipe", 5="Random Colors", 6="Sweep", 7="Dynamic", 8="Color Loop", 9="Rainbow",
+                                                                 10="Scan", 11="Scan Dual", 12="Fade", 13="Theater", 14="Theater Rainbow", 15="Running", 16="Saw", 17="Twinkle", 18="Dissolve", 19="Dissolve Random",
+                                                                 20="Sparkle", 21="Sparkle Dark", 22="Sparkle+", 23="Strobe", 24="Strobe Rainbow", 25="Strobe Mega", 26="Blink Rainbow", 27="Android", 28="Chase", 29="Chase Random",
+                                                                 30="Chase Rainbow", 31="Chase Flash", 32="Chase Flash Random", 33="Rainbow Runner", 34="Colorful", 35="Traffic Light", 36="Sweep Random", 37="Chase 2", 38="Aurora", 39="Stream",
+                                                                 40="Scanner", 41="Comet", 42="Fireworks", 43="Fireworks Random", 44="Merry Christmas", 45="Fire Flicker", 46="Gradient", 47="Loading", 48="Dual Color IN/OUT", 49="Dual Color IN/IN", 
+                                                                 50="Dual Color OUT/OUT", 51="Dual Color OUT/IN", 52="Circus", 53="Halloween", 54="Tricolor Chase", 55="Tricolor Wipe", 56="Tricolor Fade", 57="Lightning", 58="I.C.U", 59="Multi Comet", 
+                                                                 60="Dual Scanner", 61="Random Chase", 62="Oscillate", 63="Pride", 64="Juggle", 65="Pallete", 66="Fire", 67="Colorwaves", 68="BPM", 69="Noise Fill", 
+                                                                 70="Noise 1", 71="Noise 2", 72="Noise 3", 73="Noise 4", 74="Color Twinkle", 75="Lake", 76="Metor", 77="Metor Smooth", 78="Railway", 79="Ripple",
+                                                                 80="Twinklefox", 81="Twinklecat", 82="Halloween Eyes", 83="Solid Pattern", 84="Solid Pattern Tri", 85="Spots", 86="Spots Fade", 87="Glitter", 88="Candle", 89="Fireworks Starburst",
+                                                                 90="Firework 1D", 91="Bouncing Balls", 92="Sinelon", 93="Sinelon Dual", 94="Sinelon Rainbow", 95="Popcorn", 96="Drip", 97="Plasma", 98="Percent", 99="Ripple Rainbow",
+                                                                 100="Heartbeat", 101="Pacifica", 102="Candle Multi", 103="Solid Glitter", 104="Sunrise", 105="Phased", 106="Twinkleup", 107="Noise Pal", 108="Sine", 109="Phased Noise",
+                                                                 110="Flow", 111="Chunchun", 112="Dancing Shadows", 113="Washing Machine", 114="Candy Cane", 115="Blends", 116="TV Simulator", 117="Dynamic Smooth"]
+			
+			
+	Text label="Einstellungen" icon="settings"{
+            //Selection item=wStufeFX
+            Selection item=wStufePalette icon="colorwheel"
+            Selection item=wStufePresets icon="colorpicker"
+            Default item=wStufeSpeed  
+            Default item=wStufeIntensity
+            Default item=wStufeSleep
+            Default item=wStufePresetCycle  
+            Default item=wStufePresetDuration 
+            Default item=wStufePresetTime
+			}
+        }
+}
+
+// ----------------------------------------------------------------------------
+// Ankleidezimmer
+// ----------------------------------------------------------------------------
+
+Frame label="Ankleidezimmer" icon="wardrobe"
+	{
+		Text label="Ankleidezimmer" icon="wardrobe"
+		{
+		Frame label="Jalousien" icon="blinds" {
+			Slider item=ShutterAZ_Percentage icon="rollershutter"
+			Switch item=ShutterAZ_Percentage mappings=[0="ZU ", 15="Schlitze",  70="HALB" , 100=" AUF "] icon="rollershutter"
+			}
+		
+
+
+		//Default item=schlafzimmerLinks_kontakt icon="window"
+		//Default item=schlafzimmerRechts_kontakt icon="window"
+		
+   		
+		}
+}
+
+
+// ----------------------------------------------------------------------------
+// Wohnzimmer
+// ----------------------------------------------------------------------------
+
+Frame label="Wohnzimmer" icon="sofa"
+	{
+
+		Text label="Wohnzimmer" icon="sofa"
+		{
+		Text label="Licht" icon="light"
+		{
+		Switch item=sonoff11_PowerSwitch icon="light"
+		Switch item=sonoff12_PowerSwitch icon="light"
+		Switch item=sonoff2_PowerSwitch icon="light"
+		Switch item=sonoff7_PowerSwitch icon="light"
+		Switch item=sonoff4_PowerSwitch icon="light"
+		Switch item=UpSonoff1_PowerSwitch icon="light"
+		Switch item=Tannenbaum icon="christmastree"// nur weihnachten
+		}
+		
+		Setpoint item=WZ_Heizung_SetTemp minValue=10.0 maxValue=28.0 step=1.0 icon="heating"
+		Text label="Daten" 	icon="settings"
+		{
+		Text item=WZ_Heizung_ActTemp icon="temperature" {
+			Chart item=WZ_Heizung_ActTemp	refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=WZ_Heizung_ActTemp	refresh=120000	period=D	service="rrd4j"	legend=true
+			Chart item=WZ_Heizung_ActTemp	refresh=120000	period=W	service="rrd4j"	legend=true
+		}	
+		Text item=WZ_Heizung_Valve icon="heating" 
+		{
+			Chart item=WZ_Heizung_Valve		refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=WZ_Heizung_Valve		refresh=120000	period=D	service="rrd4j"	legend=true
+			Chart item=WZ_Heizung_Valve		refresh=120000	period=W	service="rrd4j"	legend=true
+		}
+		Text		item=WZ_Heizung_Mode icon="heating" 
+		Switch 		item=WZ_Heizung_BoostMode icon="heating"
+		Switch 		item=WZ_Heizung_Auto icon="heating"
+		//Setpoint 	item=WZ_Heizung_SetTemp minValue=10.0 maxValue=28.0 step=1.0
+		}	
+		}
+
+
+	}
+
+// ----------------------------------------------------------------------------
+// Bad
+// ----------------------------------------------------------------------------
+
+Frame label="Bad" icon="bath"
+	{
+		
+		Text label="Bad" icon="bath"
+		{
+		Text item=Bad_Fenster_State icon="window"
+		Setpoint item=BAD_Heizung_SetTemp minValue=10 maxValue=28 step=1  icon="heating"
+		Default item=Bad_Fenster_State icon="window"
+		Text label="Daten" 	icon="settings"
+		{
+		Text item=BAD_Heizung_ActTemp icon="temperature" {
+			Chart item=BAD_Heizung_ActTemp	refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=BAD_Heizung_ActTemp	refresh=120000	period=D	service="rrd4j"	legend=true
+			Chart item=BAD_Heizung_ActTemp	refresh=120000	period=W	service="rrd4j"	legend=true
+		}	
+		Text item=BAD_Heizung_Valve icon="heating" 
+		{
+			Chart item=BAD_Heizung_Valve	refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=BAD_Heizung_Valve	refresh=120000	period=D	service="rrd4j"	legend=true
+			Chart item=BAD_Heizung_Valve	refresh=120000	period=W	service="rrd4j"	legend=true
+		}
+		Text 	item=BAD_Heizung_Mode icon="heating"
+		}	
+		
+		Switch 	item=sonoff15_PowerSwitch	icon="light"	
+		}
+
+		
+
+	}
+	
+	// ----------------------------------------------------------------------------
+	// Keller
+	// ----------------------------------------------------------------------------
+Frame label="Keller" icon="cellar" {
+    Text label="Keller" icon="cellar" {
+        Switch item=Heizstab_PowerSwitch icon="heating"
+        Switch item=KellerEntfeuchter_PowerSwitch icon="fan"
+
+        // Text item=Oelstand_Distance
+
+        Text label="Luftentfeuchter Keller" icon="fan" {
+            Switch item=KellerEntfeuchter_PowerSwitch icon="fan"
+            Text item=KellerEntfeuchter_AutoReason icon="settings"
+            Switch item=KellerEntfeuchter_HumidityDemand icon="humidity"
+            Setpoint item=KellerEntfeuchter_HumidityThreshold minValue=55 maxValue=85 step=1 icon="humidity"
+            Text item=KellerKlimaSensor_Hum icon="humidity" {
+                Chart item=KellerKlimaSensor_Hum refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=KellerKlimaSensor_Hum refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=KellerKlimaSensor_Hum refresh=120000 period=W service="rrd4j" legend=true
+            }
+            Text item=KellerKlimaSensor_AbsHum icon="humidity" {
+                Chart item=KellerKlimaSensor_AbsHum refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=KellerKlimaSensor_AbsHum refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=KellerKlimaSensor_AbsHum refresh=120000 period=W service="rrd4j" legend=true
+            }
+            Text item=KellerKlimaSensor_Temp icon="temperature" {
+                Chart item=KellerKlimaSensor_Temp refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=KellerKlimaSensor_Temp refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=KellerKlimaSensor_Temp refresh=120000 period=W service="rrd4j" legend=true
+            }
+            Text item=KellerEntfeuchter_Power icon="energy" {
+                Chart item=KellerEntfeuchter_Power refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_Power refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_Power refresh=120000 period=W service="rrd4j" legend=true
+            }
+            Text item=KellerEntfeuchter_Total icon="energy" {
+                Chart item=KellerEntfeuchter_Total refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_Total refresh=120000 period=W service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_Total refresh=120000 period=M service="rrd4j" legend=true
+            }
+            Text item=KellerEntfeuchter_Today icon="line" {
+                Chart item=KellerEntfeuchter_Today refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_Today refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_Today refresh=120000 period=W service="rrd4j" legend=true
+            }
+            Text item=KellerEntfeuchter_Yesterday icon="line" {
+                Chart item=KellerEntfeuchter_Yesterday refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_Yesterday refresh=120000 period=W service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_Yesterday refresh=120000 period=M service="rrd4j" legend=true
+            }
+            Text item=KellerEntfeuchter_Current icon="energy" {
+                Chart item=KellerEntfeuchter_Current refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_Current refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_Current refresh=120000 period=W service="rrd4j" legend=true
+            }
+            Text item=KellerEntfeuchter_Voltage icon="energy" {
+                Chart item=KellerEntfeuchter_Voltage refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_Voltage refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_Voltage refresh=120000 period=W service="rrd4j" legend=true
+            }
+            Text item=KellerEntfeuchter_ApparentPower icon="energy" {
+                Chart item=KellerEntfeuchter_ApparentPower refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_ApparentPower refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_ApparentPower refresh=120000 period=W service="rrd4j" legend=true
+            }
+            Text item=KellerEntfeuchter_ReactivePower icon="energy" {
+                Chart item=KellerEntfeuchter_ReactivePower refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_ReactivePower refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_ReactivePower refresh=120000 period=W service="rrd4j" legend=true
+            }
+            Text item=KellerEntfeuchter_PowerFactor icon="line" {
+                Chart item=KellerEntfeuchter_PowerFactor refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_PowerFactor refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_PowerFactor refresh=120000 period=W service="rrd4j" legend=true
+            }
+            Text item=KellerEntfeuchter_TasmotaVersion icon="settings"
+            Switch item=KellerEntfeuchter_TasmotaReachable icon="network"
+            Text item=KellerEntfeuchter_Tasmota_RSSI icon="network" {
+                Chart item=KellerEntfeuchter_Tasmota_RSSI refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_Tasmota_RSSI refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=KellerEntfeuchter_Tasmota_RSSI refresh=120000 period=W service="rrd4j" legend=true
+            }
+            Text item=KellerEntfeuchter_Tasmota_WifiDowntime icon="time"
+            Text item=KellerEntfeuchter_Tasmota_Result icon="status"
+        }
+
+        Text label="Zentralheizung" icon="heating" {
+            Switch item=Zentralheizung_PowerSwitch icon="heating"
+            Switch item=Zentralheizung_Run icon="heating"
+
+            Text item=Zentralheizung_Power icon="heating" {
+                Chart item=Zentralheizung_Power refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=Zentralheizung_Power refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=Zentralheizung_Power refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=Zentralheizung_Total icon="energy" {
+                Chart item=Zentralheizung_Total refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=Zentralheizung_Total refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=Zentralheizung_Total refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=Oelstand_Volume icon="oil" {
+                Chart item=Oelstand_Volume refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=Oelstand_Volume refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=Oelstand_Volume refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=Oelstand_Prozent icon="oil" {
+                Chart item=Oelstand_Prozent refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=Oelstand_Prozent refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=Oelstand_Prozent refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=Oelstand_Volume_avg icon="oil" {
+                Chart item=Oelstand_Volume_avg refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=Oelstand_Volume_avg refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=Oelstand_Volume_avg refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=Oelstand_Prozent_avg icon="oil" {
+                Chart item=Oelstand_Prozent_avg refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=Oelstand_Prozent_avg refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=Oelstand_Prozent_avg refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text label="Heizung Statistik" icon="chart" {
+                Text item=Zentralheizung_Starts_Daily label="Heizungsstarts gestern [%d]" icon="time"
+                Chart item=Zentralheizung_Starts_Daily period=D refresh=60000
+            }
+        }
+
+        Text label="Heizstab-Daten" icon="settings" {
+            Text item=Heizstab_Total icon="energy" {
+                Chart item=Heizstab_Total refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=Heizstab_Total refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=Heizstab_Total refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=Heizstab_Power icon="heating" {
+                Chart item=Heizstab_Power refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=Heizstab_Power refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=Heizstab_Power refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=Heizstab_Current icon="energy" {
+                Chart item=Heizstab_Current refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=Heizstab_Current refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=Heizstab_Current refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=Heizstab_Voltage icon="energy" {
+                Chart item=Heizstab_Voltage refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=Heizstab_Voltage refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=Heizstab_Voltage refresh=120000 period=W service="rrd4j" legend=true
+            }
+        }
+
+        Text label="Heizung Daten" icon="settings" {
+            Frame label="Regelbasierte Heizungssteuerung" icon="heating" {
+                Text item=AIH_StatusText icon="status"
+                Switch item=AIH_Set_Eco_Mode icon="energy"
+                Setpoint item=AIH_Set_Hysterese minValue=0.5 maxValue=3.0 step=0.1 icon="slider"
+                Setpoint item=AIH_Set_BW_Target minValue=40 maxValue=60 step=0.5 icon="temperature"
+                Setpoint item=AIH_Set_BW_Hysterese minValue=1 maxValue=5 step=0.5 icon="slider"
+                Setpoint item=AIH_Set_VL_Min minValue=30 maxValue=55 step=1 icon="temperature"
+                Setpoint item=AIH_Set_VL_Max minValue=45 maxValue=65 step=1 icon="temperature"
+                Setpoint item=AIH_Set_Indoor_Safety minValue=10 maxValue=18 step=0.5 icon="temperature"
+                Text item=Heizung_Zyklen_Tag label="Zyklen heute [%d]" icon="time" {
+                    Chart item=Heizung_Zyklen_Tag period=w refresh=600
+                }
+                Text item=Heizung_Laufzeit_Tag label="Laufzeit heute [%.1f min]" icon="time" {
+                    Chart item=Heizung_Laufzeit_Tag period=w refresh=600
+                }
+                Text label="Diagramm" icon="chart" {
+                    Chart item=gHeizungChart period=d refresh=600 service="rrd4j"
+                }
+            }
+
+            Frame label="Energieeffizienz & Trendanalyse" icon="energy" {
+                Text item=Delta_Vorlauf_5min label="Delta Vorlauf 5 min [%.2f ï¿½C]" icon="line" {
+                    Chart item=Delta_Vorlauf_5min period=d refresh=120
+                }
+                Text item=Delta_Brauchwasser_30min label="Delta Brauchwasser 30 min [%.2f ï¿½C]" icon="line" {
+                    Chart item=Delta_Brauchwasser_30min period=d refresh=120
+                }
+                Text item=Delta_Indoor_10min label="Delta Innen 10 min [%.2f ï¿½C]" icon="line" {
+                    Chart item=Delta_Indoor_10min period=d refresh=120
+                }
+                Text item=Heizung_Laufzeit_Tag label="Laufzeit heute [%.1f min]" icon="time"
+                Text item=Heizung_Zyklen_Tag label="Zyklen heute [%d]" icon="time"
+            }
+
+            Frame label="Heizungs KPIs" icon="line" {
+                Text item=Heating_Delta_VL_RL icon="temperature"
+                Text item=Heating_Mittlere_Brennerlaufzeit icon="clock"
+                Text item=Heating_Taktrate_Heute icon="line"
+                Text item=WZ_Heizung_SollIst_Delta icon="temperature"
+                Text item=KUE_Heizung_SollIst_Delta icon="temperature"
+                Text item=BAD_Heizung_SollIst_Delta icon="temperature"
+                Text item=Heating_Tagesbericht icon="text"
+            }
+
+            Frame label="System & Diagnose" icon="settings" {
+                Switch item=Anwesenheit label="Anwesenheit" icon="presence"
+                Switch item=Zentralheizung_Run label="Heizung laeuft" icon="heating"
+                Text item=AIH_RSSI label="WLAN Signal [%d %%]" icon="network" {
+                    Chart item=AIH_RSSI period=d refresh=600
+                }
+                Text item=AIH_Uptime label="Uptime [%s]" icon="time"
+                Text item=AIH_Version label="Firmware [%s]" icon="settings"
+            }
+
+            Frame label="Heizungs-Temperaturen" icon="temperature" {
+                Text item=AIH_Heating_VL label="Vorlauf [%.1f ï¿½C]" icon="heating" {
+                    Chart item=AIH_Heating_VL period=d refresh=60
+                }
+                Text item=AIH_Heating_RL label="Ruecklauf [%.1f ï¿½C]" icon="heating" {
+                    Chart item=AIH_Heating_RL period=d refresh=60
+                }
+                Text item=AIH_Heating_BW label="Brauchwasser [%.1f ï¿½C]" icon="water" {
+                    Chart item=AIH_Heating_BW period=d refresh=60
+                }
+            }
+
+            Frame label="Wetter & Prognose" icon="sun_clouds" {
+                Text item=Weather_Forecast3h_Temp label="Vorhersage +3 h [%.1f ï¿½C]" icon="time" {
+                    Chart item=Weather_Forecast3h_Temp period=d refresh=900
+                }
+                Text item=Weather_Forecast6h_Temp label="Vorhersage +6 h [%.1f ï¿½C]" icon="time" {
+                    Chart item=Weather_Forecast6h_Temp period=d refresh=900
+                }
+                Text item=Weather_Forecast9h_Temp label="Vorhersage +9 h [%.1f ï¿½C]" icon="time" {
+                    Chart item=Weather_Forecast9h_Temp period=d refresh=900
+                }
+            }
+        }
+        Text label="Klimadaten" icon="settings" {
+            Text item=KellerKlimaSensor_Temp icon="temperature" {
+                Chart item=KellerKlimaSensor_Temp refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=KellerKlimaSensor_Temp refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=KellerKlimaSensor_Temp refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=KellerKlimaSensor_Hum icon="humidity" {
+                Chart item=KellerKlimaSensor_Hum refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=KellerKlimaSensor_Hum refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=KellerKlimaSensor_Hum refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=KellerKlimaSensor_AbsHum icon="humidity" {
+                Chart item=KellerKlimaSensor_AbsHum refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=KellerKlimaSensor_AbsHum refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=KellerKlimaSensor_AbsHum refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=KellerKlimaSensor_DPoint icon="temperature" {
+                Chart item=KellerKlimaSensor_DPoint refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=KellerKlimaSensor_DPoint refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=KellerKlimaSensor_DPoint refresh=120000 period=W service="rrd4j" legend=true
+            }
+        }
+    }
+}
+
+
+	
+	
+// ----------------------------------------------------------------------------
+// Flur
+// ----------------------------------------------------------------------------
+
+Frame label="Flur" icon="corridor" {
+	Text label="Flur" icon="corridor" {
+		Text label="Licht" icon="light" {
+			Text label="UV-Licht" icon="light" {
+				Switch item=UvLicht_PowerSwitch icon="light"
+				Setpoint item=UvLicht_Dauer label="UV-Licht Dauer [%.0f h]" minValue=1 maxValue=20 step=1 icon="time"
+			}
+
+			
+			Switch item=Gosund1_Power icon="light"
+			//Switch item=Gosund1_Reachable
+			Slider item=Gosund1_Dimmer icon="light"
+			Colorpicker item=Gosund1_Color label="LED Light Color" staticIcon=colorwheel
+			Slider item=Gosund1_White icon="light"
+		}
+
+		Image item=Reolink01_Image
+
+	}
+}
+
+	
+	// ----------------------------------------------------------------------------
+	// Draussen
+	// ----------------------------------------------------------------------------
+
+Frame label="Hof" icon="garden"
+	{
+		Text label="Hof" icon="garage_detached"
+		{
+		Switch 		item=Stern_PowerSwitch icon="christmastree"	
+		Switch 		item=fridge_PowerSwitch icon="beer"
+		Switch 		item=SchwalbeOn  		icon="bird"
+		Slider item=SchwalbeVolume   minValue=0 maxValue=100 icon="soundvolume"
+		Text label="Kohleschuppen" icon="light"
+		{
+		
+		Switch item=PIR_Kohleschuppen  		icon="motion"
+		Switch item=Light_Kohleschuppen 	icon="light"
+		Setpoint item=KsDelay minValue=10 maxValue=300 step=10 icon="time"
+		}
+		
+		Switch item=sonoff8_PowerSwitch icon="brunnen"
+		Switch item=sonoff16_PowerSwitch  icon="christmastree"
+
+		Text label="Lymow" icon="robot"
+		{
+		Text label="Übersicht" icon="status"
+		{
+		Text item=Lymow_Online icon="network"
+		Text item=Lymow_Battery icon="battery"
+		Text item=Lymow_WorkStatus icon="lawnmower"
+		Text item=Lymow_RobotStatus icon="status"
+		Text item=Lymow_CutHeight icon="settings"
+		Text item=Lymow_CutSpeed icon="settings"
+		Text item=Lymow_CurrentZone icon="maps"
+		Text item=Lymow_TaskProgress icon="line"
+		Text item=Lymow_ErrorMessage icon="error"
+		}
+
+		Text label="Steuerung" icon="movecontrol"
+		{
+		Switch item=Lymow_Ui_Start label="Start" mappings=[ON="Start"] icon="movecontrol"
+		Switch item=Lymow_Ui_Pause label="Pause" mappings=[ON="Pause"] icon="movecontrol"
+		Switch item=Lymow_Ui_Dock label="Dock" mappings=[ON="Dock"] icon="movecontrol"
+		Switch item=Lymow_Ui_DockCancel label="Dock + Abbrechen" mappings=[ON="Dock + Abbrechen"] icon="movecontrol"
+		Switch item=Lymow_Ui_CancelTask label="Stop + Reset" mappings=[ON="Stop + Reset"] icon="movecontrol"
+		Switch item=Lymow_Ui_Refresh label="Refresh" mappings=[ON="Refresh"] icon="movecontrol"
+		Switch item=Lymow_AutoRecharge label="Auto Recharge" icon="lawnmower"
+		Setpoint item=Lymow_RechargeThreshold label="Dock bei [%.0f %%]" minValue=5 maxValue=50 step=1 icon="battery"
+		Setpoint item=Lymow_ResumeThreshold label="Weiter bei [%.0f %%]" minValue=50 maxValue=100 step=1 icon="battery"
+		}
+
+		Text label="Zonenwahl" icon="movecontrol"
+		{
+		Text item=Lymow_SelectedZones icon="maps"
+		Switch item=Lymow_Zone_zyIXJMrf icon="maps"
+		Switch item=Lymow_Zone_JvMIpBif icon="maps"
+		Switch item=Lymow_Zone_4bdnECwF icon="maps"
+		Switch item=Lymow_Zone_aAKhkw5D icon="maps"
+		Switch item=Lymow_Zone_RVgQwfcs icon="maps"
+		Switch item=Lymow_Zone_FQmZSiC0 icon="maps"
+		Switch item=Lymow_Zone_uKPypImZ icon="maps"
+		Switch item=Lymow_Zone_BHaACn63 icon="maps"
+		Switch item=Lymow_Zone_xu0VIeYl icon="maps"
+		Switch item=Lymow_Ui_StartSelected label="Auswahl starten" mappings=[ON="Auswahl starten"] icon="movecontrol"
+		Switch item=Lymow_Ui_ClearZones label="Zonenwahl loeschen" mappings=[ON="Loeschen"] icon="movecontrol"
+		}
+
+		Text label="Karte" icon="floorplan"
+		{
+		Image url="http://192.0.2.10:8080/static/lymow/map.png" refresh=5000
+		Text item=Lymow_CurrentZone icon="maps"
+		Text item=Lymow_TaskZones icon="maps"
+		Text item=Lymow_TaskProgress icon="line"
+		Text item=Lymow_RtkQuality icon="qualityofservice"
+		}
+
+		Text label="Status" icon="line"
+		{
+		Text item=Lymow_Charging icon="battery"
+		Text item=Lymow_Recharging icon="battery"
+		Text item=Lymow_TaskZones icon="maps"
+		Text item=Lymow_TaskArea icon="maps"
+		Text item=Lymow_MowTime icon="time"
+		Text item=Lymow_NextSchedule icon="calendar"
+		Text item=Lymow_LastMowDuration icon="time"
+		Text item=Lymow_LastMowBatteryUsed icon="battery"
+		Text item=Lymow_LastMowZones icon="maps"
+		Text item=Lymow_LastMowEndType icon="status"
+		Text item=Lymow_AvailableZones icon="maps"
+		}
+
+		Text label="Maehprofil" icon="settings"
+		{
+		Text item=Lymow_CutHeight icon="settings"
+		Text item=Lymow_CutSpeed icon="settings"
+		Text item=Lymow_MoveSpeed icon="movecontrol"
+		}
+
+		Text label="Firmware" icon="settings"
+		{
+		Text item=Lymow_Firmware icon="settings"
+		Text item=Lymow_FirmwareUpdateAvailable icon="settings"
+		Text item=Lymow_FirmwareUpdateInProgress icon="settings"
+		Text item=Lymow_FirmwareInstalledVersion icon="settings"
+		Text item=Lymow_FirmwareLatestVersion icon="settings"
+		}
+
+		Text label="Zonendetails" icon="floorplan"
+		{
+		Text label="Zone zyIXJMrf" icon="floorplan"
+		{
+		Text item=Lymow_ZoneData_zyIXJMrf_Name icon="maps"
+		Text item=Lymow_ZoneData_zyIXJMrf_Area icon="garden"
+		Text item=Lymow_ZoneData_zyIXJMrf_Enabled icon="switch"
+		Text item=Lymow_ZoneData_zyIXJMrf_InTask icon="status"
+		Text item=Lymow_ZoneData_zyIXJMrf_Current icon="maps"
+		Text item=Lymow_ZoneData_zyIXJMrf_MowCount icon="line"
+		Text item=Lymow_ZoneData_zyIXJMrf_LastSession icon="time"
+		Text item=Lymow_ZoneData_zyIXJMrf_LastMowed icon="time"
+		}
+		Text label="Zone JvMIpBif" icon="floorplan"
+		{
+		Text item=Lymow_ZoneData_JvMIpBif_Name icon="maps"
+		Text item=Lymow_ZoneData_JvMIpBif_Area icon="garden"
+		Text item=Lymow_ZoneData_JvMIpBif_Enabled icon="switch"
+		Text item=Lymow_ZoneData_JvMIpBif_InTask icon="status"
+		Text item=Lymow_ZoneData_JvMIpBif_Current icon="maps"
+		Text item=Lymow_ZoneData_JvMIpBif_MowCount icon="line"
+		Text item=Lymow_ZoneData_JvMIpBif_LastSession icon="time"
+		Text item=Lymow_ZoneData_JvMIpBif_LastMowed icon="time"
+		}
+		Text label="Zone 4bdnECwF" icon="floorplan"
+		{
+		Text item=Lymow_ZoneData_4bdnECwF_Name icon="maps"
+		Text item=Lymow_ZoneData_4bdnECwF_Area icon="garden"
+		Text item=Lymow_ZoneData_4bdnECwF_Enabled icon="switch"
+		Text item=Lymow_ZoneData_4bdnECwF_InTask icon="status"
+		Text item=Lymow_ZoneData_4bdnECwF_Current icon="maps"
+		Text item=Lymow_ZoneData_4bdnECwF_MowCount icon="line"
+		Text item=Lymow_ZoneData_4bdnECwF_LastSession icon="time"
+		Text item=Lymow_ZoneData_4bdnECwF_LastMowed icon="time"
+		}
+		Text label="Zone aAKhkw5D" icon="floorplan"
+		{
+		Text item=Lymow_ZoneData_aAKhkw5D_Name icon="maps"
+		Text item=Lymow_ZoneData_aAKhkw5D_Area icon="garden"
+		Text item=Lymow_ZoneData_aAKhkw5D_Enabled icon="switch"
+		Text item=Lymow_ZoneData_aAKhkw5D_InTask icon="status"
+		Text item=Lymow_ZoneData_aAKhkw5D_Current icon="maps"
+		Text item=Lymow_ZoneData_aAKhkw5D_MowCount icon="line"
+		Text item=Lymow_ZoneData_aAKhkw5D_LastSession icon="time"
+		Text item=Lymow_ZoneData_aAKhkw5D_LastMowed icon="time"
+		}
+		Text label="Zone RVgQwfcs" icon="floorplan"
+		{
+		Text item=Lymow_ZoneData_RVgQwfcs_Name icon="maps"
+		Text item=Lymow_ZoneData_RVgQwfcs_Area icon="garden"
+		Text item=Lymow_ZoneData_RVgQwfcs_Enabled icon="switch"
+		Text item=Lymow_ZoneData_RVgQwfcs_InTask icon="status"
+		Text item=Lymow_ZoneData_RVgQwfcs_Current icon="maps"
+		Text item=Lymow_ZoneData_RVgQwfcs_MowCount icon="line"
+		Text item=Lymow_ZoneData_RVgQwfcs_LastSession icon="time"
+		Text item=Lymow_ZoneData_RVgQwfcs_LastMowed icon="time"
+		}
+		Text label="Zone FQmZSiC0" icon="floorplan"
+		{
+		Text item=Lymow_ZoneData_FQmZSiC0_Name icon="maps"
+		Text item=Lymow_ZoneData_FQmZSiC0_Area icon="garden"
+		Text item=Lymow_ZoneData_FQmZSiC0_Enabled icon="switch"
+		Text item=Lymow_ZoneData_FQmZSiC0_InTask icon="status"
+		Text item=Lymow_ZoneData_FQmZSiC0_Current icon="maps"
+		Text item=Lymow_ZoneData_FQmZSiC0_MowCount icon="line"
+		Text item=Lymow_ZoneData_FQmZSiC0_LastSession icon="time"
+		Text item=Lymow_ZoneData_FQmZSiC0_LastMowed icon="time"
+		}
+		Text label="Zone uKPypImZ" icon="floorplan"
+		{
+		Text item=Lymow_ZoneData_uKPypImZ_Name icon="maps"
+		Text item=Lymow_ZoneData_uKPypImZ_Area icon="garden"
+		Text item=Lymow_ZoneData_uKPypImZ_Enabled icon="switch"
+		Text item=Lymow_ZoneData_uKPypImZ_InTask icon="status"
+		Text item=Lymow_ZoneData_uKPypImZ_Current icon="maps"
+		Text item=Lymow_ZoneData_uKPypImZ_MowCount icon="line"
+		Text item=Lymow_ZoneData_uKPypImZ_LastSession icon="time"
+		Text item=Lymow_ZoneData_uKPypImZ_LastMowed icon="time"
+		}
+		Text label="Zone BHaACn63" icon="floorplan"
+		{
+		Text item=Lymow_ZoneData_BHaACn63_Name icon="maps"
+		Text item=Lymow_ZoneData_BHaACn63_Area icon="garden"
+		Text item=Lymow_ZoneData_BHaACn63_Enabled icon="switch"
+		Text item=Lymow_ZoneData_BHaACn63_InTask icon="status"
+		Text item=Lymow_ZoneData_BHaACn63_Current icon="maps"
+		Text item=Lymow_ZoneData_BHaACn63_MowCount icon="line"
+		Text item=Lymow_ZoneData_BHaACn63_LastSession icon="time"
+		Text item=Lymow_ZoneData_BHaACn63_LastMowed icon="time"
+		}
+		Text label="Zone xu0VIeYl" icon="floorplan"
+		{
+		Text item=Lymow_ZoneData_xu0VIeYl_Name icon="maps"
+		Text item=Lymow_ZoneData_xu0VIeYl_Area icon="garden"
+		Text item=Lymow_ZoneData_xu0VIeYl_Enabled icon="switch"
+		Text item=Lymow_ZoneData_xu0VIeYl_InTask icon="status"
+		Text item=Lymow_ZoneData_xu0VIeYl_Current icon="maps"
+		Text item=Lymow_ZoneData_xu0VIeYl_MowCount icon="line"
+		Text item=Lymow_ZoneData_xu0VIeYl_LastSession icon="time"
+		Text item=Lymow_ZoneData_xu0VIeYl_LastMowed icon="time"
+		}
+		}
+
+		Text label="Diagnose" icon="settings"
+		{
+		Text item=Lymow_ErrorCode icon="error"
+		Text item=Lymow_WarningCode icon="error"
+		Text item=Lymow_WifiSignal icon="network"
+		Text item=Lymow_LteSignal icon="network"
+		Text item=Lymow_Firmware icon="settings"
+		Text item=Lymow_IpAddress icon="network"
+		Text item=Lymow_TaskArea icon="maps"
+		Text item=Lymow_TotalMappedArea icon="maps"
+		Text item=Lymow_MowerLatitude icon="route"
+		Text item=Lymow_MowerLongitude icon="route"
+		Text item=Lymow_RtkBaseLatitude icon="route"
+		Text item=Lymow_RtkBaseLongitude icon="route"
+		Text item=Lymow_Region icon="maps"
+		Text item=Lymow_ThingName icon="settings"
+		Text item=Lymow_DeviceName icon="settings"
+		Text item=Lymow_LastCommand icon="movecontrol"
+		}
+		}
+		}
+	}
+// ----------------------------------------------------------------------------
+// Kamera
+// ----------------------------------------------------------------------------
+Frame label="Kamera" icon="camera" {
+Text label="Kamera" icon="camera" {
+  Text label="Livebilder" icon="camera" {
+    Image url="http://192.0.2.10:8080/ipcamera/reolink01/ipcamera.jpg" refresh=5000
+    Image url="http://192.0.2.10:8080/ipcamera/reolink02/ipcamera.jpg" refresh=5000
+	Image url="http://192.0.2.10:8080/ipcamera/reolink03/ipcamera.jpg" refresh=5000
+  }
+
+  Text label="Bridge" icon="network" {
+    Text item=Reolink_RLN36_Status label="Status [%s]" icon="status"
+    Text item=Reolink_RLN36_Info   label="Info (JSON)" icon="settings"
+  }
+
+  Text label="Kameras" icon="camera" {
+
+    Text label="Kamera ch01 (E1 Pro)" icon="camera" {
+      Text   item=Reolink_ch01_Name        label="Name [%s]" icon="camera"
+	  Switch item=Reolink_ch01_Online icon="network"
+	  Text 	 item=Reolink_ch01_Info icon="settings"
+	  Text 	 item=Reolink_ch01_Features icon="settings"
+      Switch item=Reolink_ch01_Motion      label="Bewegung [%s]" icon="motion"
+      Switch item=Reolink_ch01_AI_People   label="KI Person [%s]" icon="presence"
+      Switch item=Reolink_ch01_AI_Vehicle  label="KI Fahrzeug [%s]" icon="motion"
+      Switch item=Reolink_ch01_AI_DogCat   label="KI Tier [%s]" icon="motion"
+      Switch item=Reolink_ch01_AI_Face     label="KI Gesicht [%s]" icon="presence"
+      Switch item=Reolink_ch01_AudioAlarm  label="Sirene [%s]" icon="siren"
+      Switch item=Reolink_ch01_PushSchedule  label="Push-Zeitplan [%s]" icon="time"
+      Switch item=Reolink_ch01_EmailSchedule label="E-Mail-Zeitplan [%s]" icon="text"
+      Setpoint item=Reolink_ch01_WhiteLedMode   label="Spotlight-Modus [%d]" minValue=0 maxValue=3 step=1 icon="light"
+      //Dimmer   item=Reolink_ch01_WhiteLedBright label="Spotlight-Helligkeit [%d %%]"
+    }
+
+    Text label="Kamera ch02 (RLC-540a)" icon="camera" {
+
+      Text   item=Reolink_ch02_Name        label="Name [%s]" icon="camera"
+	  Switch item=Reolink_ch02_Online icon="network"
+	  Text 	 item=Reolink_ch02_Info icon="settings"
+	  Text 	 item=Reolink_ch02_Features icon="settings"
+      Switch item=Reolink_ch02_Motion      label="Bewegung [%s]" icon="motion"
+      Switch item=Reolink_ch02_AI_People   label="KI Person [%s]" icon="presence"
+      Switch item=Reolink_ch02_AI_Vehicle  label="KI Fahrzeug [%s]" icon="motion"
+      Switch item=Reolink_ch02_AI_DogCat   label="KI Tier [%s]" icon="motion"
+      Switch item=Reolink_ch02_AI_Face     label="KI Gesicht [%s]" icon="presence"
+      Switch item=Reolink_ch02_AudioAlarm  label="Sirene [%s]" icon="siren"
+      Switch item=Reolink_ch02_PushSchedule  label="Push-Zeitplan [%s]" icon="time"
+      Switch item=Reolink_ch02_EmailSchedule label="E-Mail-Zeitplan [%s]" icon="text"
+      Setpoint item=Reolink_ch02_WhiteLedMode   label="Spotlight-Modus [%d]" minValue=0 maxValue=3 step=1 icon="light"
+      //Dimmer   item=Reolink_ch02_WhiteLedBright label="Spotlight-Helligkeit [%d %%]"
+    }
+	}
+  }
+}
+
+
+// ----------------------------------------------------------------------------
+// Kueche
+// ----------------------------------------------------------------------------
+
+Frame label="Küche" icon="kitchen"
+	{
+		
+		Text label="Küche" icon="kitchen"
+		{
+		Text label="Licht" 	icon="light"
+		{
+		Switch item=sonoff3_PowerSwitch icon="light"
+		Switch item=sonoff5_PowerSwitch icon="light"
+		Switch item=sonoff6_PowerSwitch icon="light"
+		}
+		Setpoint item=KUE_Heizung_SetTemp minValue=10 maxValue=28 step=1 icon="radiator"
+		
+	Text label="Fernseher Küche" icon="screen" {
+	Frame label="Wiedergabe-Steuerung" icon="mediacontrol" {
+		Switch item=CC_fernseherKueche_Control label="Steuerung" icon="mediacontrol"
+           mappings=[PLAY="Play", PAUSE="Pause", STOP="Stop"]
+		Slider item=CC_fernseherKueche_Volume label="Lautstärke [%d %%]" icon="soundvolume"
+		Switch item=CC_fernseherKueche_Mute label="Stumm" mappings=[ON="Stumm", OFF="Ton"] icon="soundvolume_mute"
+	}
+
+    Frame label="Sprachausgabe (TTS)" icon="microphone" {
+        Text label="Nachricht senden:" icon="microphone"
+        Setpoint item=CC_fernseherKueche_Volume label="Lautstärke [%d %%]" minValue=0 maxValue=100 step=5 icon="soundvolume"
+        Switch item=Test_TTS_fernseherKueche label="Testansage abspielen" mappings=[ON="Sprechen"] icon="microphone"
+        Switch item=Test_TTS_kuecheDisplay label="Display-Testansage" mappings=[ON="Sprechen"] icon="microphone"
+    }
+		}
+		
+		
+		Text label="Daten" 	icon="settings"
+		{
+		Text item=KUE_Heizung_ActTemp icon="temperature" {
+			Chart item=KUE_Heizung_ActTemp	refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=KUE_Heizung_ActTemp	refresh=120000	period=D	service="rrd4j"	legend=true
+			Chart item=KUE_Heizung_ActTemp	refresh=120000	period=W	service="rrd4j"	legend=true
+		}	
+		Text item=KUE_Heizung_Valve icon="heating" 
+		{
+			Chart item=KUE_Heizung_Valve	refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=KUE_Heizung_Valve	refresh=120000	period=D	service="rrd4j"	legend=true
+			Chart item=KUE_Heizung_Valve	refresh=120000	period=W	service="rrd4j"	legend=true
+		}
+		Text	item=KUE_Heizung_Mode icon="heating"
+		}	
+		}
+
+		
+
+	}
+// ----------------------------------------------------------------------------
+// Werkstatt
+// ----------------------------------------------------------------------------
+
+Frame label="Externe Garage" icon="garage_detached"
+	{
+		Text label="Externe Garage" icon="garage_detached"
+		{
+		Switch item=ExterneGarageTor_PowerSwitch label="Garagentor" mappings=[ON="Impuls"] icon="garagedoor"
+		Text item=ExterneGarageTor_TasmotaReachable label="Garagentor Tasmota [%s]" icon="network"
+		Switch item=Stern_PowerSwitch icon="christmastree"
+		
+		}
+
+
+	}
+	
+	
+	
+Frame label="RoboCock" icon="roborock" {
+    Text label="RoboCock" icon="roborock" {
+
+        Text label="Übersicht" icon="status" {
+            Text item=RoboCock_Battery label="Batterie [%.0f %%]" icon="battery"
+            Text item=RoboCock_InCleaning label="Reinigung läuft [%s]" icon="flow"
+            Text item=RoboCock_CleanPercentUi label="Fortschritt [%.0f %%]" icon="line"
+            Text item=RoboCock_CleanTime label="Reinigungszeit [%s]" icon="time"
+            Text item=RoboCock_CleanArea label="Reinigungsfläche [%.2f %unit%]" icon="maps"
+            Text item=RoboCock_ErrorCode label="Fehlercode [%s]" icon="error"
+            Text item=RoboCock_DndEnabled label="Nicht stören aktiv [%s]" icon="time"
+
+            // WICHTIG: richtige Keys fuer das Binding (wie bei dir "vacuum" funktioniert)
+            Selection item=RoboCock_Control label="Steuerung" icon="movecontrol"
+                mappings=[vacuum="Reinigung starten",spot="Spot Reinigung",pause="Pause",dock="Zur Station"]
+
+            Setpoint item=RoboCock_FanLevel label="Saugstufe (Befehl) [%.0f]" minValue=1 maxValue=5 step=1 icon="fan"
+        }
+
+        Text label="Karte" icon="maps" {
+            Image item=RoboCock_Map refresh=5000
+            Text item=RoboCock_MapPresent label="Karte vorhanden [%s]" icon="maps"
+        }
+
+        // ----------------------------------------------------------------------------
+        // Unterseiten (NUR EINMAL)
+        // ----------------------------------------------------------------------------
+
+        Text label="Aktionen" icon="switch" {
+            Frame label="Einzelraum und Routinen" icon="switch" {
+                Selection item=RoboCock_Segment label="Einzelraum starten" icon="maps"
+                    mappings=[16="Flur 2",17="Kueche 1",18="Speisekammer",19="Schlafzimmer",20="Flur 1",21="Bad 1",22="Keller EG",23="Flur"]
+                Selection item=RoboCock_Routine label="Routine starten" icon="switch"
+                    mappings=[13006277="SmartPlan",11362302="Intensiv+"]
+            }
+            Frame label="Mehrraum Auswahl" icon="group" {
+                Switch item=RoboCock_Room_Flur2 label="Flur 2" icon="group"
+                Switch item=RoboCock_Room_Kueche1 label="Kueche 1" icon="group"
+                Switch item=RoboCock_Room_Speisekammer label="Speisekammer" icon="group"
+                Switch item=RoboCock_Room_Schlafzimmer label="Schlafzimmer" icon="group"
+                Switch item=RoboCock_Room_Flur1 label="Flur 1" icon="group"
+                Switch item=RoboCock_Room_Bad1 label="Bad 1" icon="group"
+                Switch item=RoboCock_Room_KellerEG label="Keller EG" icon="group"
+                Switch item=RoboCock_Room_Flur label="Flur" icon="group"
+                Switch item=RoboCock_RoomSelectionStart label="Auswahl starten" mappings=[ON="Start"] icon="movecontrol"
+                Switch item=RoboCock_RoomSelectionReset label="Auswahl loeschen" mappings=[ON="Reset"] icon="movecontrol"
+                Text item=RoboCock_RoomSelectionStatus label="Auswahlstatus [%s]" icon="group"
+            }
+            Frame label="Allgemein" icon="movecontrol" {
+                Selection item=RoboCock_Control label="Steuerung" icon="movecontrol"
+                    mappings=[vacuum="Reinigung starten",spot="Spot Reinigung",pause="Pause",dock="Zur Station"]
+                Setpoint item=RoboCock_FanLevel label="Saugstufe (Befehl) [%.0f]" minValue=1 maxValue=5 step=1 icon="fan"
+                Switch item=RoboCock_VacuumOnOff label="Saugen ein/aus" icon="switch"
+            }
+            Frame label="Dock und Wartung" icon="settings" {
+                Switch item=RoboCock_CollectDust label="Staubabsaugung starten" icon="whitegood"
+                Switch item=RoboCock_MopWashStart label="Moppwäsche starten" icon="water"
+                Switch item=RoboCock_MopWashStop label="Moppwäsche stoppen" icon="water"
+            }
+            Frame label="Experten" icon="settings" {
+                Text item=RoboCock_Commands label="Direkten Befehl senden" icon="settings"
+                Text item=RoboCock_RPC label="Cloud-RPC senden" icon="settings"
+            }
+        }
+
+        Text label="Status" icon="status" {
+            Frame label="Zustand" icon="status" {
+                Text item=RoboCock_ErrorCode label="Fehlercode [%s]" icon="error"
+            }
+
+            Frame label="Reinigung" icon="flow" {
+                Text item=RoboCock_InCleaning label="Reinigung läuft [%s]" icon="flow"
+                Text item=RoboCock_CleanPercentUi label="Fortschritt [%.0f %%]" icon="line"
+                Text item=RoboCock_CleanTime label="Reinigungszeit [%s]" icon="time"
+                Text item=RoboCock_CleanArea label="Reinigungsfläche [%.2f %unit%]" icon="maps"
+            }
+
+            Frame label="Karte" icon="maps" {
+                Text item=RoboCock_MapPresent label="Karte vorhanden [%s]" icon="maps"
+            }
+
+            Frame label="Geraet und Mop" icon="whitegood" {
+                Text item=RoboCock_LedStatus label="LEDs [%s]" icon="light"
+                Text item=RoboCock_LockStatus label="Tastensperre [%s]" icon="lock"
+                Text item=RoboCock_IsLocating label="Ortung aktiv [%s]" icon="movecontrol"
+                Text item=RoboCock_IsMopDrying label="Mopp trocknet [%s]" icon="water"
+                Text item=RoboCock_MopDryingTime label="Mopp-Trockenzeit [%s]" icon="time"
+                Text item=RoboCock_WaterBoxStatus label="Wassertank erkannt [%s]" icon="water"
+                Text item=RoboCock_WaterBoxCarriage label="Wassertank eingesetzt [%s]" icon="water"
+            }
+        }
+
+        Text label="Info" icon="network" {
+            Frame label="Zuordnungen" icon="group" {
+                Text item=RoboCock_RoomMapping label="Raeume (ID=Name) [%s]" icon="group"
+                Text item=RoboCock_RoutineMapping label="Routinen (ID=Name) [%s]" icon="group"
+            }
+            Frame label="WLAN Signal" icon="network" {
+                Text item=RoboCock_RSSI label="Signal [%.0f dBm]" icon="network"
+            }
+        }
+
+        Text label="Verschleiß" icon="settings" {
+            Frame label="Restlauf (Prozent)" icon="pie" {
+                Text item=RoboCock_MainBrushPct label="Hauptbürste (Rest) [%.0f %%]" icon="pie"
+                Text item=RoboCock_SideBrushPct label="Seitenbürste (Rest) [%.0f %%]" icon="pie"
+                Text item=RoboCock_FilterPct label="Filter (Rest) [%.0f %%]" icon="pie"
+                Text item=RoboCock_SensorDirtPct label="Sensorreinigung (Rest) [%.0f %%]" icon="pie"
+            }
+
+            Frame label="Restlauf (Zeit)" icon="time" {
+                Text item=RoboCock_MainBrushTime label="Hauptbürste (Zeit) [%s]" icon="time"
+                Text item=RoboCock_SideBrushTime label="Seitenbürste (Zeit) [%s]" icon="time"
+                Text item=RoboCock_FilterTime label="Filter (Zeit) [%s]" icon="time"
+                Text item=RoboCock_SensorDirtTime label="Sensorreinigung (Zeit) [%s]" icon="time"
+            }
+
+            Frame label="Zurücksetzen" icon="settings" {
+                Text item=RoboCock_ConsumableReset label="Verschleiß zurücksetzen" icon="settings"
+            }
+        }
+
+        Text label="Letzte Reinigung" icon="time" {
+            Frame label="Zusammenfassung" icon="time" {
+                Text item=RoboCock_LastCleanDuration label="Dauer [%s]" icon="time"
+                Text item=RoboCock_LastCleanArea label="Fläche [%.2f %unit%]" icon="maps"
+            }
+        }
+
+        Text label="Historie" icon="chart" {
+            Frame label="Gesamtwerte" icon="chart" {
+                Text item=RoboCock_TotalCleanCount label="Gesamtreinigungen [%.0f]" icon="chart"
+                Text item=RoboCock_TotalCleanTime label="Gesamtzeit [%s]" icon="time"
+                Text item=RoboCock_TotalCleanArea label="Gesamtfläche [%.2f %unit%]" icon="maps"
+            }
+        }
+
+        Text label="Nicht stören" icon="soundvolume_mute" {
+            Frame label="Status" icon="status" {
+                Text item=RoboCock_DndEnabled label="Aktuell aktiv [%s]" icon="time"
+                Switch item=RoboCock_DndFunction label="Zeitplan aktiv" icon="time"
+            }
+            Frame label="Zeiten" icon="time" {
+                Text item=RoboCock_DndStart label="Nicht stören Start [%s]" icon="time"
+                Text item=RoboCock_DndEnd label="Nicht stören Ende [%s]" icon="time"
+            }
+        }
+    }
+}
+
+
+
+
+
+
+	
+	
+	// ----------------------------------------------------------------------------
+	// Server
+	// ----------------------------------------------------------------------------
+
+Frame label="Server" icon="network"
+	{
+		Text label="Server" icon="pie"
+		{
+		Text item=Serverschrank_Power icon="poweroutlet" {
+			Chart item=Serverschrank_Power			refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=Serverschrank_Power			refresh=120000	period=D	service="rrd4j"	legend=true
+			Chart item=Serverschrank_Power			refresh=120000	period=W	service="rrd4j"	legend=true
+		}	
+		Text item=Serverschrank_Total icon="energy" {
+			Chart item=Serverschrank_Total			refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=Serverschrank_Total			refresh=120000	period=D	service="rrd4j"	legend=true
+			Chart item=Serverschrank_Total			refresh=120000	period=W	service="rrd4j"	legend=true
+		}
+		Text item=Sensor_CPUTemp icon="temperature" {
+			Chart item=Sensor_CPUTemp			refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=Sensor_CPUTemp			refresh=120000	period=D	service="rrd4j"	legend=true
+			Chart item=Sensor_CPUTemp			refresh=120000	period=W	service="rrd4j"	legend=true
+		}	
+		Text item=Memory_Used icon="pie" 
+		{
+			Chart item=Memory_Used			refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=Memory_Used			refresh=120000	period=D	service="rrd4j"	legend=true
+			Chart item=Memory_Used			refresh=120000	period=W	service="rrd4j"	legend=true
+		}
+		Text item=Memory_Available icon="pie" 
+		{
+			Chart item=Memory_Available			refresh=120000	period=h	service="rrd4j"	legend=true
+			Chart item=Memory_Available			refresh=120000	period=D	service="rrd4j"	legend=true
+			Chart item=Memory_Available			refresh=120000	period=W	service="rrd4j"	legend=true
+		}
+		Text label="Netzwerk" icon="pie"{
+        Text item=Network_AdapterName icon="network"
+        Text item=Network_Name icon="network"
+        Text item=Network_IP icon="network"
+        Text item=Network_Mac icon="network"
+        Text item=Network_DataSent label="Daten gesendet [%.1f MB]" icon="network"
+        Text item=Network_DataReceived label="Daten empfangen [%.1f MB]" icon="network"
+        
+        Chart item=Network_DataSent period=D refresh=600 service="rrd4j"
+        Chart item=Network_DataReceived period=D refresh=600 service="rrd4j"
+    }
+
+    Text label="CPU" icon="pie"{
+        Text item=CPU_Name icon="settings"
+        Text item=CPU_Description icon="settings"
+        Text item=CPU_Load1 label="Last 1min [%.1f %%]" icon="line"
+        Text item=CPU_Load5 label="Last 5min [%.1f %%]" icon="line"
+        Text item=CPU_Load15 label="Last 15min [%.1f %%]" icon="line"
+        Text item=CPU_Threads icon="settings"
+        Text item=CPU_Uptime icon="time"
+        Text item=Sensor_CPUTemp label="CPU Temperatur [%.1f °C]" icon="temperature"
+        Text item=Sensor_CPUVoltage label="CPU Spannung [%.2f V]" icon="energy"
+        
+        Chart item=CPU_Load1 period=D refresh=600 service="rrd4j"
+        Chart item=Sensor_CPUTemp period=D refresh=600 service="rrd4j"
+    }
+
+    Text label="Arbeitsspeicher" icon="pie"{
+        Text item=Memory_Used_Percent label="Belegt [%d %%]" icon="pie"
+        Text item=Memory_Available_Percent label="Frei [%d %%]" icon="pie"
+        Text item=Memory_Total label="Gesamt [%.1f MB]" icon="pie"
+        
+        Chart item=Memory_Used_Percent period=D refresh=600 service="rrd4j"
+    }
+
+    Text label="Speicher" icon="pie"{
+        Text item=Storage_Name icon="settings"
+        Text item=Storage_Type icon="settings"
+        Text item=Storage_Used_Percent label="Belegt [%d %%]" icon="pie"
+        Text item=Storage_Available_Percent label="Frei [%d %%]" icon="pie"
+        Text item=Storage_Total label="Gesamt [%.1f resident_a]" icon="pie"
+        
+        Chart item=Storage_Used_Percent period=D refresh=600 service="rrd4j"
+    }
+
+    Text label="Prozesse" icon="pie"{
+        Text item=Process_load label="Prozess-Load [%d %%]" icon="line"
+        Text item=Process_used label="Prozesse in Benutzung [%d]" icon="settings"
+        Text item=Process_threads label="Threads [%d]" icon="settings"
+        Text item=Process_name icon="settings"
+        
+        Chart item=Process_load period=D refresh=600 service="rrd4j"
+    }
+		
+		}
+
+
+	}
+	
+		// ----------------------------------------------------------------------------
+		// PV
+		// ----------------------------------------------------------------------------
+
+Frame label="Solaranlage" icon="solarplant" {
+    Text label="Solaranlage" icon="solarplant" {
+
+        // ----------------------------------------------------------------------------
+        // Netzbezug gefiltert
+        // ----------------------------------------------------------------------------
+        Text item=Netzbezug_Filtered icon="energy" {
+            Chart item=Netzbezug_Filtered refresh=120000 period=h service="rrd4j" legend=true
+            Chart item=Netzbezug_Filtered refresh=120000 period=D service="rrd4j" legend=true
+            Chart item=Netzbezug_Filtered refresh=120000 period=W service="rrd4j" legend=true
+        }
+
+        // ----------------------------------------------------------------------------
+        // Einspeisung gesamt
+        // ----------------------------------------------------------------------------
+        Text item=Einspeisung icon="energy" {
+            Chart item=Einspeisung refresh=120000 period=h service="rrd4j" legend=true
+            Chart item=Einspeisung refresh=120000 period=D service="rrd4j" legend=true
+            Chart item=Einspeisung refresh=120000 period=W service="rrd4j" legend=true
+        }
+
+        // ----------------------------------------------------------------------------
+        // Gesamtuebersicht
+        // ----------------------------------------------------------------------------
+        Text label="Gesamtuebersicht" icon="energy" {
+            Text item=TotalPowerConsumption icon="energy" {
+                Chart item=TotalPowerConsumption refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=TotalPowerConsumption refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=TotalPowerConsumption refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=PowerConsumptionBatIncl icon="energy" {
+                Chart item=PowerConsumptionBatIncl refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=PowerConsumptionBatIncl refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=PowerConsumptionBatIncl refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=Tripower_AC_ActivePower icon="solarplant" {
+                Chart item=Tripower_AC_ActivePower refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=Tripower_AC_ActivePower refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=Tripower_AC_ActivePower refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=Tripower_GridFeedInPower icon="energy" {
+                Chart item=Tripower_GridFeedInPower refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=Tripower_GridFeedInPower refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=Tripower_GridFeedInPower refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=Tripower_GridDrawPower icon="energy" {
+                Chart item=Tripower_GridDrawPower refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=Tripower_GridDrawPower refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=Tripower_GridDrawPower refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=SunnyIsland_Battery_ChargePower icon="battery" {
+                Chart item=SunnyIsland_Battery_ChargePower refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=SunnyIsland_Battery_ChargePower refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=SunnyIsland_Battery_ChargePower refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=SunnyIsland_Battery_DischargePower icon="battery" {
+                Chart item=SunnyIsland_Battery_DischargePower refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=SunnyIsland_Battery_DischargePower refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=SunnyIsland_Battery_DischargePower refresh=120000 period=W service="rrd4j" legend=true
+            }
+
+            Text item=SunnyIsland_Battery_SOC icon="battery" {
+                Chart item=SunnyIsland_Battery_SOC refresh=120000 period=h service="rrd4j" legend=true
+                Chart item=SunnyIsland_Battery_SOC refresh=120000 period=D service="rrd4j" legend=true
+                Chart item=SunnyIsland_Battery_SOC refresh=120000 period=W service="rrd4j" legend=true
+            }
+        }
+
+        Text label="Energie KPIs" icon="line" {
+            Text label="Übersicht" icon="solarplant" {
+                Text item=Tripower_Yield_Daily icon="solarplant" {
+                    Chart item=Tripower_Yield_Daily refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_Yield_Daily refresh=120000 period=W service="rrd4j" legend=true
+                    Chart item=Tripower_Yield_Daily refresh=120000 period=M service="rrd4j" legend=true
+                }
+                Text item=Forecast_Energy_Actual label="Forecast heute bisher [%.1f %unit%]" icon="energy" {
+                    Chart item=Forecast_Energy_Actual refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Forecast_Energy_Actual refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Forecast_Energy_Actual refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Forecast_Energy_Today label="Forecast heute gesamt [%.1f %unit%]" icon="solarplant" {
+                    Chart item=Forecast_Energy_Estimate refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Forecast_Energy_Estimate refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Forecast_Energy_Estimate refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Forecast_Energy_Today_Corrected label="Forecast heute korrigiert [%.1f %unit%]" icon="solarplant"
+                Text item=Forecast_Energy_Tomorrow_Corrected label="Forecast morgen korrigiert [%.1f %unit%]" icon="solarplant"
+                Text item=Energy_Tagesbericht icon="text"
+            }
+
+            Text label="Live und Prognose" icon="energy" {
+                Text item=Energy_Eigenverbrauch_Aktuell icon="energy" {
+                    Chart item=Energy_Eigenverbrauch_Aktuell refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Energy_Eigenverbrauch_Aktuell refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Energy_Eigenverbrauch_Aktuell refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Energy_Autarkie_Aktuell icon="energy" {
+                    Chart item=Energy_Autarkie_Aktuell refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Energy_Autarkie_Aktuell refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Energy_Autarkie_Aktuell refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Energy_PV_Ueberschuss icon="line" {
+                    Chart item=Energy_PV_Ueberschuss refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Energy_PV_Ueberschuss refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Energy_PV_Ueberschuss refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Energy_Forecast_Abweichung_Aktuell icon="sun" {
+                    Chart item=Energy_Forecast_Abweichung_Aktuell refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Energy_Forecast_Abweichung_Aktuell refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Energy_Forecast_Abweichung_Aktuell refresh=120000 period=W service="rrd4j" legend=true
+                }
+            }
+
+            Text label="Bilanz Heute" icon="chart" {
+                Text item=Energy_Eigenverbrauch_Heute_kWh icon="energy" {
+                    Chart item=Energy_Eigenverbrauch_Heute_kWh refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Energy_Eigenverbrauch_Heute_kWh refresh=120000 period=W service="rrd4j" legend=true
+                    Chart item=Energy_Eigenverbrauch_Heute_kWh refresh=120000 period=M service="rrd4j" legend=true
+                }
+                Text item=Energy_Eigenverbrauch_Heute_Pct icon="energy" {
+                    Chart item=Energy_Eigenverbrauch_Heute_Pct refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Energy_Eigenverbrauch_Heute_Pct refresh=120000 period=W service="rrd4j" legend=true
+                    Chart item=Energy_Eigenverbrauch_Heute_Pct refresh=120000 period=M service="rrd4j" legend=true
+                }
+                Text item=Energy_Autarkie_Heute_kWh icon="energy" {
+                    Chart item=Energy_Autarkie_Heute_kWh refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Energy_Autarkie_Heute_kWh refresh=120000 period=W service="rrd4j" legend=true
+                    Chart item=Energy_Autarkie_Heute_kWh refresh=120000 period=M service="rrd4j" legend=true
+                }
+                Text item=Energy_Autarkie_Heute_Pct icon="energy" {
+                    Chart item=Energy_Autarkie_Heute_Pct refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Energy_Autarkie_Heute_Pct refresh=120000 period=W service="rrd4j" legend=true
+                    Chart item=Energy_Autarkie_Heute_Pct refresh=120000 period=M service="rrd4j" legend=true
+                }
+                Text item=Energy_Verbrauch_Heute_kWh icon="house" {
+                    Chart item=Energy_Verbrauch_Heute_kWh refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Energy_Verbrauch_Heute_kWh refresh=120000 period=W service="rrd4j" legend=true
+                    Chart item=Energy_Verbrauch_Heute_kWh refresh=120000 period=M service="rrd4j" legend=true
+                }
+                Text item=Energy_Netzimport_Heute_kWh icon="energy" {
+                    Chart item=Energy_Netzimport_Heute_kWh refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Energy_Netzimport_Heute_kWh refresh=120000 period=W service="rrd4j" legend=true
+                    Chart item=Energy_Netzimport_Heute_kWh refresh=120000 period=M service="rrd4j" legend=true
+                }
+                Text item=Energy_Netzeinspeisung_Heute_kWh icon="energy" {
+                    Chart item=Energy_Netzeinspeisung_Heute_kWh refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Energy_Netzeinspeisung_Heute_kWh refresh=120000 period=W service="rrd4j" legend=true
+                    Chart item=Energy_Netzeinspeisung_Heute_kWh refresh=120000 period=M service="rrd4j" legend=true
+                }
+            }
+
+            Text label="Batterie" icon="battery" {
+                Text item=Energy_Battery_SOC_Min_Heute icon="battery"
+                Text item=Energy_Battery_SOC_Max_Heute icon="battery"
+                Text item=Energy_Batterie_Ladung_Heute_kWh icon="battery" {
+                    Chart item=Energy_Batterie_Ladung_Heute_kWh refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Energy_Batterie_Ladung_Heute_kWh refresh=120000 period=W service="rrd4j" legend=true
+                    Chart item=Energy_Batterie_Ladung_Heute_kWh refresh=120000 period=M service="rrd4j" legend=true
+                }
+                Text item=Energy_Batterie_Entladung_Heute_kWh icon="battery" {
+                    Chart item=Energy_Batterie_Entladung_Heute_kWh refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Energy_Batterie_Entladung_Heute_kWh refresh=120000 period=W service="rrd4j" legend=true
+                    Chart item=Energy_Batterie_Entladung_Heute_kWh refresh=120000 period=M service="rrd4j" legend=true
+                }
+                Text item=Energy_Batterie_Vollzyklen_Heute icon="battery" {
+                    Chart item=Energy_Batterie_Vollzyklen_Heute refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Energy_Batterie_Vollzyklen_Heute refresh=120000 period=W service="rrd4j" legend=true
+                    Chart item=Energy_Batterie_Vollzyklen_Heute refresh=120000 period=M service="rrd4j" legend=true
+                }
+            }
+
+            Text label="Muster und Ausreisser" icon="line" {
+                Text item=Energy_Grundlast_Nacht icon="power" {
+                    Chart item=Energy_Grundlast_Nacht refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Energy_Grundlast_Nacht refresh=120000 period=W service="rrd4j" legend=true
+                    Chart item=Energy_Grundlast_Nacht refresh=120000 period=M service="rrd4j" legend=true
+                }
+                Text item=Energy_Peak_Last_Heute icon="power" {
+                    Chart item=Energy_Peak_Last_Heute refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Energy_Peak_Last_Heute refresh=120000 period=W service="rrd4j" legend=true
+                    Chart item=Energy_Peak_Last_Heute refresh=120000 period=M service="rrd4j" legend=true
+                }
+                Text item=Energy_Peak_Last_Heute_Zeit icon="time"
+            }
+        }
+
+        Text label="Dynamischer Tarif und Schattenakku" icon="price" {
+            Text label="Übersicht" icon="price" {
+                Text item=ShadowTariff_Status icon="price"
+                Text item=ShadowTariff_CurrentImport_Ct label="Aktueller Strompreis [%.2f ct/kWh]" icon="price" {
+                    Chart item=ShadowTariff_CurrentImport_Ct refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowTariff_CurrentImport_Ct refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowTariff_CurrentImport_Ct refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowTariff_CurrentBand icon="price"
+                Text item=ShadowTariff_NextCheapWindow icon="time"
+                Text item=ShadowBattery_Mode icon="battery"
+                Text item=ShadowBattery_SOC_Pct label="Schattenakku SOC [%.1f %%]" icon="battery" {
+                    Chart item=ShadowBattery_SOC_Pct refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_SOC_Pct refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_SOC_Pct refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_Power_W label="Akkuleistung [%.0f W]" icon="battery" {
+                    Chart item=ShadowBattery_Power_W refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_Power_W refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_Power_W refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_SavingsToday_EUR label="Ersparnis heute [%.2f EUR]" icon="piggybank" {
+                    Chart item=ShadowBattery_SavingsToday_EUR refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_SavingsToday_EUR refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_SavingsToday_EUR refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_SavingsTotal_EUR icon="piggybank"
+            }
+
+            Text label="Preisdetails" icon="price" {
+                Text item=ShadowTariff_LastRefresh icon="time"
+                Text item=ShadowTariff_Source icon="network"
+                Text item=ShadowTariff_ApiUrl icon="network"
+                Text item=ShadowTariff_CurrentImport_Ct label="Importpreis [%.2f ct/kWh]" icon="price" {
+                    Chart item=ShadowTariff_CurrentImport_Ct refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowTariff_CurrentImport_Ct refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowTariff_CurrentImport_Ct refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowTariff_SpotCurrent_Ct label="Boersenpreis [%.2f ct/kWh]" icon="price" {
+                    Chart item=ShadowTariff_SpotCurrent_Ct refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowTariff_SpotCurrent_Ct refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowTariff_SpotCurrent_Ct refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowTariff_MinNext12h_Ct label="Minimum 12 h [%.2f ct/kWh]" icon="price" {
+                    Chart item=ShadowTariff_MinNext12h_Ct refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowTariff_MinNext12h_Ct refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowTariff_MinNext12h_Ct refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowTariff_MaxNext12h_Ct label="Maximum 12 h [%.2f ct/kWh]" icon="price" {
+                    Chart item=ShadowTariff_MaxNext12h_Ct refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowTariff_MaxNext12h_Ct refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowTariff_MaxNext12h_Ct refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowTariff_AvgNext12h_Ct label="Mittelwert 12 h [%.2f ct/kWh]" icon="price" {
+                    Chart item=ShadowTariff_AvgNext12h_Ct refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowTariff_AvgNext12h_Ct refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowTariff_AvgNext12h_Ct refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowTariff_CurrentBand icon="price"
+                Text item=ShadowTariff_NextCheapWindow icon="time"
+            }
+
+            Text label="Akku live" icon="battery" {
+                Text item=ShadowBattery_Mode icon="battery"
+                Text item=ShadowBattery_SOC_Pct icon="battery" {
+                    Chart item=ShadowBattery_SOC_Pct refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_SOC_Pct refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_SOC_Pct refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_Energy_kWh label="Energie im Akku [%.2f kWh]" icon="battery" {
+                    Chart item=ShadowBattery_Energy_kWh refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_Energy_kWh refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_Energy_kWh refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_Power_W icon="battery" {
+                    Chart item=ShadowBattery_Power_W refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_Power_W refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_Power_W refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_NetLoad_W label="Netto Last [%.0f W]" icon="energy" {
+                    Chart item=ShadowBattery_NetLoad_W refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_NetLoad_W refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_NetLoad_W refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_PVChargePower_W label="PV Ladung [%.0f W]" icon="solarplant" {
+                    Chart item=ShadowBattery_PVChargePower_W refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_PVChargePower_W refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_PVChargePower_W refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_GridChargePower_W label="Netzladung [%.0f W]" icon="energy" {
+                    Chart item=ShadowBattery_GridChargePower_W refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_GridChargePower_W refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_GridChargePower_W refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_DischargePower_W label="Entladung [%.0f W]" icon="battery" {
+                    Chart item=ShadowBattery_DischargePower_W refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_DischargePower_W refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_DischargePower_W refresh=120000 period=W service="rrd4j" legend=true
+                }
+            }
+
+            Text label="Kosten und Ersparnis" icon="line" {
+                Text item=ShadowBattery_BaselineCostToday_EUR label="Kosten ohne Akku [%.2f EUR]" icon="price" {
+                    Chart item=ShadowBattery_BaselineCostToday_EUR refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_BaselineCostToday_EUR refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_BaselineCostToday_EUR refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_ShadowCostToday_EUR label="Kosten mit Akku [%.2f EUR]" icon="price" {
+                    Chart item=ShadowBattery_ShadowCostToday_EUR refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_ShadowCostToday_EUR refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_ShadowCostToday_EUR refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_SavingsToday_EUR label="Ersparnis heute [%.2f EUR]" icon="piggybank" {
+                    Chart item=ShadowBattery_SavingsToday_EUR refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_SavingsToday_EUR refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_SavingsToday_EUR refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_SavingsTotal_EUR label="Ersparnis gesamt [%.2f EUR]" icon="piggybank" {
+                    Chart item=ShadowBattery_SavingsTotal_EUR refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_SavingsTotal_EUR refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_SavingsTotal_EUR refresh=120000 period=W service="rrd4j" legend=true
+                }
+            }
+
+            Text label="Energiebilanz" icon="energy" {
+                Text item=ShadowBattery_BaselineImportToday_kWh label="Import ohne Akku [%.2f kWh]" icon="energy" {
+                    Chart item=ShadowBattery_BaselineImportToday_kWh refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_BaselineImportToday_kWh refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_BaselineImportToday_kWh refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_BaselineExportToday_kWh label="Export ohne Akku [%.2f kWh]" icon="energy" {
+                    Chart item=ShadowBattery_BaselineExportToday_kWh refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_BaselineExportToday_kWh refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_BaselineExportToday_kWh refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_ShadowImportToday_kWh label="Import mit Akku [%.2f kWh]" icon="energy" {
+                    Chart item=ShadowBattery_ShadowImportToday_kWh refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_ShadowImportToday_kWh refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_ShadowImportToday_kWh refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_ShadowExportToday_kWh label="Export mit Akku [%.2f kWh]" icon="energy" {
+                    Chart item=ShadowBattery_ShadowExportToday_kWh refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_ShadowExportToday_kWh refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_ShadowExportToday_kWh refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_GridChargeToday_kWh label="Netzladung heute [%.2f kWh]" icon="energy" {
+                    Chart item=ShadowBattery_GridChargeToday_kWh refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_GridChargeToday_kWh refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_GridChargeToday_kWh refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_PVChargeToday_kWh label="PV Ladung heute [%.2f kWh]" icon="solarplant" {
+                    Chart item=ShadowBattery_PVChargeToday_kWh refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_PVChargeToday_kWh refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_PVChargeToday_kWh refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=ShadowBattery_DischargeToday_kWh label="Entladung heute [%.2f kWh]" icon="battery" {
+                    Chart item=ShadowBattery_DischargeToday_kWh refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=ShadowBattery_DischargeToday_kWh refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=ShadowBattery_DischargeToday_kWh refresh=120000 period=W service="rrd4j" legend=true
+                }
+            }
+
+            Text label="Einstellungen" icon="settings" {
+                Switch item=ShadowTariff_AutoRefresh icon="time"
+                Switch item=ShadowBattery_Enabled icon="battery"
+                Switch item=ShadowBattery_GridCharge_Enabled icon="poweroutlet"
+                Selection item=ShadowTariff_Source label="Preisquelle" mappings=[AWATTAR_DE="aWATTar DE", AWATTAR_AT="aWATTar AT", MANUAL="Manuell"] icon="price"
+                Setpoint item=ShadowBattery_Capacity_kWh label="Kapazitaet [%.1f kWh]" minValue=5 maxValue=60 step=1 icon="battery"
+                Setpoint item=ShadowBattery_MinSOC_Pct label="Min SOC [%.0f %%]" minValue=0 maxValue=50 step=1 icon="battery"
+                Setpoint item=ShadowBattery_MaxCharge_W label="Max Ladeleistung [%.0f W]" minValue=500 maxValue=15000 step=250 icon="energy"
+                Setpoint item=ShadowBattery_MaxDischarge_W label="Max Entladeleistung [%.0f W]" minValue=500 maxValue=15000 step=250 icon="energy"
+                Setpoint item=ShadowBattery_RoundtripEff_Pct label="Wirkungsgrad [%.0f %%]" minValue=70 maxValue=100 step=1 icon="energy"
+                Setpoint item=ShadowBattery_PriceSpreadTrigger_Ct label="Preisspreizung [%.1f ct/kWh]" minValue=1 maxValue=30 step=1 icon="price"
+                Setpoint item=ShadowTariff_FixedImport_Ct label="Fixpreis [%.2f ct/kWh]" minValue=10 maxValue=60 step=0.5 icon="price"
+                Setpoint item=ShadowTariff_Markup_Ct label="Aufschlag dynamisch [%.2f ct/kWh]" minValue=0 maxValue=40 step=0.5 icon="price"
+                Setpoint item=ShadowTariff_VAT_Pct label="MwSt [%.0f %%]" minValue=0 maxValue=25 step=1 icon="price"
+                Setpoint item=ShadowTariff_FeedIn_Ct label="Einspeiseverguetung [%.2f ct/kWh]" minValue=0 maxValue=20 step=0.5 icon="price"
+                Setpoint item=ShadowTariff_ManualImport_Ct label="Manueller Preis [%.2f ct/kWh]" minValue=5 maxValue=60 step=0.5 icon="price"
+            }
+        }
+
+        // ----------------------------------------------------------------------------
+        // Tripower 10.0
+        // ----------------------------------------------------------------------------
+        Text label="Tripower 10.0" icon="solarplant" {
+            Text label="Status und Leistung" icon="settings" {
+                Text item=Tripower_Status icon="status" {
+                    Chart item=Tripower_Status refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_Status refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_Status refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_DeviceType icon="settings" {
+                    Chart item=Tripower_DeviceType refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_DeviceType refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_DeviceType refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_GridContactor icon="switch" {
+                    Chart item=Tripower_GridContactor refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_GridContactor refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_GridContactor refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_OperationMode icon="settings" {
+                    Chart item=Tripower_OperationMode refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_OperationMode refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_OperationMode refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_MaxPower icon="energy" {
+                    Chart item=Tripower_MaxPower refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_MaxPower refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_MaxPower refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_SetMaxPower icon="energy" {
+                    Chart item=Tripower_SetMaxPower refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_SetMaxPower refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_SetMaxPower refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_InternalTemperature icon="temperature" {
+                    Chart item=Tripower_InternalTemperature refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_InternalTemperature refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_InternalTemperature refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_AC_ActivePower icon="solarplant" {
+                    Chart item=Tripower_AC_ActivePower refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_AC_ActivePower refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_AC_ActivePower refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_GridFeedInPower icon="energy" {
+                    Chart item=Tripower_GridFeedInPower refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_GridFeedInPower refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_GridFeedInPower refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_GridDrawPower icon="energy" {
+                    Chart item=Tripower_GridDrawPower refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_GridDrawPower refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_GridDrawPower refresh=120000 period=W service="rrd4j" legend=true
+                }
+            }
+
+            Text label="DC Eingang A" icon="energy" {
+                Text item=Tripower_DC_A_Voltage icon="energy" {
+                    Chart item=Tripower_DC_A_Voltage refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_DC_A_Voltage refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_DC_A_Voltage refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_DC_A_Current icon="energy" {
+                    Chart item=Tripower_DC_A_Current refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_DC_A_Current refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_DC_A_Current refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_DC_A_Power icon="energy" {
+                    Chart item=Tripower_DC_A_Power refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_DC_A_Power refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_DC_A_Power refresh=120000 period=W service="rrd4j" legend=true
+                }
+            }
+
+            Text label="DC Eingang B" icon="energy" {
+                Text item=Tripower_DC_B_Voltage icon="energy" {
+                    Chart item=Tripower_DC_B_Voltage refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_DC_B_Voltage refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_DC_B_Voltage refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_DC_B_Current icon="energy" {
+                    Chart item=Tripower_DC_B_Current refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_DC_B_Current refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_DC_B_Current refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_DC_B_Power icon="energy" {
+                    Chart item=Tripower_DC_B_Power refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_DC_B_Power refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_DC_B_Power refresh=120000 period=W service="rrd4j" legend=true
+                }
+            }
+
+            Text label="Ertrag" icon="line" {
+                Text item=Tripower_Yield_Daily icon="solarplant" {
+                    Chart item=Tripower_Yield_Daily refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_Yield_Daily refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_Yield_Daily refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_Yield_Total icon="solarplant" {
+                    Chart item=Tripower_Yield_Total refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_Yield_Total refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_Yield_Total refresh=120000 period=W service="rrd4j" legend=true
+                }
+            }
+
+            Text label="Netzspannungen und Phasen" icon="line" {
+                Text item=Tripower_Grid_L1_Voltage icon="energy" {
+                    Chart item=Tripower_Grid_L1_Voltage refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_Grid_L1_Voltage refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_Grid_L1_Voltage refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_AC_L1_Power icon="energy" {
+                    Chart item=Tripower_AC_L1_Power refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_AC_L1_Power refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_AC_L1_Power refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_Grid_L2_Voltage icon="energy" {
+                    Chart item=Tripower_Grid_L2_Voltage refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_Grid_L2_Voltage refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_Grid_L2_Voltage refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_AC_L2_Power icon="energy" {
+                    Chart item=Tripower_AC_L2_Power refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_AC_L2_Power refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_AC_L2_Power refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_Grid_L3_Voltage icon="energy" {
+                    Chart item=Tripower_Grid_L3_Voltage refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_Grid_L3_Voltage refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_Grid_L3_Voltage refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=Tripower_AC_L3_Power icon="energy" {
+                    Chart item=Tripower_AC_L3_Power refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=Tripower_AC_L3_Power refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=Tripower_AC_L3_Power refresh=120000 period=W service="rrd4j" legend=true
+                }
+            }
+        }
+
+        // ----------------------------------------------------------------------------
+        // Sunny Island 8.0h
+        // ----------------------------------------------------------------------------
+        Text label="Sunny Island 8.0h" icon="battery" {
+            Text label="Status und Leistung" icon="settings" {
+                Text item=SunnyIsland_Status icon="status" {
+                    Chart item=SunnyIsland_Status refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Status refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Status refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_DeviceType icon="settings" {
+                    Chart item=SunnyIsland_DeviceType refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_DeviceType refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_DeviceType refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_Power_Total icon="energy" {
+                    Chart item=SunnyIsland_Power_Total refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Power_Total refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Power_Total refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_Power_L1 icon="energy" {
+                    Chart item=SunnyIsland_Power_L1 refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Power_L1 refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Power_L1 refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_Grid_L1_Voltage icon="energy" {
+                    Chart item=SunnyIsland_Grid_L1_Voltage refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Grid_L1_Voltage refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Grid_L1_Voltage refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_GridRelay icon="switch" {
+                    Chart item=SunnyIsland_GridRelay refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridRelay refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridRelay refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_Yield_Daily icon="battery" {
+                    Chart item=SunnyIsland_Yield_Daily refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Yield_Daily refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Yield_Daily refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_Yield_Total icon="battery" {
+                    Chart item=SunnyIsland_Yield_Total refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Yield_Total refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Yield_Total refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_InternalTemperature icon="temperature" {
+                    Chart item=SunnyIsland_InternalTemperature refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_InternalTemperature refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_InternalTemperature refresh=120000 period=W service="rrd4j" legend=true
+                }
+            }
+
+            Text label="Netzbezug und Einspeisung" icon="energy" {
+                Text item=SunnyIsland_GridDrawPower icon="energy" {
+                    Chart item=SunnyIsland_GridDrawPower refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridDrawPower refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridDrawPower refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_GridFeedInPower icon="energy" {
+                    Chart item=SunnyIsland_GridFeedInPower refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridFeedInPower refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridFeedInPower refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_GridPointPower icon="energy" {
+                    Chart item=SunnyIsland_GridPointPower refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridPointPower refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridPointPower refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_GridDraw_L1 icon="energy" {
+                    Chart item=SunnyIsland_GridDraw_L1 refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridDraw_L1 refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridDraw_L1 refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_GridFeedIn_L1 icon="energy" {
+                    Chart item=SunnyIsland_GridFeedIn_L1 refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridFeedIn_L1 refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridFeedIn_L1 refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_GridDraw_L2 icon="energy" {
+                    Chart item=SunnyIsland_GridDraw_L2 refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridDraw_L2 refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridDraw_L2 refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_GridFeedIn_L2 icon="energy" {
+                    Chart item=SunnyIsland_GridFeedIn_L2 refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridFeedIn_L2 refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridFeedIn_L2 refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_GridDraw_L3 icon="energy" {
+                    Chart item=SunnyIsland_GridDraw_L3 refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridDraw_L3 refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridDraw_L3 refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_GridFeedIn_L3 icon="energy" {
+                    Chart item=SunnyIsland_GridFeedIn_L3 refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridFeedIn_L3 refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_GridFeedIn_L3 refresh=120000 period=W service="rrd4j" legend=true
+                }
+            }
+
+            Text label="Akku am Sunny Island" icon="battery" {
+                Text item=SunnyIsland_Battery_Status icon="battery" {
+                    Chart item=SunnyIsland_Battery_Status refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_Status refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_Status refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_Battery_AppArea icon="battery" {
+                    Chart item=SunnyIsland_Battery_AppArea refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_AppArea refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_AppArea refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_Battery_CapacityPct icon="battery" {
+                    Chart item=SunnyIsland_Battery_CapacityPct refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_CapacityPct refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_CapacityPct refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_Battery_NominalCapacity icon="battery" {
+                    Chart item=SunnyIsland_Battery_NominalCapacity refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_NominalCapacity refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_NominalCapacity refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_Battery_SOC icon="battery" {
+                    Chart item=SunnyIsland_Battery_SOC refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_SOC refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_SOC refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_Battery_ChargePower icon="battery" {
+                    Chart item=SunnyIsland_Battery_ChargePower refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_ChargePower refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_ChargePower refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_Battery_DischargePower icon="battery" {
+                    Chart item=SunnyIsland_Battery_DischargePower refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_DischargePower refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_DischargePower refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_Battery_Power icon="battery" {
+                    Chart item=SunnyIsland_Battery_Power refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_Power refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_Power refresh=120000 period=W service="rrd4j" legend=true
+                }
+                Text item=SunnyIsland_Battery_Temperature icon="temperature" {
+                    Chart item=SunnyIsland_Battery_Temperature refresh=120000 period=h service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_Temperature refresh=120000 period=D service="rrd4j" legend=true
+                    Chart item=SunnyIsland_Battery_Temperature refresh=120000 period=W service="rrd4j" legend=true
+                }
+            }
+
+            Text label="Debug and Test" icon="settings" {
+                Frame label="Schnelltest" icon="switch" {
+                    Switch item=SunnyIsland_Control_TestCharge500W label="Testladung 500 W fuer 2 Minuten" mappings=[ON="Start"] icon="battery"
+                    Switch item=SunnyIsland_Control_TestStopExternal label="Externe Vorgabe sofort stoppen" mappings=[ON="Stop"] icon="switch"
+                    Text item=SunnyIsland_Control_PowerEnable label="Modbus-Leistungsregelung" icon="switch"
+                    Text item=SunnyIsland_Control_PowerSetpoint label="Aktuelle Wirkleistungsvorgabe" icon="energy"
+                }
+                Frame label="Erweiterte Steuerung" icon="movecontrol" {
+                    Setpoint item=SunnyIsland_Control_Mode label="Betriebsmodus Wirkleistung" minValue=303 maxValue=1079 step=1 icon="energy"
+                    Setpoint item=SunnyIsland_Control_SelfConsumption label="Eigenverbrauch aktiv" minValue=1129 maxValue=1130 step=1 icon="energy"
+                    Setpoint item=SunnyIsland_Control_SOC_Upper label="Oberer SOC" minValue=0 maxValue=90 step=1 icon="battery"
+                    Setpoint item=SunnyIsland_Control_SOC_Lower label="Unterer SOC" minValue=0 maxValue=100 step=1 icon="battery"
+                    Setpoint item=SunnyIsland_Control_WCtrlTimeout label="Wirkleistungs-Timeout" minValue=1 maxValue=1800 step=1 icon="time"
+                    Setpoint item=SunnyIsland_Control_RampLimit label="Rampenbegrenzung" minValue=303 maxValue=308 step=5 icon="slider"
+                    Setpoint item=SunnyIsland_Control_RampUp label="Ramp-Up Rate" minValue=0.1 maxValue=100 step=0.1 icon="slider"
+                    Setpoint item=SunnyIsland_Control_RampDown label="Ramp-Down Rate" minValue=0.1 maxValue=100 step=0.1 icon="slider"
+                    Setpoint item=SunnyIsland_Control_FallbackW label="Fallback Maximalleistung" minValue=0 maxValue=10000 step=100 icon="energy"
+                    Text item=SunnyIsland_Control_FeedAllowed label="Netzeinspeisung erlaubt" icon="switch"
+                    Text item=SunnyIsland_Control_WCtrlFallback label="Wirkleistungs-Rueckfall" icon="energy"
+                }
+                Frame label="Erweiterte Diagnose" icon="line" {
+                    Text item=SunnyIsland_Operating_Status icon="status"
+                    Text item=SunnyIsland_Generator_Status icon="status"
+                    Text item=SunnyIsland_LowerDischargeLimit icon="battery"
+                    Text item=SunnyIsland_Battery_Current icon="energy"
+                    Text item=SunnyIsland_Battery_Voltage icon="energy"
+                }
+            }
+        }
+
+        Text label="Batterie Details" icon="battery" {
+                Text label="Übersicht" icon="battery" {
+                    Text item=Neey_UI_SOC icon="battery" {
+                        Chart item=Neey_UI_SOC refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_SOC refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_SOC refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_UI_Power_W icon="energy" {
+                        Chart item=Neey_UI_Power_W refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_Power_W refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_Power_W refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_UI_Current_A icon="energy" {
+                        Chart item=Neey_UI_Current_A refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_Current_A refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_Current_A refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_UI_Energy_kWh icon="energy" {
+                        Chart item=Neey_UI_Energy_kWh refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_Energy_kWh refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_Energy_kWh refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_UI_PV_Power_W icon="energy" {
+                        Chart item=Neey_UI_PV_Power_W refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_PV_Power_W refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_PV_Power_W refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_UI_House_Power_W icon="energy" {
+                        Chart item=Neey_UI_House_Power_W refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_House_Power_W refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_House_Power_W refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_UI_Grid_Power_W icon="energy" {
+                        Chart item=Neey_UI_Grid_Power_W refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_Grid_Power_W refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_Grid_Power_W refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_UI_Health_State icon="qualityofservice"
+                    Text item=Neey_UI_Health_Reason icon="qualityofservice"
+                    Text item=Neey_UI_Balance_Advice icon="qualityofservice"
+                }
+
+                Text label="Zellanalyse" icon="line" {
+                    Text item=Neey_Analysis_Summary icon="line"
+                    Text item=Neey_Analysis_Worst_Overall_Cell icon="line"
+                    Text item=Neey_Analysis_Best_Overall_Cell icon="line"
+                    Text item=Neey_Analysis_Min_Cell icon="line"
+                    Text item=Neey_Analysis_Max_Cell icon="line"
+                    Text item=Neey_Analysis_Worst_Voltage_Cell icon="line"
+                    Text item=Neey_Analysis_Worst_Voltage_Deviation_mV icon="line" {
+                        Chart item=Neey_Analysis_Worst_Voltage_Deviation_mV refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_Analysis_Worst_Voltage_Deviation_mV refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_Analysis_Worst_Voltage_Deviation_mV refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_Analysis_Best_Voltage_Cell icon="line"
+                    Text item=Neey_Analysis_Best_Voltage_Deviation_mV icon="line" {
+                        Chart item=Neey_Analysis_Best_Voltage_Deviation_mV refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_Analysis_Best_Voltage_Deviation_mV refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_Analysis_Best_Voltage_Deviation_mV refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_Analysis_Worst_Resistance_Cell icon="line"
+                    Text item=Neey_Analysis_Worst_Resistance_Value icon="line" {
+                        Chart item=Neey_Analysis_Worst_Resistance_Value refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_Analysis_Worst_Resistance_Value refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_Analysis_Worst_Resistance_Value refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_Analysis_Best_Resistance_Cell icon="line"
+                    Text item=Neey_Analysis_Best_Resistance_Value icon="line" {
+                        Chart item=Neey_Analysis_Best_Resistance_Value refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_Analysis_Best_Resistance_Value refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_Analysis_Best_Resistance_Value refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_Analysis_Voltage_Ranking icon="line"
+                    Text item=Neey_Analysis_Resistance_Ranking icon="line"
+                    Text item=Neey_Analysis_Overall_Ranking icon="line"
+
+                    Text label="Langzeitbewertung" icon="calendar" {
+                        Text item=Neey_Longterm_Trend_Summary icon="calendar"
+                        Text item=Neey_Longterm_Worst_Overall_Cell_7d icon="calendar" {
+                            Chart item=Neey_Longterm_Worst_Overall_Cell_7d refresh=120000 period=W service="rrd4j" legend=true
+                            Chart item=Neey_Longterm_Worst_Overall_Cell_7d refresh=120000 period=M service="rrd4j" legend=true
+                        }
+                        Text item=Neey_Longterm_Best_Overall_Cell_7d icon="calendar"
+                        Text item=Neey_Longterm_Worst_Voltage_Cell_7d icon="calendar"
+                        Text item=Neey_Longterm_Worst_Resistance_Cell_7d icon="calendar"
+                        Text item=Neey_Longterm_Overall_Ranking_7d icon="calendar"
+                        Text item=Neey_Longterm_Voltage_Ranking_7d icon="calendar"
+                        Text item=Neey_Longterm_Resistance_Ranking_7d icon="calendar"
+
+                        Text item=Neey_Longterm_Worst_Overall_Cell_30d icon="calendar" {
+                            Chart item=Neey_Longterm_Worst_Overall_Cell_30d refresh=120000 period=W service="rrd4j" legend=true
+                            Chart item=Neey_Longterm_Worst_Overall_Cell_30d refresh=120000 period=M service="rrd4j" legend=true
+                        }
+                        Text item=Neey_Longterm_Best_Overall_Cell_30d icon="calendar"
+                        Text item=Neey_Longterm_Worst_Voltage_Cell_30d icon="calendar"
+                        Text item=Neey_Longterm_Worst_Resistance_Cell_30d icon="calendar"
+                        Text item=Neey_Longterm_Overall_Ranking_30d icon="calendar"
+                        Text item=Neey_Longterm_Voltage_Ranking_30d icon="calendar"
+                        Text item=Neey_Longterm_Resistance_Ranking_30d icon="calendar"
+                    }
+                }
+
+                Text label="Kapazitaet und Gesundheit" icon="battery" {
+                    Text item=Neey_UI_SOH icon="battery" {
+                        Chart item=Neey_UI_SOH refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_SOH refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_SOH refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_UI_Capacity_kWh icon="battery" {
+                        Chart item=Neey_UI_Capacity_kWh refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_Capacity_kWh refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_Capacity_kWh refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_UI_Capacity_Ah icon="battery" {
+                        Chart item=Neey_UI_Capacity_Ah refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_Capacity_Ah refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_Capacity_Ah refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_UI_EFC icon="battery" {
+                        Chart item=Neey_UI_EFC refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_EFC refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_EFC refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_UI_Health_Score icon="qualityofservice" {
+                        Chart item=Neey_UI_Health_Score refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_Health_Score refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_Health_Score refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                }
+
+                Text label="Balancing" icon="energy" {
+                    Switch item=Neey_Balancing icon="energy"
+                    Text item=Neey_Balancing_Current icon="energy" {
+                        Chart item=Neey_Balancing_Current refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_Balancing_Current refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_Balancing_Current refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_Delta_Cell_Voltage icon="line" {
+                        Chart item=Neey_Delta_Cell_Voltage refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_Delta_Cell_Voltage refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_Delta_Cell_Voltage refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_Min_Cell_Voltage icon="line" {
+                        Chart item=Neey_Min_Cell_Voltage refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_Min_Cell_Voltage refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_Min_Cell_Voltage refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_Max_Cell_Voltage icon="line" {
+                        Chart item=Neey_Max_Cell_Voltage refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_Max_Cell_Voltage refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_Max_Cell_Voltage refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_UI_Balance_Score icon="line" {
+                        Chart item=Neey_UI_Balance_Score refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_Balance_Score refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_Balance_Score refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_UI_Balance_Window_Pct icon="line" {
+                        Chart item=Neey_UI_Balance_Window_Pct refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_Balance_Window_Pct refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_Balance_Window_Pct refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                }
+
+                Text label="Schrankklima und Diagnose" icon="settings" {
+                    Text item=Neey_UI_Cabinet_Temp icon="temperature" {
+                        Chart item=Neey_UI_Cabinet_Temp refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_Cabinet_Temp refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_Cabinet_Temp refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_Temperature_1 icon="temperature" {
+                        Chart item=Neey_Temperature_1 refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_Temperature_1 refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_Temperature_1 refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_Temperature_2 icon="temperature" {
+                        Chart item=Neey_Temperature_2 refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_Temperature_2 refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_Temperature_2 refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_BLE_Online icon="settings"
+                    Text item=Neey_UI_Data_Age_s icon="time" {
+                        Chart item=Neey_UI_Data_Age_s refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_Data_Age_s refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_Data_Age_s refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_UI_BLE_Reconnects icon="settings" {
+                        Chart item=Neey_UI_BLE_Reconnects refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_BLE_Reconnects refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_BLE_Reconnects refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_UI_MQTT_Latency_ms icon="settings" {
+                        Chart item=Neey_UI_MQTT_Latency_ms refresh=120000 period=h service="rrd4j" legend=true
+                        Chart item=Neey_UI_MQTT_Latency_ms refresh=120000 period=D service="rrd4j" legend=true
+                        Chart item=Neey_UI_MQTT_Latency_ms refresh=120000 period=W service="rrd4j" legend=true
+                    }
+                    Text item=Neey_UI_SunnyIsland_State icon="settings"
+                    Text item=Neey_UI_Tripower_State icon="settings"
+                    Text item=Neey_UI_Event_1 icon="settings"
+                    Text item=Neey_UI_Event_2 icon="settings"
+                    Text item=Neey_UI_Event_3 icon="settings"
+                    Text item=Neey_UI_Event_4 icon="settings"
+                    Text item=Neey_UI_Event_5 icon="settings"
+                    Text item=Neey_UI_Event_6 icon="settings"
+                }
+
+                Text label="Zellspannungen 1-16" icon="line" {
+                    Text item=Neey_Cell_01_Voltage icon="energy" { Chart item=Neey_Cell_01_Voltage refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_01_Voltage refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_01_Voltage refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_02_Voltage icon="energy" { Chart item=Neey_Cell_02_Voltage refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_02_Voltage refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_02_Voltage refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_03_Voltage icon="energy" { Chart item=Neey_Cell_03_Voltage refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_03_Voltage refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_03_Voltage refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_04_Voltage icon="energy" { Chart item=Neey_Cell_04_Voltage refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_04_Voltage refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_04_Voltage refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_05_Voltage icon="energy" { Chart item=Neey_Cell_05_Voltage refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_05_Voltage refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_05_Voltage refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_06_Voltage icon="energy" { Chart item=Neey_Cell_06_Voltage refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_06_Voltage refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_06_Voltage refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_07_Voltage icon="energy" { Chart item=Neey_Cell_07_Voltage refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_07_Voltage refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_07_Voltage refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_08_Voltage icon="energy" { Chart item=Neey_Cell_08_Voltage refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_08_Voltage refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_08_Voltage refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_09_Voltage icon="energy" { Chart item=Neey_Cell_09_Voltage refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_09_Voltage refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_09_Voltage refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_10_Voltage icon="energy" { Chart item=Neey_Cell_10_Voltage refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_10_Voltage refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_10_Voltage refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_11_Voltage icon="energy" { Chart item=Neey_Cell_11_Voltage refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_11_Voltage refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_11_Voltage refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_12_Voltage icon="energy" { Chart item=Neey_Cell_12_Voltage refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_12_Voltage refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_12_Voltage refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_13_Voltage icon="energy" { Chart item=Neey_Cell_13_Voltage refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_13_Voltage refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_13_Voltage refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_14_Voltage icon="energy" { Chart item=Neey_Cell_14_Voltage refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_14_Voltage refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_14_Voltage refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_15_Voltage icon="energy" { Chart item=Neey_Cell_15_Voltage refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_15_Voltage refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_15_Voltage refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_16_Voltage icon="energy" { Chart item=Neey_Cell_16_Voltage refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_16_Voltage refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_16_Voltage refresh=120000 period=W service="rrd4j" legend=true }
+                }
+
+                Text label="Zellwiderstände 1-16" icon="settings" {
+                    Text item=Neey_Cell_01_Resistance icon="settings" { Chart item=Neey_Cell_01_Resistance refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_01_Resistance refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_01_Resistance refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_02_Resistance icon="settings" { Chart item=Neey_Cell_02_Resistance refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_02_Resistance refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_02_Resistance refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_03_Resistance icon="settings" { Chart item=Neey_Cell_03_Resistance refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_03_Resistance refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_03_Resistance refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_04_Resistance icon="settings" { Chart item=Neey_Cell_04_Resistance refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_04_Resistance refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_04_Resistance refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_05_Resistance icon="settings" { Chart item=Neey_Cell_05_Resistance refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_05_Resistance refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_05_Resistance refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_06_Resistance icon="settings" { Chart item=Neey_Cell_06_Resistance refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_06_Resistance refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_06_Resistance refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_07_Resistance icon="settings" { Chart item=Neey_Cell_07_Resistance refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_07_Resistance refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_07_Resistance refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_08_Resistance icon="settings" { Chart item=Neey_Cell_08_Resistance refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_08_Resistance refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_08_Resistance refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_09_Resistance icon="settings" { Chart item=Neey_Cell_09_Resistance refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_09_Resistance refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_09_Resistance refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_10_Resistance icon="settings" { Chart item=Neey_Cell_10_Resistance refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_10_Resistance refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_10_Resistance refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_11_Resistance icon="settings" { Chart item=Neey_Cell_11_Resistance refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_11_Resistance refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_11_Resistance refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_12_Resistance icon="settings" { Chart item=Neey_Cell_12_Resistance refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_12_Resistance refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_12_Resistance refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_13_Resistance icon="settings" { Chart item=Neey_Cell_13_Resistance refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_13_Resistance refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_13_Resistance refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_14_Resistance icon="settings" { Chart item=Neey_Cell_14_Resistance refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_14_Resistance refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_14_Resistance refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_15_Resistance icon="settings" { Chart item=Neey_Cell_15_Resistance refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_15_Resistance refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_15_Resistance refresh=120000 period=W service="rrd4j" legend=true }
+                    Text item=Neey_Cell_16_Resistance icon="settings" { Chart item=Neey_Cell_16_Resistance refresh=120000 period=h service="rrd4j" legend=true Chart item=Neey_Cell_16_Resistance refresh=120000 period=D service="rrd4j" legend=true Chart item=Neey_Cell_16_Resistance refresh=120000 period=W service="rrd4j" legend=true }
+                }
+        }
+    }
+}
+
+	
+	
+	// ----------------------------------------------------------------------------
+	// Anwesenheit
+	// ----------------------------------------------------------------------------
+
+Frame label="Anwesenheit" icon="presence"
+	{
+		Switch item=Anwesenheit label="Anwesenheit" icon="presence"
+  Switch item=nachtmodus icon="moon"
+    Switch item=ResidentBImNetz icon="network"
+	
+		Text label="Resident A Position" icon="route"
+		{
+			Group item=loc label="Koordinaten" icon="route"
+			Text item=BatterieResidentANeu icon="battery"
+			Text item=DistanceHomeNew icon="route"
+			Text item=ResidentANeuAccuracy icon="route"
+			Switch item=atHomeResidentA icon="house"
+			Switch item=atWorkResidentA icon="office"
+			Switch item=at50KmResidentA icon="route"
+			Switch item=atWorksiteResidentA icon="maps"
+			Mapview item=locationResidentANeu label="Wo ist ResidentA" height=5
+		}
+		Text label="Resident B Position" icon="returnpipe"
+		{
+			Group item=loc label="Koordinaten" icon="route"
+			Text item=ResidentBBatterieNeu icon="battery"
+			Text item=ResidentBDistanceHomeNew icon="route"
+			Text item=ResidentBNeuAccuracy icon="route"
+			Switch item=atHomeResidentB icon="house"
+			Switch item=atWorkResidentB icon="office"
+			Switch item=at50KmResidentB icon="route"
+			Mapview item=ResidentBlocationNeu label="Wo ist ResidentB" height=5
+		}
+
+        }
+		
+		
+  
+
+
+
+
+
+
+	// ----------------------------------------------------------------------------
+	// Diagnos
+	// ----------------------------------------------------------------------------
+Frame label="Diagnose" icon="line"
+	{
+	Text label="Diagnose" icon="line"
+	{
+	
+	Text label="Sonoff 1" icon="switch"
+		{
+		Text             	item=sonoff1_TasmotaVersion icon="settings"   			
+		//Switch             	item=sonoff1_TasmotaReachable 			
+
+		// Diagnostics
+		Text				item=sonoff1_Tasmota_RestartReason icon="settings" 		
+		Text	 			item=sonoff1_Tasmota_RSSI icon="network"         		
+		Text				item=sonoff1_Tasmota_WifiDowntime icon="time" 		
+		Text				item=sonoff1_Tasmota_LoadAvg icon="line"      		
+		Text				item=sonoff1_Tasmota_Result icon="status"       		
+		Text				item=sonoff1_Tasmota_Uptime icon="time"       		
+		}
+	}
+	}
+	
+	Frame label="Drucker" icon="text" {
+	Text label="Drucker" icon="printer"{
+    Switch item=Print_Test label="Testseite drucken" mappings=[ON="Drucken"] icon="text"
+    Text item=Print_Test_Output label="Status" icon="status"
+	}
+}
+	
+	
+	Frame label="Test" icon="settings"
+	{
+	Text label="Test" icon="line"
+	{
+	
+	Text label="Test" icon="settings"
+		{
+		Slider item=Athom_LB01_ColorTemp label="LED Light Color Temperature" staticIcon=colorwheel minValue=153 maxValue=500 step=1
+		Colorpicker item=Athom_LB01_Color
+		Switch				item=tasmota16ch_PowerSwitch1 icon="switch"
+		Switch				item=tasmota16ch_PowerSwitch2 icon="switch"
+		Switch				item=tasmota16ch_PowerSwitch3 icon="switch"
+		Switch				item=tasmota16ch_PowerSwitch4 icon="switch"
+		Switch				item=tasmota16ch_PowerSwitch5 icon="switch"
+		Switch				item=tasmota16ch_PowerSwitch6 icon="switch"
+		Switch				item=tasmota16ch_PowerSwitch7 icon="switch"
+		Switch				item=tasmota16ch_PowerSwitch8 icon="switch"
+		Switch				item=tasmota16ch_PowerSwitch9 icon="switch"
+		Switch				item=tasmota16ch_PowerSwitch10 icon="switch"
+		Switch				item=tasmota16ch_PowerSwitch11 icon="switch"
+		Switch				item=tasmota16ch_PowerSwitch12 icon="switch"
+		Switch				item=tasmota16ch_PowerSwitch13 icon="switch"
+		Switch				item=tasmota16ch_PowerSwitch14 icon="switch"
+		Switch				item=tasmota16ch_PowerSwitch15 icon="switch"
+		Switch				item=tasmota16ch_PowerSwitch16 icon="switch"
+
+		
+		}
+	}
+	}
+
+	Frame label="Maintenance" icon="settings"
+	{
+	Text label="Tasmota Maintenance" icon="settings"
+	{
+		Text label="Tasmota Update" icon="settings"
+		{
+			Selection item=Tasmota_Update_Target label="Zielboard" mappings=[athom_lb01="Athom LB01",bigball="BigBall",esp1="Esp1",externegaragetor="Garagentor Extern",fridge="Fridge",gosund1="Gosund1",kellerentfeuchter="KellerEntfeuchter",heizstab="Heizstab",kohleschuppen="Kohleschuppen",oelstand="Oelstand",rgb1="Rgb1",serverschrank="Serverschrank",shutteraz="ShutterAZ",shuttersz="ShutterSZ",smallball="SmallBall",sonoff1="Device01",sonoff2="Device02",sonoff3="Device03",sonoff4="Device04",sonoff5="Device05",sonoff6="Device06",sonoff7="Device07",sonoff8="Brunnen",sonoff9="sonoff9",sonoff10="sonoff10",sonoff11="Device11",sonoff12="Device12",sonoff13="Device13",sonoff14="sonoff14",sonoff15="Device15",sonoff16="BaumDraussen",stern="Stern",strahler1="Strahler1",strahler2="Strahler2",strahler3="Strahler3",upsonoff1="UpSonoff1",upsonoff2="UpSonoff2",uvlicht="UvLicht",zentralheizung="Zentralheizung"] icon="settings"
+			Text item=Tasmota_Update_Target label="Auswahl [%s]" icon="settings"
+			Text item=Tasmota_Update_OtaUrl label="OTA URL [%s]" icon="network"
+			Switch item=Tasmota_Update_Execute label="Update" mappings=[ON="Nur manuell starten"] icon="switch"
+			Switch item=Tasmota_Update_All_Execute label="Update an alle" mappings=[ON="Alle freigegebenen Boards"] icon="switch"
+			Text item=Tasmota_Update_Status label="Status [%s]" icon="status"
+			Text label="Spezialboards bleiben gesperrt: IrSonoff, IoT_Klappe, Schwalben, SzThermostat, ai_heizung, KellerKlimaSensor, tasmota16ch" icon="shield"
+		}
+
+		Text label="Firmware Übersicht" icon="text"
+		{
+			Switch item=Tasmota_Firmware_Refresh label="Firmware abfragen" mappings=[ON="Jetzt STATUS2 anfordern"] icon="switch"
+			Text item=Tasmota_Firmware_Status label="Firmwarestatus [%s]" icon="status"
+			Text label="Hinweis: Die Firmwarewerte erscheinen erst, wenn das Board INFO1 oder STATUS2 geliefert hat." icon="text"
+			Text item=Athom_LB01_TasmotaVersion label="Athom LB01 [%s]" icon="settings"
+			Text item=BigBall_TasmotaVersion label="BigBall [%s]" icon="settings"
+			Text item=Esp1_TasmotaVersion label="Esp1 [%s]" icon="settings"
+			Text item=ExterneGarageTor_TasmotaVersion label="Garagentor Extern / ExterneGarageTor [%s]" icon="settings"
+			Text item=fridge_TasmotaVersion label="Fridge [%s]" icon="settings"
+			Text item=Gosund1_TasmotaVersion label="Gosund1 [%s]" icon="settings"
+			Text item=KellerEntfeuchter_TasmotaVersion label="KellerEntfeuchter [%s]" icon="settings"
+			Text item=Heizstab_TasmotaVersion label="Heizstab [%s]" icon="settings"
+			Text item=Oelstand_TasmotaVersion label="Oelstand [%s]" icon="settings"
+			Text item=Serverschrank_TasmotaVersion label="Serverschrank [%s]" icon="settings"
+			Text item=ShutterAZ_TasmotaVersion label="ShutterAZ [%s]" icon="settings"
+			Text item=ShutterSZ_TasmotaVersion label="ShutterSZ [%s]" icon="settings"
+			Text item=sonoff1_TasmotaVersion label="Device01 / sonoff1 [%s]" icon="settings"
+			Text item=sonoff2_TasmotaVersion label="Device02 / sonoff2 [%s]" icon="settings"
+			Text item=sonoff3_TasmotaVersion label="Device03 / sonoff3 [%s]" icon="settings"
+			Text item=sonoff4_TasmotaVersion label="Device04 / sonoff4 [%s]" icon="settings"
+			Text item=sonoff5_TasmotaVersion label="Device05 / sonoff5 [%s]" icon="settings"
+			Text item=sonoff6_TasmotaVersion label="Device06 / sonoff6 [%s]" icon="settings"
+			Text item=sonoff7_TasmotaVersion label="Device07 / sonoff7 [%s]" icon="settings"
+			Text item=sonoff8_TasmotaVersion label="Brunnen / sonoff8 [%s]" icon="settings"
+			Text item=sonoff9_TasmotaVersion label="sonoff9 [%s]" icon="settings"
+			Text item=sonoff10_TasmotaVersion label="sonoff10 [%s]" icon="settings"
+			Text item=sonoff11_TasmotaVersion label="Device11 / sonoff11 [%s]" icon="settings"
+			Text item=sonoff12_TasmotaVersion label="Device12 / sonoff12 [%s]" icon="settings"
+			Text item=sonoff13_TasmotaVersion label="Device13 / sonoff13 [%s]" icon="settings"
+			Text item=sonoff14_TasmotaVersion label="sonoff14 [%s]" icon="settings"
+			Text item=sonoff15_TasmotaVersion label="Device15 / sonoff15 [%s]" icon="settings"
+			Text item=sonoff16_TasmotaVersion label="BaumDraussen / sonoff16 [%s]" icon="settings"
+			Text item=Stern_TasmotaVersion label="Stern [%s]" icon="settings"
+			Text item=Strahler1_TasmotaVersion label="Strahler1 [%s]" icon="settings"
+			Text item=Strahler2_TasmotaVersion label="Strahler2 [%s]" icon="settings"
+			Text item=Strahler3_TasmotaVersion label="Strahler3 [%s]" icon="settings"
+			Text item=UpSonoff1_TasmotaVersion label="UpSonoff1 [%s]" icon="settings"
+			Text item=UpSonoff2_TasmotaVersion label="UpSonoff2 [%s]" icon="settings"
+			Text item=UvLicht_TasmotaVersion label="UvLicht [%s]" icon="settings"
+			Text item=Zentralheizung_TasmotaVersion label="Zentralheizung [%s]" icon="settings"
+		}
+	}
+	}
+	
+	}

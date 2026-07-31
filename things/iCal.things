@@ -1,0 +1,61 @@
+// ============================================================================
+// Datei      : iCal.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Bridge icalendar:calendar:deadbeef    "My calendar" @ "Internet" [ url="https://calendar.google.com/calendar/ical/example%40example.invalid/private-<REDACTED_SECRET>/basic.ics", refreshTime=1 ]
+Thing  icalendar:eventfilter:feedd0d0 "Tomorrows events" (icalendar:calendar:deadbeef) [ maxEvents=3, datetimeUnit="DAY", datetimeStart=0, datetimeEnd=1, datetimeRound=true ]
+
+
+
+Thing icalendar:eventfilter:feedd1d1 "Tomorrows events" (icalendar:calendar:deadbeef) [
+    maxEvents=3,
+    datetimeUnit="DAY",
+    datetimeStart=1,
+    datetimeEnd=2,
+    datetimeRound=true
+]
+Thing icalendar:eventfilter:deadbeef_upcoming "Deadbeef upcoming" (icalendar:calendar:deadbeef) [
+    maxEvents=10,
+    datetimeUnit="DAY",
+    datetimeStart=0,
+    datetimeEnd=45,
+    datetimeRound=true
+]
+
+Bridge icalendar:calendar:resident_a_calendar "Primary Calendar calendar" @ "Internet" [ url="https://calendar.google.com/calendar/ical/example%40example.invalid/private-<REDACTED_SECRET>/basic.ics", refreshTime=1 ]
+Thing icalendar:eventfilter:resident_a_calendar_today "Primary Calendar today" (icalendar:calendar:resident_a_calendar) [ maxEvents=3, datetimeUnit="DAY", datetimeStart=0, datetimeEnd=1, datetimeRound=true ]
+Thing icalendar:eventfilter:resident_a_calendar_tomorrow "Primary Calendar tomorrow" (icalendar:calendar:resident_a_calendar) [
+    maxEvents=3,
+    datetimeUnit="DAY",
+    datetimeStart=1,
+    datetimeEnd=2,
+    datetimeRound=true
+]
+Thing icalendar:eventfilter:resident_a_calendar_upcoming "Primary Calendar upcoming" (icalendar:calendar:resident_a_calendar) [
+    maxEvents=10,
+    datetimeUnit="DAY",
+    datetimeStart=0,
+    datetimeEnd=45,
+    datetimeRound=true
+]
+
+Bridge icalendar:calendar:resident_b_calendar_public "Resident B resident_b public calendar" @ "Internet" [ url="https://calendar.google.com/calendar/ical/example%40example.invalid/private-<REDACTED_SECRET>/basic.ics", refreshTime=1 ]
+Thing icalendar:eventfilter:resident_b_calendar_upcoming "Resident B resident_b upcoming" (icalendar:calendar:resident_b_calendar_public) [
+    maxEvents=10,
+    datetimeUnit="DAY",
+    datetimeStart=0,
+    datetimeEnd=45,
+    datetimeRound=true
+]
+
+Bridge icalendar:calendar:familygreen_public "Family green public calendar" @ "Internet" [ url="https://calendar.google.com/calendar/ical/example%40example.invalid/private-<REDACTED_SECRET>/basic.ics", refreshTime=1 ]
+Thing icalendar:eventfilter:familygreen_upcoming "Family green upcoming" (icalendar:calendar:familygreen_public) [
+    maxEvents=10,
+    datetimeUnit="DAY",
+    datetimeStart=0,
+    datetimeEnd=45,
+    datetimeRound=true
+]

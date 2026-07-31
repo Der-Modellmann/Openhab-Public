@@ -1,0 +1,45 @@
+// ============================================================================
+// Datei      : Device02.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+var Timer blinkTimer = null
+var Integer blinkStep = 0
+
+rule "Türklingel – Device02 blinkt 5x (Timer-Version, OH5-kompatibel)"
+when
+    Item Doorbell_Event changed to ON
+then
+    logInfo("Klingel", "Nest Doorbell gedrückt – Device02 blinkt (Timer-Version)")
+
+    val blinkCount = 3
+    val blinkDelayMs = 1000 // Millisekunden
+    val originalState = sonoff2_PowerSwitch.state
+
+    blinkStep = 0
+
+    blinkTimer = createTimer(now, [ |
+        if (blinkStep < blinkCount * 2) {
+            if (blinkStep % 2 == 0)
+                sonoff2_PowerSwitch.sendCommand(ON)
+            else
+                sonoff2_PowerSwitch.sendCommand(OFF)
+
+            blinkStep = blinkStep + 1
+
+            // ACHTUNG: openHAB DSL kann kein plusMillis -> Workaround:
+            blinkTimer.reschedule(now.plusNanos(blinkDelayMs * 1_000_000))
+        } else {
+            // Nach letztem Blink Ursprungszustand wiederherstellen
+            if (originalState == ON)
+                sonoff2_PowerSwitch.sendCommand(ON)
+            else
+                sonoff2_PowerSwitch.sendCommand(OFF)
+
+            Doorbell_Event.postUpdate(OFF)
+            logInfo("Klingel", "Blinken abgeschlossen.")
+        }
+    ])
+end

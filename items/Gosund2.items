@@ -1,0 +1,14 @@
+// ============================================================================
+// Datei      : Gosund2.items
+// Bereich    : items
+// Zweck      : Alt-Items fuer das Board Gosund2
+// Stand      : 2026-07-24
+// ============================================================================
+
+Color  Gosund2_Color "Licht RGB" (gRGB)
+String Gosund2_RGB   <rgb> { mqtt=">[mosquitto:cmnd/Gosund2/Color:state:*:default]" }
+
+// Hinweis:
+// Fuer Gosund2 existiert aktuell kein separates textuelles Thing mit
+// mqtt:topic:tasmota:Gosund2:* Channels. Deshalb kann der uebliche
+// Tasmota-Statusblock hier noch nicht sauber auf Channel-Basis ergaenzt werden.

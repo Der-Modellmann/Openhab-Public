@@ -1,0 +1,8 @@
+{
+  "googleKeep": {
+    "noteTitle": "Einkaufsliste",
+    "todoNoteTitle": "ToDo",
+    "headless": false,
+    "timeoutMs": 60000
+  }
+}

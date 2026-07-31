@@ -1,0 +1,37 @@
+// ============================================================================
+// Datei      : fridge.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Thing mqtt:topic:tasmota:fridge "Bierkühlschrank" (mqtt:broker:mosquitto) [ availabilityTopic="tele/fridge/LWT", payloadAvailable="Online", payloadNotAvailable="Offline" ] 
+{
+    Channels:
+        // Sonoff Basic / Sonoff S20 Smart Socket (Read and switch on-state)
+        Type switch : PowerSwitch  [stateTopic="stat/fridge/POWER",   commandTopic="cmnd/fridge/POWER", on="ON", off="OFF"]
+
+        // Sonoff Pow (read current wattage; for read and switch on-state see above)
+        //Type number : Power        [stateTopic="tele/fridge/SENSOR", transformationPattern="JSONPATH:$.ENERGY.Power"]
+
+        // devices including AM2301 temperature sensor
+        //Type number : Temperature  [stateTopic="tele/fridge/SENSOR",  transformationPattern="JSONPATH:$.AM2301.Temperature"]
+		//Type number : Humidity  [stateTopic="tele/fridge/SENSOR",  transformationPattern="JSONPATH:$.AM2301.Humidity"]
+        // Tasmota Status
+        Type string : Version      [stateTopic="stat/fridge/STATUS2", transformationPattern="JSONPATH:$.StatusFWR.Version"]
+        Type switch : Reachable    [stateTopic="tele/fridge/LWT",     transformationPattern="MAP:tasmota-reachable.map"]
+
+        // Diagnostics: Define specific for what you really need on a regular basis, use standalone MQTT client for troubleshooting
+        Type string : RestartReason [stateTopic="tele/fridge/INFO3", transformationPattern="JSONPATH:$.Info3.RestartReason"]
+        // old one, have to query it
+        Type string : Version2      [stateTopic="stat/fridge/STATUS2", transformationPattern="JSONPATH:$.StatusFWR.Version"]
+        // new one - comes for free at startup
+        Type string : Version       [stateTopic="tele/fridge/INFO1", transformationPattern="JSONPATH:$.Info1.Version"]
+        Type number : RSSI          [stateTopic="tele/fridge/STATE", transformationPattern="JSONPATH:$.Wifi.RSSI"]
+        Type string : WifiDowntime  [stateTopic="tele/fridge/STATE", transformationPattern="JSONPATH:$.Wifi.Downtime"]
+        Type number : LoadAvg       [stateTopic="tele/fridge/STATE", transformationPattern="JSONPATH:$.LoadAvg"]
+        //Type number : Uptime        [stateTopic="tele/fridge/STATE", transformationPattern="JSONPATH:$.Uptime"]
+        Type string : Result        [stateTopic="stat/fridge/RESULT"]
+}
+
+//bla

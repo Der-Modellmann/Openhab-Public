@@ -1,0 +1,34 @@
+// ============================================================================
+// Datei      : Oelstand.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+
+rule "Calculate Oelstand"
+when
+    Item Oelstand_Distance received update
+then
+    var double Oelstand_Dist = (Oelstand_Distance.state as DecimalType).doubleValue
+    var double Oelstand_Lit
+	var double Oelstand_Proz
+	
+	Oelstand_Lit= (-31.904)*Oelstand_Dist + 4700
+	Oelstand_Proz=Oelstand_Lit/4500*100
+	
+	
+	
+	
+	
+    Oelstand_Volume.postUpdate(Oelstand_Lit)
+	Oelstand_Prozent.postUpdate(Oelstand_Proz)
+	Oelstand_Volume_avg.postUpdate(Oelstand_Volume.averageSince(now.minusDays(7)))
+	Oelstand_Prozent_avg.postUpdate(Oelstand_Prozent.averageSince(now.minusDays(7)))
+end
+
+
+
+
+
+

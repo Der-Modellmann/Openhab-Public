@@ -1,0 +1,21 @@
+// ============================================================================
+// Datei      : forecastsolar.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+// Items for SolarForecast (site totals + derived "tomorrow")
+// Unit-aware types for clean formatting
+
+Number:Power  Forecast_Power_Now        "Prognose jetzt [%.0f %unit%]"     <solarplant> { channel="solarforecast:fs-site:homeSite:power-actual",  unit="W" }
+Number:Energy Forecast_Energy_Actual    "Heute bisher [%.1f %unit%]"       <sun>        { channel="solarforecast:fs-site:homeSite:energy-actual", unit="kWh" }
+Number:Energy Forecast_Energy_Remain    "Heute Rest [%.1f %unit%]"         <sunrise>    { channel="solarforecast:fs-site:homeSite:energy-remain", unit="kWh" }
+Number:Energy Forecast_Energy_Today     "Heute gesamt [%.1f %unit%]"       <sun>        { channel="solarforecast:fs-site:homeSite:energy-today",   unit="kWh" }
+
+// Estimation time series (optional, good for charts)
+Number:Power  Forecast_Power_Estimate   "Leistung Vorhersage"                           { channel="solarforecast:fs-site:homeSite:power-estimate",  unit="W" }
+Number:Energy Forecast_Energy_Estimate  "Energie Vorhersage"                            { channel="solarforecast:fs-site:homeSite:energy-estimate", unit="kWh" }
+
+// Derived values via actions/rules
+Number:Energy Forecast_Energy_Tomorrow  "Morgen gesamt [%.1f %unit%]"      <sun>        { unit="kWh" }

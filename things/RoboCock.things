@@ -1,0 +1,28 @@
+// ============================================================================
+// Datei      : RoboCock.things
+// Bereich    : things
+// Zweck      : Produktive Roborock-Thing-Definition
+// Stand      : 2026-07-29
+// ============================================================================
+
+// Produktive Text-Definition fuer RoboCock.
+// Die UID bleibt identisch zur bisherigen Produktiv-UID, damit alle bestehenden
+// Item-Channel-Links ohne Umbau weiter funktionieren.
+
+Bridge roborock:account:594f832e1f "Roborock Account" [
+  email="user1@example.invalid"
+] {
+  Thing vacuum 6FiJjNQWDG0vhLm3wxu7F9 "RoboCock" [
+    cloudMapRefresh="on",
+    cloudMetadataRefresh="on",
+    communication="cloud",
+    duid="6FiJjNQWDG0vhLm3wxu7F9",
+    fastRefreshInterval=15,
+    localPort=58867,
+    mapRefreshCloudCleaningInterval=30,
+    mapRefreshDirectCleaningInterval=15,
+    refresh=5
+  ]
+}
+
+

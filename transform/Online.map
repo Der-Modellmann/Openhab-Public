@@ -1,0 +1,11 @@
+// ============================================================================
+// Datei      : Online.map
+// Bereich    : transform
+// Zweck      : Mapping-Transformation
+// Stand      : 2026-03-16
+// ============================================================================
+
+online=ON
+offline=OFF
+OFF=offline
+ON=online

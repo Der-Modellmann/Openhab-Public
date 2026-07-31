@@ -1,0 +1,19 @@
+// ============================================================================
+// Datei      : Zigbee.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+//#'payload '{"battery":100,"voltage":3215,"smoke_density":0,"linkquality":68,"smoke":false}'
+
+
+Switch Router1State		 		"Online" 															{mqtt="<[mosquitto:zigbee2mqtt/Router1:state:JS(state.js)]"}
+Switch Router1LedState	 		"Led" 																{mqtt="<[mosquitto:zigbee2mqtt/Router1:state:JS(led_state.js)]"}
+Number Router1Link 				"Link [%.0f %%]" 													{mqtt="<[mosquitto:zigbee2mqtt/Router1:state:JSONPATH($.linkquality)]"}
+
+Switch HerrenzimmerRouterState		 		"Online" 												{mqtt="<[mosquitto:zigbee2mqtt/HerrenzimmerRouter:state:JS(state.js)]"}
+Switch HerrenzimmerRouterLedState	 		"Led" 													{mqtt="<[mosquitto:zigbee2mqtt/HerrenzimmerRouter:state:JS(led_state.js)]"}
+Number HerrenzimmerRouterLink 				"Link [%.0f %%]" 										{mqtt="<[mosquitto:zigbee2mqtt/HerrenzimmerRouter:state:JSONPATH($.linkquality)]"}
+
+Switch ZigbeeBridgeState		 			"Bridge Online"		<network> 						{mqtt="<[mosquitto:zigbee2mqtt/bridge/state:state:MAP(Online.map)]"}

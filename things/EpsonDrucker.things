@@ -1,0 +1,13 @@
+// ============================================================================
+// Datei      : EpsonDrucker.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Thing exec:command:print_test [
+    command="lp -d ET2850 /usr/share/cups/data/testprint",
+    interval=0,
+    timeout=20,
+    autorun=false
+]

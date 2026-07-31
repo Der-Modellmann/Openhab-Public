@@ -1,0 +1,26 @@
+// ============================================================================
+// Datei      : IrSonoff.items
+// Bereich    : items
+// Zweck      : Alt-Items fuer das Tasmota IR-Board IrSonoff
+// Stand      : 2026-07-24
+// ============================================================================
+
+// Alte IR-Steuer-Items bewusst separat abgelegt, damit die zugehoerigen
+// IR-Codes und Bezuge zum Board erhalten bleiben.
+Switch Beamer           "Beamer"
+Switch BeamerVolumeUp   "Beamer Vol+"
+Switch BeamerVolumeDown "Beamer Vol-"
+String LED              "Beamer" { channel="mqtt:topic:tasmota:IrSonoff:IrSend" }
+Switch Tannenbaum       "Tannenbaum" (alle_lichter, schummerlicht) { ga="Light" }
+Switch Fernseher        "Fernseher"
+
+// Tasmota Status
+String IrSonoff_TasmotaVersion   "Tasmota Version [%s]" { channel="mqtt:topic:tasmota:IrSonoff:Version", channel="mqtt:topic:tasmota:IrSonoff:Version2" }
+Switch IrSonoff_TasmotaReachable "Reachable"            { channel="mqtt:topic:tasmota:IrSonoff:Reachable" }
+
+// Diagnostics
+String IrSonoff_Tasmota_RestartReason "Restart Reason [%s]" { channel="mqtt:topic:tasmota:IrSonoff:RestartReason" }
+Number IrSonoff_Tasmota_RSSI          "Signal [%d %%]"      { channel="mqtt:topic:tasmota:IrSonoff:RSSI" }
+String IrSonoff_Tasmota_WifiDowntime  "Wifi Downtime [%s]"  { channel="mqtt:topic:tasmota:IrSonoff:WifiDowntime" }
+Number IrSonoff_Tasmota_LoadAvg       "Load [%d %%]"        { channel="mqtt:topic:tasmota:IrSonoff:LoadAvg" }
+String IrSonoff_Tasmota_Result        "Result [%s]"         { channel="mqtt:topic:tasmota:IrSonoff:Result" }

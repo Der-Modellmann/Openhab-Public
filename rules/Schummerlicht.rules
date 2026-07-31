@@ -1,0 +1,246 @@
+// ============================================================================
+// Datei      : Schummerlicht.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-07-27
+// ============================================================================
+
+// Diese Datei trennt die Schummerlicht-Logik bewusst in drei Ebenen:
+// 1. Automatik:
+//    Anwesenheit + Nacht entscheidet, ob Schummerlicht grundsaetzlich
+//    eingeschaltet werden soll.
+// 2. Befehl:
+//    Das Item SchummerlichtCmd ist der zentrale Schaltbefehl fuer die Szene.
+//    Sowohl Automatik als auch UI schicken ihre Schaltwunsche hierhin.
+// 3. Status:
+//    Das Item SchummerlichtOn ist kein "Master-Schalter", sondern ein
+//    abgeleiteter Status. Es zeigt an, ob die Szene aktuell als AN oder AUS
+//    gelten soll, basierend auf den real erreichbaren Geraeten.
+
+// ----------------------------------------------------------------------------
+// Anwesenheit / Nacht
+// Diese Regel schickt nur Befehle an die Szene, sie bewertet nicht selbst
+// den sichtbaren Status. Dadurch bleibt die Automatik von der Anzeige-Logik
+// getrennt.
+// ----------------------------------------------------------------------------
+
+rule "Schummerlicht an bei Anwesenheit und Nacht"
+when
+    Item nachtmodus changed or
+    Item Anwesenheit changed or
+    System started
+then
+    // Nur wenn jemand zuhause ist und Nachtmodus aktiv ist, soll die Szene
+    // eingeschaltet werden.
+    if(Anwesenheit.state == ON && nachtmodus.state == ON) {
+        SchummerlichtCmd.sendCommand(ON)
+    }
+
+    // Sobald niemand zuhause ist oder Nachtmodus nicht aktiv ist, wird die
+    // Szene wieder ausgeschaltet.
+    if(Anwesenheit.state == OFF || nachtmodus.state == OFF) {
+        SchummerlichtCmd.sendCommand(OFF)
+    }
+end
+
+// ----------------------------------------------------------------------------
+// Kompatibilitaet: alte Befehle auf Status-Item weiterreichen
+// Falls UI, Sitemap oder alte Regeln noch direkt SchummerlichtOn schalten,
+// wird der Befehl auf das echte Befehls-Item umgeleitet. So bleiben alte
+// Aufrufe funktionsfaehig, obwohl SchummerlichtOn heute nur noch Status ist.
+// ----------------------------------------------------------------------------
+rule "Schummerlicht Proxy Command"
+when
+    Item SchummerlichtOn received command
+then
+    SchummerlichtCmd.sendCommand(receivedCommand)
+end
+
+
+// ----------------------------------------------------------------------------
+// Direkte Schaltung der Szene
+// Diese Regel schaltet die eigentlichen Lampen. Ausgeloest wird sie nur ueber
+// SchummerlichtCmd, also ueber einen echten Schaltbefehl.
+// ----------------------------------------------------------------------------
+rule "Schummerlicht"
+when
+    Item SchummerlichtCmd received command
+then
+    // Bei ON werden alle zur Szene gehoerenden Leuchten eingeschaltet.
+    if(receivedCommand == ON) {
+        sonoff3_PowerSwitch.sendCommand(ON)
+        sonoff7_PowerSwitch.sendCommand(ON)
+        sonoff14_PowerSwitch.sendCommand(ON)
+        BigBall.sendCommand(ON)
+        sonoff1_PowerSwitch.sendCommand(ON)
+        sonoff9_PowerSwitch.sendCommand(ON)
+        SmallBall.sendCommand(ON)
+        sonoff16_PowerSwitch.sendCommand(ON)
+        sonoff13_PowerSwitch.sendCommand(ON)
+        UpSonoff1_PowerSwitch.sendCommand(ON)
+        sonoff10_PowerSwitch.sendCommand(ON)
+        sonoff5_PowerSwitch.sendCommand(ON)
+        sonoff4_PowerSwitch.sendCommand(ON)
+        sonoff6_PowerSwitch.sendCommand(ON)
+        sonoff2_PowerSwitch.sendCommand(ON)
+        sonoff11_PowerSwitch.sendCommand(ON)
+        sonoff12_PowerSwitch.sendCommand(ON)
+        UpSonoff2_PowerSwitch.sendCommand(ON)
+        sonoff15_PowerSwitch.sendCommand(ON)
+        Tannenbaum.sendCommand(ON)
+    }
+
+    // Bei OFF werden dieselben Leuchten wieder ausgeschaltet.
+    if(receivedCommand == OFF) {
+        sonoff3_PowerSwitch.sendCommand(OFF)
+        sonoff7_PowerSwitch.sendCommand(OFF)
+        sonoff14_PowerSwitch.sendCommand(OFF)
+        BigBall.sendCommand(OFF)
+        sonoff1_PowerSwitch.sendCommand(OFF)
+        sonoff9_PowerSwitch.sendCommand(OFF)
+        SmallBall.sendCommand(OFF)
+        sonoff16_PowerSwitch.sendCommand(OFF)
+        sonoff13_PowerSwitch.sendCommand(OFF)
+        UpSonoff1_PowerSwitch.sendCommand(OFF)
+        sonoff10_PowerSwitch.sendCommand(OFF)
+        sonoff5_PowerSwitch.sendCommand(OFF)
+        sonoff4_PowerSwitch.sendCommand(OFF)
+        sonoff6_PowerSwitch.sendCommand(OFF)
+        sonoff2_PowerSwitch.sendCommand(OFF)
+        sonoff11_PowerSwitch.sendCommand(OFF)
+        sonoff12_PowerSwitch.sendCommand(OFF)
+        UpSonoff2_PowerSwitch.sendCommand(OFF)
+        sonoff15_PowerSwitch.sendCommand(OFF)
+        Tannenbaum.sendCommand(OFF)
+    }
+end
+
+
+// ----------------------------------------------------------------------------
+// Status aus Lampen ableiten
+// Mehr als 50 Prozent der ONLINE-Geraete AN => Proxy AN, sonst AUS
+//
+// Wichtig:
+// - Es zaehlen nur Geraete, deren Thing in openHAB wirklich ONLINE ist.
+// - OFFLINE, UNINITIALIZED oder sonst nicht erreichbare Geraete gehen nicht
+//   in den Nenner ein.
+// - Dadurch wird der Status nur aus Geraeten berechnet, die tatsaechlich
+//   rueckmelden koennen.
+// - Tannenbaum wird ueber die Erreichbarkeit des IrSonoff-Things bewertet,
+//   weil die Schaltung ueber dieses Board laeuft.
+// ----------------------------------------------------------------------------
+rule "Schummerlicht Status"
+when
+    Member of schummerlicht changed or
+    System started
+then
+    // totalCount = wie viele zur Szene gehoerende Geraete aktuell ONLINE sind
+    // onCount    = wie viele dieser ONLINE-Geraete aktuell AN sind
+    var Number totalCount = 0
+    var Number onCount = 0
+
+    // Jede Abfrage folgt demselben Muster:
+    // 1. Nur ONLINE-Things werden in totalCount aufgenommen.
+    // 2. Ist das zugehoerige Item zusaetzlich ON, erhoeht sich onCount.
+    if(getThingStatusInfo("mqtt:topic:tasmota:sonoff3") !== null && getThingStatusInfo("mqtt:topic:tasmota:sonoff3").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(sonoff3_PowerSwitch.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:sonoff7") !== null && getThingStatusInfo("mqtt:topic:tasmota:sonoff7").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(sonoff7_PowerSwitch.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:sonoff14") !== null && getThingStatusInfo("mqtt:topic:tasmota:sonoff14").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(sonoff14_PowerSwitch.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:BigBall") !== null && getThingStatusInfo("mqtt:topic:tasmota:BigBall").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(BigBall.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:sonoff1") !== null && getThingStatusInfo("mqtt:topic:tasmota:sonoff1").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(sonoff1_PowerSwitch.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:sonoff9") !== null && getThingStatusInfo("mqtt:topic:tasmota:sonoff9").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(sonoff9_PowerSwitch.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:SmallBall") !== null && getThingStatusInfo("mqtt:topic:tasmota:SmallBall").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(SmallBall.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:sonoff16") !== null && getThingStatusInfo("mqtt:topic:tasmota:sonoff16").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(sonoff16_PowerSwitch.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:sonoff13") !== null && getThingStatusInfo("mqtt:topic:tasmota:sonoff13").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(sonoff13_PowerSwitch.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:UpSonoff1") !== null && getThingStatusInfo("mqtt:topic:tasmota:UpSonoff1").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(UpSonoff1_PowerSwitch.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:sonoff10") !== null && getThingStatusInfo("mqtt:topic:tasmota:sonoff10").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(sonoff10_PowerSwitch.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:sonoff5") !== null && getThingStatusInfo("mqtt:topic:tasmota:sonoff5").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(sonoff5_PowerSwitch.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:sonoff4") !== null && getThingStatusInfo("mqtt:topic:tasmota:sonoff4").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(sonoff4_PowerSwitch.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:sonoff6") !== null && getThingStatusInfo("mqtt:topic:tasmota:sonoff6").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(sonoff6_PowerSwitch.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:sonoff2") !== null && getThingStatusInfo("mqtt:topic:tasmota:sonoff2").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(sonoff2_PowerSwitch.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:sonoff11") !== null && getThingStatusInfo("mqtt:topic:tasmota:sonoff11").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(sonoff11_PowerSwitch.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:sonoff12") !== null && getThingStatusInfo("mqtt:topic:tasmota:sonoff12").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(sonoff12_PowerSwitch.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:UpSonoff2") !== null && getThingStatusInfo("mqtt:topic:tasmota:UpSonoff2").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(UpSonoff2_PowerSwitch.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:sonoff15") !== null && getThingStatusInfo("mqtt:topic:tasmota:sonoff15").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(sonoff15_PowerSwitch.state == ON) { onCount = onCount + 1 }
+    }
+    if(getThingStatusInfo("mqtt:topic:tasmota:IrSonoff") !== null && getThingStatusInfo("mqtt:topic:tasmota:IrSonoff").getStatus().toString == "ONLINE") {
+        totalCount = totalCount + 1
+        if(Tannenbaum.state == ON) { onCount = onCount + 1 }
+    }
+
+    // Der Status gilt nur dann als AN, wenn mehr als 50 Prozent der aktuell
+    // erreichbaren Geraete eingeschaltet sind.
+    //
+    // Beispiel:
+    // - 10 ONLINE-Geraete -> ab 6x ON gilt Schummerlicht als AN
+    // - 5 ONLINE-Geraete  -> ab 3x ON gilt Schummerlicht als AN
+    //
+    // Bei exakt 50 Prozent bleibt der Status AUS, weil die Bedingung bewusst
+    // "mehr als 50 Prozent" und nicht "mindestens 50 Prozent" ist.
+    if(totalCount.intValue > 0 && (onCount.intValue * 2) > totalCount.intValue) {
+        if(SchummerlichtOn.state != ON) {
+            SchummerlichtOn.postUpdate(ON)
+        }
+    } else {
+        // Wenn kein Geraet ONLINE ist oder nicht mehr als 50 Prozent AN sind,
+        // wird der Status auf AUS gesetzt.
+        if(SchummerlichtOn.state != OFF) {
+            SchummerlichtOn.postUpdate(OFF)
+        }
+    }
+end

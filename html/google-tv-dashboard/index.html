@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081019">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>OpenHAB Familien-Dashboard</title>
+  <link rel="stylesheet" href="/static/google-tv-dashboard/styles.css?v=20260730-71">
+</head>
+<body>
+  <svg class="icon-defs" aria-hidden="true" focusable="false">
+    <symbol id="icon-calendar" viewBox="0 0 24 24">
+      <path d="M7 2v3M17 2v3M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+      <path d="M8 13h3M8 17h3M13 13h3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path d="m12 3 1.7 4.9L19 9.6l-4.3 3.2 1.5 5L12 15l-4.2 2.8 1.5-5L5 9.6l5.3-1.7Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M12 21s6-5.7 6-11a6 6 0 1 0-12 0c0 5.3 6 11 6 11Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/>
+      <circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="icon-image" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="9" cy="10" r="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="m21 16-5.5-5.5L8 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m7 12 3 3 7-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+      <rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="icon-cart" viewBox="0 0 24 24">
+      <path d="M4 5h2l2.3 9.2a1 1 0 0 0 1 .8h7.9a1 1 0 0 0 1-.8L20 8H8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+      <circle cx="10" cy="19" r="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="17" cy="19" r="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 2.5v2.3M12 19.2v2.3M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="icon-ok" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="m8.5 12.1 2.3 2.3 4.8-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+    </symbol>
+  </svg>
+
+  <div class="dashboard-frame">
+    <div class="dashboard-shell">
+    <header class="topbar">
+      <section class="welcome-card">
+        <h1 id="greeting-title">Guten Morgen ihr Luschen <span class="accent-heart">&#x1f9e1;</span></h1>
+        <p class="welcome-meta">
+          <span id="welcome-date">Montag, 27. Juli 2026</span>
+          <span class="meta-separator"></span>
+          <span id="welcome-time-inline">08:45</span>
+        </p>
+      </section>
+
+      <div class="status-cluster">
+        <section class="status-card compact-card timer-status-card expanded-card">
+          <div class="status-icon-wrap">
+            <svg class="status-icon"><use href="#icon-clock"></use></svg>
+          </div>
+          <div class="status-copy">
+            <div class="timer-card-summary">
+              <div class="status-title" id="top-timer-countdown">--:--</div>
+              <div class="status-subtitle" id="top-timer-label">Keine aktiven Timer</div>
+              <div class="status-note timer-meta-note" id="top-timer-meta">Nest Hub K&uuml;che</div>
+            </div>
+            <div class="timer-board-title">Aktive Timer</div>
+            <div class="timer-board-list inline-timer-list" id="top-timer-list"></div>
+          </div>
+        </section>
+
+        <section class="status-card message-card">
+          <div class="status-icon-wrap sun-accent">
+            <svg class="status-icon"><use href="#icon-sun"></use></svg>
+          </div>
+          <div class="status-copy">
+            <div class="status-title" id="day-message-title">Heute ist ein guter Tag</div>
+            <div class="status-subtitle" id="day-message-sub">f&uuml;r einen guten Tag.</div>
+          </div>
+          <div class="status-note" id="day-message-note">Los geht's.</div>
+        </section>
+      </div>
+    </header>
+
+    <main class="content-grid">
+      <section class="left-column">
+        <article class="panel calendar-panel">
+          <header class="panel-head">
+            <div class="panel-headline">
+              <svg class="panel-icon purple"><use href="#icon-calendar"></use></svg>
+              <span>KALENDER</span>
+            </div>
+          </header>
+
+          <div class="calendar-layout">
+            <div class="day-focus">
+              <div class="focus-weekday" id="focus-weekday">MO</div>
+              <div class="focus-date" id="focus-date">27</div>
+              <div class="focus-month" id="focus-month">Juli</div>
+            </div>
+
+            <div class="day-agenda" id="day-agenda"></div>
+
+            <div class="mini-month">
+              <div class="mini-month-head">
+                <span class="mini-month-arrow">&#x2039;</span>
+                <span id="month-label">Juli 2026</span>
+                <span class="mini-month-arrow">&#x203a;</span>
+              </div>
+              <div class="mini-month-weekdays">
+                <span>Mo</span>
+                <span>Di</span>
+                <span>Mi</span>
+                <span>Do</span>
+                <span>Fr</span>
+                <span>Sa</span>
+                <span>So</span>
+              </div>
+              <div class="mini-month-grid" id="month-grid"></div>
+            </div>
+          </div>
+
+          <div class="upcoming-block">
+            <div class="subheading">TERMINE IN DEN N&Auml;CHSTEN TAGEN</div>
+            <div class="upcoming-list" id="upcoming-list"></div>
+          </div>
+        </article>
+
+        <div class="list-grid">
+          <article class="panel list-panel">
+            <header class="panel-head">
+              <div class="panel-headline">
+                <svg class="panel-icon purple"><use href="#icon-check"></use></svg>
+                <span>TO-DOS</span>
+              </div>
+            </header>
+            <div class="checklist" id="todo-list"></div>
+          </article>
+
+          <article class="panel list-panel">
+            <header class="panel-head">
+              <div class="panel-headline">
+                <svg class="panel-icon green"><use href="#icon-cart"></use></svg>
+                <span>EINKAUFSLISTE</span>
+              </div>
+            </header>
+            <div class="checklist checklist-grid" id="shopping-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="right-column">
+        <article class="panel webcam-panel">
+          <header class="webcam-head">
+            <div>
+              <div class="webcam-title-line">
+                <svg class="panel-icon white"><use href="#icon-pin"></use></svg>
+                <span id="webcam-location">ExampleRegion</span>
+              </div>
+              <div class="webcam-subline">
+                <span class="live-chip">LIVE</span>
+                <span id="webcam-source">Webcam</span>
+              </div>
+            </div>
+
+            <div class="webcam-meta">
+              <div class="webcam-time" id="webcam-time">08:45</div>
+              <div class="connection-state" id="connection-state">Verbinde...</div>
+            </div>
+          </header>
+
+          <div class="webcam-body">
+            <div class="webcam-stage">
+              <img id="webcam-image" src="../webcam-exampleregion-priority.jpg" alt="Webcam-Livebild">
+            </div>
+
+            <aside class="weather-rail">
+              <div class="weather-now">
+                <img class="weather-icon" id="weather-icon" src="./weather-icons/weather-cloudy.svg?v=20260730-57" alt="Wetter">
+                <div>
+                  <div class="weather-temp" id="weather-temp">--</div>
+                  <div class="weather-condition" id="weather-condition">Wetterdaten</div>
+                  <div class="weather-feels">Gef&uuml;hlt <span id="weather-feels-like">--</span></div>
+                </div>
+              </div>
+
+              <div class="forecast-list" id="forecast-list"></div>
+
+              <div class="weather-facts">
+                <div class="fact-row">
+                  <span>Sonnenaufgang</span>
+                  <strong id="weather-sunrise">--</strong>
+                </div>
+                <div class="fact-row">
+                  <span>Sonnenuntergang</span>
+                  <strong id="weather-sunset">--</strong>
+                </div>
+                <div class="fact-row">
+                  <span>UV</span>
+                  <strong id="weather-uv">--</strong>
+                </div>
+                <div class="fact-row">
+                  <span>Wind</span>
+                  <strong id="weather-wind">--</strong>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <article class="panel moments-panel">
+          <header class="panel-head">
+            <div class="panel-headline">
+              <svg class="panel-icon amber"><use href="#icon-image"></use></svg>
+              <span>FOTOS</span>
+            </div>
+          </header>
+
+          <div class="photo-frame">
+            <figure class="photo-card">
+              <div class="photo-media" id="photo-0" role="img" aria-label="Google Photos Bild 1"></div>
+            </figure>
+            <figure class="photo-card">
+              <div class="photo-media" id="photo-1" role="img" aria-label="Google Photos Bild 2"></div>
+            </figure>
+          </div>
+        </article>
+      </section>
+    </main>
+    </div>
+  </div>
+
+  <template id="agenda-item-template">
+    <article class="agenda-item">
+      <div class="agenda-accent"></div>
+      <div class="agenda-time-block">
+        <div class="agenda-time-main"></div>
+        <div class="agenda-time-sub"></div>
+      </div>
+      <div class="agenda-copy">
+        <div class="agenda-title"></div>
+        <div class="agenda-meta"></div>
+      </div>
+    </article>
+  </template>
+
+  <template id="upcoming-row-template">
+    <article class="upcoming-row">
+      <div class="upcoming-day"></div>
+      <div class="upcoming-summary"></div>
+    </article>
+  </template>
+
+  <template id="forecast-row-template">
+    <article class="forecast-row">
+      <div class="forecast-day"></div>
+      <img class="forecast-icon" src="./weather-icons/weather-cloudy.svg?v=20260730-57" alt="Vorhersage">
+      <div class="forecast-text"></div>
+      <div class="forecast-range"></div>
+    </article>
+  </template>
+
+  <script src="/static/google-tv-dashboard/app.js?v=20260730-70" defer></script>
+</body>
+</html>

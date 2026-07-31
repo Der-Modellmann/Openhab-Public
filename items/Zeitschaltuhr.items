@@ -1,0 +1,33 @@
+// ============================================================================
+// Datei      : Zeitschaltuhr.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Switch  SchlafzimmerZSUOnMontag     "Montag"     <switch>
+Switch  SchlafzimmerZSUOnDienstag   "Dienstag"   <switch>
+Switch  SchlafzimmerZSUOnMittwoch   "Mittwoch"   <switch>
+Switch  SchlafzimmerZSUOnDonnerstag "Donnerstag" <switch>
+Switch  SchlafzimmerZSUOnFreitag    "Freitag"    <switch>
+Switch  SchlafzimmerZSUOnSamstag    "Samstag"    <switch>
+Switch  SchlafzimmerZSUOnSonntag    "Sonntag"    <switch>
+
+String SchlafzimmerZSUOnMessage "%s"
+
+Number SchlafzimmerZSUOnStunde "Stunde [%d]" <clock>
+Number SchlafzimmerZSUOnMinute "Minute [%d]" <clock>
+
+
+Switch  SchlafzimmerZSUOffMontag     "Montag"     <switch>
+Switch  SchlafzimmerZSUOffDienstag   "Dienstag"   <switch>
+Switch  SchlafzimmerZSUOffMittwoch   "Mittwoch"   <switch>
+Switch  SchlafzimmerZSUOffDonnerstag "Donnerstag" <switch>
+Switch  SchlafzimmerZSUOffFreitag    "Freitag"    <switch>
+Switch  SchlafzimmerZSUOffSamstag    "Samstag"    <switch>
+Switch  SchlafzimmerZSUOffSonntag    "Sonntag"    <switch>
+
+String SchlafzimmerZSUOffMessage "%s"
+
+Number SchlafzimmerZSUOffStunde "Stunde [%d]" <clock>
+Number SchlafzimmerZSUOffMinute "Minute [%d]" <clock>

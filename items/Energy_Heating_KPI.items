@@ -1,0 +1,47 @@
+// ============================================================================
+// Datei      : Energy_Heating_KPI.items
+// Bereich    : items
+// Zweck      : KPI-Schicht fuer Energie und Heizung
+// Stand      : 2026-07-30
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Energie-KPIs
+// ----------------------------------------------------------------------------
+Group gEnergyKPI "Energie KPIs" <energy>
+
+Number Energy_Eigenverbrauch_Aktuell "Eigenverbrauch aktuell [%.0f %%]" <energy> (gEnergyKPI)
+Number Energy_Autarkie_Aktuell       "Autarkie aktuell [%.0f %%]"       <energy> (gEnergyKPI)
+Number Energy_PV_Ueberschuss         "PV Ueberschuss [%.0f W]"          <energy> (gEnergyKPI)
+Number Energy_Eigenverbrauch_Heute_kWh "Eigenverbrauch heute [%.2f kWh]" <energy> (gEnergyKPI)
+Number Energy_Eigenverbrauch_Heute_Pct "Eigenverbrauch heute [%.0f %%]"  <energy> (gEnergyKPI)
+Number Energy_Autarkie_Heute_kWh       "Autarkie heute [%.2f kWh]"       <energy> (gEnergyKPI)
+Number Energy_Autarkie_Heute_Pct       "Autarkie heute [%.0f %%]"        <energy> (gEnergyKPI)
+Number Energy_Verbrauch_Heute_kWh      "Verbrauch heute [%.2f kWh]"      <house>   (gEnergyKPI)
+Number Energy_Netzimport_Heute_kWh     "Netzimport heute [%.2f kWh]"     <energy>  (gEnergyKPI)
+Number Energy_Netzeinspeisung_Heute_kWh "Netzeinspeisung heute [%.2f kWh]" <energy> (gEnergyKPI)
+Number Energy_Batterie_Ladung_Heute_kWh "Batterieladung heute [%.2f kWh]" <battery> (gEnergyKPI)
+Number Energy_Batterie_Entladung_Heute_kWh "Batterieentladung heute [%.2f kWh]" <battery> (gEnergyKPI)
+Number Energy_Batterie_Vollzyklen_Heute "Batteriezyklen heute [%.2f]"    <battery> (gEnergyKPI)
+Number Energy_Forecast_Abweichung_Aktuell "Forecast-Abweichung aktuell [%.0f %%]" <sun> (gEnergyKPI)
+Number Energy_Grundlast_Nacht        "Grundlast Nacht [%.0f W]"         <power>  (gEnergyKPI)
+Number Energy_Peak_Last_Heute        "Peak-Last heute [%.0f W]"         <power>  (gEnergyKPI)
+String Energy_Peak_Last_Heute_Zeit   "Peak-Zeit [%s]"                   <time>   (gEnergyKPI)
+Number Energy_Battery_SOC_Min_Heute  "SOC Minimum heute [%.0f %%]"      <battery> (gEnergyKPI)
+Number Energy_Battery_SOC_Max_Heute  "SOC Maximum heute [%.0f %%]"      <battery> (gEnergyKPI)
+String Energy_Tagesbericht           "Energiebericht [%s]"              <text>   (gEnergyKPI)
+
+// ----------------------------------------------------------------------------
+// Heizungs-KPIs
+// ----------------------------------------------------------------------------
+Group gHeatingKPI "Heizungs KPIs" <heating>
+
+Number Heating_Mittlere_Brennerlaufzeit "Mittlere Brennerlaufzeit [%.1f min]" <clock>       (gHeatingKPI)
+Number Heating_Taktrate_Heute           "Taktrate heute [%.2f /h]"             <text>        (gHeatingKPI)
+Number Heating_Delta_VL_RL              "Delta VL/RL [%.2f degC]"              <temperature> (gHeatingKPI)
+
+Number WZ_Heizung_SollIst_Delta  "WZ Soll-Ist [%.2f degC]"  <temperature> (gHeatingKPI)
+Number KUE_Heizung_SollIst_Delta "KUE Soll-Ist [%.2f degC]" <temperature> (gHeatingKPI)
+Number BAD_Heizung_SollIst_Delta "BAD Soll-Ist [%.2f degC]" <temperature> (gHeatingKPI)
+
+String Heating_Tagesbericht "Heizungsbericht [%s]" <text> (gHeatingKPI)

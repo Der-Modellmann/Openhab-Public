@@ -1,0 +1,33 @@
+// ============================================================================
+// Datei      : Sonnenstand.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Sonnenaufgang
+// ----------------------------------------------------------------------------
+
+rule "Sonnenaufgang"
+when
+    Channel 'astro:sun:local:rise#event' triggered START 
+then
+	logInfo("Sunrise", "Sunrise rule trigerred!")
+	nachtmodus.sendCommand(OFF)
+	
+end
+
+// ----------------------------------------------------------------------------
+// Sonnenuntergang
+// ----------------------------------------------------------------------------
+
+rule "Sonnenuntergang"
+when
+    Channel 'astro:sun:local:set#event' triggered START 
+then
+	logInfo("Sunset", "Sunset rule trigerred!")
+    nachtmodus.sendCommand(ON)
+	
+	
+end

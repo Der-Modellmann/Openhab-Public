@@ -1,0 +1,10 @@
+// ============================================================================
+// Datei      : tasmota-reachable.map
+// Bereich    : transform
+// Zweck      : Mapping-Transformation
+// Stand      : 2026-03-16
+// ============================================================================
+
+Online=ON
+Offline=OFF
+-=OFF

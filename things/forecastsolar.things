@@ -1,0 +1,10 @@
+// ============================================================================
+// Datei      : forecastsolar.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Bridge solarforecast:fs-site:homeSite "ForecastSolar Site" [ location="51.023911,8.472684" ] {
+    Thing fs-plane main "PV Süd 10.5 kWp" [ refreshInterval=900, azimuth=180, declination=37, kwp=8.0 ]
+}

@@ -1,0 +1,60 @@
+sitemap neey_max_v7 label="Akku Solar Max" {
+    Frame label="Übersicht" {
+        Text item=Neey_UI_SOC
+        Text item=Neey_UI_Energy_kWh
+        Text item=Neey_UI_Power_W
+        Text item=Neey_UI_Current_A
+        Text item=Neey_UI_Health_State
+        Text item=Neey_UI_Health_Reason
+    }
+
+    Frame label="Zellen" {
+        Text item=Neey_Delta_Cell_Voltage
+        Text item=Neey_Min_Cell_Voltage
+        Text item=Neey_Max_Cell_Voltage
+        Group item=gNeeyCells label="Zellspannungen 1-16"
+        Group item=gNeeyRes label="Zellwiderstände 1-16"
+    }
+
+    Frame label="Balancing" {
+        Switch item=Neey_Balancing
+        Text item=Neey_Balancing_Current
+        Text item=Neey_UI_Balance_Score
+        Text item=Neey_UI_Balance_Window_Pct
+        Text item=Neey_UI_Balance_Advice
+    }
+
+    Frame label="PV / Sunny Island" {
+        Text item=Neey_UI_PV_Power_W
+        Text item=Neey_UI_House_Power_W
+        Text item=Neey_UI_Grid_Power_W
+        Text item=Neey_UI_SunnyIsland_State
+        Text item=Neey_UI_Tripower_State
+    }
+
+    Frame label="Kapazität / Test" {
+        Text item=Neey_UI_SOH
+        Text item=Neey_UI_Capacity_kWh
+        Text item=Neey_UI_Capacity_Ah
+        Text item=Neey_UI_EFC
+        Text item=Neey_UI_CapTest_State
+        Text item=Neey_UI_CapTest_Progress_Pct
+        Text item=Neey_UI_CapTest_Discharged_kWh
+    }
+
+    Frame label="Schrankklima" {
+        Text item=Neey_UI_Cabinet_Temp
+        Text item=Neey_UI_Cabinet_Humidity
+        Text item=Neey_UI_Dewpoint
+        Text item=Neey_Temperature_1
+        Text item=Neey_Temperature_2
+    }
+
+    Frame label="Diagnose / Events" {
+        Text item=Neey_BLE_Online
+        Text item=Neey_UI_Data_Age_s
+        Text item=Neey_UI_BLE_Reconnects
+        Text item=Neey_UI_MQTT_Latency_ms
+        Group item=gNeeyEvents label="Eventlog"
+    }
+}

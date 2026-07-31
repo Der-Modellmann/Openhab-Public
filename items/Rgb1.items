@@ -1,0 +1,16 @@
+// ============================================================================
+// Datei      : Rgb1.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Group  lRgb { ga="Light" [ useKelvin=true, colorTemperatureRange="2000,9000" ] }
+
+Switch sRGB1 "RGB1 LED Strip" (gLights, gIndoorLights, gUpstairsLights) 	{ga="Light",channel="mqtt:topic:tasmota:Rgb1:PowerSwitch"}
+Switch sRGB1Reachable "RGB1 LED Strip" (gReachable) 						{channel="mqtt:topic:tasmota:Rgb1:Reachable" }
+Dimmer dRGB1 "RGB1 LED Strip" 												{ga="lightBrightness",channel="mqtt:topic:tasmota:Rgb1:Dim"}
+Color 	cRGB1 "RGB1 LED Strip" 												{ga="lightColor",channel="mqtt:topic:tasmota:Rgb1:Rgb"}
+
+
+

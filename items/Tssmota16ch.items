@@ -1,0 +1,41 @@
+// ============================================================================
+// Datei      : Tssmota16ch.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Switch				tasmota16ch_PowerSwitch1           		"Power1"  (baustelle)   			{ga="Light",channel="mqtt:topic:tasmota:tasmota16ch:PowerSwitch1"}  
+Switch				tasmota16ch_PowerSwitch2           		"Power2"  (baustelle)   			{ga="Light",channel="mqtt:topic:tasmota:tasmota16ch:PowerSwitch2"}  
+Switch				tasmota16ch_PowerSwitch3           		"Power3"  (baustelle)   			{ga="Light",channel="mqtt:topic:tasmota:tasmota16ch:PowerSwitch3"}  
+Switch				tasmota16ch_PowerSwitch4           		"Power4"  (baustelle)   			{ga="Light",channel="mqtt:topic:tasmota:tasmota16ch:PowerSwitch4"}  
+Switch				tasmota16ch_PowerSwitch5           		"Power5"  	   						{ga="Light",channel="mqtt:topic:tasmota:tasmota16ch:PowerSwitch5"}  
+Switch				tasmota16ch_PowerSwitch6           		"Power6"  	   						{ga="Light",channel="mqtt:topic:tasmota:tasmota16ch:PowerSwitch6"}  
+Switch				tasmota16ch_PowerSwitch7           		"Power7"  	   						{ga="Light",channel="mqtt:topic:tasmota:tasmota16ch:PowerSwitch7"}  
+Switch				tasmota16ch_PowerSwitch8           		"Power8"  	   						{ga="Light",channel="mqtt:topic:tasmota:tasmota16ch:PowerSwitch8"}  
+Switch				tasmota16ch_PowerSwitch9           		"Power9"  	   						{ga="Light",channel="mqtt:topic:tasmota:tasmota16ch:PowerSwitch9"}  
+Switch				tasmota16ch_PowerSwitch10           	"Power10"  	   						{ga="Light",channel="mqtt:topic:tasmota:tasmota16ch:PowerSwitch10"}  
+Switch				tasmota16ch_PowerSwitch11          		"Power11"  	   						{ga="Light",channel="mqtt:topic:tasmota:tasmota16ch:PowerSwitch11"}  
+Switch				tasmota16ch_PowerSwitch12          		"Power12"  	   						{ga="Light",channel="mqtt:topic:tasmota:tasmota16ch:PowerSwitch12"}  
+Switch				tasmota16ch_PowerSwitch13          		"Power13"  	   						{ga="Light",channel="mqtt:topic:tasmota:tasmota16ch:PowerSwitch13"}  
+Switch				tasmota16ch_PowerSwitch14          		"Power14"  	   						{ga="Light",channel="mqtt:topic:tasmota:tasmota16ch:PowerSwitch14"}  
+Switch				tasmota16ch_PowerSwitch15          		"Power15"  	   						{ga="Light",channel="mqtt:topic:tasmota:tasmota16ch:PowerSwitch15"}  
+Switch				tasmota16ch_PowerSwitch16          		"Power16"  	   						{ga="Light",channel="mqtt:topic:tasmota:tasmota16ch:PowerSwitch16"} 
+
+
+// device specific properties
+//Number 			tasmota16ch_Temp 						"Temperatur [%.1f degC]" <temperature> {channel="mqtt:topic:tasmota:tasmota16ch:Temperature"}
+//Number 			tasmota16ch_Hum 						"Luftfeuchtigkeit [%.1f %%]" <humidity> {channel="mqtt:topic:tasmota:tasmota16ch:Humidity"}
+//Number 			tasmota16ch_Power          				"Power [%.1f W]"                      {channel="mqtt:topic:tasmota:tasmota16ch:Power"}
+
+// Tasmota Status
+String             	tasmota16ch_TasmotaVersion   			"Tasmota Version [%s]" {channel="mqtt:topic:tasmota:tasmota16ch:Version"}
+//Switch             	tasmota16ch_TasmotaReachable 			"Reachable"            {channel="mqtt:topic:tasmota:tasmota16ch:Reachable"}
+
+// Diagnostics
+String				tasmota16ch_Tasmota_RestartReason 		"Restart Reason [%s]"  {channel="mqtt:topic:tasmota:tasmota16ch:RestartReason"}
+Number	 			tasmota16ch_Tasmota_RSSI          		"Signal [%d %%]"       {channel="mqtt:topic:tasmota:tasmota16ch:RSSI"}
+String				tasmota16ch_Tasmota_WifiDowntime  		"Wifi Downtime [%s]"   {channel="mqtt:topic:tasmota:tasmota16ch:WifiDowntime"}
+Number				tasmota16ch_Tasmota_LoadAvg       		"Load [%d %%]"         {channel="mqtt:topic:tasmota:tasmota16ch:LoadAvg"}
+String				tasmota16ch_Tasmota_Result        		"Result [%s]"          {channel="mqtt:topic:tasmota:tasmota16ch:Result"}
+String				tasmota16ch_Tasmota_Uptime        		"Uptime [%s]"      		{channel="mqtt:topic:tasmota:tasmota16ch:Uptime"}

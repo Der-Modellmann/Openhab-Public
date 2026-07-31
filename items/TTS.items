@@ -1,0 +1,10 @@
+// ============================================================================
+// Datei      : TTS.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+String TTS_All "Durchsage an alle [%s]"
+Switch Test_TTS_fernseherKueche "TTS Test Fernseher Kueche"
+Switch Test_TTS_kuecheDisplay "TTS Test Kueche Display"

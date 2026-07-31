@@ -1,0 +1,16 @@
+// ============================================================================
+// Datei      : Tasmota_Rgb.things
+// Bereich    : Templates
+// Zweck      : openHAB Konfiguration
+// Stand      : 2026-03-16
+// ============================================================================
+
+Thing mqtt:topic:tasmota:Rgb1 "Rgb1" (mqtt:broker:mosquitto) [ availabilityTopic="tele/Rgb1/LWT", payloadAvailable="Online", payloadNotAvailable="Offline" ] 
+{
+    Channels:
+		Type switch : PowerSwitch 	"Power" 	[stateTopic="stat/Rgb1/RESULT",commandTopic="cmnd/Rgb1/POWER",transformationPattern="JSONPATH:$.POWER"]
+		Type switch : Reachable 	"Reachable" [stateTopic="tele/Rgb1/LWT",on="Online",off="Offline"]
+		Type dimmer : Dim 			"Dimmer" 	[stateTopic="stat/Rgb1/RESULT",commandTopic="cmnd/Rgb1/DIMMER",transformationPattern="REGEX:(.*Dimmer.*)∩JSONPATH:$.Dimmer"]
+		Type color : Rgb			"Color"  	[stateTopic="stat/Rgb1/RESULT",commandTopic="cmnd/Rgb1/HSBColor",transformationPattern="REGEX:(.*HSBColor.*)∩JSONPATH:$.HSBColor", rgb=true ]
+}
+

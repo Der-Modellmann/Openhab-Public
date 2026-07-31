@@ -1,0 +1,36 @@
+// ============================================================================
+// Datei      : Stern.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Sonnenaufgang
+// ----------------------------------------------------------------------------
+
+rule "Stern an"
+when
+    Channel 'astro:sun:local:civilDusk#event' triggered START  or Time cron "0 0 5 1/1 * ? *"
+then
+	
+Stern_PowerSwitch.sendCommand(ON)
+sonoff16_PowerSwitch.sendCommand(ON)
+logInfo("Stern", "eingeschaltet")
+
+end
+
+// ----------------------------------------------------------------------------
+// Sonnenuntergang
+// ----------------------------------------------------------------------------
+
+rule "stern aus"
+when
+    Channel 'astro:sun:local:rise#event' triggered START or Time cron "0 30 22 1/1 * ? *"
+then
+
+	Stern_PowerSwitch.sendCommand(OFF)
+ sonoff16_PowerSwitch.sendCommand(OFF)
+	logInfo("Stern", "ausgeschaltet")
+	
+end

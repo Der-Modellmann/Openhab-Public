@@ -1,0 +1,42 @@
+// ============================================================================
+// Datei      : AI_Heizung.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Thing mqtt:topic:tasmota:ai_heizung "AI_Heizung" (mqtt:broker:mosquitto) [
+    availabilityTopic="tele/AI_Heizung/LWT",
+    payloadAvailable="Online",
+    payloadNotAvailable="Offline"
+] {
+    Channels:
+
+        // ----------------------------------------------------------------------------
+        // Relays
+        // ----------------------------------------------------------------------------
+        Type switch : Relay1   "Relay 1" [ stateTopic="stat/AI_Heizung/POWER1", commandTopic="cmnd/AI_Heizung/POWER1", on="ON", off="OFF" ]
+        Type switch : Relay2   "Relay 2" [ stateTopic="stat/AI_Heizung/POWER2", commandTopic="cmnd/AI_Heizung/POWER2", on="ON", off="OFF" ]
+        Type switch : Relay3   "Relay 3" [ stateTopic="stat/AI_Heizung/POWER3", commandTopic="cmnd/AI_Heizung/POWER3", on="ON", off="OFF" ]
+        Type switch : Relay4   "Relay 4" [ stateTopic="stat/AI_Heizung/POWER4", commandTopic="cmnd/AI_Heizung/POWER4", on="ON", off="OFF" ]
+
+        // ----------------------------------------------------------------------------
+        // DS18B20 Temperaturen (aus deiner Rule publiziert)
+        // ----------------------------------------------------------------------------
+        Type number : Vorlauf      "Vorlauf [°C]"      [ stateTopic="AI_Heizung/temp/vorlauf" ]
+        Type number : Ruecklauf    "Rücklauf [°C]"     [ stateTopic="AI_Heizung/temp/ruecklauf" ]
+        Type number : Brauchwasser "Brauchwasser [°C]" [ stateTopic="AI_Heizung/temp/brauchwasser" ]
+
+        // ----------------------------------------------------------------------------
+        // Standard-Tasmota Infos
+        // ----------------------------------------------------------------------------
+        Type switch : Reachable        "Reachable"      [ stateTopic="tele/AI_Heizung/LWT", transformationPattern="MAP:tasmota-reachable.map" ]
+        Type string : RestartReason    "RestartReason"  [ stateTopic="tele/AI_Heizung/INFO3", transformationPattern="JSONPATH:$.RestartReason" ]
+        Type string : Version          "Version"        [ stateTopic="stat/AI_Heizung/STATUS2", transformationPattern="JSONPATH:$StatusFWR.Version" ]
+        Type number : RSSI             "Wifi RSSI"      [ stateTopic="tele/AI_Heizung/STATE", transformationPattern="JSONPATH:$.Wifi.RSSI" ]
+        Type string : WifiDowntime     "WifiDowntime"   [ stateTopic="tele/AI_Heizung/STATE", transformationPattern="JSONPATH:$.Wifi.Downtime" ]
+        Type string : SSID             "Wifi SSID"      [ stateTopic="tele/AI_Heizung/STATE", transformationPattern="JSONPATH:$.Wifi.SSId" ]
+        Type string : Uptime           "Uptime"         [ stateTopic="tele/AI_Heizung/STATE", transformationPattern="JSONPATH:$.Uptime" ]
+        Type number : LoadAvg          "LoadAvg"        [ stateTopic="tele/AI_Heizung/STATE", transformationPattern="JSONPATH:$.LoadAvg" ]
+        Type string : Result           "Result"         [ stateTopic="stat/AI_Heizung/RESULT" ]
+}

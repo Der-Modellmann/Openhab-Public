@@ -1,0 +1,28 @@
+// ============================================================================
+// Datei      : SmokeDetector.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+
+Number HerrenzimmerRauchmelderBatterie 	"Herrenzimmer Rauchmelder Batterie [%.0f %%]" 			{ channel="mqtt:topic:zigbee2mqtt:HerrenzimmerRauchmelder:battery"}
+Number HerrenzimmerRauchmelderSpannung 	"Herrenzimmer Rauchmelder Spannung [%.0f V]" 			{ channel="mqtt:topic:zigbee2mqtt:HerrenzimmerRauchmelder:voltage"}
+Number HerrenzimmerRauchmelderLink 		"Herrenzimmer Rauchmelder Link [%.0f %%]" 				{ channel="mqtt:topic:zigbee2mqtt:HerrenzimmerRauchmelder:linkQuality"}
+Switch HerrenzimmerRauchmelderAlarm 	"Herrenzimmer Rauchmelder Alarm" 						{ channel="mqtt:topic:zigbee2mqtt:HerrenzimmerRauchmelder:smokeDetected" [profile="transform:MAP", function="honeywell.map"]}
+
+
+Number SchlafzimmerRauchmelderBatterie 	"Schlafzimmer Rauchmelder Batterie [%.0f %%]" 			{ channel="mqtt:topic:zigbee2mqtt:SchlafzimmerRauchmelder:battery"}
+Number SchlafzimmerRauchmelderSpannung 	"Schlafzimmer Rauchmelder Spannung [%.0f V]" 			{ channel="mqtt:topic:zigbee2mqtt:SchlafzimmerRauchmelder:voltage"}
+Number SchlafzimmerRauchmelderLink 		"Schlafzimmer Rauchmelder Link [%.0f %%]" 				{ channel="mqtt:topic:zigbee2mqtt:SchlafzimmerRauchmelder:linkQuality"}
+Switch SchlafzimmerRauchmelderAlarm 	"Schlafzimmer Rauchmelder Alarm" 						{ channel="mqtt:topic:zigbee2mqtt:SchlafzimmerRauchmelder:smokeDetected" [profile="transform:MAP", function="honeywell.map"]}
+
+Number WohnzimmerRauchmelderBatterie 	"Wohnzimmer Rauchmelder Batterie [%.0f %%]" 			{ channel="mqtt:topic:zigbee2mqtt:WohnzimmerRauchmelder:battery"}
+Number WohnzimmerRauchmelderSpannung 	"Wohnzimmer Rauchmelder Spannung [%.0f V]" 				{ channel="mqtt:topic:zigbee2mqtt:WohnzimmerRauchmelder:voltage"}
+Number WohnzimmerRauchmelderLink 		"Wohnzimmer Rauchmelder Link [%.0f %%]" 				{ channel="mqtt:topic:zigbee2mqtt:WohnzimmerRauchmelder:linkQuality"}
+Switch WohnzimmerRauchmelderAlarm 		"Wohnzimmer Rauchmelder Alarm" 							{ channel="mqtt:topic:zigbee2mqtt:WohnzimmerRauchmelder:smokeDetected" [profile="transform:MAP", function="honeywell.map"]}
+
+Number KuecheRauchmelderBatterie 	"Kueche Rauchmelder Batterie [%.0f %%]" 					{ channel="mqtt:topic:zigbee2mqtt:KuecheRauchmelder:battery"}
+Number KuecheRauchmelderSpannung 	"Kueche Rauchmelder Spannung [%.0f V]" 						{ channel="mqtt:topic:zigbee2mqtt:KuecheRauchmelder:voltage"}
+Number KuecheRauchmelderLink 		"Kueche Rauchmelder Link [%.0f %%]" 						{ channel="mqtt:topic:zigbee2mqtt:KuecheRauchmelder:linkQuality"}
+Switch KuecheRauchmelderAlarm 		"Kueche Rauchmelder Alarm" 									{ channel="mqtt:topic:zigbee2mqtt:KuecheRauchmelder:smokeDetected" [profile="transform:MAP", function="honeywell.map"]}

@@ -1,0 +1,25 @@
+// ============================================================================
+// Datei      : IoT_Hundeklappe.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Thing mqtt:topic:tasmota:Iot_Klappe "IoT Hundeklappe" (mqtt:broker:mosquitto) [ availabilityTopic="tele/IoT_Klappe/LWT", payloadAvailable="Online", payloadNotAvailable="Offline" ] 
+{
+    Channels:
+            Type string : rfid_raw "RFID Rohwert" [ stateTopic="tele/IoT_Klappe/rfid_raw" ]
+            Type number : wifi_signal "WiFi Signal" [ stateTopic="tele/IoT_Klappe/STATE", transformationPattern="JSONPATH:$.Wifi.Signal" ]
+            Type number : heap "Freier Speicher" [ stateTopic="tele/IoT_Klappe/STATE", transformationPattern="JSONPATH:$.Heap" ]
+            Type string : uptime "Uptime" [ stateTopic="tele/IoT_Klappe/STATE", transformationPattern="JSONPATH:$.Uptime" ]
+            Type string : lwt "Status" [ stateTopic="tele/IoT_Klappe/LWT" ]
+			
+			}
+			
+			
+			
+			
+			//Template Tasmota 
+			// Backlog Topic IoT_Klappe; SerialDelimiter 254; SSerialBaudrate 9600; SSerialConfig 8N1; 
+			// Rule1 ON SSerialReceived#Data DO Publish tele/%topic%/rfid_raw %value% ENDON; Rule1 1
+			//"NAME":"IoT_Klappe","GPIO":[1,1,1,1,1,1,1,1,1792,1824,1,1,1,1],"FLAG":0,"BASE":18}

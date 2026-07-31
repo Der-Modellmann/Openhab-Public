@@ -1,0 +1,8 @@
+// ============================================================================
+// Datei      : Network.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Switch ResidentBImNetz { channel="network:pingdevice:ResidentBPhone:online" }

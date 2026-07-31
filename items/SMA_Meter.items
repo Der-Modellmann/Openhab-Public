@@ -1,0 +1,14 @@
+// ============================================================================
+// Datei      : SMA_Meter.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Number 			Netzbezug 						"Netzbezug [%d W]" <power> {channel="smaenergymeter:energymeter:b385267b:powerIn"}
+Number 			Einspeisung 					"Einspeisung [%d W]" <power> {channel="smaenergymeter:energymeter:b385267b:powerOut"}
+Number 			Netzbezug_Filtered						"Netzbezug [%d W]" 
+
+Switch 			Prio1Active
+Switch 			Prio2Active
+Switch 			Prio3Active

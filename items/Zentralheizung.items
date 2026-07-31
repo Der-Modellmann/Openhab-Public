@@ -1,0 +1,39 @@
+// ============================================================================
+// Datei      : Zentralheizung.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Group gHeizungChart
+
+Switch				Zentralheizung_PowerSwitch           		"Zentralheizung"     		{channel="mqtt:topic:tasmota:Zentralheizung:PowerSwitch"}  
+
+// device specific properties
+//Number 			Zentralheizung_Temp 						"Temperatur [%.1f degC]" <temperature> 		{channel="mqtt:topic:tasmota:Zentralheizung:Temperature"}
+//Number 			Zentralheizung_Hum 							"Luftfeuchtigkeit [%.1f %%]" <humidity> 	{channel="mqtt:topic:tasmota:Zentralheizung:Humidity"}
+Number 			Zentralheizung_Power          					"Power [%.1f W]"                      		{channel="mqtt:topic:tasmota:Zentralheizung:Power"}
+Number 			Zentralheizung_Voltage          				"Voltage [%.1f V]"                      	{channel="mqtt:topic:tasmota:Zentralheizung:Voltage"}
+Number 			Zentralheizung_Current          				"Current [%.1f A]"                      	{channel="mqtt:topic:tasmota:Zentralheizung:Current"}
+Number 			Zentralheizung_Total          					"Total [%.1f kWh]"                      	{channel="mqtt:topic:tasmota:Zentralheizung:Total"}
+
+
+// Tasmota Status
+String             	Zentralheizung_TasmotaVersion   			"Tasmota Version [%s]" {channel="mqtt:topic:tasmota:Zentralheizung:Version", channel="mqtt:topic:tasmota:Zentralheizung:Version2"}
+Switch             	Zentralheizung_TasmotaReachable 			"Reachable"            {channel="mqtt:topic:tasmota:Zentralheizung:Reachable"}
+
+// Diagnostics
+String				Zentralheizung_Tasmota_RestartReason 		"Restart Reason [%s]"  {channel="mqtt:topic:tasmota:Zentralheizung:RestartReason"}
+Number	 			Zentralheizung_Tasmota_RSSI          		"Signal [%d %%]"       {channel="mqtt:topic:tasmota:Zentralheizung:RSSI"}
+String				Zentralheizung_Tasmota_WifiDowntime  		"Wifi Downtime [%s]"   {channel="mqtt:topic:tasmota:Zentralheizung:WifiDowntime"}
+Number				Zentralheizung_Tasmota_LoadAvg       		"Load [%d %%]"         {channel="mqtt:topic:tasmota:Zentralheizung:LoadAvg"}
+String				Zentralheizung_Tasmota_Result        		"Result [%s]"          {channel="mqtt:topic:tasmota:Zentralheizung:Result"}
+//Number			Zentralheizung_Tasmota_Uptime        		"Uptime [%.1f s]"      {channel="mqtt:topic:tasmota:Zentralheizung:Uptime"}
+
+
+Switch 				Zentralheizung_Run 							"Zentralheizung Zustand"	(gHeizungChart)
+Number  			Zentralheizung_Starts_Today 				"Heizung Einschaltungen heute [%d]"
+Number  			Zentralheizung_Starts_Daily 				"Heizung Einschaltungen pro Tag [%d]"
+
+// Maintenance (described below)
+//String Tasmota_Action "Tasmota Action"

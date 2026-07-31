@@ -1,0 +1,115 @@
+// =============================================================================
+// Datei: neey_max_v7.things
+// Zweck: Max-Ausbau MQTT-Things für ESP32-NEEY-BLE-Gateway + Display
+// =============================================================================
+// Architektur v7:
+//   NEEY -> ESPHome per BLE -> MQTT topic_prefix neey/fm_solar_10kwh
+//   openHAB liest diese Rohdaten, berechnet UI-/Warnwerte und publiziert
+//   sie auf neey/ui/... zurück an das Display.
+//
+// Wichtig:
+//   Für UI-Kanäle sind stateTopic UND commandTopic gesetzt.
+//   Dadurch kann openHAB per sendCommand(...) aktiv retained MQTT-Werte
+//   an das Display senden. Das behebt die reine postUpdate/stateTopic-Falle.
+// =============================================================================
+
+Thing mqtt:topic:neey_esp_ble_v7 "NEEY ESP32 BLE Rohdaten v7" (mqtt:broker:mosquitto) {
+    Channels:
+        Type switch : ble_online "BLE Online" [ stateTopic="neey/fm_solar_10kwh/ble/online", on="ON", off="OFF" ]
+        Type string : operation_status "Operation Status" [ stateTopic="neey/fm_solar_10kwh/sensor/neey_fm-solar_display_operation_status/state" ]
+        Type switch : balancing "Balancing aktiv" [ stateTopic="neey/fm_solar_10kwh/balancer/balancing", on="ON", off="OFF" ]
+        Type number : min_cell_voltage "Min Cell Voltage" [ stateTopic="neey/fm_solar_10kwh/pack/min_cell_voltage" ]
+        Type number : max_cell_voltage "Max Cell Voltage" [ stateTopic="neey/fm_solar_10kwh/pack/max_cell_voltage" ]
+        Type number : min_voltage_cell "Min Voltage Cell" [ stateTopic="neey/fm_solar_10kwh/pack/min_voltage_cell" ]
+        Type number : max_voltage_cell "Max Voltage Cell" [ stateTopic="neey/fm_solar_10kwh/pack/max_voltage_cell" ]
+        Type number : delta_cell_voltage "Delta Cell Voltage" [ stateTopic="neey/fm_solar_10kwh/pack/delta_cell_voltage" ]
+        Type number : average_cell_voltage "Average Cell Voltage" [ stateTopic="neey/fm_solar_10kwh/pack/average_cell_voltage" ]
+        Type number : total_voltage "Total Voltage" [ stateTopic="neey/fm_solar_10kwh/pack/total_voltage" ]
+        Type number : balancing_current "Balancing Current" [ stateTopic="neey/fm_solar_10kwh/balancer/current" ]
+        Type number : temperature_1 "Temperature 1" [ stateTopic="neey/fm_solar_10kwh/temperature/1" ]
+        Type number : temperature_2 "Temperature 2" [ stateTopic="neey/fm_solar_10kwh/temperature/2" ]
+        Type number : wifi_rssi "WiFi RSSI" [ stateTopic="neey/fm_solar_10kwh/wifi/rssi" ]
+        Type number : runtime_seconds "Runtime Seconds" [ stateTopic="neey/fm_solar_10kwh/runtime/seconds" ]
+        Type number : ovp_bitmask "OVP Bitmask" [ stateTopic="neey/fm_solar_10kwh/sensor/neey_fm-solar_display_cell_overvoltage_bitmask/state" ]
+        Type number : uvp_bitmask "UVP Bitmask" [ stateTopic="neey/fm_solar_10kwh/sensor/neey_fm-solar_display_cell_undervoltage_bitmask/state" ]
+        Type number : line_resistance_bitmask "Line Resistance Bitmask" [ stateTopic="neey/fm_solar_10kwh/sensor/neey_fm-solar_display_cell_excessive_line_resistance_bitmask/state" ]
+        Type number : cell_01_voltage "Cell 01 Voltage" [ stateTopic="neey/fm_solar_10kwh/cell/01/voltage" ]
+        Type number : cell_01_resistance "Cell 01 Resistance" [ stateTopic="neey/fm_solar_10kwh/cell/01/resistance" ]
+        Type number : cell_02_voltage "Cell 02 Voltage" [ stateTopic="neey/fm_solar_10kwh/cell/02/voltage" ]
+        Type number : cell_02_resistance "Cell 02 Resistance" [ stateTopic="neey/fm_solar_10kwh/cell/02/resistance" ]
+        Type number : cell_03_voltage "Cell 03 Voltage" [ stateTopic="neey/fm_solar_10kwh/cell/03/voltage" ]
+        Type number : cell_03_resistance "Cell 03 Resistance" [ stateTopic="neey/fm_solar_10kwh/cell/03/resistance" ]
+        Type number : cell_04_voltage "Cell 04 Voltage" [ stateTopic="neey/fm_solar_10kwh/cell/04/voltage" ]
+        Type number : cell_04_resistance "Cell 04 Resistance" [ stateTopic="neey/fm_solar_10kwh/cell/04/resistance" ]
+        Type number : cell_05_voltage "Cell 05 Voltage" [ stateTopic="neey/fm_solar_10kwh/cell/05/voltage" ]
+        Type number : cell_05_resistance "Cell 05 Resistance" [ stateTopic="neey/fm_solar_10kwh/cell/05/resistance" ]
+        Type number : cell_06_voltage "Cell 06 Voltage" [ stateTopic="neey/fm_solar_10kwh/cell/06/voltage" ]
+        Type number : cell_06_resistance "Cell 06 Resistance" [ stateTopic="neey/fm_solar_10kwh/cell/06/resistance" ]
+        Type number : cell_07_voltage "Cell 07 Voltage" [ stateTopic="neey/fm_solar_10kwh/cell/07/voltage" ]
+        Type number : cell_07_resistance "Cell 07 Resistance" [ stateTopic="neey/fm_solar_10kwh/cell/07/resistance" ]
+        Type number : cell_08_voltage "Cell 08 Voltage" [ stateTopic="neey/fm_solar_10kwh/cell/08/voltage" ]
+        Type number : cell_08_resistance "Cell 08 Resistance" [ stateTopic="neey/fm_solar_10kwh/cell/08/resistance" ]
+        Type number : cell_09_voltage "Cell 09 Voltage" [ stateTopic="neey/fm_solar_10kwh/cell/09/voltage" ]
+        Type number : cell_09_resistance "Cell 09 Resistance" [ stateTopic="neey/fm_solar_10kwh/cell/09/resistance" ]
+        Type number : cell_10_voltage "Cell 10 Voltage" [ stateTopic="neey/fm_solar_10kwh/cell/10/voltage" ]
+        Type number : cell_10_resistance "Cell 10 Resistance" [ stateTopic="neey/fm_solar_10kwh/cell/10/resistance" ]
+        Type number : cell_11_voltage "Cell 11 Voltage" [ stateTopic="neey/fm_solar_10kwh/cell/11/voltage" ]
+        Type number : cell_11_resistance "Cell 11 Resistance" [ stateTopic="neey/fm_solar_10kwh/cell/11/resistance" ]
+        Type number : cell_12_voltage "Cell 12 Voltage" [ stateTopic="neey/fm_solar_10kwh/cell/12/voltage" ]
+        Type number : cell_12_resistance "Cell 12 Resistance" [ stateTopic="neey/fm_solar_10kwh/cell/12/resistance" ]
+        Type number : cell_13_voltage "Cell 13 Voltage" [ stateTopic="neey/fm_solar_10kwh/cell/13/voltage" ]
+        Type number : cell_13_resistance "Cell 13 Resistance" [ stateTopic="neey/fm_solar_10kwh/cell/13/resistance" ]
+        Type number : cell_14_voltage "Cell 14 Voltage" [ stateTopic="neey/fm_solar_10kwh/cell/14/voltage" ]
+        Type number : cell_14_resistance "Cell 14 Resistance" [ stateTopic="neey/fm_solar_10kwh/cell/14/resistance" ]
+        Type number : cell_15_voltage "Cell 15 Voltage" [ stateTopic="neey/fm_solar_10kwh/cell/15/voltage" ]
+        Type number : cell_15_resistance "Cell 15 Resistance" [ stateTopic="neey/fm_solar_10kwh/cell/15/resistance" ]
+        Type number : cell_16_voltage "Cell 16 Voltage" [ stateTopic="neey/fm_solar_10kwh/cell/16/voltage" ]
+        Type number : cell_16_resistance "Cell 16 Resistance" [ stateTopic="neey/fm_solar_10kwh/cell/16/resistance" ]
+}
+
+Thing mqtt:topic:neey_ui_v7 "NEEY Display UI v7 Max-Ausbau" (mqtt:broker:mosquitto) {
+    Channels:
+        Type number : ui_soc "ui_soc" [ stateTopic="neey/ui/soc", commandTopic="neey/ui/soc", retained=true ]
+        Type number : ui_energy_kwh "ui_energy_kwh" [ stateTopic="neey/ui/energy_kwh", commandTopic="neey/ui/energy_kwh", retained=true ]
+        Type number : ui_power_w "ui_power_w" [ stateTopic="neey/ui/power_w", commandTopic="neey/ui/power_w", retained=true ]
+        Type number : ui_current_a "ui_current_a" [ stateTopic="neey/ui/current_a", commandTopic="neey/ui/current_a", retained=true ]
+        Type number : ui_soh "ui_soh" [ stateTopic="neey/ui/soh", commandTopic="neey/ui/soh", retained=true ]
+        Type number : ui_capacity_kwh "ui_capacity_kwh" [ stateTopic="neey/ui/capacity_kwh", commandTopic="neey/ui/capacity_kwh", retained=true ]
+        Type number : ui_capacity_ah "ui_capacity_ah" [ stateTopic="neey/ui/capacity_ah", commandTopic="neey/ui/capacity_ah", retained=true ]
+        Type number : ui_efc "ui_efc" [ stateTopic="neey/ui/efc", commandTopic="neey/ui/efc", retained=true ]
+        Type number : ui_efficiency "ui_efficiency" [ stateTopic="neey/ui/efficiency", commandTopic="neey/ui/efficiency", retained=true ]
+        Type number : ui_cabinet_temp "ui_cabinet_temp" [ stateTopic="neey/ui/cabinet_temp", commandTopic="neey/ui/cabinet_temp", retained=true ]
+        Type number : ui_cabinet_humidity "ui_cabinet_humidity" [ stateTopic="neey/ui/cabinet_humidity", commandTopic="neey/ui/cabinet_humidity", retained=true ]
+        Type number : ui_dewpoint "ui_dewpoint" [ stateTopic="neey/ui/dewpoint", commandTopic="neey/ui/dewpoint", retained=true ]
+        Type number : ui_charged_today_kwh "ui_charged_today_kwh" [ stateTopic="neey/ui/charged_today_kwh", commandTopic="neey/ui/charged_today_kwh", retained=true ]
+        Type number : ui_discharged_today_kwh "ui_discharged_today_kwh" [ stateTopic="neey/ui/discharged_today_kwh", commandTopic="neey/ui/discharged_today_kwh", retained=true ]
+        Type number : ui_max_delta_today "ui_max_delta_today" [ stateTopic="neey/ui/max_delta_today", commandTopic="neey/ui/max_delta_today", retained=true ]
+        Type number : ui_balancer_time_today_h "ui_balancer_time_today_h" [ stateTopic="neey/ui/balancer_time_today_h", commandTopic="neey/ui/balancer_time_today_h", retained=true ]
+        Type number : ui_health_score "ui_health_score" [ stateTopic="neey/ui/health/score", commandTopic="neey/ui/health/score", retained=true ]
+        Type number : ui_data_age_s "ui_data_age_s" [ stateTopic="neey/ui/data_age_s", commandTopic="neey/ui/data_age_s", retained=true ]
+        Type number : ui_ble_reconnects "ui_ble_reconnects" [ stateTopic="neey/ui/ble/reconnects", commandTopic="neey/ui/ble/reconnects", retained=true ]
+        Type number : ui_mqtt_latency_ms "ui_mqtt_latency_ms" [ stateTopic="neey/ui/mqtt/latency_ms", commandTopic="neey/ui/mqtt/latency_ms", retained=true ]
+        Type number : ui_pv_power_w "ui_pv_power_w" [ stateTopic="neey/ui/pv_power_w", commandTopic="neey/ui/pv_power_w", retained=true ]
+        Type number : ui_house_power_w "ui_house_power_w" [ stateTopic="neey/ui/house_power_w", commandTopic="neey/ui/house_power_w", retained=true ]
+        Type number : ui_grid_power_w "ui_grid_power_w" [ stateTopic="neey/ui/grid_power_w", commandTopic="neey/ui/grid_power_w", retained=true ]
+        Type number : ui_balance_score "ui_balance_score" [ stateTopic="neey/ui/balance/score", commandTopic="neey/ui/balance/score", retained=true ]
+        Type number : ui_balance_window_pct "ui_balance_window_pct" [ stateTopic="neey/ui/balance/window_pct", commandTopic="neey/ui/balance/window_pct", retained=true ]
+        Type number : ui_captest_progress_pct "ui_captest_progress_pct" [ stateTopic="neey/ui/captest/progress_pct", commandTopic="neey/ui/captest/progress_pct", retained=true ]
+        Type number : ui_captest_discharged_kwh "ui_captest_discharged_kwh" [ stateTopic="neey/ui/captest/discharged_kwh", commandTopic="neey/ui/captest/discharged_kwh", retained=true ]
+        Type number : ui_captest_ah "ui_captest_ah" [ stateTopic="neey/ui/captest/ah", commandTopic="neey/ui/captest/ah", retained=true ]
+        Type number : ui_captest_min_cell_v "ui_captest_min_cell_v" [ stateTopic="neey/ui/captest/min_cell_v", commandTopic="neey/ui/captest/min_cell_v", retained=true ]
+        Type string : ui_health_state "ui_health_state" [ stateTopic="neey/ui/health/state", commandTopic="neey/ui/health/state", retained=true ]
+        Type string : ui_health_reason "ui_health_reason" [ stateTopic="neey/ui/health/reason", commandTopic="neey/ui/health/reason", retained=true ]
+        Type string : ui_balance_advice "ui_balance_advice" [ stateTopic="neey/ui/balance/advice", commandTopic="neey/ui/balance/advice", retained=true ]
+        Type string : ui_captest_state "ui_captest_state" [ stateTopic="neey/ui/captest/state", commandTopic="neey/ui/captest/state", retained=true ]
+        Type string : ui_sunny_island_state "ui_sunny_island_state" [ stateTopic="neey/ui/sunny_island/state", commandTopic="neey/ui/sunny_island/state", retained=true ]
+        Type string : ui_tripower_state "ui_tripower_state" [ stateTopic="neey/ui/tripower/state", commandTopic="neey/ui/tripower/state", retained=true ]
+        Type string : ui_event_1 "ui_event_1" [ stateTopic="neey/ui/event/1", commandTopic="neey/ui/event/1", retained=true ]
+        Type string : ui_event_2 "ui_event_2" [ stateTopic="neey/ui/event/2", commandTopic="neey/ui/event/2", retained=true ]
+        Type string : ui_event_3 "ui_event_3" [ stateTopic="neey/ui/event/3", commandTopic="neey/ui/event/3", retained=true ]
+        Type string : ui_event_4 "ui_event_4" [ stateTopic="neey/ui/event/4", commandTopic="neey/ui/event/4", retained=true ]
+        Type string : ui_event_5 "ui_event_5" [ stateTopic="neey/ui/event/5", commandTopic="neey/ui/event/5", retained=true ]
+        Type string : ui_event_6 "ui_event_6" [ stateTopic="neey/ui/event/6", commandTopic="neey/ui/event/6", retained=true ]
+        Type string : history_request "History Request vom ESP" [ stateTopic="neey/ui/history/request" ]
+        Type string : history_response "History Response an ESP" [ stateTopic="neey/ui/history/response", commandTopic="neey/ui/history/response", retained=false ]
+}

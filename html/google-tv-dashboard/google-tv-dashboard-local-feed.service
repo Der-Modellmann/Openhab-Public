@@ -1,0 +1,9 @@
+[Unit]
+Description=Google TV Dashboard local feed refresh
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/etc/openhab/html/google-tv-dashboard
+ExecStart=/usr/bin/env python3 /etc/openhab/html/google-tv-dashboard/refresh-dashboard-local-feed.py

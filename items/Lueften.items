@@ -1,0 +1,8 @@
+// ============================================================================
+// Datei      : Lueften.items
+// Bereich    : items
+// Zweck      : Platzhalterdatei fuer künftige Keller-Lueftungs-Items
+// Stand      : 2026-07-30
+// Hinweis    : Die Frischepruefung nutzt jetzt die echten lastStateUpdate-
+//              Zeitpunkte der Quell-Items in automation/js/keller_lueftung_text.js.
+// ============================================================================

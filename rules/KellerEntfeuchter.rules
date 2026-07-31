@@ -1,0 +1,72 @@
+// ============================================================================
+// Datei      : KellerEntfeuchter.rules
+// Bereich    : rules
+// Zweck      : Automatik fuer Luftentfeuchter im Keller
+// Stand      : 2026-07-30
+// ============================================================================
+
+rule "KellerEntfeuchter - Feuchtebedarf"
+when
+    Item KellerKlimaSensor_Hum changed or
+    Item KellerEntfeuchter_HumidityThreshold changed or
+    System started
+then
+    if (KellerKlimaSensor_Hum.state == NULL || KellerKlimaSensor_Hum.state == UNDEF) {
+        return
+    }
+
+    var double threshold = 70.0
+    if (KellerEntfeuchter_HumidityThreshold.state == NULL || KellerEntfeuchter_HumidityThreshold.state == UNDEF) {
+        KellerEntfeuchter_HumidityThreshold.postUpdate(70)
+    } else {
+        threshold = (KellerEntfeuchter_HumidityThreshold.state as Number).doubleValue
+    }
+
+    val double humidity = (KellerKlimaSensor_Hum.state as Number).doubleValue
+    val double offThreshold = threshold - 5.0
+
+    if (humidity >= threshold) {
+        if (KellerEntfeuchter_HumidityDemand.state != ON) {
+            KellerEntfeuchter_HumidityDemand.postUpdate(ON)
+            logInfo("KELLER_ENTFEUCHTER", "Feuchteforderung EIN: Kellerfeuchte {} % >= {} %", humidity, threshold)
+        }
+    } else if (humidity <= offThreshold) {
+        if (KellerEntfeuchter_HumidityDemand.state != OFF) {
+            KellerEntfeuchter_HumidityDemand.postUpdate(OFF)
+            logInfo("KELLER_ENTFEUCHTER", "Feuchteforderung AUS: Kellerfeuchte {} % <= {} %", humidity, offThreshold)
+        }
+    }
+end
+
+rule "KellerEntfeuchter - Automatik schalten"
+when
+    Item KellerEntfeuchter_HumidityDemand changed or
+    Item Prio2Active changed or
+    System started
+then
+    val boolean humidityDemand = KellerEntfeuchter_HumidityDemand.state == ON
+    val boolean solarDemand = Prio2Active.state == ON
+
+    var String autoReason = "Aus"
+    if (humidityDemand && solarDemand) {
+        autoReason = "Solar + Feuchte"
+    } else if (solarDemand) {
+        autoReason = "Solarueberschuss"
+    } else if (humidityDemand) {
+        autoReason = "Feuchte > Schwellwert"
+    }
+
+    KellerEntfeuchter_AutoReason.postUpdate(autoReason)
+
+    if (humidityDemand || solarDemand) {
+        if (KellerEntfeuchter_PowerSwitch.state != ON) {
+            KellerEntfeuchter_PowerSwitch.sendCommand(ON)
+            logInfo("KELLER_ENTFEUCHTER", "Luftentfeuchter EIN ({})", autoReason)
+        }
+    } else {
+        if (KellerEntfeuchter_PowerSwitch.state != OFF) {
+            KellerEntfeuchter_PowerSwitch.sendCommand(OFF)
+            logInfo("KELLER_ENTFEUCHTER", "Luftentfeuchter AUS")
+        }
+    }
+end

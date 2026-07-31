@@ -1,0 +1,57 @@
+// ============================================================================
+// Datei      : forecastsolar.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+import java.time.LocalDate
+
+var LocalDate lastMissingTomorrowForecastDay = null
+
+rule "SolarForecast: calculate tomorrow"
+when
+    Item Forecast_Energy_Today changed or
+    System started
+then
+    if (Forecast_Energy_Today.state == NULL || Forecast_Energy_Today.state == UNDEF) {
+        logWarn("SolarForecast", "Forecast_Energy_Today undefined – skipping calculation")
+        return
+    }
+
+    try {
+        val actions = getActions("solarforecast", "solarforecast:fs-site:homeSite")
+        if (actions !== null) {
+            val targetDay = LocalDate.now().plusDays(1)
+            val tomorrowEnergy = actions.getEnergyOfDay(targetDay)
+            if (tomorrowEnergy !== null) {
+                Forecast_Energy_Tomorrow.postUpdate((tomorrowEnergy as Number).doubleValue)
+                logDebug("SolarForecast", "Tomorrow energy forecast updated: {} Wh", tomorrowEnergy)
+                lastMissingTomorrowForecastDay = null
+            } else {
+                logWarn("SolarForecast", "Tomorrow energy forecast returned null")
+            }
+        } else {
+            logWarn("SolarForecast", "SolarForecast actions not available")
+        }
+    } catch (Throwable t) {
+        val targetDay = LocalDate.now().plusDays(1)
+        if (t.toString.contains("not available in forecast")) {
+            if (lastMissingTomorrowForecastDay === null || !lastMissingTomorrowForecastDay.equals(targetDay)) {
+                logInfo("SolarForecast", "Tomorrow forecast for {} not yet available", targetDay)
+                lastMissingTomorrowForecastDay = targetDay
+            }
+            return
+        }
+        logError("SolarForecast", "Failed to compute tomorrow forecast: {}", t.toString)
+    }
+end
+
+rule "SolarForecast: log site totals"
+when
+    Item Forecast_Energy_Today changed or
+    Item Forecast_Power_Now changed
+then
+    logDebug("SolarForecast", "Today total={} Wh, Now={} W, Remaining={} Wh",
+        Forecast_Energy_Today.state, Forecast_Power_Now.state, Forecast_Energy_Remain.state)
+end

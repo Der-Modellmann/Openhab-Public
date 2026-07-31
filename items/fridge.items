@@ -1,0 +1,28 @@
+// ============================================================================
+// Datei      : fridge.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Switch 				fridge_PowerSwitch           		"Bierkühlschrank"    		{ga="Switch",channel="mqtt:topic:tasmota:fridge:PowerSwitch"}  
+
+// device specific properties
+//Number 			fridge_Temp 						"Temperatur [%.1f degC]" <temperature> 	{channel="mqtt:topic:tasmota:fridge:Temperature"}
+//Number 			fridge_Hum 							"Luftfeuchtigkeit [%.1f %%]" <humidity> {channel="mqtt:topic:tasmota:fridge:Humidity"}
+//Number 			fridge_Power          				"Power [%.1f W]"                      	{channel="mqtt:topic:tasmota:fridge:Power"}
+
+// Tasmota Status
+String             	fridge_TasmotaVersion   			"Tasmota Version [%s]" {channel="mqtt:topic:tasmota:fridge:Version", channel="mqtt:topic:tasmota:fridge:Version2"}
+Switch             	fridge_TasmotaReachable 			"Reachable"            {channel="mqtt:topic:tasmota:fridge:Reachable"}
+
+// Diagnostics
+String				fridge_Tasmota_RestartReason 		"Restart Reason [%s]"  {channel="mqtt:topic:tasmota:fridge:RestartReason"}
+Number	 			fridge_Tasmota_RSSI          		"Signal [%d %%]"       {channel="mqtt:topic:tasmota:fridge:RSSI"}
+String				fridge_Tasmota_WifiDowntime  		"Wifi Downtime [%s]"   {channel="mqtt:topic:tasmota:fridge:WifiDowntime"}
+Number				fridge_Tasmota_LoadAvg       		"Load [%d %%]"         {channel="mqtt:topic:tasmota:fridge:LoadAvg"}
+String				fridge_Tasmota_Result        		"Result [%s]"          {channel="mqtt:topic:tasmota:fridge:Result"}
+//Number				fridge_Tasmota_Uptime        		"Uptime [%.1f s]"      {channel="mqtt:topic:tasmota:fridge:Uptime"}
+
+// Maintenance (described below)
+//String Tasmota_Action "Tasmota Action"

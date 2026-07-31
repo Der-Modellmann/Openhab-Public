@@ -1,0 +1,37 @@
+// ============================================================================
+// Datei      : Aussentemperatur_Alarm.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+import org.openhab.core.library.types.QuantityType
+
+rule "Aussentemperatur unter 5 Grad -> Telegram"
+when
+    Item WS3500OutTempSmoothed changed
+then
+    if (WS3500OutTempSmoothed.state != NULL && WS3500OutTempSmoothed.state != UNDEF &&
+        previousState != NULL && previousState != UNDEF &&
+        WS3500OutTempSmoothed.state instanceof QuantityType &&
+        previousState instanceof QuantityType) {
+
+        val newTemp = (WS3500OutTempSmoothed.state as QuantityType<Number>).toUnit("\u00B0C").doubleValue
+        val oldTemp = (previousState as QuantityType<Number>).toUnit("\u00B0C").doubleValue
+
+        if (oldTemp >= 5.0 && newTemp < 5.0) {
+            val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+            if (telegramAction === null) {
+                logWarn("FrostAlarm", "Telegram Action nicht verfuegbar.")
+            } else {
+                val ts = now.toString("dd.MM.yyyy HH:mm:ss")
+                telegramAction.sendTelegram(
+                    "Achtung: Aussentemperatur unter 5 Grad.\nAktuell: "
+                    + String::format("%.1f", newTemp)
+                    + " \u00B0C\nZeit: "
+                    + ts
+                )
+            }
+        }
+    }
+end

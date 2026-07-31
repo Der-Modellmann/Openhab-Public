@@ -1,0 +1,188 @@
+// ============================================================================
+// Datei      : X_Sense.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// X-Sense SBS50 + 6x XS01-M via MQTT (Home Assistant Discovery Topics) // openHAB 5 - Textual config // Datei: conf/things/xsense.things // // Hinweis: // - Die SBS50 hat in deinem Setup offenbar KEIN eigenes "state"-Topic als Device. // Die Zentrale wird in openHAB ueber Aggregation (Groups in items) abgebildet.
+// ----------------------------------------------------------------------------
+
+Bridge mqtt:broker:xsense "MQTT Broker (X-Sense)" [
+  host="192.0.2.10",
+  port=1883,
+  secure=false,
+  username="example-user",
+  password="<REDACTED_SECRET>",
+  clientID="openhab-xsense",
+  keepAlive=60
+] {
+
+  // ----------------------------------------------------------------------------
+  // 1 = Keller (Device: SBS5013498446_00000001)
+  // ----------------------------------------------------------------------------
+  Thing topic rm_01 "Rauchmelder Keller (XS01-M)" {
+    Channels:
+      // ----------------------------------------------------------------------------
+      // Zustaende (state JSON: {"status":"..."}; HA value_template => $.status)
+      // ----------------------------------------------------------------------------
+      Type switch : smokealarm [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000001/SBS5013498446_00000001_smokealarm/state", transformationPattern="JSONPATH:$.status", on="Detected", off="Cleared", qos=1 ]
+      Type switch : smokefault [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000001/SBS5013498446_00000001_smokefault/state", transformationPattern="JSONPATH:$.status", on="Fault",    off="Normal",  qos=1 ]
+      Type switch : batterylow [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000001/SBS5013498446_00000001_battery/state",    transformationPattern="JSONPATH:$.status", on="Low",      off="Normal",  qos=1 ]
+      Type switch : lifeend    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000001/SBS5013498446_00000001_lifeend/state",    transformationPattern="JSONPATH:$.status", on="EOL",      off="Normal",  qos=1 ]
+      Type switch : online     [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000001/SBS5013498446_00000001_online/state",     transformationPattern="JSONPATH:$.status", on="Online",   off="Offline", qos=1 ]
+
+      // invertiert, damit Offline als ON aggregierbar ist
+      Type switch : offline    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000001/SBS5013498446_00000001_online/state",     transformationPattern="JSONPATH:$.status", on="Offline",  off="Online",  qos=1 ]
+
+      // ----------------------------------------------------------------------------
+      // Meta (aus ..._online/config)
+      // ----------------------------------------------------------------------------
+      Type string : meta_device_name   [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000001/SBS5013498446_00000001_online/config", transformationPattern="JSONPATH:$.device.name",           qos=1 ]
+      Type string : meta_manufacturer  [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000001/SBS5013498446_00000001_online/config", transformationPattern="JSONPATH:$.device.manufacturer",   qos=1 ]
+      Type string : meta_model         [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000001/SBS5013498446_00000001_online/config", transformationPattern="JSONPATH:$.device.model",          qos=1 ]
+      Type string : meta_sw_version    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000001/SBS5013498446_00000001_online/config", transformationPattern="JSONPATH:$.device.sw_version",      qos=1 ]
+      Type string : meta_identifier    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000001/SBS5013498446_00000001_online/config", transformationPattern="JSONPATH:$.device.identifiers[0]",   qos=1 ]
+
+      // ----------------------------------------------------------------------------
+      // RAW Config (komplette JSONs als String)
+      // ----------------------------------------------------------------------------
+      Type string : cfg_online_raw     [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000001/SBS5013498446_00000001_online/config",     qos=1 ]
+      Type string : cfg_battery_raw    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000001/SBS5013498446_00000001_battery/config",    qos=1 ]
+      Type string : cfg_lifeend_raw    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000001/SBS5013498446_00000001_lifeend/config",    qos=1 ]
+      Type string : cfg_smokealarm_raw [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000001/SBS5013498446_00000001_smokealarm/config", qos=1 ]
+      Type string : cfg_smokefault_raw [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000001/SBS5013498446_00000001_smokefault/config", qos=1 ]
+  }
+
+
+  // ----------------------------------------------------------------------------
+  // 2 = Garage (Device: SBS5013498446_00000002)
+  // ----------------------------------------------------------------------------
+  Thing topic rm_02 "Rauchmelder Garage (XS01-M)" {
+    Channels:
+      Type switch : smokealarm [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000002/SBS5013498446_00000002_smokealarm/state", transformationPattern="JSONPATH:$.status", on="Detected", off="Cleared", qos=1 ]
+      Type switch : smokefault [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000002/SBS5013498446_00000002_smokefault/state", transformationPattern="JSONPATH:$.status", on="Fault",    off="Normal",  qos=1 ]
+      Type switch : batterylow [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000002/SBS5013498446_00000002_battery/state",    transformationPattern="JSONPATH:$.status", on="Low",      off="Normal",  qos=1 ]
+      Type switch : lifeend    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000002/SBS5013498446_00000002_lifeend/state",    transformationPattern="JSONPATH:$.status", on="EOL",      off="Normal",  qos=1 ]
+      Type switch : online     [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000002/SBS5013498446_00000002_online/state",     transformationPattern="JSONPATH:$.status", on="Online",   off="Offline", qos=1 ]
+      Type switch : offline    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000002/SBS5013498446_00000002_online/state",     transformationPattern="JSONPATH:$.status", on="Offline",  off="Online",  qos=1 ]
+
+      Type string : meta_device_name   [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000002/SBS5013498446_00000002_online/config", transformationPattern="JSONPATH:$.device.name",         qos=1 ]
+      Type string : meta_manufacturer  [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000002/SBS5013498446_00000002_online/config", transformationPattern="JSONPATH:$.device.manufacturer", qos=1 ]
+      Type string : meta_model         [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000002/SBS5013498446_00000002_online/config", transformationPattern="JSONPATH:$.device.model",        qos=1 ]
+      Type string : meta_sw_version    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000002/SBS5013498446_00000002_online/config", transformationPattern="JSONPATH:$.device.sw_version",    qos=1 ]
+      Type string : meta_identifier    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000002/SBS5013498446_00000002_online/config", transformationPattern="JSONPATH:$.device.identifiers[0]", qos=1 ]
+
+      Type string : cfg_online_raw     [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000002/SBS5013498446_00000002_online/config",     qos=1 ]
+      Type string : cfg_battery_raw    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000002/SBS5013498446_00000002_battery/config",    qos=1 ]
+      Type string : cfg_lifeend_raw    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000002/SBS5013498446_00000002_lifeend/config",    qos=1 ]
+      Type string : cfg_smokealarm_raw [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000002/SBS5013498446_00000002_smokealarm/config", qos=1 ]
+      Type string : cfg_smokefault_raw [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000002/SBS5013498446_00000002_smokefault/config", qos=1 ]
+  }
+
+
+  // ----------------------------------------------------------------------------
+  // 3 = Schlafzimmer (Device: SBS5013498446_00000003)
+  // ----------------------------------------------------------------------------
+  Thing topic rm_03 "Rauchmelder Schlafzimmer (XS01-M)" {
+    Channels:
+      Type switch : smokealarm [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000003/SBS5013498446_00000003_smokealarm/state", transformationPattern="JSONPATH:$.status", on="Detected", off="Cleared", qos=1 ]
+      Type switch : smokefault [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000003/SBS5013498446_00000003_smokefault/state", transformationPattern="JSONPATH:$.status", on="Fault",    off="Normal",  qos=1 ]
+      Type switch : batterylow [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000003/SBS5013498446_00000003_battery/state",    transformationPattern="JSONPATH:$.status", on="Low",      off="Normal",  qos=1 ]
+      Type switch : lifeend    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000003/SBS5013498446_00000003_lifeend/state",    transformationPattern="JSONPATH:$.status", on="EOL",      off="Normal",  qos=1 ]
+      Type switch : online     [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000003/SBS5013498446_00000003_online/state",     transformationPattern="JSONPATH:$.status", on="Online",   off="Offline", qos=1 ]
+      Type switch : offline    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000003/SBS5013498446_00000003_online/state",     transformationPattern="JSONPATH:$.status", on="Offline",  off="Online",  qos=1 ]
+
+      Type string : meta_device_name   [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000003/SBS5013498446_00000003_online/config", transformationPattern="JSONPATH:$.device.name",         qos=1 ]
+      Type string : meta_manufacturer  [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000003/SBS5013498446_00000003_online/config", transformationPattern="JSONPATH:$.device.manufacturer", qos=1 ]
+      Type string : meta_model         [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000003/SBS5013498446_00000003_online/config", transformationPattern="JSONPATH:$.device.model",        qos=1 ]
+      Type string : meta_sw_version    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000003/SBS5013498446_00000003_online/config", transformationPattern="JSONPATH:$.device.sw_version",    qos=1 ]
+      Type string : meta_identifier    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000003/SBS5013498446_00000003_online/config", transformationPattern="JSONPATH:$.device.identifiers[0]", qos=1 ]
+
+      Type string : cfg_online_raw     [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000003/SBS5013498446_00000003_online/config",     qos=1 ]
+      Type string : cfg_battery_raw    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000003/SBS5013498446_00000003_battery/config",    qos=1 ]
+      Type string : cfg_lifeend_raw    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000003/SBS5013498446_00000003_lifeend/config",    qos=1 ]
+      Type string : cfg_smokealarm_raw [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000003/SBS5013498446_00000003_smokealarm/config", qos=1 ]
+      Type string : cfg_smokefault_raw [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000003/SBS5013498446_00000003_smokefault/config", qos=1 ]
+  }
+
+
+  // ----------------------------------------------------------------------------
+  // 4 = Keller EG (Device: SBS5013498446_00000004)
+  // ----------------------------------------------------------------------------
+  Thing topic rm_04 "Rauchmelder Keller EG (XS01-M)" {
+    Channels:
+      Type switch : smokealarm [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000004/SBS5013498446_00000004_smokealarm/state", transformationPattern="JSONPATH:$.status", on="Detected", off="Cleared", qos=1 ]
+      Type switch : smokefault [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000004/SBS5013498446_00000004_smokefault/state", transformationPattern="JSONPATH:$.status", on="Fault",    off="Normal",  qos=1 ]
+      Type switch : batterylow [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000004/SBS5013498446_00000004_battery/state",    transformationPattern="JSONPATH:$.status", on="Low",      off="Normal",  qos=1 ]
+      Type switch : lifeend    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000004/SBS5013498446_00000004_lifeend/state",    transformationPattern="JSONPATH:$.status", on="EOL",      off="Normal",  qos=1 ]
+      Type switch : online     [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000004/SBS5013498446_00000004_online/state",     transformationPattern="JSONPATH:$.status", on="Online",   off="Offline", qos=1 ]
+      Type switch : offline    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000004/SBS5013498446_00000004_online/state",     transformationPattern="JSONPATH:$.status", on="Offline",  off="Online",  qos=1 ]
+
+      Type string : meta_device_name   [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000004/SBS5013498446_00000004_online/config", transformationPattern="JSONPATH:$.device.name",         qos=1 ]
+      Type string : meta_manufacturer  [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000004/SBS5013498446_00000004_online/config", transformationPattern="JSONPATH:$.device.manufacturer", qos=1 ]
+      Type string : meta_model         [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000004/SBS5013498446_00000004_online/config", transformationPattern="JSONPATH:$.device.model",        qos=1 ]
+      Type string : meta_sw_version    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000004/SBS5013498446_00000004_online/config", transformationPattern="JSONPATH:$.device.sw_version",    qos=1 ]
+      Type string : meta_identifier    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000004/SBS5013498446_00000004_online/config", transformationPattern="JSONPATH:$.device.identifiers[0]", qos=1 ]
+
+      Type string : cfg_online_raw     [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000004/SBS5013498446_00000004_online/config",     qos=1 ]
+      Type string : cfg_battery_raw    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000004/SBS5013498446_00000004_battery/config",    qos=1 ]
+      Type string : cfg_lifeend_raw    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000004/SBS5013498446_00000004_lifeend/config",    qos=1 ]
+      Type string : cfg_smokealarm_raw [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000004/SBS5013498446_00000004_smokealarm/config", qos=1 ]
+      Type string : cfg_smokefault_raw [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000004/SBS5013498446_00000004_smokefault/config", qos=1 ]
+  }
+
+
+  // ----------------------------------------------------------------------------
+  // 5 = Kueche (Device: SBS5013498446_00000005)
+  // ----------------------------------------------------------------------------
+  Thing topic rm_05 "Rauchmelder Küche (XS01-M)" {
+    Channels:
+      Type switch : smokealarm [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000005/SBS5013498446_00000005_smokealarm/state", transformationPattern="JSONPATH:$.status", on="Detected", off="Cleared", qos=1 ]
+      Type switch : smokefault [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000005/SBS5013498446_00000005_smokefault/state", transformationPattern="JSONPATH:$.status", on="Fault",    off="Normal",  qos=1 ]
+      Type switch : batterylow [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000005/SBS5013498446_00000005_battery/state",    transformationPattern="JSONPATH:$.status", on="Low",      off="Normal",  qos=1 ]
+      Type switch : lifeend    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000005/SBS5013498446_00000005_lifeend/state",    transformationPattern="JSONPATH:$.status", on="EOL",      off="Normal",  qos=1 ]
+      Type switch : online     [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000005/SBS5013498446_00000005_online/state",     transformationPattern="JSONPATH:$.status", on="Online",   off="Offline", qos=1 ]
+      Type switch : offline    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000005/SBS5013498446_00000005_online/state",     transformationPattern="JSONPATH:$.status", on="Offline",  off="Online",  qos=1 ]
+
+      Type string : meta_device_name   [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000005/SBS5013498446_00000005_online/config", transformationPattern="JSONPATH:$.device.name",         qos=1 ]
+      Type string : meta_manufacturer  [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000005/SBS5013498446_00000005_online/config", transformationPattern="JSONPATH:$.device.manufacturer", qos=1 ]
+      Type string : meta_model         [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000005/SBS5013498446_00000005_online/config", transformationPattern="JSONPATH:$.device.model",        qos=1 ]
+      Type string : meta_sw_version    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000005/SBS5013498446_00000005_online/config", transformationPattern="JSONPATH:$.device.sw_version",    qos=1 ]
+      Type string : meta_identifier    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000005/SBS5013498446_00000005_online/config", transformationPattern="JSONPATH:$.device.identifiers[0]", qos=1 ]
+
+      Type string : cfg_online_raw     [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000005/SBS5013498446_00000005_online/config",     qos=1 ]
+      Type string : cfg_battery_raw    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000005/SBS5013498446_00000005_battery/config",    qos=1 ]
+      Type string : cfg_lifeend_raw    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000005/SBS5013498446_00000005_lifeend/config",    qos=1 ]
+      Type string : cfg_smokealarm_raw [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000005/SBS5013498446_00000005_smokealarm/config", qos=1 ]
+      Type string : cfg_smokefault_raw [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000005/SBS5013498446_00000005_smokefault/config", qos=1 ]
+  }
+
+
+  // ----------------------------------------------------------------------------
+  // 6 = Externe Garage (Device: SBS5013498446_00000006)
+  // ----------------------------------------------------------------------------
+  Thing topic rm_06 "Rauchmelder Externe Garage (XS01-M)" {
+    Channels:
+      Type switch : smokealarm [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000006/SBS5013498446_00000006_smokealarm/state", transformationPattern="JSONPATH:$.status", on="Detected", off="Cleared", qos=1 ]
+      Type switch : smokefault [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000006/SBS5013498446_00000006_smokefault/state", transformationPattern="JSONPATH:$.status", on="Fault",    off="Normal",  qos=1 ]
+      Type switch : batterylow [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000006/SBS5013498446_00000006_battery/state",    transformationPattern="JSONPATH:$.status", on="Low",      off="Normal",  qos=1 ]
+      Type switch : lifeend    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000006/SBS5013498446_00000006_lifeend/state",    transformationPattern="JSONPATH:$.status", on="EOL",      off="Normal",  qos=1 ]
+      Type switch : online     [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000006/SBS5013498446_00000006_online/state",     transformationPattern="JSONPATH:$.status", on="Online",   off="Offline", qos=1 ]
+      Type switch : offline    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000006/SBS5013498446_00000006_online/state",     transformationPattern="JSONPATH:$.status", on="Offline",  off="Online",  qos=1 ]
+
+      Type string : meta_device_name   [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000006/SBS5013498446_00000006_online/config", transformationPattern="JSONPATH:$.device.name",         qos=1 ]
+      Type string : meta_manufacturer  [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000006/SBS5013498446_00000006_online/config", transformationPattern="JSONPATH:$.device.manufacturer", qos=1 ]
+      Type string : meta_model         [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000006/SBS5013498446_00000006_online/config", transformationPattern="JSONPATH:$.device.model",        qos=1 ]
+      Type string : meta_sw_version    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000006/SBS5013498446_00000006_online/config", transformationPattern="JSONPATH:$.device.sw_version",    qos=1 ]
+      Type string : meta_identifier    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000006/SBS5013498446_00000006_online/config", transformationPattern="JSONPATH:$.device.identifiers[0]", qos=1 ]
+
+      Type string : cfg_online_raw     [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000006/SBS5013498446_00000006_online/config",     qos=1 ]
+      Type string : cfg_battery_raw    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000006/SBS5013498446_00000006_battery/config",    qos=1 ]
+      Type string : cfg_lifeend_raw    [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000006/SBS5013498446_00000006_lifeend/config",    qos=1 ]
+      Type string : cfg_smokealarm_raw [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000006/SBS5013498446_00000006_smokealarm/config", qos=1 ]
+      Type string : cfg_smokefault_raw [ stateTopic="homeassistant/binary_sensor/SBS5013498446_00000006/SBS5013498446_00000006_smokefault/config", qos=1 ]
+  }
+
+}

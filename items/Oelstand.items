@@ -1,0 +1,31 @@
+// ============================================================================
+// Datei      : Oelstand.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+//Switch				Oelstand_PowerSwitch           		"Device01"  (alle_lichter, schummerlicht)   		{ga="Light",channel="mqtt:topic:tasmota:Oelstand:PowerSwitch"}  
+
+// device specific properties
+//Number 			Oelstand_Temp 						"Temperatur [%.1f degC]" <temperature> {channel="mqtt:topic:tasmota:Oelstand:Temperature"}
+//Number 			Oelstand_Hum 						"Luftfeuchtigkeit [%.1f %%]" <humidity> {channel="mqtt:topic:tasmota:Oelstand:Humidity"}
+//Number 			Oelstand_Power          				"Power [%.1f W]"                      {channel="mqtt:topic:tasmota:Oelstand:Power"}
+Number 				Oelstand_Distance          				"Distanz [%.1f cm]"                      {channel="mqtt:topic:tasmota:Oelstand:Distance"}
+
+// Tasmota Status
+String             	Oelstand_TasmotaVersion   			"Tasmota Version [%s]" {channel="mqtt:topic:tasmota:Oelstand:Version"}
+//Switch             	Oelstand_TasmotaReachable 			"Reachable"            {channel="mqtt:topic:tasmota:Oelstand:Reachable"}
+
+// Diagnostics
+String				Oelstand_Tasmota_RestartReason 		"Restart Reason [%s]"  {channel="mqtt:topic:tasmota:Oelstand:RestartReason"}
+Number	 			Oelstand_Tasmota_RSSI          		"Signal [%d %%]"       {channel="mqtt:topic:tasmota:Oelstand:RSSI"}
+String				Oelstand_Tasmota_WifiDowntime  		"Wifi Downtime [%s]"   {channel="mqtt:topic:tasmota:Oelstand:WifiDowntime"}
+Number				Oelstand_Tasmota_LoadAvg       		"Load [%d %%]"         {channel="mqtt:topic:tasmota:Oelstand:LoadAvg"}
+String				Oelstand_Tasmota_Result        		"Result [%s]"          {channel="mqtt:topic:tasmota:Oelstand:Result"}
+String				Oelstand_Tasmota_Uptime        		"Uptime [%s]"      		{channel="mqtt:topic:tasmota:Oelstand:Uptime"}
+
+Number 				Oelstand_Volume 						"Ölstand [%.1f L]" <cistern>
+Number 				Oelstand_Prozent					"Ölstand [%.1f %%]"  <cistern>
+Number 				Oelstand_Volume_avg 						"Ölstand [%.1f L]"	<cistern>
+Number 				Oelstand_Prozent_avg					"Ölstand  [%.1f %%]"  <cistern>

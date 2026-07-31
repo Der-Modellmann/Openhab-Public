@@ -1,0 +1,28 @@
+// ============================================================================
+// Datei      : chromecast.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Chromecast Geraete - manuelle Definition
+// ----------------------------------------------------------------------------
+
+
+Thing chromecast:chromecast:kuecheDisplay      "Kueche Display"            [ ipAddress="192.0.2.10",  port=8009 ]
+Thing chromecast:chromecast:fernseherKueche    "Kueche TV"                 [ ipAddress="192.0.2.11",  port=8009 ]
+Thing chromecast:chromecast:hwr_dot             "HWR Dot"                  	[ ipAddress="192.0.2.12", port=8009 ]
+Thing chromecast:chromecast:hz_tv               "Herrenzimmer TV"          	[ ipAddress="192.0.2.13",  port=8009 ]
+Thing chromecast:chromecast:bad_dot             "Bad Dot"                  	[ ipAddress="192.0.2.14",  port=8009 ]
+Thing chromecast:chromecast:baustelle_dot       "Baustelle Dot"            	[ ipAddress="192.0.2.15",  port=8009 ]
+Thing chromecast:chromecast:sz_display          "Schlafzimmer Display"     	[ ipAddress="192.0.2.16", port=8009 ]
+Thing chromecast:chromecast:garage_dot          "Garage Dot"               	[ ipAddress="192.0.2.17", port=8009 ]
+Thing chromecast:chromecast:fernseher_carport  "Fernseher Carport"       [ ipAddress="192.0.2.18", port=8009 ]
+Thing chromecast:audio:WohnzimmerDot 			"Wohnzimmer Dot" 			[ ipAddress="192.0.2.19", port=8009 ]
+
+//Gruppen
+Thing chromecast:audiogroup:Alle_Group "Alle_Group" [ipAddress="192.0.2.10", port=32250]
+Thing chromecast:audiogroup:baustellen_gruppe "Baustellen Gruppe"   [ ipAddress="192.0.2.15", port=32172 ]
+Thing chromecast:audiogroup:kueche_gruppe      "Kueche Gruppe"       [ ipAddress="192.0.2.10", port=32123 ]
+Thing chromecast:audiogroup:ueberall_gruppe    "Ueberall Gruppe"     [ ipAddress="192.0.2.15", port=32248 ]

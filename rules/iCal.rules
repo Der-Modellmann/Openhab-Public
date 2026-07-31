@@ -1,0 +1,147 @@
+// ============================================================================
+// Datei      : iCal.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Abfallkalender - Farbige Anzeige + Telegram + 22:00 Reset (alle Termine heute & morgen)
+// ----------------------------------------------------------------------------
+
+// ----------------------------------------------------------------------------
+// HAUPTREGEL: 05:00 Uhr pruefen
+// ----------------------------------------------------------------------------
+rule "Abfallkalender morgens prüfen (robust)"
+when
+    Time cron "0 0 5 * * ?"   // täglich um 05:00
+then
+    val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+    if (telegramAction === null) {
+        logWarn("Abfallkalender", "Telegram-Aktion konnte nicht geladen werden!")
+        return
+    }
+
+    // ----------------------------------------------------------------------------
+    // kleine Hilfsfunktionen
+    // ----------------------------------------------------------------------------
+    val safeState = [ org.openhab.core.types.State st |
+        if (st === null || st == NULL || st == UNDEF) "" else st.toString
+    ]
+
+    val containsAny = [ String text, java.util.List<String> needles |
+        val t = if (text === null) "" else text.toLowerCase
+        var hit = false
+        needles.forEach[ n | if (!hit && t.contains(n.toLowerCase)) hit = true ]
+        hit
+    ]
+
+    val anyEventContains = [ java.util.List<String> events, java.util.List<String> needles |
+        var found = false
+        events.forEach[ e |
+            if (!found && containsAny.apply(e, needles)) found = true
+        ]
+        found
+    ]
+
+    // ----------------------------------------------------------------------------
+    // Patternlisten
+    // ----------------------------------------------------------------------------
+    val gelbPatterns   = newArrayList("gelbe tonne","gelber sack","leichtverpack","lvp")
+    val restPatterns   = newArrayList("restmüll","restmuell","restmülltonne","restmuelltonne","restmülltonne:","restmülltonne :")
+    val papierPatterns = newArrayList("papiertonne","papier","altpapier")
+
+    // ----------------------------------------------------------------------------
+    // HEUTE-Events
+    // ----------------------------------------------------------------------------
+    val ev1 = safeState.apply(current_first_event_name.state)
+    val ev2 = safeState.apply(current_second_event_name.state)
+    val ev3 = safeState.apply(current_third_event_name.state)
+    val eventsHeute = newArrayList(ev1, ev2, ev3)
+
+    // ----------------------------------------------------------------------------
+    // MORGEN-Events
+    // ----------------------------------------------------------------------------
+    val evM1 = safeState.apply(first_event_name_tomorrow.state)
+    val evM2 = safeState.apply(second_event_name_tomorrow.state)
+    val evM3 = safeState.apply(third_event_name_tomorrow.state)
+    val eventsMorgen = newArrayList(evM1, evM2, evM3)
+
+    // ----------------------------------------------------------------------------
+    // Telegram & Lichtsteuerung
+    // ----------------------------------------------------------------------------
+    val doNotify = [ String name, org.openhab.core.library.items.SwitchItem sw, Number preset, String wann |
+        try {
+            sw.sendCommand(ON)
+            Gosund1_ColorPreset.sendCommand(preset.toString)
+            telegramAction.sendTelegram(name + " ist " + wann + " dran")
+            logInfo("Abfallkalender", "{} → {}", name, wann)
+        } catch (Exception e) {
+            logWarn("Abfallkalender", "Fehler bei {}: {}", name, e.toString)
+        }
+    ]
+
+    // ----------------------------------------------------------------------------
+    // Papier (blau = 3)
+    // ----------------------------------------------------------------------------
+    val papierHeute  = anyEventContains.apply(eventsHeute, papierPatterns)
+    val papierMorgen = anyEventContains.apply(eventsMorgen, papierPatterns)
+    if (papierHeute) {
+        doNotify.apply("Papiertonne", Papiertonne, 3, "heute")
+    } else if (papierMorgen) {
+        doNotify.apply("Papiertonne", Papiertonne, 3, "morgen")
+    } else {
+        Papiertonne.sendCommand(OFF)
+    }
+
+    // ----------------------------------------------------------------------------
+    // Restmuell (rot = 1)
+    // ----------------------------------------------------------------------------
+    val restHeute  = anyEventContains.apply(eventsHeute, restPatterns)
+    val restMorgen = anyEventContains.apply(eventsMorgen, restPatterns)
+    if (restHeute) {
+        doNotify.apply("Restmülltonne", Restmuelltonne, 1, "heute")
+    } else if (restMorgen) {
+        doNotify.apply("Restmülltonne", Restmuelltonne, 1, "morgen")
+    } else {
+        Restmuelltonne.sendCommand(OFF)
+    }
+
+    // ----------------------------------------------------------------------------
+    // Gelb (gelb = 10)
+    // ----------------------------------------------------------------------------
+    val gelbHeute  = anyEventContains.apply(eventsHeute, gelbPatterns)
+    val gelbMorgen = anyEventContains.apply(eventsMorgen, gelbPatterns)
+    if (gelbHeute) {
+        doNotify.apply("Gelbe Tonne", Gelbetonne, 10, "heute")
+    } else if (gelbMorgen) {
+        doNotify.apply("Gelbe Tonne", Gelbetonne, 10, "morgen")
+    } else {
+        Gelbetonne.sendCommand(OFF)
+    }
+end
+
+
+
+// ----------------------------------------------------------------------------
+// 22:00 Uhr RESET
+// ----------------------------------------------------------------------------
+rule "Licht-Reset um 22 Uhr"
+when
+    Time cron "0 0 22 * * ?"  // täglich um 22:00
+then
+    try {
+        // Farbe Weiss + 10 % Helligkeit
+        Gosund1_ColorPreset.sendCommand("12")
+        Gosund1_Dimmer.sendCommand(10)
+
+        // Tonnen-Status zuruecksetzen
+        Papiertonne.sendCommand(OFF)
+        Restmuelltonne.sendCommand(OFF)
+        Gelbetonne.sendCommand(OFF)
+
+        logInfo("Abfallkalender","Lichtpreset um 22:00 auf Weiß gesetzt und auf 10 % gedimmt.")
+    } catch (Exception e) {
+        logWarn("Abfallkalender","Fehler beim Setzen des Default-Presets: {}", e.toString)
+    }
+end

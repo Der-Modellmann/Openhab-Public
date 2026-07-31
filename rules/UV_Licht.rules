@@ -1,0 +1,53 @@
+// ============================================================================
+// Datei      : UV_Licht.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+var Timer uvTimer = null
+var boolean uvLichtAktiv = false
+
+rule "UV-Licht bei Sonnenaufgang einschalten"
+when
+    Channel 'astro:sun:local:rise#event' triggered START
+then
+    logInfo("UVLicht", "Sonnenaufgang erkannt – UV-Licht wird eingeschaltet.")
+    UvLicht_PowerSwitch.sendCommand(ON)
+    uvLichtAktiv = true
+
+    // Einschaltzeit (in Stunden) - falls Item vorhanden, sonst Default = 1
+    var Number dauerStunden = if (UvLicht_Dauer.state instanceof Number) (UvLicht_Dauer.state as Number) else 1
+
+    // alten Timer abbrechen, falls noch laeuft
+    if (uvTimer !== null) {
+        uvTimer.cancel
+        uvTimer = null
+    }
+
+    // Timer fuer automatisches Ausschalten
+    uvTimer = createTimer(now.plusHours(dauerStunden.intValue)) [
+        logInfo("UVLicht", "Zeit abgelaufen – UV-Licht wird ausgeschaltet.")
+        UvLicht_PowerSwitch.sendCommand(OFF)
+        uvLichtAktiv = false
+        uvTimer = null
+    ]
+end
+
+
+rule "UV-Licht alle 30 Minuten Soll-Ist-Abgleich"
+when
+    Time cron "0 0/30 * * * ?" // alle 30 Minuten
+then
+    if (uvLichtAktiv) {
+        if (UvLicht_PowerSwitch.state != ON) {
+            logWarn("UVLicht", "Licht sollte AN sein, ist aber AUS – schalte wieder ein.")
+            UvLicht_PowerSwitch.sendCommand(ON)
+        }
+    } else {
+        if (UvLicht_PowerSwitch.state != OFF) {
+            logWarn("UVLicht", "Licht sollte AUS sein, ist aber AN – schalte aus.")
+            UvLicht_PowerSwitch.sendCommand(OFF)
+        }
+    }
+end

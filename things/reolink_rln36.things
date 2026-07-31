@@ -1,0 +1,525 @@
+// ============================================================================
+// Datei      : reolink_rln36.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+// openHAB 5 (MQTT Binding) - Things
+// Datei: reolink_rln36_ext.things
+//
+// WICHTIG:
+// - Wenn du bereits einen mqtt:broker Thing hast, entferne den Broker-Block unten
+//   oder passe die Broker-UID in den Channel-Links der Items an.
+// - Diese Datei legt Topics fuer ch01..ch16 an. Unbenutzte Kanaele kannst du loeschen.
+// - mqtt_base: reolink/rln36
+
+Bridge mqtt:broker:mosquitto "MQTT Broker" [ host="192.0.2.10", port=1883, secure=false, username="example-user", password="<REDACTED_SECRET>", clientID="openhab-reolink-rln36" ] {
+  Thing topic rln36_bridge "Reolink RLN36 Bridge" @ "Reolink" {
+    Channels:
+      Type string : status            "Bridge-Status"                 [ stateTopic="reolink/rln36/bridge/status" ]
+      Type string : token             "Token"                         [ stateTopic="reolink/rln36/bridge/token" ]
+      Type string : info              "Info (JSON)"                   [ stateTopic="reolink/rln36/bridge/info" ]
+      Type string : devinfo           "Geräteinfo (JSON)"             [ stateTopic="reolink/rln36/bridge/devinfo" ]
+      Type string : ability_raw       "Fähigkeiten (RAW JSON)"        [ stateTopic="reolink/rln36/bridge/ability_raw" ]
+      Type string : channelstatus_raw "Channelstatus (RAW JSON)"      [ stateTopic="reolink/rln36/bridge/channelstatus_raw" ]
+      Type string : refresh_cmd       "Aktualisieren (Befehl)"         [ commandTopic="reolink/rln36/refresh/cmd" ]
+  }
+
+  Thing topic rln36_ch01 "Kamera ch01 (E1 Pro)" @ "Reolink" {
+    Channels:
+      Type string : name              "Kameraname"                    [ stateTopic="reolink/rln36/cameras/ch01/name" ]
+      Type switch : online            "Online"                        [ stateTopic="reolink/rln36/cameras/ch01/online", on="ON", off="OFF" ]
+      Type string : typeInfo          "Typ/Modell (typeInfo)"         [ stateTopic="reolink/rln36/cameras/ch01/typeInfo" ]
+      Type string : info              "Info (JSON)"                   [ stateTopic="reolink/rln36/cameras/ch01/info" ]
+      Type string : features          "Funktionen (JSON)"             [ stateTopic="reolink/rln36/cameras/ch01/features" ]
+      Type string : statejson         "Zustand (JSON)"                [ stateTopic="reolink/rln36/cameras/ch01/state" ]
+      Type string : channelstatus_raw "Channelstatus (RAW JSON)"      [ stateTopic="reolink/rln36/cameras/ch01/channelstatus_raw" ]
+      Type string : refresh_cmd       "Aktualisieren (Befehl)"         [ commandTopic="reolink/rln36/cameras/ch01/refresh/cmd" ]
+
+      Type switch : pushSched         "Push-Zeitplan"                 [ stateTopic="reolink/rln36/cameras/ch01/push/scheduleEnable",  commandTopic="reolink/rln36/cameras/ch01/push/scheduleEnable/cmd",  on="ON", off="OFF" ]
+      Type switch : emailSched        "E-Mail-Zeitplan"               [ stateTopic="reolink/rln36/cameras/ch01/email/scheduleEnable", commandTopic="reolink/rln36/cameras/ch01/email/scheduleEnable/cmd", on="ON", off="OFF" ]
+      Type switch : audioAlarm        "Sirene"                        [ stateTopic="reolink/rln36/cameras/ch01/audio_alarm/enable",   commandTopic="reolink/rln36/cameras/ch01/audio_alarm/enable/cmd",   on="ON", off="OFF" ]
+      Type number : wlMode            "Spotlight-Modus"               [ stateTopic="reolink/rln36/cameras/ch01/whiteled/mode",        commandTopic="reolink/rln36/cameras/ch01/whiteled/mode/cmd" ]
+      Type dimmer : wlBright          "Spotlight-Helligkeit"          [ stateTopic="reolink/rln36/cameras/ch01/whiteled/bright",      commandTopic="reolink/rln36/cameras/ch01/whiteled/bright/cmd" ]
+
+      Type switch : motion            "Bewegung"                      [ stateTopic="reolink/rln36/cameras/ch01/md/state", on="ON", off="OFF" ]
+      Type switch : aiPeople          "KI Person"                     [ stateTopic="reolink/rln36/cameras/ch01/ai/people",  on="ON", off="OFF" ]
+      Type switch : aiVehicle         "KI Fahrzeug"                   [ stateTopic="reolink/rln36/cameras/ch01/ai/vehicle", on="ON", off="OFF" ]
+      Type switch : aiDogCat          "KI Tier (Hund/Katze)"           [ stateTopic="reolink/rln36/cameras/ch01/ai/dog_cat", on="ON", off="OFF" ]
+      Type switch : aiFace            "KI Gesicht"                    [ stateTopic="reolink/rln36/cameras/ch01/ai/face",    on="ON", off="OFF" ]
+
+      Type string : raw_md_state      "RAW: MdState"                  [ stateTopic="reolink/rln36/cameras/ch01/raw/md_state" ]
+      Type string : raw_ai_state      "RAW: AiState"                  [ stateTopic="reolink/rln36/cameras/ch01/raw/ai_state" ]
+      Type string : raw_push_v20      "RAW: PushV20"                  [ stateTopic="reolink/rln36/cameras/ch01/raw/push_v20" ]
+      Type string : raw_email_v20     "RAW: EmailV20"                 [ stateTopic="reolink/rln36/cameras/ch01/raw/email_v20" ]
+      Type string : raw_audio_alarm_v20 "RAW: AudioAlarmV20"          [ stateTopic="reolink/rln36/cameras/ch01/raw/audio_alarm_v20" ]
+      Type string : raw_whiteled      "RAW: WhiteLed"                 [ stateTopic="reolink/rln36/cameras/ch01/raw/whiteled" ]
+  }
+
+  Thing topic rln36_ch02 "Kamera ch02 (RLC-523)" @ "Reolink" {
+    Channels:
+      Type string : name              "Kameraname"                    [ stateTopic="reolink/rln36/cameras/ch02/name" ]
+      Type switch : online            "Online"                        [ stateTopic="reolink/rln36/cameras/ch02/online", on="ON", off="OFF" ]
+      Type string : typeInfo          "Typ/Modell (typeInfo)"         [ stateTopic="reolink/rln36/cameras/ch02/typeInfo" ]
+      Type string : info              "Info (JSON)"                   [ stateTopic="reolink/rln36/cameras/ch02/info" ]
+      Type string : features          "Funktionen (JSON)"             [ stateTopic="reolink/rln36/cameras/ch02/features" ]
+      Type string : statejson         "Zustand (JSON)"                [ stateTopic="reolink/rln36/cameras/ch02/state" ]
+      Type string : channelstatus_raw "Channelstatus (RAW JSON)"      [ stateTopic="reolink/rln36/cameras/ch02/channelstatus_raw" ]
+      Type string : refresh_cmd       "Aktualisieren (Befehl)"         [ commandTopic="reolink/rln36/cameras/ch02/refresh/cmd" ]
+
+      Type switch : pushSched         "Push-Zeitplan"                 [ stateTopic="reolink/rln36/cameras/ch02/push/scheduleEnable",  commandTopic="reolink/rln36/cameras/ch02/push/scheduleEnable/cmd",  on="ON", off="OFF" ]
+      Type switch : emailSched        "E-Mail-Zeitplan"               [ stateTopic="reolink/rln36/cameras/ch02/email/scheduleEnable", commandTopic="reolink/rln36/cameras/ch02/email/scheduleEnable/cmd", on="ON", off="OFF" ]
+      Type switch : audioAlarm        "Sirene"                        [ stateTopic="reolink/rln36/cameras/ch02/audio_alarm/enable",   commandTopic="reolink/rln36/cameras/ch02/audio_alarm/enable/cmd",   on="ON", off="OFF" ]
+      Type number : wlMode            "Spotlight-Modus"               [ stateTopic="reolink/rln36/cameras/ch02/whiteled/mode",        commandTopic="reolink/rln36/cameras/ch02/whiteled/mode/cmd" ]
+      Type dimmer : wlBright          "Spotlight-Helligkeit"          [ stateTopic="reolink/rln36/cameras/ch02/whiteled/bright",      commandTopic="reolink/rln36/cameras/ch02/whiteled/bright/cmd" ]
+
+      Type switch : motion            "Bewegung"                      [ stateTopic="reolink/rln36/cameras/ch02/md/state", on="ON", off="OFF" ]
+      Type switch : aiPeople          "KI Person"                     [ stateTopic="reolink/rln36/cameras/ch02/ai/people",  on="ON", off="OFF" ]
+      Type switch : aiVehicle         "KI Fahrzeug"                   [ stateTopic="reolink/rln36/cameras/ch02/ai/vehicle", on="ON", off="OFF" ]
+      Type switch : aiDogCat          "KI Tier (Hund/Katze)"           [ stateTopic="reolink/rln36/cameras/ch02/ai/dog_cat", on="ON", off="OFF" ]
+      Type switch : aiFace            "KI Gesicht"                    [ stateTopic="reolink/rln36/cameras/ch02/ai/face",    on="ON", off="OFF" ]
+
+      Type string : raw_md_state      "RAW: MdState"                  [ stateTopic="reolink/rln36/cameras/ch02/raw/md_state" ]
+      Type string : raw_ai_state      "RAW: AiState"                  [ stateTopic="reolink/rln36/cameras/ch02/raw/ai_state" ]
+      Type string : raw_push_v20      "RAW: PushV20"                  [ stateTopic="reolink/rln36/cameras/ch02/raw/push_v20" ]
+      Type string : raw_email_v20     "RAW: EmailV20"                 [ stateTopic="reolink/rln36/cameras/ch02/raw/email_v20" ]
+      Type string : raw_audio_alarm_v20 "RAW: AudioAlarmV20"          [ stateTopic="reolink/rln36/cameras/ch02/raw/audio_alarm_v20" ]
+      Type string : raw_whiteled      "RAW: WhiteLed"                 [ stateTopic="reolink/rln36/cameras/ch02/raw/whiteled" ]
+  }
+
+  Thing topic rln36_ch03 "Kamera ch03" @ "Reolink" {
+    Channels:
+      Type string : name              "Kameraname"                    [ stateTopic="reolink/rln36/cameras/ch03/name" ]
+      Type switch : online            "Online"                        [ stateTopic="reolink/rln36/cameras/ch03/online", on="ON", off="OFF" ]
+      Type string : typeInfo          "Typ/Modell (typeInfo)"         [ stateTopic="reolink/rln36/cameras/ch03/typeInfo" ]
+      Type string : info              "Info (JSON)"                   [ stateTopic="reolink/rln36/cameras/ch03/info" ]
+      Type string : features          "Funktionen (JSON)"             [ stateTopic="reolink/rln36/cameras/ch03/features" ]
+      Type string : statejson         "Zustand (JSON)"                [ stateTopic="reolink/rln36/cameras/ch03/state" ]
+      Type string : channelstatus_raw "Channelstatus (RAW JSON)"      [ stateTopic="reolink/rln36/cameras/ch03/channelstatus_raw" ]
+      Type string : refresh_cmd       "Aktualisieren (Befehl)"         [ commandTopic="reolink/rln36/cameras/ch03/refresh/cmd" ]
+
+      Type switch : pushSched         "Push-Zeitplan"                 [ stateTopic="reolink/rln36/cameras/ch03/push/scheduleEnable",  commandTopic="reolink/rln36/cameras/ch03/push/scheduleEnable/cmd",  on="ON", off="OFF" ]
+      Type switch : emailSched        "E-Mail-Zeitplan"               [ stateTopic="reolink/rln36/cameras/ch03/email/scheduleEnable", commandTopic="reolink/rln36/cameras/ch03/email/scheduleEnable/cmd", on="ON", off="OFF" ]
+      Type switch : audioAlarm        "Sirene"                        [ stateTopic="reolink/rln36/cameras/ch03/audio_alarm/enable",   commandTopic="reolink/rln36/cameras/ch03/audio_alarm/enable/cmd",   on="ON", off="OFF" ]
+      Type number : wlMode            "Spotlight-Modus"               [ stateTopic="reolink/rln36/cameras/ch03/whiteled/mode",        commandTopic="reolink/rln36/cameras/ch03/whiteled/mode/cmd" ]
+      Type dimmer : wlBright          "Spotlight-Helligkeit"          [ stateTopic="reolink/rln36/cameras/ch03/whiteled/bright",      commandTopic="reolink/rln36/cameras/ch03/whiteled/bright/cmd" ]
+
+      Type switch : motion            "Bewegung"                      [ stateTopic="reolink/rln36/cameras/ch03/md/state", on="ON", off="OFF" ]
+      Type switch : aiPeople          "KI Person"                     [ stateTopic="reolink/rln36/cameras/ch03/ai/people",  on="ON", off="OFF" ]
+      Type switch : aiVehicle         "KI Fahrzeug"                   [ stateTopic="reolink/rln36/cameras/ch03/ai/vehicle", on="ON", off="OFF" ]
+      Type switch : aiDogCat          "KI Tier (Hund/Katze)"           [ stateTopic="reolink/rln36/cameras/ch03/ai/dog_cat", on="ON", off="OFF" ]
+      Type switch : aiFace            "KI Gesicht"                    [ stateTopic="reolink/rln36/cameras/ch03/ai/face",    on="ON", off="OFF" ]
+
+      Type string : raw_md_state      "RAW: MdState"                  [ stateTopic="reolink/rln36/cameras/ch03/raw/md_state" ]
+      Type string : raw_ai_state      "RAW: AiState"                  [ stateTopic="reolink/rln36/cameras/ch03/raw/ai_state" ]
+      Type string : raw_push_v20      "RAW: PushV20"                  [ stateTopic="reolink/rln36/cameras/ch03/raw/push_v20" ]
+      Type string : raw_email_v20     "RAW: EmailV20"                 [ stateTopic="reolink/rln36/cameras/ch03/raw/email_v20" ]
+      Type string : raw_audio_alarm_v20 "RAW: AudioAlarmV20"          [ stateTopic="reolink/rln36/cameras/ch03/raw/audio_alarm_v20" ]
+      Type string : raw_whiteled      "RAW: WhiteLed"                 [ stateTopic="reolink/rln36/cameras/ch03/raw/whiteled" ]
+  }
+
+  Thing topic rln36_ch04 "Kamera ch04" @ "Reolink" {
+    Channels:
+      Type string : name              "Kameraname"                    [ stateTopic="reolink/rln36/cameras/ch04/name" ]
+      Type switch : online            "Online"                        [ stateTopic="reolink/rln36/cameras/ch04/online", on="ON", off="OFF" ]
+      Type string : typeInfo          "Typ/Modell (typeInfo)"         [ stateTopic="reolink/rln36/cameras/ch04/typeInfo" ]
+      Type string : info              "Info (JSON)"                   [ stateTopic="reolink/rln36/cameras/ch04/info" ]
+      Type string : features          "Funktionen (JSON)"             [ stateTopic="reolink/rln36/cameras/ch04/features" ]
+      Type string : statejson         "Zustand (JSON)"                [ stateTopic="reolink/rln36/cameras/ch04/state" ]
+      Type string : channelstatus_raw "Channelstatus (RAW JSON)"      [ stateTopic="reolink/rln36/cameras/ch04/channelstatus_raw" ]
+      Type string : refresh_cmd       "Aktualisieren (Befehl)"         [ commandTopic="reolink/rln36/cameras/ch04/refresh/cmd" ]
+
+      Type switch : pushSched         "Push-Zeitplan"                 [ stateTopic="reolink/rln36/cameras/ch04/push/scheduleEnable",  commandTopic="reolink/rln36/cameras/ch04/push/scheduleEnable/cmd",  on="ON", off="OFF" ]
+      Type switch : emailSched        "E-Mail-Zeitplan"               [ stateTopic="reolink/rln36/cameras/ch04/email/scheduleEnable", commandTopic="reolink/rln36/cameras/ch04/email/scheduleEnable/cmd", on="ON", off="OFF" ]
+      Type switch : audioAlarm        "Sirene"                        [ stateTopic="reolink/rln36/cameras/ch04/audio_alarm/enable",   commandTopic="reolink/rln36/cameras/ch04/audio_alarm/enable/cmd",   on="ON", off="OFF" ]
+      Type number : wlMode            "Spotlight-Modus"               [ stateTopic="reolink/rln36/cameras/ch04/whiteled/mode",        commandTopic="reolink/rln36/cameras/ch04/whiteled/mode/cmd" ]
+      Type dimmer : wlBright          "Spotlight-Helligkeit"          [ stateTopic="reolink/rln36/cameras/ch04/whiteled/bright",      commandTopic="reolink/rln36/cameras/ch04/whiteled/bright/cmd" ]
+
+      Type switch : motion            "Bewegung"                      [ stateTopic="reolink/rln36/cameras/ch04/md/state", on="ON", off="OFF" ]
+      Type switch : aiPeople          "KI Person"                     [ stateTopic="reolink/rln36/cameras/ch04/ai/people",  on="ON", off="OFF" ]
+      Type switch : aiVehicle         "KI Fahrzeug"                   [ stateTopic="reolink/rln36/cameras/ch04/ai/vehicle", on="ON", off="OFF" ]
+      Type switch : aiDogCat          "KI Tier (Hund/Katze)"           [ stateTopic="reolink/rln36/cameras/ch04/ai/dog_cat", on="ON", off="OFF" ]
+      Type switch : aiFace            "KI Gesicht"                    [ stateTopic="reolink/rln36/cameras/ch04/ai/face",    on="ON", off="OFF" ]
+
+      Type string : raw_md_state      "RAW: MdState"                  [ stateTopic="reolink/rln36/cameras/ch04/raw/md_state" ]
+      Type string : raw_ai_state      "RAW: AiState"                  [ stateTopic="reolink/rln36/cameras/ch04/raw/ai_state" ]
+      Type string : raw_push_v20      "RAW: PushV20"                  [ stateTopic="reolink/rln36/cameras/ch04/raw/push_v20" ]
+      Type string : raw_email_v20     "RAW: EmailV20"                 [ stateTopic="reolink/rln36/cameras/ch04/raw/email_v20" ]
+      Type string : raw_audio_alarm_v20 "RAW: AudioAlarmV20"          [ stateTopic="reolink/rln36/cameras/ch04/raw/audio_alarm_v20" ]
+      Type string : raw_whiteled      "RAW: WhiteLed"                 [ stateTopic="reolink/rln36/cameras/ch04/raw/whiteled" ]
+  }
+
+  Thing topic rln36_ch05 "Kamera ch05" @ "Reolink" {
+    Channels:
+      Type string : name              "Kameraname"                    [ stateTopic="reolink/rln36/cameras/ch05/name" ]
+      Type switch : online            "Online"                        [ stateTopic="reolink/rln36/cameras/ch05/online", on="ON", off="OFF" ]
+      Type string : typeInfo          "Typ/Modell (typeInfo)"         [ stateTopic="reolink/rln36/cameras/ch05/typeInfo" ]
+      Type string : info              "Info (JSON)"                   [ stateTopic="reolink/rln36/cameras/ch05/info" ]
+      Type string : features          "Funktionen (JSON)"             [ stateTopic="reolink/rln36/cameras/ch05/features" ]
+      Type string : statejson         "Zustand (JSON)"                [ stateTopic="reolink/rln36/cameras/ch05/state" ]
+      Type string : channelstatus_raw "Channelstatus (RAW JSON)"      [ stateTopic="reolink/rln36/cameras/ch05/channelstatus_raw" ]
+      Type string : refresh_cmd       "Aktualisieren (Befehl)"         [ commandTopic="reolink/rln36/cameras/ch05/refresh/cmd" ]
+
+      Type switch : pushSched         "Push-Zeitplan"                 [ stateTopic="reolink/rln36/cameras/ch05/push/scheduleEnable",  commandTopic="reolink/rln36/cameras/ch05/push/scheduleEnable/cmd",  on="ON", off="OFF" ]
+      Type switch : emailSched        "E-Mail-Zeitplan"               [ stateTopic="reolink/rln36/cameras/ch05/email/scheduleEnable", commandTopic="reolink/rln36/cameras/ch05/email/scheduleEnable/cmd", on="ON", off="OFF" ]
+      Type switch : audioAlarm        "Sirene"                        [ stateTopic="reolink/rln36/cameras/ch05/audio_alarm/enable",   commandTopic="reolink/rln36/cameras/ch05/audio_alarm/enable/cmd",   on="ON", off="OFF" ]
+      Type number : wlMode            "Spotlight-Modus"               [ stateTopic="reolink/rln36/cameras/ch05/whiteled/mode",        commandTopic="reolink/rln36/cameras/ch05/whiteled/mode/cmd" ]
+      Type dimmer : wlBright          "Spotlight-Helligkeit"          [ stateTopic="reolink/rln36/cameras/ch05/whiteled/bright",      commandTopic="reolink/rln36/cameras/ch05/whiteled/bright/cmd" ]
+
+      Type switch : motion            "Bewegung"                      [ stateTopic="reolink/rln36/cameras/ch05/md/state", on="ON", off="OFF" ]
+      Type switch : aiPeople          "KI Person"                     [ stateTopic="reolink/rln36/cameras/ch05/ai/people",  on="ON", off="OFF" ]
+      Type switch : aiVehicle         "KI Fahrzeug"                   [ stateTopic="reolink/rln36/cameras/ch05/ai/vehicle", on="ON", off="OFF" ]
+      Type switch : aiDogCat          "KI Tier (Hund/Katze)"           [ stateTopic="reolink/rln36/cameras/ch05/ai/dog_cat", on="ON", off="OFF" ]
+      Type switch : aiFace            "KI Gesicht"                    [ stateTopic="reolink/rln36/cameras/ch05/ai/face",    on="ON", off="OFF" ]
+
+      Type string : raw_md_state      "RAW: MdState"                  [ stateTopic="reolink/rln36/cameras/ch05/raw/md_state" ]
+      Type string : raw_ai_state      "RAW: AiState"                  [ stateTopic="reolink/rln36/cameras/ch05/raw/ai_state" ]
+      Type string : raw_push_v20      "RAW: PushV20"                  [ stateTopic="reolink/rln36/cameras/ch05/raw/push_v20" ]
+      Type string : raw_email_v20     "RAW: EmailV20"                 [ stateTopic="reolink/rln36/cameras/ch05/raw/email_v20" ]
+      Type string : raw_audio_alarm_v20 "RAW: AudioAlarmV20"          [ stateTopic="reolink/rln36/cameras/ch05/raw/audio_alarm_v20" ]
+      Type string : raw_whiteled      "RAW: WhiteLed"                 [ stateTopic="reolink/rln36/cameras/ch05/raw/whiteled" ]
+  }
+
+  Thing topic rln36_ch06 "Kamera ch06" @ "Reolink" {
+    Channels:
+      Type string : name              "Kameraname"                    [ stateTopic="reolink/rln36/cameras/ch06/name" ]
+      Type switch : online            "Online"                        [ stateTopic="reolink/rln36/cameras/ch06/online", on="ON", off="OFF" ]
+      Type string : typeInfo          "Typ/Modell (typeInfo)"         [ stateTopic="reolink/rln36/cameras/ch06/typeInfo" ]
+      Type string : info              "Info (JSON)"                   [ stateTopic="reolink/rln36/cameras/ch06/info" ]
+      Type string : features          "Funktionen (JSON)"             [ stateTopic="reolink/rln36/cameras/ch06/features" ]
+      Type string : statejson         "Zustand (JSON)"                [ stateTopic="reolink/rln36/cameras/ch06/state" ]
+      Type string : channelstatus_raw "Channelstatus (RAW JSON)"      [ stateTopic="reolink/rln36/cameras/ch06/channelstatus_raw" ]
+      Type string : refresh_cmd       "Aktualisieren (Befehl)"         [ commandTopic="reolink/rln36/cameras/ch06/refresh/cmd" ]
+
+      Type switch : pushSched         "Push-Zeitplan"                 [ stateTopic="reolink/rln36/cameras/ch06/push/scheduleEnable",  commandTopic="reolink/rln36/cameras/ch06/push/scheduleEnable/cmd",  on="ON", off="OFF" ]
+      Type switch : emailSched        "E-Mail-Zeitplan"               [ stateTopic="reolink/rln36/cameras/ch06/email/scheduleEnable", commandTopic="reolink/rln36/cameras/ch06/email/scheduleEnable/cmd", on="ON", off="OFF" ]
+      Type switch : audioAlarm        "Sirene"                        [ stateTopic="reolink/rln36/cameras/ch06/audio_alarm/enable",   commandTopic="reolink/rln36/cameras/ch06/audio_alarm/enable/cmd",   on="ON", off="OFF" ]
+      Type number : wlMode            "Spotlight-Modus"               [ stateTopic="reolink/rln36/cameras/ch06/whiteled/mode",        commandTopic="reolink/rln36/cameras/ch06/whiteled/mode/cmd" ]
+      Type dimmer : wlBright          "Spotlight-Helligkeit"          [ stateTopic="reolink/rln36/cameras/ch06/whiteled/bright",      commandTopic="reolink/rln36/cameras/ch06/whiteled/bright/cmd" ]
+
+      Type switch : motion            "Bewegung"                      [ stateTopic="reolink/rln36/cameras/ch06/md/state", on="ON", off="OFF" ]
+      Type switch : aiPeople          "KI Person"                     [ stateTopic="reolink/rln36/cameras/ch06/ai/people",  on="ON", off="OFF" ]
+      Type switch : aiVehicle         "KI Fahrzeug"                   [ stateTopic="reolink/rln36/cameras/ch06/ai/vehicle", on="ON", off="OFF" ]
+      Type switch : aiDogCat          "KI Tier (Hund/Katze)"           [ stateTopic="reolink/rln36/cameras/ch06/ai/dog_cat", on="ON", off="OFF" ]
+      Type switch : aiFace            "KI Gesicht"                    [ stateTopic="reolink/rln36/cameras/ch06/ai/face",    on="ON", off="OFF" ]
+
+      Type string : raw_md_state      "RAW: MdState"                  [ stateTopic="reolink/rln36/cameras/ch06/raw/md_state" ]
+      Type string : raw_ai_state      "RAW: AiState"                  [ stateTopic="reolink/rln36/cameras/ch06/raw/ai_state" ]
+      Type string : raw_push_v20      "RAW: PushV20"                  [ stateTopic="reolink/rln36/cameras/ch06/raw/push_v20" ]
+      Type string : raw_email_v20     "RAW: EmailV20"                 [ stateTopic="reolink/rln36/cameras/ch06/raw/email_v20" ]
+      Type string : raw_audio_alarm_v20 "RAW: AudioAlarmV20"          [ stateTopic="reolink/rln36/cameras/ch06/raw/audio_alarm_v20" ]
+      Type string : raw_whiteled      "RAW: WhiteLed"                 [ stateTopic="reolink/rln36/cameras/ch06/raw/whiteled" ]
+  }
+
+  Thing topic rln36_ch07 "Kamera ch07" @ "Reolink" {
+    Channels:
+      Type string : name              "Kameraname"                    [ stateTopic="reolink/rln36/cameras/ch07/name" ]
+      Type switch : online            "Online"                        [ stateTopic="reolink/rln36/cameras/ch07/online", on="ON", off="OFF" ]
+      Type string : typeInfo          "Typ/Modell (typeInfo)"         [ stateTopic="reolink/rln36/cameras/ch07/typeInfo" ]
+      Type string : info              "Info (JSON)"                   [ stateTopic="reolink/rln36/cameras/ch07/info" ]
+      Type string : features          "Funktionen (JSON)"             [ stateTopic="reolink/rln36/cameras/ch07/features" ]
+      Type string : statejson         "Zustand (JSON)"                [ stateTopic="reolink/rln36/cameras/ch07/state" ]
+      Type string : channelstatus_raw "Channelstatus (RAW JSON)"      [ stateTopic="reolink/rln36/cameras/ch07/channelstatus_raw" ]
+      Type string : refresh_cmd       "Aktualisieren (Befehl)"         [ commandTopic="reolink/rln36/cameras/ch07/refresh/cmd" ]
+
+      Type switch : pushSched         "Push-Zeitplan"                 [ stateTopic="reolink/rln36/cameras/ch07/push/scheduleEnable",  commandTopic="reolink/rln36/cameras/ch07/push/scheduleEnable/cmd",  on="ON", off="OFF" ]
+      Type switch : emailSched        "E-Mail-Zeitplan"               [ stateTopic="reolink/rln36/cameras/ch07/email/scheduleEnable", commandTopic="reolink/rln36/cameras/ch07/email/scheduleEnable/cmd", on="ON", off="OFF" ]
+      Type switch : audioAlarm        "Sirene"                        [ stateTopic="reolink/rln36/cameras/ch07/audio_alarm/enable",   commandTopic="reolink/rln36/cameras/ch07/audio_alarm/enable/cmd",   on="ON", off="OFF" ]
+      Type number : wlMode            "Spotlight-Modus"               [ stateTopic="reolink/rln36/cameras/ch07/whiteled/mode",        commandTopic="reolink/rln36/cameras/ch07/whiteled/mode/cmd" ]
+      Type dimmer : wlBright          "Spotlight-Helligkeit"          [ stateTopic="reolink/rln36/cameras/ch07/whiteled/bright",      commandTopic="reolink/rln36/cameras/ch07/whiteled/bright/cmd" ]
+
+      Type switch : motion            "Bewegung"                      [ stateTopic="reolink/rln36/cameras/ch07/md/state", on="ON", off="OFF" ]
+      Type switch : aiPeople          "KI Person"                     [ stateTopic="reolink/rln36/cameras/ch07/ai/people",  on="ON", off="OFF" ]
+      Type switch : aiVehicle         "KI Fahrzeug"                   [ stateTopic="reolink/rln36/cameras/ch07/ai/vehicle", on="ON", off="OFF" ]
+      Type switch : aiDogCat          "KI Tier (Hund/Katze)"           [ stateTopic="reolink/rln36/cameras/ch07/ai/dog_cat", on="ON", off="OFF" ]
+      Type switch : aiFace            "KI Gesicht"                    [ stateTopic="reolink/rln36/cameras/ch07/ai/face",    on="ON", off="OFF" ]
+
+      Type string : raw_md_state      "RAW: MdState"                  [ stateTopic="reolink/rln36/cameras/ch07/raw/md_state" ]
+      Type string : raw_ai_state      "RAW: AiState"                  [ stateTopic="reolink/rln36/cameras/ch07/raw/ai_state" ]
+      Type string : raw_push_v20      "RAW: PushV20"                  [ stateTopic="reolink/rln36/cameras/ch07/raw/push_v20" ]
+      Type string : raw_email_v20     "RAW: EmailV20"                 [ stateTopic="reolink/rln36/cameras/ch07/raw/email_v20" ]
+      Type string : raw_audio_alarm_v20 "RAW: AudioAlarmV20"          [ stateTopic="reolink/rln36/cameras/ch07/raw/audio_alarm_v20" ]
+      Type string : raw_whiteled      "RAW: WhiteLed"                 [ stateTopic="reolink/rln36/cameras/ch07/raw/whiteled" ]
+  }
+
+  Thing topic rln36_ch08 "Kamera ch08" @ "Reolink" {
+    Channels:
+      Type string : name              "Kameraname"                    [ stateTopic="reolink/rln36/cameras/ch08/name" ]
+      Type switch : online            "Online"                        [ stateTopic="reolink/rln36/cameras/ch08/online", on="ON", off="OFF" ]
+      Type string : typeInfo          "Typ/Modell (typeInfo)"         [ stateTopic="reolink/rln36/cameras/ch08/typeInfo" ]
+      Type string : info              "Info (JSON)"                   [ stateTopic="reolink/rln36/cameras/ch08/info" ]
+      Type string : features          "Funktionen (JSON)"             [ stateTopic="reolink/rln36/cameras/ch08/features" ]
+      Type string : statejson         "Zustand (JSON)"                [ stateTopic="reolink/rln36/cameras/ch08/state" ]
+      Type string : channelstatus_raw "Channelstatus (RAW JSON)"      [ stateTopic="reolink/rln36/cameras/ch08/channelstatus_raw" ]
+      Type string : refresh_cmd       "Aktualisieren (Befehl)"         [ commandTopic="reolink/rln36/cameras/ch08/refresh/cmd" ]
+
+      Type switch : pushSched         "Push-Zeitplan"                 [ stateTopic="reolink/rln36/cameras/ch08/push/scheduleEnable",  commandTopic="reolink/rln36/cameras/ch08/push/scheduleEnable/cmd",  on="ON", off="OFF" ]
+      Type switch : emailSched        "E-Mail-Zeitplan"               [ stateTopic="reolink/rln36/cameras/ch08/email/scheduleEnable", commandTopic="reolink/rln36/cameras/ch08/email/scheduleEnable/cmd", on="ON", off="OFF" ]
+      Type switch : audioAlarm        "Sirene"                        [ stateTopic="reolink/rln36/cameras/ch08/audio_alarm/enable",   commandTopic="reolink/rln36/cameras/ch08/audio_alarm/enable/cmd",   on="ON", off="OFF" ]
+      Type number : wlMode            "Spotlight-Modus"               [ stateTopic="reolink/rln36/cameras/ch08/whiteled/mode",        commandTopic="reolink/rln36/cameras/ch08/whiteled/mode/cmd" ]
+      Type dimmer : wlBright          "Spotlight-Helligkeit"          [ stateTopic="reolink/rln36/cameras/ch08/whiteled/bright",      commandTopic="reolink/rln36/cameras/ch08/whiteled/bright/cmd" ]
+
+      Type switch : motion            "Bewegung"                      [ stateTopic="reolink/rln36/cameras/ch08/md/state", on="ON", off="OFF" ]
+      Type switch : aiPeople          "KI Person"                     [ stateTopic="reolink/rln36/cameras/ch08/ai/people",  on="ON", off="OFF" ]
+      Type switch : aiVehicle         "KI Fahrzeug"                   [ stateTopic="reolink/rln36/cameras/ch08/ai/vehicle", on="ON", off="OFF" ]
+      Type switch : aiDogCat          "KI Tier (Hund/Katze)"           [ stateTopic="reolink/rln36/cameras/ch08/ai/dog_cat", on="ON", off="OFF" ]
+      Type switch : aiFace            "KI Gesicht"                    [ stateTopic="reolink/rln36/cameras/ch08/ai/face",    on="ON", off="OFF" ]
+
+      Type string : raw_md_state      "RAW: MdState"                  [ stateTopic="reolink/rln36/cameras/ch08/raw/md_state" ]
+      Type string : raw_ai_state      "RAW: AiState"                  [ stateTopic="reolink/rln36/cameras/ch08/raw/ai_state" ]
+      Type string : raw_push_v20      "RAW: PushV20"                  [ stateTopic="reolink/rln36/cameras/ch08/raw/push_v20" ]
+      Type string : raw_email_v20     "RAW: EmailV20"                 [ stateTopic="reolink/rln36/cameras/ch08/raw/email_v20" ]
+      Type string : raw_audio_alarm_v20 "RAW: AudioAlarmV20"          [ stateTopic="reolink/rln36/cameras/ch08/raw/audio_alarm_v20" ]
+      Type string : raw_whiteled      "RAW: WhiteLed"                 [ stateTopic="reolink/rln36/cameras/ch08/raw/whiteled" ]
+  }
+
+  Thing topic rln36_ch09 "Kamera ch09" @ "Reolink" {
+    Channels:
+      Type string : name              "Kameraname"                    [ stateTopic="reolink/rln36/cameras/ch09/name" ]
+      Type switch : online            "Online"                        [ stateTopic="reolink/rln36/cameras/ch09/online", on="ON", off="OFF" ]
+      Type string : typeInfo          "Typ/Modell (typeInfo)"         [ stateTopic="reolink/rln36/cameras/ch09/typeInfo" ]
+      Type string : info              "Info (JSON)"                   [ stateTopic="reolink/rln36/cameras/ch09/info" ]
+      Type string : features          "Funktionen (JSON)"             [ stateTopic="reolink/rln36/cameras/ch09/features" ]
+      Type string : statejson         "Zustand (JSON)"                [ stateTopic="reolink/rln36/cameras/ch09/state" ]
+      Type string : channelstatus_raw "Channelstatus (RAW JSON)"      [ stateTopic="reolink/rln36/cameras/ch09/channelstatus_raw" ]
+      Type string : refresh_cmd       "Aktualisieren (Befehl)"         [ commandTopic="reolink/rln36/cameras/ch09/refresh/cmd" ]
+
+      Type switch : pushSched         "Push-Zeitplan"                 [ stateTopic="reolink/rln36/cameras/ch09/push/scheduleEnable",  commandTopic="reolink/rln36/cameras/ch09/push/scheduleEnable/cmd",  on="ON", off="OFF" ]
+      Type switch : emailSched        "E-Mail-Zeitplan"               [ stateTopic="reolink/rln36/cameras/ch09/email/scheduleEnable", commandTopic="reolink/rln36/cameras/ch09/email/scheduleEnable/cmd", on="ON", off="OFF" ]
+      Type switch : audioAlarm        "Sirene"                        [ stateTopic="reolink/rln36/cameras/ch09/audio_alarm/enable",   commandTopic="reolink/rln36/cameras/ch09/audio_alarm/enable/cmd",   on="ON", off="OFF" ]
+      Type number : wlMode            "Spotlight-Modus"               [ stateTopic="reolink/rln36/cameras/ch09/whiteled/mode",        commandTopic="reolink/rln36/cameras/ch09/whiteled/mode/cmd" ]
+      Type dimmer : wlBright          "Spotlight-Helligkeit"          [ stateTopic="reolink/rln36/cameras/ch09/whiteled/bright",      commandTopic="reolink/rln36/cameras/ch09/whiteled/bright/cmd" ]
+
+      Type switch : motion            "Bewegung"                      [ stateTopic="reolink/rln36/cameras/ch09/md/state", on="ON", off="OFF" ]
+      Type switch : aiPeople          "KI Person"                     [ stateTopic="reolink/rln36/cameras/ch09/ai/people",  on="ON", off="OFF" ]
+      Type switch : aiVehicle         "KI Fahrzeug"                   [ stateTopic="reolink/rln36/cameras/ch09/ai/vehicle", on="ON", off="OFF" ]
+      Type switch : aiDogCat          "KI Tier (Hund/Katze)"           [ stateTopic="reolink/rln36/cameras/ch09/ai/dog_cat", on="ON", off="OFF" ]
+      Type switch : aiFace            "KI Gesicht"                    [ stateTopic="reolink/rln36/cameras/ch09/ai/face",    on="ON", off="OFF" ]
+
+      Type string : raw_md_state      "RAW: MdState"                  [ stateTopic="reolink/rln36/cameras/ch09/raw/md_state" ]
+      Type string : raw_ai_state      "RAW: AiState"                  [ stateTopic="reolink/rln36/cameras/ch09/raw/ai_state" ]
+      Type string : raw_push_v20      "RAW: PushV20"                  [ stateTopic="reolink/rln36/cameras/ch09/raw/push_v20" ]
+      Type string : raw_email_v20     "RAW: EmailV20"                 [ stateTopic="reolink/rln36/cameras/ch09/raw/email_v20" ]
+      Type string : raw_audio_alarm_v20 "RAW: AudioAlarmV20"          [ stateTopic="reolink/rln36/cameras/ch09/raw/audio_alarm_v20" ]
+      Type string : raw_whiteled      "RAW: WhiteLed"                 [ stateTopic="reolink/rln36/cameras/ch09/raw/whiteled" ]
+  }
+
+  Thing topic rln36_ch10 "Kamera ch10" @ "Reolink" {
+    Channels:
+      Type string : name              "Kameraname"                    [ stateTopic="reolink/rln36/cameras/ch10/name" ]
+      Type switch : online            "Online"                        [ stateTopic="reolink/rln36/cameras/ch10/online", on="ON", off="OFF" ]
+      Type string : typeInfo          "Typ/Modell (typeInfo)"         [ stateTopic="reolink/rln36/cameras/ch10/typeInfo" ]
+      Type string : info              "Info (JSON)"                   [ stateTopic="reolink/rln36/cameras/ch10/info" ]
+      Type string : features          "Funktionen (JSON)"             [ stateTopic="reolink/rln36/cameras/ch10/features" ]
+      Type string : statejson         "Zustand (JSON)"                [ stateTopic="reolink/rln36/cameras/ch10/state" ]
+      Type string : channelstatus_raw "Channelstatus (RAW JSON)"      [ stateTopic="reolink/rln36/cameras/ch10/channelstatus_raw" ]
+      Type string : refresh_cmd       "Aktualisieren (Befehl)"         [ commandTopic="reolink/rln36/cameras/ch10/refresh/cmd" ]
+
+      Type switch : pushSched         "Push-Zeitplan"                 [ stateTopic="reolink/rln36/cameras/ch10/push/scheduleEnable",  commandTopic="reolink/rln36/cameras/ch10/push/scheduleEnable/cmd",  on="ON", off="OFF" ]
+      Type switch : emailSched        "E-Mail-Zeitplan"               [ stateTopic="reolink/rln36/cameras/ch10/email/scheduleEnable", commandTopic="reolink/rln36/cameras/ch10/email/scheduleEnable/cmd", on="ON", off="OFF" ]
+      Type switch : audioAlarm        "Sirene"                        [ stateTopic="reolink/rln36/cameras/ch10/audio_alarm/enable",   commandTopic="reolink/rln36/cameras/ch10/audio_alarm/enable/cmd",   on="ON", off="OFF" ]
+      Type number : wlMode            "Spotlight-Modus"               [ stateTopic="reolink/rln36/cameras/ch10/whiteled/mode",        commandTopic="reolink/rln36/cameras/ch10/whiteled/mode/cmd" ]
+      Type dimmer : wlBright          "Spotlight-Helligkeit"          [ stateTopic="reolink/rln36/cameras/ch10/whiteled/bright",      commandTopic="reolink/rln36/cameras/ch10/whiteled/bright/cmd" ]
+
+      Type switch : motion            "Bewegung"                      [ stateTopic="reolink/rln36/cameras/ch10/md/state", on="ON", off="OFF" ]
+      Type switch : aiPeople          "KI Person"                     [ stateTopic="reolink/rln36/cameras/ch10/ai/people",  on="ON", off="OFF" ]
+      Type switch : aiVehicle         "KI Fahrzeug"                   [ stateTopic="reolink/rln36/cameras/ch10/ai/vehicle", on="ON", off="OFF" ]
+      Type switch : aiDogCat          "KI Tier (Hund/Katze)"           [ stateTopic="reolink/rln36/cameras/ch10/ai/dog_cat", on="ON", off="OFF" ]
+      Type switch : aiFace            "KI Gesicht"                    [ stateTopic="reolink/rln36/cameras/ch10/ai/face",    on="ON", off="OFF" ]
+
+      Type string : raw_md_state      "RAW: MdState"                  [ stateTopic="reolink/rln36/cameras/ch10/raw/md_state" ]
+      Type string : raw_ai_state      "RAW: AiState"                  [ stateTopic="reolink/rln36/cameras/ch10/raw/ai_state" ]
+      Type string : raw_push_v20      "RAW: PushV20"                  [ stateTopic="reolink/rln36/cameras/ch10/raw/push_v20" ]
+      Type string : raw_email_v20     "RAW: EmailV20"                 [ stateTopic="reolink/rln36/cameras/ch10/raw/email_v20" ]
+      Type string : raw_audio_alarm_v20 "RAW: AudioAlarmV20"          [ stateTopic="reolink/rln36/cameras/ch10/raw/audio_alarm_v20" ]
+      Type string : raw_whiteled      "RAW: WhiteLed"                 [ stateTopic="reolink/rln36/cameras/ch10/raw/whiteled" ]
+  }
+
+  Thing topic rln36_ch11 "Kamera ch11" @ "Reolink" {
+    Channels:
+      Type string : name              "Kameraname"                    [ stateTopic="reolink/rln36/cameras/ch11/name" ]
+      Type switch : online            "Online"                        [ stateTopic="reolink/rln36/cameras/ch11/online", on="ON", off="OFF" ]
+      Type string : typeInfo          "Typ/Modell (typeInfo)"         [ stateTopic="reolink/rln36/cameras/ch11/typeInfo" ]
+      Type string : info              "Info (JSON)"                   [ stateTopic="reolink/rln36/cameras/ch11/info" ]
+      Type string : features          "Funktionen (JSON)"             [ stateTopic="reolink/rln36/cameras/ch11/features" ]
+      Type string : statejson         "Zustand (JSON)"                [ stateTopic="reolink/rln36/cameras/ch11/state" ]
+      Type string : channelstatus_raw "Channelstatus (RAW JSON)"      [ stateTopic="reolink/rln36/cameras/ch11/channelstatus_raw" ]
+      Type string : refresh_cmd       "Aktualisieren (Befehl)"         [ commandTopic="reolink/rln36/cameras/ch11/refresh/cmd" ]
+
+      Type switch : pushSched         "Push-Zeitplan"                 [ stateTopic="reolink/rln36/cameras/ch11/push/scheduleEnable",  commandTopic="reolink/rln36/cameras/ch11/push/scheduleEnable/cmd",  on="ON", off="OFF" ]
+      Type switch : emailSched        "E-Mail-Zeitplan"               [ stateTopic="reolink/rln36/cameras/ch11/email/scheduleEnable", commandTopic="reolink/rln36/cameras/ch11/email/scheduleEnable/cmd", on="ON", off="OFF" ]
+      Type switch : audioAlarm        "Sirene"                        [ stateTopic="reolink/rln36/cameras/ch11/audio_alarm/enable",   commandTopic="reolink/rln36/cameras/ch11/audio_alarm/enable/cmd",   on="ON", off="OFF" ]
+      Type number : wlMode            "Spotlight-Modus"               [ stateTopic="reolink/rln36/cameras/ch11/whiteled/mode",        commandTopic="reolink/rln36/cameras/ch11/whiteled/mode/cmd" ]
+      Type dimmer : wlBright          "Spotlight-Helligkeit"          [ stateTopic="reolink/rln36/cameras/ch11/whiteled/bright",      commandTopic="reolink/rln36/cameras/ch11/whiteled/bright/cmd" ]
+
+      Type switch : motion            "Bewegung"                      [ stateTopic="reolink/rln36/cameras/ch11/md/state", on="ON", off="OFF" ]
+      Type switch : aiPeople          "KI Person"                     [ stateTopic="reolink/rln36/cameras/ch11/ai/people",  on="ON", off="OFF" ]
+      Type switch : aiVehicle         "KI Fahrzeug"                   [ stateTopic="reolink/rln36/cameras/ch11/ai/vehicle", on="ON", off="OFF" ]
+      Type switch : aiDogCat          "KI Tier (Hund/Katze)"           [ stateTopic="reolink/rln36/cameras/ch11/ai/dog_cat", on="ON", off="OFF" ]
+      Type switch : aiFace            "KI Gesicht"                    [ stateTopic="reolink/rln36/cameras/ch11/ai/face",    on="ON", off="OFF" ]
+
+      Type string : raw_md_state      "RAW: MdState"                  [ stateTopic="reolink/rln36/cameras/ch11/raw/md_state" ]
+      Type string : raw_ai_state      "RAW: AiState"                  [ stateTopic="reolink/rln36/cameras/ch11/raw/ai_state" ]
+      Type string : raw_push_v20      "RAW: PushV20"                  [ stateTopic="reolink/rln36/cameras/ch11/raw/push_v20" ]
+      Type string : raw_email_v20     "RAW: EmailV20"                 [ stateTopic="reolink/rln36/cameras/ch11/raw/email_v20" ]
+      Type string : raw_audio_alarm_v20 "RAW: AudioAlarmV20"          [ stateTopic="reolink/rln36/cameras/ch11/raw/audio_alarm_v20" ]
+      Type string : raw_whiteled      "RAW: WhiteLed"                 [ stateTopic="reolink/rln36/cameras/ch11/raw/whiteled" ]
+  }
+
+  Thing topic rln36_ch12 "Kamera ch12" @ "Reolink" {
+    Channels:
+      Type string : name              "Kameraname"                    [ stateTopic="reolink/rln36/cameras/ch12/name" ]
+      Type switch : online            "Online"                        [ stateTopic="reolink/rln36/cameras/ch12/online", on="ON", off="OFF" ]
+      Type string : typeInfo          "Typ/Modell (typeInfo)"         [ stateTopic="reolink/rln36/cameras/ch12/typeInfo" ]
+      Type string : info              "Info (JSON)"                   [ stateTopic="reolink/rln36/cameras/ch12/info" ]
+      Type string : features          "Funktionen (JSON)"             [ stateTopic="reolink/rln36/cameras/ch12/features" ]
+      Type string : statejson         "Zustand (JSON)"                [ stateTopic="reolink/rln36/cameras/ch12/state" ]
+      Type string : channelstatus_raw "Channelstatus (RAW JSON)"      [ stateTopic="reolink/rln36/cameras/ch12/channelstatus_raw" ]
+      Type string : refresh_cmd       "Aktualisieren (Befehl)"         [ commandTopic="reolink/rln36/cameras/ch12/refresh/cmd" ]
+
+      Type switch : pushSched         "Push-Zeitplan"                 [ stateTopic="reolink/rln36/cameras/ch12/push/scheduleEnable",  commandTopic="reolink/rln36/cameras/ch12/push/scheduleEnable/cmd",  on="ON", off="OFF" ]
+      Type switch : emailSched        "E-Mail-Zeitplan"               [ stateTopic="reolink/rln36/cameras/ch12/email/scheduleEnable", commandTopic="reolink/rln36/cameras/ch12/email/scheduleEnable/cmd", on="ON", off="OFF" ]
+      Type switch : audioAlarm        "Sirene"                        [ stateTopic="reolink/rln36/cameras/ch12/audio_alarm/enable",   commandTopic="reolink/rln36/cameras/ch12/audio_alarm/enable/cmd",   on="ON", off="OFF" ]
+      Type number : wlMode            "Spotlight-Modus"               [ stateTopic="reolink/rln36/cameras/ch12/whiteled/mode",        commandTopic="reolink/rln36/cameras/ch12/whiteled/mode/cmd" ]
+      Type dimmer : wlBright          "Spotlight-Helligkeit"          [ stateTopic="reolink/rln36/cameras/ch12/whiteled/bright",      commandTopic="reolink/rln36/cameras/ch12/whiteled/bright/cmd" ]
+
+      Type switch : motion            "Bewegung"                      [ stateTopic="reolink/rln36/cameras/ch12/md/state", on="ON", off="OFF" ]
+      Type switch : aiPeople          "KI Person"                     [ stateTopic="reolink/rln36/cameras/ch12/ai/people",  on="ON", off="OFF" ]
+      Type switch : aiVehicle         "KI Fahrzeug"                   [ stateTopic="reolink/rln36/cameras/ch12/ai/vehicle", on="ON", off="OFF" ]
+      Type switch : aiDogCat          "KI Tier (Hund/Katze)"           [ stateTopic="reolink/rln36/cameras/ch12/ai/dog_cat", on="ON", off="OFF" ]
+      Type switch : aiFace            "KI Gesicht"                    [ stateTopic="reolink/rln36/cameras/ch12/ai/face",    on="ON", off="OFF" ]
+
+      Type string : raw_md_state      "RAW: MdState"                  [ stateTopic="reolink/rln36/cameras/ch12/raw/md_state" ]
+      Type string : raw_ai_state      "RAW: AiState"                  [ stateTopic="reolink/rln36/cameras/ch12/raw/ai_state" ]
+      Type string : raw_push_v20      "RAW: PushV20"                  [ stateTopic="reolink/rln36/cameras/ch12/raw/push_v20" ]
+      Type string : raw_email_v20     "RAW: EmailV20"                 [ stateTopic="reolink/rln36/cameras/ch12/raw/email_v20" ]
+      Type string : raw_audio_alarm_v20 "RAW: AudioAlarmV20"          [ stateTopic="reolink/rln36/cameras/ch12/raw/audio_alarm_v20" ]
+      Type string : raw_whiteled      "RAW: WhiteLed"                 [ stateTopic="reolink/rln36/cameras/ch12/raw/whiteled" ]
+  }
+
+  Thing topic rln36_ch13 "Kamera ch13" @ "Reolink" {
+    Channels:
+      Type string : name              "Kameraname"                    [ stateTopic="reolink/rln36/cameras/ch13/name" ]
+      Type switch : online            "Online"                        [ stateTopic="reolink/rln36/cameras/ch13/online", on="ON", off="OFF" ]
+      Type string : typeInfo          "Typ/Modell (typeInfo)"         [ stateTopic="reolink/rln36/cameras/ch13/typeInfo" ]
+      Type string : info              "Info (JSON)"                   [ stateTopic="reolink/rln36/cameras/ch13/info" ]
+      Type string : features          "Funktionen (JSON)"             [ stateTopic="reolink/rln36/cameras/ch13/features" ]
+      Type string : statejson         "Zustand (JSON)"                [ stateTopic="reolink/rln36/cameras/ch13/state" ]
+      Type string : channelstatus_raw "Channelstatus (RAW JSON)"      [ stateTopic="reolink/rln36/cameras/ch13/channelstatus_raw" ]
+      Type string : refresh_cmd       "Aktualisieren (Befehl)"         [ commandTopic="reolink/rln36/cameras/ch13/refresh/cmd" ]
+
+      Type switch : pushSched         "Push-Zeitplan"                 [ stateTopic="reolink/rln36/cameras/ch13/push/scheduleEnable",  commandTopic="reolink/rln36/cameras/ch13/push/scheduleEnable/cmd",  on="ON", off="OFF" ]
+      Type switch : emailSched        "E-Mail-Zeitplan"               [ stateTopic="reolink/rln36/cameras/ch13/email/scheduleEnable", commandTopic="reolink/rln36/cameras/ch13/email/scheduleEnable/cmd", on="ON", off="OFF" ]
+      Type switch : audioAlarm        "Sirene"                        [ stateTopic="reolink/rln36/cameras/ch13/audio_alarm/enable",   commandTopic="reolink/rln36/cameras/ch13/audio_alarm/enable/cmd",   on="ON", off="OFF" ]
+      Type number : wlMode            "Spotlight-Modus"               [ stateTopic="reolink/rln36/cameras/ch13/whiteled/mode",        commandTopic="reolink/rln36/cameras/ch13/whiteled/mode/cmd" ]
+      Type dimmer : wlBright          "Spotlight-Helligkeit"          [ stateTopic="reolink/rln36/cameras/ch13/whiteled/bright",      commandTopic="reolink/rln36/cameras/ch13/whiteled/bright/cmd" ]
+
+      Type switch : motion            "Bewegung"                      [ stateTopic="reolink/rln36/cameras/ch13/md/state", on="ON", off="OFF" ]
+      Type switch : aiPeople          "KI Person"                     [ stateTopic="reolink/rln36/cameras/ch13/ai/people",  on="ON", off="OFF" ]
+      Type switch : aiVehicle         "KI Fahrzeug"                   [ stateTopic="reolink/rln36/cameras/ch13/ai/vehicle", on="ON", off="OFF" ]
+      Type switch : aiDogCat          "KI Tier (Hund/Katze)"           [ stateTopic="reolink/rln36/cameras/ch13/ai/dog_cat", on="ON", off="OFF" ]
+      Type switch : aiFace            "KI Gesicht"                    [ stateTopic="reolink/rln36/cameras/ch13/ai/face",    on="ON", off="OFF" ]
+
+      Type string : raw_md_state      "RAW: MdState"                  [ stateTopic="reolink/rln36/cameras/ch13/raw/md_state" ]
+      Type string : raw_ai_state      "RAW: AiState"                  [ stateTopic="reolink/rln36/cameras/ch13/raw/ai_state" ]
+      Type string : raw_push_v20      "RAW: PushV20"                  [ stateTopic="reolink/rln36/cameras/ch13/raw/push_v20" ]
+      Type string : raw_email_v20     "RAW: EmailV20"                 [ stateTopic="reolink/rln36/cameras/ch13/raw/email_v20" ]
+      Type string : raw_audio_alarm_v20 "RAW: AudioAlarmV20"          [ stateTopic="reolink/rln36/cameras/ch13/raw/audio_alarm_v20" ]
+      Type string : raw_whiteled      "RAW: WhiteLed"                 [ stateTopic="reolink/rln36/cameras/ch13/raw/whiteled" ]
+  }
+
+  Thing topic rln36_ch14 "Kamera ch14" @ "Reolink" {
+    Channels:
+      Type string : name              "Kameraname"                    [ stateTopic="reolink/rln36/cameras/ch14/name" ]
+      Type switch : online            "Online"                        [ stateTopic="reolink/rln36/cameras/ch14/online", on="ON", off="OFF" ]
+      Type string : typeInfo          "Typ/Modell (typeInfo)"         [ stateTopic="reolink/rln36/cameras/ch14/typeInfo" ]
+      Type string : info              "Info (JSON)"                   [ stateTopic="reolink/rln36/cameras/ch14/info" ]
+      Type string : features          "Funktionen (JSON)"             [ stateTopic="reolink/rln36/cameras/ch14/features" ]
+      Type string : statejson         "Zustand (JSON)"                [ stateTopic="reolink/rln36/cameras/ch14/state" ]
+      Type string : channelstatus_raw "Channelstatus (RAW JSON)"      [ stateTopic="reolink/rln36/cameras/ch14/channelstatus_raw" ]
+      Type string : refresh_cmd       "Aktualisieren (Befehl)"         [ commandTopic="reolink/rln36/cameras/ch14/refresh/cmd" ]
+
+      Type switch : pushSched         "Push-Zeitplan"                 [ stateTopic="reolink/rln36/cameras/ch14/push/scheduleEnable",  commandTopic="reolink/rln36/cameras/ch14/push/scheduleEnable/cmd",  on="ON", off="OFF" ]
+      Type switch : emailSched        "E-Mail-Zeitplan"               [ stateTopic="reolink/rln36/cameras/ch14/email/scheduleEnable", commandTopic="reolink/rln36/cameras/ch14/email/scheduleEnable/cmd", on="ON", off="OFF" ]
+      Type switch : audioAlarm        "Sirene"                        [ stateTopic="reolink/rln36/cameras/ch14/audio_alarm/enable",   commandTopic="reolink/rln36/cameras/ch14/audio_alarm/enable/cmd",   on="ON", off="OFF" ]
+      Type number : wlMode            "Spotlight-Modus"               [ stateTopic="reolink/rln36/cameras/ch14/whiteled/mode",        commandTopic="reolink/rln36/cameras/ch14/whiteled/mode/cmd" ]
+      Type dimmer : wlBright          "Spotlight-Helligkeit"          [ stateTopic="reolink/rln36/cameras/ch14/whiteled/bright",      commandTopic="reolink/rln36/cameras/ch14/whiteled/bright/cmd" ]
+
+      Type switch : motion            "Bewegung"                      [ stateTopic="reolink/rln36/cameras/ch14/md/state", on="ON", off="OFF" ]
+      Type switch : aiPeople          "KI Person"                     [ stateTopic="reolink/rln36/cameras/ch14/ai/people",  on="ON", off="OFF" ]
+      Type switch : aiVehicle         "KI Fahrzeug"                   [ stateTopic="reolink/rln36/cameras/ch14/ai/vehicle", on="ON", off="OFF" ]
+      Type switch : aiDogCat          "KI Tier (Hund/Katze)"           [ stateTopic="reolink/rln36/cameras/ch14/ai/dog_cat", on="ON", off="OFF" ]
+      Type switch : aiFace            "KI Gesicht"                    [ stateTopic="reolink/rln36/cameras/ch14/ai/face",    on="ON", off="OFF" ]
+
+      Type string : raw_md_state      "RAW: MdState"                  [ stateTopic="reolink/rln36/cameras/ch14/raw/md_state" ]
+      Type string : raw_ai_state      "RAW: AiState"                  [ stateTopic="reolink/rln36/cameras/ch14/raw/ai_state" ]
+      Type string : raw_push_v20      "RAW: PushV20"                  [ stateTopic="reolink/rln36/cameras/ch14/raw/push_v20" ]
+      Type string : raw_email_v20     "RAW: EmailV20"                 [ stateTopic="reolink/rln36/cameras/ch14/raw/email_v20" ]
+      Type string : raw_audio_alarm_v20 "RAW: AudioAlarmV20"          [ stateTopic="reolink/rln36/cameras/ch14/raw/audio_alarm_v20" ]
+      Type string : raw_whiteled      "RAW: WhiteLed"                 [ stateTopic="reolink/rln36/cameras/ch14/raw/whiteled" ]
+  }
+
+  Thing topic rln36_ch15 "Kamera ch15" @ "Reolink" {
+    Channels:
+      Type string : name              "Kameraname"                    [ stateTopic="reolink/rln36/cameras/ch15/name" ]
+      Type switch : online            "Online"                        [ stateTopic="reolink/rln36/cameras/ch15/online", on="ON", off="OFF" ]
+      Type string : typeInfo          "Typ/Modell (typeInfo)"         [ stateTopic="reolink/rln36/cameras/ch15/typeInfo" ]
+      Type string : info              "Info (JSON)"                   [ stateTopic="reolink/rln36/cameras/ch15/info" ]
+      Type string : features          "Funktionen (JSON)"             [ stateTopic="reolink/rln36/cameras/ch15/features" ]
+      Type string : statejson         "Zustand (JSON)"                [ stateTopic="reolink/rln36/cameras/ch15/state" ]
+      Type string : channelstatus_raw "Channelstatus (RAW JSON)"      [ stateTopic="reolink/rln36/cameras/ch15/channelstatus_raw" ]
+      Type string : refresh_cmd       "Aktualisieren (Befehl)"         [ commandTopic="reolink/rln36/cameras/ch15/refresh/cmd" ]
+
+      Type switch : pushSched         "Push-Zeitplan"                 [ stateTopic="reolink/rln36/cameras/ch15/push/scheduleEnable",  commandTopic="reolink/rln36/cameras/ch15/push/scheduleEnable/cmd",  on="ON", off="OFF" ]
+      Type switch : emailSched        "E-Mail-Zeitplan"               [ stateTopic="reolink/rln36/cameras/ch15/email/scheduleEnable", commandTopic="reolink/rln36/cameras/ch15/email/scheduleEnable/cmd", on="ON", off="OFF" ]
+      Type switch : audioAlarm        "Sirene"                        [ stateTopic="reolink/rln36/cameras/ch15/audio_alarm/enable",   commandTopic="reolink/rln36/cameras/ch15/audio_alarm/enable/cmd",   on="ON", off="OFF" ]
+      Type number : wlMode            "Spotlight-Modus"               [ stateTopic="reolink/rln36/cameras/ch15/whiteled/mode",        commandTopic="reolink/rln36/cameras/ch15/whiteled/mode/cmd" ]
+      Type dimmer : wlBright          "Spotlight-Helligkeit"          [ stateTopic="reolink/rln36/cameras/ch15/whiteled/bright",      commandTopic="reolink/rln36/cameras/ch15/whiteled/bright/cmd" ]
+
+      Type switch : motion            "Bewegung"                      [ stateTopic="reolink/rln36/cameras/ch15/md/state", on="ON", off="OFF" ]
+      Type switch : aiPeople          "KI Person"                     [ stateTopic="reolink/rln36/cameras/ch15/ai/people",  on="ON", off="OFF" ]
+      Type switch : aiVehicle         "KI Fahrzeug"                   [ stateTopic="reolink/rln36/cameras/ch15/ai/vehicle", on="ON", off="OFF" ]
+      Type switch : aiDogCat          "KI Tier (Hund/Katze)"           [ stateTopic="reolink/rln36/cameras/ch15/ai/dog_cat", on="ON", off="OFF" ]
+      Type switch : aiFace            "KI Gesicht"                    [ stateTopic="reolink/rln36/cameras/ch15/ai/face",    on="ON", off="OFF" ]
+
+      Type string : raw_md_state      "RAW: MdState"                  [ stateTopic="reolink/rln36/cameras/ch15/raw/md_state" ]
+      Type string : raw_ai_state      "RAW: AiState"                  [ stateTopic="reolink/rln36/cameras/ch15/raw/ai_state" ]
+      Type string : raw_push_v20      "RAW: PushV20"                  [ stateTopic="reolink/rln36/cameras/ch15/raw/push_v20" ]
+      Type string : raw_email_v20     "RAW: EmailV20"                 [ stateTopic="reolink/rln36/cameras/ch15/raw/email_v20" ]
+      Type string : raw_audio_alarm_v20 "RAW: AudioAlarmV20"          [ stateTopic="reolink/rln36/cameras/ch15/raw/audio_alarm_v20" ]
+      Type string : raw_whiteled      "RAW: WhiteLed"                 [ stateTopic="reolink/rln36/cameras/ch15/raw/whiteled" ]
+  }
+
+  Thing topic rln36_ch16 "Kamera ch16" @ "Reolink" {
+    Channels:
+      Type string : name              "Kameraname"                    [ stateTopic="reolink/rln36/cameras/ch16/name" ]
+      Type switch : online            "Online"                        [ stateTopic="reolink/rln36/cameras/ch16/online", on="ON", off="OFF" ]
+      Type string : typeInfo          "Typ/Modell (typeInfo)"         [ stateTopic="reolink/rln36/cameras/ch16/typeInfo" ]
+      Type string : info              "Info (JSON)"                   [ stateTopic="reolink/rln36/cameras/ch16/info" ]
+      Type string : features          "Funktionen (JSON)"             [ stateTopic="reolink/rln36/cameras/ch16/features" ]
+      Type string : statejson         "Zustand (JSON)"                [ stateTopic="reolink/rln36/cameras/ch16/state" ]
+      Type string : channelstatus_raw "Channelstatus (RAW JSON)"      [ stateTopic="reolink/rln36/cameras/ch16/channelstatus_raw" ]
+      Type string : refresh_cmd       "Aktualisieren (Befehl)"         [ commandTopic="reolink/rln36/cameras/ch16/refresh/cmd" ]
+
+      Type switch : pushSched         "Push-Zeitplan"                 [ stateTopic="reolink/rln36/cameras/ch16/push/scheduleEnable",  commandTopic="reolink/rln36/cameras/ch16/push/scheduleEnable/cmd",  on="ON", off="OFF" ]
+      Type switch : emailSched        "E-Mail-Zeitplan"               [ stateTopic="reolink/rln36/cameras/ch16/email/scheduleEnable", commandTopic="reolink/rln36/cameras/ch16/email/scheduleEnable/cmd", on="ON", off="OFF" ]
+      Type switch : audioAlarm        "Sirene"                        [ stateTopic="reolink/rln36/cameras/ch16/audio_alarm/enable",   commandTopic="reolink/rln36/cameras/ch16/audio_alarm/enable/cmd",   on="ON", off="OFF" ]
+      Type number : wlMode            "Spotlight-Modus"               [ stateTopic="reolink/rln36/cameras/ch16/whiteled/mode",        commandTopic="reolink/rln36/cameras/ch16/whiteled/mode/cmd" ]
+      Type dimmer : wlBright          "Spotlight-Helligkeit"          [ stateTopic="reolink/rln36/cameras/ch16/whiteled/bright",      commandTopic="reolink/rln36/cameras/ch16/whiteled/bright/cmd" ]
+
+      Type switch : motion            "Bewegung"                      [ stateTopic="reolink/rln36/cameras/ch16/md/state", on="ON", off="OFF" ]
+      Type switch : aiPeople          "KI Person"                     [ stateTopic="reolink/rln36/cameras/ch16/ai/people",  on="ON", off="OFF" ]
+      Type switch : aiVehicle         "KI Fahrzeug"                   [ stateTopic="reolink/rln36/cameras/ch16/ai/vehicle", on="ON", off="OFF" ]
+      Type switch : aiDogCat          "KI Tier (Hund/Katze)"           [ stateTopic="reolink/rln36/cameras/ch16/ai/dog_cat", on="ON", off="OFF" ]
+      Type switch : aiFace            "KI Gesicht"                    [ stateTopic="reolink/rln36/cameras/ch16/ai/face",    on="ON", off="OFF" ]
+
+      Type string : raw_md_state      "RAW: MdState"                  [ stateTopic="reolink/rln36/cameras/ch16/raw/md_state" ]
+      Type string : raw_ai_state      "RAW: AiState"                  [ stateTopic="reolink/rln36/cameras/ch16/raw/ai_state" ]
+      Type string : raw_push_v20      "RAW: PushV20"                  [ stateTopic="reolink/rln36/cameras/ch16/raw/push_v20" ]
+      Type string : raw_email_v20     "RAW: EmailV20"                 [ stateTopic="reolink/rln36/cameras/ch16/raw/email_v20" ]
+      Type string : raw_audio_alarm_v20 "RAW: AudioAlarmV20"          [ stateTopic="reolink/rln36/cameras/ch16/raw/audio_alarm_v20" ]
+      Type string : raw_whiteled      "RAW: WhiteLed"                 [ stateTopic="reolink/rln36/cameras/ch16/raw/whiteled" ]
+  }
+
+}

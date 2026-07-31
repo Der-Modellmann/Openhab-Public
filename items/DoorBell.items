@@ -1,0 +1,8 @@
+// ============================================================================
+// Datei      : DoorBell.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Switch Doorbell_Event "DoorEvent" {ga="Switch"}

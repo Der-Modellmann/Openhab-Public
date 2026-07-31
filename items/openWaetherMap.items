@@ -1,0 +1,136 @@
+// ============================================================================
+// Datei      : openWaetherMap.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// Hinweis    : Datei in UTF-8 ohne BOM pflegen, damit Umlaute und Gradzeichen
+//              in Sitemap und Item-Labels sauber bleiben.
+// ============================================================================
+
+
+// ----------------------------------------------------------------------------
+// STÜNDLICHE WETTERVORHERSAGE (3h)
+// ----------------------------------------------------------------------------
+DateTime Weather_Forecast3h_Time "Vorhersagezeit [%1$tH:%1$tM]" { channel="openweathermap:onecall:api:local:forecastHours03#time-stamp" }
+String   Weather_Forecast3h_Cond "Wetterlage [%s]"              { channel="openweathermap:onecall:api:local:forecastHours03#condition" }
+Image    Weather_Forecast3h_Icon "Icon"                         { channel="openweathermap:onecall:api:local:forecastHours03#icon" }
+
+Number:Temperature    Weather_Forecast3h_Temp "Temperatur [%.1f °C]"       { channel="openweathermap:onecall:api:local:forecastHours03#temperature" }
+Number:Temperature    Weather_Forecast3h_AppTemp "Gefühlt [%.1f °C]"       { channel="openweathermap:onecall:api:local:forecastHours03#apparent-temperature" }
+
+Number:Pressure       Weather_Forecast3h_Pressure "Luftdruck [%.0f hPa]"   { channel="openweathermap:onecall:api:local:forecastHours03#pressure" }
+Number:Dimensionless  Weather_Forecast3h_Humidity "Luftfeuchte [%.0f %%]"  { channel="openweathermap:onecall:api:local:forecastHours03#humidity" }
+
+Number:Speed          Weather_Forecast3h_WindSpeed "Windgeschwindigkeit [%.1f km/h]" { channel="openweathermap:onecall:api:local:forecastHours03#wind-speed" }
+Number:Angle          Weather_Forecast3h_WindDir "Windrichtung [%.0f °]"              { channel="openweathermap:onecall:api:local:forecastHours03#wind-direction" }
+
+Number:Dimensionless  Weather_Forecast3h_Clouds "Bewölkung [%.0f %%]"                { channel="openweathermap:onecall:api:local:forecastHours03#cloudiness" }
+Number:Dimensionless  Weather_Forecast3h_PrecipProb "Niederschlagswahrscheinlichkeit [%.0f %%]"  { channel="openweathermap:onecall:api:local:forecastHours03#precip-probability" }
+Number:Length         Weather_Forecast3h_Rain "Regenmenge [%.1f mm]"                { channel="openweathermap:onecall:api:local:forecastHours03#rain" }
+Number:Length         Weather_Forecast3h_Snow "Schneemenge [%.1f mm]"               { channel="openweathermap:onecall:api:local:forecastHours03#snow" }
+
+
+// ----------------------------------------------------------------------------
+// STÜNDLICHE WETTERVORHERSAGE (6 h und 9 h)
+// ----------------------------------------------------------------------------
+
+DateTime Weather_Forecast6h_Time "Vorhersagezeit [%1$tH:%1$tM]" { channel="openweathermap:onecall:api:local:forecastHours06#time-stamp" }
+String   Weather_Forecast6h_Cond "Wetterlage [%s]"              { channel="openweathermap:onecall:api:local:forecastHours06#condition" }
+Number:Temperature Weather_Forecast6h_Temp "Temperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastHours06#temperature" }
+
+DateTime Weather_Forecast9h_Time "Vorhersagezeit [%1$tH:%1$tM]" { channel="openweathermap:onecall:api:local:forecastHours09#time-stamp" }
+String   Weather_Forecast9h_Cond "Wetterlage [%s]"              { channel="openweathermap:onecall:api:local:forecastHours09#condition" }
+Number:Temperature Weather_Forecast9h_Temp "Temperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastHours09#temperature" }
+
+
+// ----------------------------------------------------------------------------
+// HEUTIGE VORHERSAGE (forecastToday)
+// ----------------------------------------------------------------------------
+DateTime Weather_Today_Time "Datum [ %1$td.%1$tm.%1$tY ]" { channel="openweathermap:onecall:api:local:forecastToday#time-stamp" }
+DateTime Weather_Today_Sunrise "Sonnenaufgang [%1$tH:%1$tM]" { channel="openweathermap:onecall:api:local:forecastToday#sunrise" }
+DateTime Weather_Today_Sunset "Sonnenuntergang [%1$tH:%1$tM]" { channel="openweathermap:onecall:api:local:forecastToday#sunset" }
+DateTime Weather_Today_Moonrise "Mondaufgang [%1$tH:%1$tM]" { channel="openweathermap:onecall:api:local:forecastToday#moonrise" }
+DateTime Weather_Today_Moonset "Monduntergang [%1$tH:%1$tM]" { channel="openweathermap:onecall:api:local:forecastToday#moonset" }
+Number Weather_Today_Moonphase "Mondphase [%.2f]" { channel="openweathermap:onecall:api:local:forecastToday#moon-phase" }
+
+String Weather_Today_Condition "Wetter [%s]" { channel="openweathermap:onecall:api:local:forecastToday#condition" }
+String Weather_Today_IconId "Wettericon-ID [%s]" { channel="openweathermap:onecall:api:local:forecastToday#icon-id" }
+Image  Weather_Today_Icon "Wettericon" { channel="openweathermap:onecall:api:local:forecastToday#icon" }
+
+Number:Temperature Weather_Today_MorningTemp "Morgentemperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastToday#morning-temperature" }
+Number:Temperature Weather_Today_DayTemp "Tagestemperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastToday#day-temperature" }
+Number:Temperature Weather_Today_EveningTemp "Abendtemperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastToday#evening-temperature" }
+Number:Temperature Weather_Today_NightTemp "Nachttemperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastToday#night-temperature" }
+Number:Temperature Weather_Today_MinTemp "Minimaltemperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastToday#min-temperature" }
+Number:Temperature Weather_Today_MaxTemp "Maximaltemperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastToday#max-temperature" }
+
+Number:Temperature Weather_Today_ApparentMorning "Gefühlt (Morgen) [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastToday#apparent-morning" }
+Number:Temperature Weather_Today_ApparentDay "Gefühlt (Tag) [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastToday#apparent-day" }
+Number:Temperature Weather_Today_ApparentEvening "Gefühlt (Abend) [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastToday#apparent-evening" }
+Number:Temperature Weather_Today_ApparentNight "Gefühlt (Nacht) [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastToday#apparent-night" }
+
+Number:Pressure Weather_Today_Pressure "Luftdruck [%.0f hPa]" { channel="openweathermap:onecall:api:local:forecastToday#pressure" }
+Number:Dimensionless Weather_Today_Humidity "Luftfeuchte [%.0f %%]" { channel="openweathermap:onecall:api:local:forecastToday#humidity" }
+Number:Speed Weather_Today_WindSpeed "Windgeschwindigkeit [%.1f km/h]" { channel="openweathermap:onecall:api:local:forecastToday#wind-speed" }
+Number:Angle Weather_Today_WindDir "Windrichtung [%.0f °]" { channel="openweathermap:onecall:api:local:forecastToday#wind-direction" }
+Number:Dimensionless Weather_Today_Clouds "Bewölkung [%.0f %%]" { channel="openweathermap:onecall:api:local:forecastToday#cloudiness" }
+
+Number Weather_Today_UV "UV-Index [%.1f]" { channel="openweathermap:onecall:api:local:forecastToday#uvindex" }
+Number:Dimensionless Weather_Today_PrecipProb "Niederschlagswahrscheinlichkeit [%.0f %%]" { channel="openweathermap:onecall:api:local:forecastToday#precip-probability" }
+Number:Length Weather_Today_Rain "Regenmenge [%.1f mm]" { channel="openweathermap:onecall:api:local:forecastToday#rain" }
+Number:Length Weather_Today_Snow "Schneemenge [%.1f mm]" { channel="openweathermap:onecall:api:local:forecastToday#snow" }
+
+
+// ----------------------------------------------------------------------------
+// VORHERSAGE FÜR MORGEN (forecastTomorrow)
+// ----------------------------------------------------------------------------
+DateTime Weather_Tomorrow_Time "Datum [ %1$td.%1$tm.%1$tY ]" { channel="openweathermap:onecall:api:local:forecastTomorrow#time-stamp" }
+DateTime Weather_Tomorrow_Sunrise "Sonnenaufgang [%1$tH:%1$tM]" { channel="openweathermap:onecall:api:local:forecastTomorrow#sunrise" }
+DateTime Weather_Tomorrow_Sunset "Sonnenuntergang [%1$tH:%1$tM]" { channel="openweathermap:onecall:api:local:forecastTomorrow#sunset" }
+DateTime Weather_Tomorrow_Moonrise "Mondaufgang [%1$tH:%1$tM]" { channel="openweathermap:onecall:api:local:forecastTomorrow#moonrise" }
+DateTime Weather_Tomorrow_Moonset "Monduntergang [%1$tH:%1$tM]" { channel="openweathermap:onecall:api:local:forecastTomorrow#moonset" }
+Number Weather_Tomorrow_Moonphase "Mondphase [%.2f]" { channel="openweathermap:onecall:api:local:forecastTomorrow#moon-phase" }
+
+String Weather_Tomorrow_Condition "Wetter [%s]" { channel="openweathermap:onecall:api:local:forecastTomorrow#condition" }
+Image  Weather_Tomorrow_Icon "Wettericon" { channel="openweathermap:onecall:api:local:forecastTomorrow#icon" }
+
+Number:Temperature Weather_Tomorrow_MorningTemp "Morgentemperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastTomorrow#morning-temperature" }
+Number:Temperature Weather_Tomorrow_DayTemp "Tagestemperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastTomorrow#day-temperature" }
+Number:Temperature Weather_Tomorrow_EveningTemp "Abendtemperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastTomorrow#evening-temperature" }
+Number:Temperature Weather_Tomorrow_NightTemp "Nachttemperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastTomorrow#night-temperature" }
+Number:Temperature Weather_Tomorrow_MinTemp "Minimaltemperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastTomorrow#min-temperature" }
+Number:Temperature Weather_Tomorrow_MaxTemp "Maximaltemperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastTomorrow#max-temperature" }
+
+Number:Temperature Weather_Tomorrow_ApparentMorning "Gefühlt (Morgen) [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastTomorrow#apparent-morning" }
+Number:Temperature Weather_Tomorrow_ApparentDay "Gefühlt (Tag) [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastTomorrow#apparent-day" }
+Number:Temperature Weather_Tomorrow_ApparentEvening "Gefühlt (Abend) [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastTomorrow#apparent-evening" }
+Number:Temperature Weather_Tomorrow_ApparentNight "Gefühlt (Nacht) [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastTomorrow#apparent-night" }
+
+Number:Pressure Weather_Tomorrow_Pressure "Luftdruck [%.0f hPa]" { channel="openweathermap:onecall:api:local:forecastTomorrow#pressure" }
+Number:Dimensionless Weather_Tomorrow_Humidity "Luftfeuchte [%.0f %%]" { channel="openweathermap:onecall:api:local:forecastTomorrow#humidity" }
+Number:Speed Weather_Tomorrow_WindSpeed "Windgeschwindigkeit [%.1f km/h]" { channel="openweathermap:onecall:api:local:forecastTomorrow#wind-speed" }
+Number:Angle Weather_Tomorrow_WindDir "Windrichtung [%.0f °]" { channel="openweathermap:onecall:api:local:forecastTomorrow#wind-direction" }
+Number:Dimensionless Weather_Tomorrow_Clouds "Bewölkung [%.0f %%]" { channel="openweathermap:onecall:api:local:forecastTomorrow#cloudiness" }
+
+Number Weather_Tomorrow_UV "UV-Index [%.1f]" { channel="openweathermap:onecall:api:local:forecastTomorrow#uvindex" }
+Number:Dimensionless Weather_Tomorrow_PrecipProb "Niederschlagswahrscheinlichkeit [%.0f %%]" { channel="openweathermap:onecall:api:local:forecastTomorrow#precip-probability" }
+Number:Length Weather_Tomorrow_Rain "Regenmenge [%.1f mm]" { channel="openweathermap:onecall:api:local:forecastTomorrow#rain" }
+Number:Length Weather_Tomorrow_Snow "Schneemenge [%.1f mm]" { channel="openweathermap:onecall:api:local:forecastTomorrow#snow" }
+
+// ----------------------------------------------------------------------------
+// VORHERSAGE FÜR ÜBERMORGEN (forecastDay2)
+// ----------------------------------------------------------------------------
+DateTime Weather_Day2_Time "Datum [ %1$td.%1$tm.%1$tY ]" { channel="openweathermap:onecall:api:local:forecastDay2#time-stamp" }
+String Weather_Day2_Condition "Wetter [%s]" { channel="openweathermap:onecall:api:local:forecastDay2#condition" }
+Image  Weather_Day2_Icon "Wettericon" { channel="openweathermap:onecall:api:local:forecastDay2#icon" }
+Number:Temperature Weather_Day2_MinTemp "Minimaltemperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastDay2#min-temperature" }
+Number:Temperature Weather_Day2_MaxTemp "Maximaltemperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastDay2#max-temperature" }
+
+// ----------------------------------------------------------------------------
+// VORHERSAGE FÜR TAG 3 (forecastDay3)
+// ----------------------------------------------------------------------------
+DateTime Weather_Day3_Time "Datum [ %1$td.%1$tm.%1$tY ]" { channel="openweathermap:onecall:api:local:forecastDay3#time-stamp" }
+String Weather_Day3_Condition "Wetter [%s]" { channel="openweathermap:onecall:api:local:forecastDay3#condition" }
+Image  Weather_Day3_Icon "Wettericon" { channel="openweathermap:onecall:api:local:forecastDay3#icon" }
+Number:Temperature Weather_Day3_MinTemp "Minimaltemperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastDay3#min-temperature" }
+Number:Temperature Weather_Day3_MaxTemp "Maximaltemperatur [%.1f °C]" { channel="openweathermap:onecall:api:local:forecastDay3#max-temperature" }

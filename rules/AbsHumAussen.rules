@@ -1,0 +1,72 @@
+// ============================================================================
+// Datei      : AbsHumAussen.rules
+// Bereich    : rules
+// Zweck      : Praezisere Berechnung von Taupunkt und absoluter Feuchte aussen
+// Stand      : 2026-07-30
+// ============================================================================
+
+val saturationPressureHpa_Aussen = [ double tempC |
+    val double tempK = tempC + 273.15
+    val double theta = tempK - (
+        0.49313580 +
+        (-0.46094296e-2 * tempK) +
+        (0.13746454e-4 * tempK * tempK) +
+        (-0.12743214e-7 * tempK * tempK * tempK)
+    )
+
+    Math::exp(
+        (-0.58002206e4 / theta) +
+        0.13914993e1 +
+        (-0.48640239e-1 * theta) +
+        (0.41764768e-4 * theta * theta) +
+        (-0.14452093e-7 * theta * theta * theta) +
+        (6.5459673 * Math::log(theta))
+    ) / 100.0
+]
+
+val dewPointFromVaporPressure_Aussen = [ double pwHpa |
+    if (pwHpa <= 0.0) {
+        -80.0
+    } else {
+        var double low = -80.0
+        var double high = 80.0
+        var int i = 0
+
+        while (i < 35) {
+            val double mid = (low + high) / 2.0
+            val double midPw = saturationPressureHpa_Aussen.apply(mid)
+
+            if (midPw > pwHpa) {
+                high = mid
+            } else {
+                low = mid
+            }
+
+            i = i + 1
+        }
+
+        (low + high) / 2.0
+    }
+]
+
+rule "Calculate absolute humidity aussen"
+when
+    Item WS3500OutTemp changed or
+    Item WS3500OutHum changed
+then
+    if (WS3500OutTemp.state == NULL || WS3500OutTemp.state == UNDEF ||
+        WS3500OutHum.state == NULL || WS3500OutHum.state == UNDEF) {
+        return
+    }
+
+    val double aussenTemp = (WS3500OutTemp.state as QuantityType<Number>).toUnit("°C").doubleValue
+    val double aussenHum = (WS3500OutHum.state as Number).doubleValue
+    val double tempK = aussenTemp + 273.15
+    val double saturationPressureHpa = saturationPressureHpa_Aussen.apply(aussenTemp)
+    val double vaporPressureHpa = aussenHum / 100.0 * saturationPressureHpa
+    val double dewPointC = dewPointFromVaporPressure_Aussen.apply(vaporPressureHpa)
+    val double absoluteHumidity = 216.679 * vaporPressureHpa / tempK
+
+    Esp1_dPoint.postUpdate(dewPointC)
+    Esp1_absHum.postUpdate(absoluteHumidity)
+end

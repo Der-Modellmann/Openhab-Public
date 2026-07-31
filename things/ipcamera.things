@@ -1,0 +1,36 @@
+// ============================================================================
+// Datei      : ipcamera.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Thing ipcamera:generic:reolink01 "Reolink Cam1" @ "Wohnzimmer" [
+    ipAddress="192.0.2.10",
+    port=554,
+    username="example-user",
+    password="<REDACTED_SECRET>",
+    ffmpegInput="rtsp://example-user:<REDACTED_SECRET>@192.0.2.10:554/h264Preview_01_sub",
+    ffmpegLocation="/usr/bin/ffmpeg",
+    serverPort=8082
+]
+
+Thing ipcamera:generic:reolink02 "Reolink Cam2" @ "Eingang" [
+    ipAddress="192.0.2.10",
+    port=554,
+    username="example-user",
+    password="<REDACTED_SECRET>",
+    ffmpegInput="rtsp://example-user:<REDACTED_SECRET>@192.0.2.10:554/h264Preview_02_sub",
+    ffmpegLocation="/usr/bin/ffmpeg",
+    serverPort=8083
+]
+
+Thing ipcamera:generic:reolink03 "Reolink Cam3" @ "Vorgarten" [
+    ipAddress="192.0.2.10",
+    port=554,
+    username="example-user",
+    password="<REDACTED_SECRET>",
+    ffmpegInput="rtsp://example-user:<REDACTED_SECRET>@192.0.2.10:554/h264Preview_03_sub",
+    ffmpegLocation="/usr/bin/ffmpeg",
+    serverPort=8084
+]

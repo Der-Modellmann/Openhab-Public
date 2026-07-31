@@ -1,0 +1,22 @@
+
+
+String bk_cam_reolink_test_dacia_det "reolink-test Dacia detection [%s]" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:cam_reolink_test_dacia_det" }
+Switch bk_cam_reolink_test_dacia_state "reolink-test Dacia anwesenheit" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:cam_reolink_test_dacia_state" }
+String bk_cam_reolink_test_kanne_det "reolink-test Kanne detection [%s]" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:cam_reolink_test_kanne_det" }
+Switch bk_cam_reolink_test_kanne_state "reolink-test Kanne anwesenheit" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:cam_reolink_test_kanne_state" }
+String bk_cam_reolink_test_robocock_det "reolink-test RoboCock detection [%s]" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:cam_reolink_test_robocock_det" }
+Switch bk_cam_reolink_test_robocock_state "reolink-test RoboCock anwesenheit" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:cam_reolink_test_robocock_state" }
+String bk_cam_vorgarten_dacia_det "Vorgarten Dacia detection [%s]" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:cam_vorgarten_dacia_det" }
+Switch bk_cam_vorgarten_dacia_state "Vorgarten Dacia anwesenheit" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:cam_vorgarten_dacia_state" }
+String bk_cam_vorgarten_kanne_det "Vorgarten Kanne detection [%s]" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:cam_vorgarten_kanne_det" }
+Switch bk_cam_vorgarten_kanne_state "Vorgarten Kanne anwesenheit" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:cam_vorgarten_kanne_state" }
+String bk_cam_vorgarten_robocock_det "Vorgarten RoboCock detection [%s]" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:cam_vorgarten_robocock_det" }
+Switch bk_cam_vorgarten_robocock_state "Vorgarten RoboCock anwesenheit" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:cam_vorgarten_robocock_state" }
+String bk_obj_dacia_absent "Dacia absent [%s]" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:obj_dacia_absent" }
+String bk_obj_dacia_present "Dacia present [%s]" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:obj_dacia_present" }
+String bk_obj_kanne_absent "Kanne absent [%s]" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:obj_kanne_absent" }
+String bk_obj_kanne_present "Kanne present [%s]" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:obj_kanne_present" }
+String bk_obj_robocock_absent "RoboCock absent [%s]" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:obj_robocock_absent" }
+String bk_obj_robocock_present "RoboCock present [%s]" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:obj_robocock_present" }
+String bk_bilderkennung_test "test [%s]" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:bilderkennung_test" }
+String bk_bilderkennung_tests_manual "test [%s]" (gBilderkennung) { channel="mqtt:topic:bilderkennung:monitor:bilderkennung_tests_manual" }

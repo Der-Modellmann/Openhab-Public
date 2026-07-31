@@ -1,0 +1,162 @@
+// ============================================================================
+// Datei      : sma.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-06-22
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Rules fuer SMA: Last/Verbrauch + dynamische SOC-Grenzen Sunny Island 8.0H-13
+// ----------------------------------------------------------------------------
+
+import org.openhab.core.library.types.QuantityType
+
+val String SI_GRID_GUARD_CODE = "2597978284"
+val int SI_GRID_GUARD_LOGIN_DELAY_MS = 1500
+
+// ----------------------------------------------------------------------------
+// Helper: Sunny Island Grid Guard Session
+// ----------------------------------------------------------------------------
+rule "Sunny Island - Grid Guard Session"
+when
+    Item SunnyIsland_Control_GridGuardSession received command
+then
+    if (receivedCommand == ON) {
+        SunnyIsland_Control_GridGuardLogin.sendCommand(SI_GRID_GUARD_CODE)
+        logInfo("SI_GG", "Grid Guard Login an Sunny Island gesendet.")
+    } else if (receivedCommand == OFF) {
+        SunnyIsland_Control_GridGuardLogin.sendCommand(0)
+        logInfo("SI_GG", "Grid Guard Logout an Sunny Island gesendet.")
+    }
+end
+
+// ----------------------------------------------------------------------------
+// Testregel: 500 W Ladung fuer 2 Minuten
+// ----------------------------------------------------------------------------
+rule "Sunny Island - Testladung 500 W"
+when
+    Item SunnyIsland_Control_TestCharge500W received command ON
+then
+    logInfo("SI_TEST", "Starte Testladung mit 500 W fuer 2 Minuten.")
+
+    SunnyIsland_Control_GridGuardLogin.sendCommand(SI_GRID_GUARD_CODE)
+    Thread::sleep(SI_GRID_GUARD_LOGIN_DELAY_MS)
+
+    SunnyIsland_Control_PowerEnable.sendCommand(802)
+    Thread::sleep(500)
+    SunnyIsland_Control_PowerSetpoint.sendCommand(-500)
+
+    Thread::sleep(120000)
+
+    SunnyIsland_Control_PowerEnable.sendCommand(803)
+    Thread::sleep(500)
+    SunnyIsland_Control_PowerSetpoint.sendCommand(0)
+    Thread::sleep(500)
+    SunnyIsland_Control_GridGuardLogin.sendCommand(0)
+
+    SunnyIsland_Control_TestCharge500W.postUpdate(OFF)
+    logInfo("SI_TEST", "Testladung beendet, externe Vorgabe deaktiviert.")
+end
+
+// ----------------------------------------------------------------------------
+// Sofortiger Stopp der externen Leistungsvorgabe
+// ----------------------------------------------------------------------------
+rule "Sunny Island - Testladung stoppen"
+when
+    Item SunnyIsland_Control_TestStopExternal received command ON
+then
+    logInfo("SI_TEST", "Stoppe externe Leistungsvorgabe am Sunny Island.")
+
+    SunnyIsland_Control_GridGuardLogin.sendCommand(SI_GRID_GUARD_CODE)
+    Thread::sleep(SI_GRID_GUARD_LOGIN_DELAY_MS)
+
+    SunnyIsland_Control_PowerEnable.sendCommand(803)
+    Thread::sleep(500)
+    SunnyIsland_Control_PowerSetpoint.sendCommand(0)
+    Thread::sleep(500)
+    SunnyIsland_Control_GridGuardLogin.sendCommand(0)
+
+    SunnyIsland_Control_TestCharge500W.postUpdate(OFF)
+    SunnyIsland_Control_TestStopExternal.postUpdate(OFF)
+    logInfo("SI_TEST", "Externe Leistungsvorgabe gestoppt.")
+end
+
+// ----------------------------------------------------------------------------
+// Regel 1: Gesamtverbrauch berechnen
+// - TotalPowerConsumption: tatsaechlicher Hausverbrauch
+//   (PV-AC + Bat-Entladung + Netzbezug - Bat-Ladung - Netzeinspeisung)
+// - PowerConsumptionBatIncl: Verbrauch inkl. Batterieladung
+//   (PV-AC + Bat-Entladung + Netzbezug - Netzeinspeisung)
+// ----------------------------------------------------------------------------
+rule "Total Power Consumption"
+when
+    Item Tripower_AC_ActivePower received update or
+    Item SunnyIsland_Battery_DischargePower received update or
+    Item Tripower_GridDrawPower received update or
+    Item SunnyIsland_Battery_ChargePower received update or
+    Item Tripower_GridFeedInPower received update
+then
+    try {
+        val QuantityType<Number> pvAC         = Tripower_AC_ActivePower.state              as QuantityType<Number>
+        val QuantityType<Number> batDischarge = SunnyIsland_Battery_DischargePower.state   as QuantityType<Number>
+        val QuantityType<Number> gridDraw     = Tripower_GridDrawPower.state               as QuantityType<Number>
+        val QuantityType<Number> batCharge    = SunnyIsland_Battery_ChargePower.state      as QuantityType<Number>
+        val QuantityType<Number> gridFeedIn   = Tripower_GridFeedInPower.state             as QuantityType<Number>
+
+        val QuantityType<Number> totalPower = (pvAC + batDischarge + gridDraw - batCharge - gridFeedIn).toUnit("W")
+        if (totalPower.doubleValue >= 0) {
+            TotalPowerConsumption.postUpdate(totalPower)
+        }
+
+        val QuantityType<Number> powerBatIncl = (pvAC + batDischarge + gridDraw - gridFeedIn).toUnit("W")
+        if (powerBatIncl.doubleValue >= 0) {
+            PowerConsumptionBatIncl.postUpdate(powerBatIncl)
+        }
+    } catch (Exception e) {
+        logWarn("POWER", "Berechnung Gesamtverbrauch fehlgeschlagen: {}", e.toString)
+    }
+end
+
+// ----------------------------------------------------------------------------
+// Regel 2: Sunny Island - SOC-Grenzen automatisch anpassen
+// - Oberer SOC bleibt 100 %
+// - Unterer SOC abhaengig vom erwarteten PV-Ertrag
+// ----------------------------------------------------------------------------
+rule "Sunny Island - SOC-Grenzen automatisch anpassen"
+when
+    Time cron "0 0 6 * * ?"
+then
+    logInfo("SI_SOC", "Starte automatische SOC-Anpassung...")
+
+    val fs = Forecast_Energy_Today.state
+    val Number forecastPV =
+        if (fs instanceof QuantityType)
+            (fs as QuantityType<Number>).toUnit("kWh").doubleValue
+        else if (fs instanceof Number)
+            (fs as Number).doubleValue
+        else
+            5.0
+
+    var Number socLower = 20
+    if      (forecastPV > 15) socLower = 10
+    else if (forecastPV > 10) socLower = 15
+    else if (forecastPV > 7)  socLower = 20
+    else                      socLower = 25
+
+    val Number socUpper = 100
+
+    val df = forecastPV.doubleValue
+    val dl = socLower.doubleValue
+    logInfo("SI_SOC", "Erwarteter PV-Ertrag: " + String::format("%.1f", df) + " kWh -> Unterer SOC wird auf "
+        + String::format("%.0f", dl) + " %% gesetzt.")
+
+    SunnyIsland_Control_GridGuardLogin.sendCommand(SI_GRID_GUARD_CODE)
+    Thread::sleep(SI_GRID_GUARD_LOGIN_DELAY_MS)
+
+    SunnyIsland_Control_SOC_Upper.sendCommand(socUpper)
+    SunnyIsland_Control_SOC_Lower.sendCommand(socLower)
+    Thread::sleep(500)
+    SunnyIsland_Control_GridGuardLogin.sendCommand(0)
+
+    logInfo("SI_SOC", "Neue SOC-Grenzen -> Unterer: " + String::format("%.0f", dl) + " % | Oberer: 100 %")
+end

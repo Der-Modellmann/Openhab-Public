@@ -1,0 +1,14 @@
+# Runtime and personal artifacts
+data/
+userdata/
+_backups/
+temp/
+node_modules/
+__pycache__/
+.venv/
+.google-home-probe/
+.google-keep-remote-auth/
+html/google-tv-dashboard/*feed.json
+html/google-tv-dashboard/*debug*
+html/google-tv-dashboard/*.lock
+html/google-tv-dashboard/*.log

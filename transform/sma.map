@@ -1,0 +1,163 @@
+// ============================================================================
+// Datei      : sma.map
+// Bereich    : transform
+// Zweck      : Mapping-Transformation
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// SMA Mapping-Datei (sma.map) // Kombinierte Version fuer: // - Sunny Tripower 10.0 // - Sunny Island 8.0H-13 // Stand: Oktober 2025
+// ----------------------------------------------------------------------------
+// Zweck:
+// - Uebersetzung von Status- und Typenwerten in Klartext
+// - Abdeckung aller haeufig genutzten SMA-Register
+//  - kompatibel zu Tripower / Sunny Island / Energy Meter
+// ============================================================================
+
+
+// ----------------------------------------------------------------------------
+// Geraete-Typen (Device Type)
+// ----------------------------------------------------------------------------
+9098=Sunny Tripower 5000TL-20
+9099=Sunny Tripower 6000TL-20
+9100=Sunny Tripower 7000TL-20
+9102=Sunny Tripower 9000TL-20
+9103=Sunny Tripower 8000TL-20
+9281=Sunny Tripower 10000TL-20
+9282=Sunny Tripower 11000TL-20
+9283=Sunny Tripower 12000TL-20
+9326=Sunny Boy Storage 2.5
+9347=Sunny Tripower 8.0
+9348=Sunny Tripower 10.0
+9356=Sunny Boy Storage 3.7–10
+9476=Sunny Island 8.0
+
+
+// ----------------------------------------------------------------------------
+// Allgemeiner Geraetezustand / Systemstatus
+// ----------------------------------------------------------------------------
+35=Fehler
+303=Aus
+307=OK
+308=Ein
+455=Warnung
+529=Spannung zu niedrig
+530=Spannung zu hoch
+531=Frequenz außerhalb Toleranz
+535=Übertemperatur
+900=Gerät initialisiert
+901=Kommunikation aktiv
+902=Kommunikation unterbrochen
+16777213=Keine Information verfügbar
+
+
+// ----------------------------------------------------------------------------
+// Handlungsempfehlung (Recommended Action)
+// ----------------------------------------------------------------------------
+336=Hersteller kontaktieren
+337=Installateur kontaktieren
+338=Ungültig
+887=Keine Empfehlung
+888=Automatisch fortsetzen
+
+
+// ----------------------------------------------------------------------------
+// Netzschuetz / Netzrelais
+// ----------------------------------------------------------------------------
+51=Geschlossen
+311=Offen
+453=Schaltet
+16777213=Keine Information verfügbar
+
+
+// ----------------------------------------------------------------------------
+// Betriebsstatus des Wechselrichters
+// ----------------------------------------------------------------------------
+295=MPP-Regelung aktiv
+381=Aus
+443=Konstantspannung
+569=Ein
+1392=Fehlerzustand
+1393=Warten auf PV-Spannung
+1467=Startvorgang
+1469=Herunterfahren
+1480=Warten auf Energieversorger
+1485=Selbsttest
+1496=Warten auf Freigabe
+1498=Netzaufbau
+2119=Leistungsreduzierung (Derating)
+2120=Leistungsbegrenzung aktiv
+ON=Ein
+OFF=Aus
+
+
+// ----------------------------------------------------------------------------
+// Batterie-Betriebsstatus
+// ----------------------------------------------------------------------------
+2291=Batterie-Standby
+2292=Batterie wird geladen
+2293=Batterie wird entladen
+2294=Batterie-Fehler
+2295=Batterie-Testbetrieb
+
+
+// ----------------------------------------------------------------------------
+// Batterie-Anwendungsbereich
+// ----------------------------------------------------------------------------
+2614=Eigenverbrauchsbereich
+2615=Ladezustandserhaltungsbereich
+2616=Notstrombereich
+2617=Tiefentladeschutzbereich
+2618=Tiefentladebereich
+
+
+// ----------------------------------------------------------------------------
+// Betriebsmodus (Inverter Operation Mode - IOPMode)
+// ----------------------------------------------------------------------------
+1292=Standby
+1293=Inselbetrieb
+1294=Backupbetrieb
+1295=Netzparallelbetrieb
+1296=Netzaufbau (Synchronisierung)
+
+
+// ----------------------------------------------------------------------------
+// Kommunikations- und Schnittstellenstatus
+// ----------------------------------------------------------------------------
+700=Modbus verbunden
+701=Modbus getrennt
+710=Ethernet verbunden
+711=Ethernet getrennt
+720=WLAN aktiv
+721=WLAN getrennt
+730=Bluetooth verbunden
+731=Bluetooth getrennt
+
+
+// ----------------------------------------------------------------------------
+// PV-Leistungsstatus / Energieertrag
+// ----------------------------------------------------------------------------
+1000=PV-Leistung verfügbar
+1001=PV-Leistung nicht verfügbar
+1002=PV-Minimum erreicht
+1003=PV-Maximum erreicht
+1200=Ertrag berechnet
+1201=Keine Ertragsdaten
+1202=Kommunikationsfehler Wechselrichter
+
+
+// ----------------------------------------------------------------------------
+// Netzstatus
+// ----------------------------------------------------------------------------
+1500=Netz OK
+1501=Netz gestört
+1502=Netz fehlt
+1503=Netzfreigabe ausstehend
+1504=Netzumschaltung aktiv
+
+
+// ----------------------------------------------------------------------------
+// Standardzuweisungen (Fallback)
+// ----------------------------------------------------------------------------
+NULL=-
+UNDEF=-

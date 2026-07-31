@@ -1,0 +1,10 @@
+// ============================================================================
+// Datei      : Synology.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Bridge synologysurveillancestation:station:storage_station "DiskStation" @ "ServerRoom" [ protocol="http", host="192.0.2.10", port="5000", username="example-user", password="<REDACTED_SECRET>", acceptSsl="false" ] {
+Thing camera 2 "Camera 1" @ "Outside" [ refresh-rate-events=5, refresh-rate-snapshot=10, refresh-rate-md-param=120, snapshot-stream-id=1 ]
+}

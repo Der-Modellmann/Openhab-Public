@@ -1,0 +1,44 @@
+// ============================================================================
+// Datei      : ai_heizung.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Temperaturen
+// ----------------------------------------------------------------------------
+Number:Temperature AIH_Heating_VL   "AIH Vorlauf [%.1f °C]"      <temperature> { channel="mqtt:topic:tasmota:ai_heizung:Vorlauf" }
+Number:Temperature AIH_Heating_RL   "AIH Rücklauf [%.1f °C]"     <temperature> { channel="mqtt:topic:tasmota:ai_heizung:Ruecklauf" }
+Number:Temperature AIH_Heating_BW   "AIH Brauchwasser [%.1f °C]" <temperature> { channel="mqtt:topic:tasmota:ai_heizung:Brauchwasser" }
+
+// ----------------------------------------------------------------------------
+// Relays
+// ----------------------------------------------------------------------------
+Switch AIH_Relay1 "AIH Relay 1" <switch> (gHeizungChart) { channel="mqtt:topic:tasmota:ai_heizung:Relay1" }
+Switch AIH_Relay2 "AIH Relay 2" <switch> { channel="mqtt:topic:tasmota:ai_heizung:Relay2" }
+Switch AIH_Relay3 "AIH Relay 3" <switch> { channel="mqtt:topic:tasmota:ai_heizung:Relay3" }
+Switch AIH_Relay4 "AIH Relay 4" <switch> { channel="mqtt:topic:tasmota:ai_heizung:Relay4" }
+
+
+Number Heizung_Zyklen_Tag         "Heizzyklen heute [%d]"                 <repeat>
+Number Heizung_Laufzeit_Zyklus    "Heizlaufzeit letzter Zyklus [%.1f min]" <clock>
+Number Heizung_Laufzeit_Tag       "Heizlaufzeit heute [%.1f min]"          <time>
+Number Heizung_Zyklen_Gestern     "Heizzyklen gestern [%d]"               <time>
+Number Heizung_Laufzeit_Gestern   "Heizlaufzeit gestern [%.1f min]"       <time>
+
+
+// ----------------------------------------------------------------------------
+// Systemdiagnose
+// ----------------------------------------------------------------------------
+Switch AIH_Reachable     "AIH erreichbar"          <network>     { channel="mqtt:topic:tasmota:ai_heizung:Reachable" }
+String AIH_Version       "AIH Firmware [%s]"       <settings>    { channel="mqtt:topic:tasmota:ai_heizung:Version" }
+String AIH_RestartReason "AIH Restart [%s]"        <settings>    { channel="mqtt:topic:tasmota:ai_heizung:RestartReason" }
+Number AIH_RSSI          "AIH Wifi RSSI [%d %%]"   <qualityofservice> { channel="mqtt:topic:tasmota:ai_heizung:RSSI" }
+String AIH_WifiDowntime  "AIH Wifi Downtime [%s]"  <time>        { channel="mqtt:topic:tasmota:ai_heizung:WifiDowntime" }
+String AIH_SSID          "AIH Wifi SSID [%s]"      <network>     { channel="mqtt:topic:tasmota:ai_heizung:SSID" }
+String AIH_Uptime        "AIH Uptime [%s]"         <time>        { channel="mqtt:topic:tasmota:ai_heizung:Uptime" }
+Number AIH_LoadAvg       "AIH LoadAvg [%.1f]"      <heating>     { channel="mqtt:topic:tasmota:ai_heizung:LoadAvg" }
+String AIH_Result        "AIH Result [%s]"         <text>        { channel="mqtt:topic:tasmota:ai_heizung:Result" }
+
+

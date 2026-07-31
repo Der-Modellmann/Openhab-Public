@@ -1,0 +1,131 @@
+// ============================================================================
+// Datei      : Lymow_UI.rules
+// Bereich    : rules
+// Zweck      : Hilfsregeln fuer Lymow Classic Sitemap Bedienung
+// ============================================================================
+
+rule "Lymow UI Init"
+when
+    System started
+then
+    Lymow_SelectedZones.postUpdate("Standard")
+    Lymow_Ui_Start.postUpdate(OFF)
+    Lymow_Ui_Pause.postUpdate(OFF)
+    Lymow_Ui_Dock.postUpdate(OFF)
+    Lymow_Ui_DockCancel.postUpdate(OFF)
+    Lymow_Ui_CancelTask.postUpdate(OFF)
+    Lymow_Ui_Refresh.postUpdate(OFF)
+    Lymow_Ui_StartSelected.postUpdate(OFF)
+    Lymow_Ui_ClearZones.postUpdate(OFF)
+end
+
+rule "Lymow UI Start"
+when
+    Item Lymow_Ui_Start received command ON
+then
+    Lymow_Action.sendCommand("START")
+    Lymow_Ui_Start.postUpdate(OFF)
+end
+
+rule "Lymow UI Pause"
+when
+    Item Lymow_Ui_Pause received command ON
+then
+    Lymow_Action.sendCommand("PAUSE")
+    Lymow_Ui_Pause.postUpdate(OFF)
+end
+
+rule "Lymow UI Dock"
+when
+    Item Lymow_Ui_Dock received command ON
+then
+    Lymow_Action.sendCommand("DOCK")
+    Lymow_Ui_Dock.postUpdate(OFF)
+end
+
+rule "Lymow UI Dock Cancel"
+when
+    Item Lymow_Ui_DockCancel received command ON
+then
+    Lymow_Action.sendCommand("DOCK_CANCEL_TASK")
+    Lymow_Ui_DockCancel.postUpdate(OFF)
+end
+
+rule "Lymow UI Cancel Task"
+when
+    Item Lymow_Ui_CancelTask received command ON
+then
+    Lymow_Action.sendCommand("CANCEL_TASK")
+    Lymow_Ui_CancelTask.postUpdate(OFF)
+end
+
+rule "Lymow UI Refresh"
+when
+    Item Lymow_Ui_Refresh received command ON
+then
+    Lymow_Action.sendCommand("REFRESH")
+    Lymow_Ui_Refresh.postUpdate(OFF)
+end
+
+rule "Lymow UI Clear Zone Selection"
+when
+    Item Lymow_Ui_ClearZones received command ON
+then
+    Lymow_Zone_4bdnECwF.postUpdate(OFF)
+    Lymow_Zone_aAKhkw5D.postUpdate(OFF)
+    Lymow_Zone_BHaACn63.postUpdate(OFF)
+    Lymow_Zone_FQmZSiC0.postUpdate(OFF)
+    Lymow_Zone_JvMIpBif.postUpdate(OFF)
+    Lymow_Zone_RVgQwfcs.postUpdate(OFF)
+    Lymow_Zone_uKPypImZ.postUpdate(OFF)
+    Lymow_Zone_xu0VIeYl.postUpdate(OFF)
+    Lymow_Zone_zyIXJMrf.postUpdate(OFF)
+    Lymow_SelectedZones.postUpdate("Standard")
+    Lymow_Ui_ClearZones.postUpdate(OFF)
+end
+
+rule "Lymow UI Update Selected Zones"
+when
+    Item Lymow_Zone_4bdnECwF changed or
+    Item Lymow_Zone_aAKhkw5D changed or
+    Item Lymow_Zone_BHaACn63 changed or
+    Item Lymow_Zone_FQmZSiC0 changed or
+    Item Lymow_Zone_JvMIpBif changed or
+    Item Lymow_Zone_RVgQwfcs changed or
+    Item Lymow_Zone_uKPypImZ changed or
+    Item Lymow_Zone_xu0VIeYl changed or
+    Item Lymow_Zone_zyIXJMrf changed
+then
+    var String selected = ""
+
+    if (Lymow_Zone_4bdnECwF.state == ON) selected = selected + (if (selected == "") "4bdnECwF" else ", 4bdnECwF")
+    if (Lymow_Zone_aAKhkw5D.state == ON) selected = selected + (if (selected == "") "aAKhkw5D" else ", aAKhkw5D")
+    if (Lymow_Zone_BHaACn63.state == ON) selected = selected + (if (selected == "") "BHaACn63" else ", BHaACn63")
+    if (Lymow_Zone_FQmZSiC0.state == ON) selected = selected + (if (selected == "") "FQmZSiC0" else ", FQmZSiC0")
+    if (Lymow_Zone_JvMIpBif.state == ON) selected = selected + (if (selected == "") "JvMIpBif" else ", JvMIpBif")
+    if (Lymow_Zone_RVgQwfcs.state == ON) selected = selected + (if (selected == "") "RVgQwfcs" else ", RVgQwfcs")
+    if (Lymow_Zone_uKPypImZ.state == ON) selected = selected + (if (selected == "") "uKPypImZ" else ", uKPypImZ")
+    if (Lymow_Zone_xu0VIeYl.state == ON) selected = selected + (if (selected == "") "xu0VIeYl" else ", xu0VIeYl")
+    if (Lymow_Zone_zyIXJMrf.state == ON) selected = selected + (if (selected == "") "zyIXJMrf" else ", zyIXJMrf")
+
+    if (selected == "") {
+        Lymow_SelectedZones.postUpdate("Standard")
+    } else {
+        Lymow_SelectedZones.postUpdate(selected)
+    }
+end
+
+rule "Lymow UI Start Selected Zones"
+when
+    Item Lymow_Ui_StartSelected received command ON
+then
+    val String selected = if (Lymow_SelectedZones.state === NULL || Lymow_SelectedZones.state.toString == "NULL" || Lymow_SelectedZones.state.toString == "UNDEF") "Standard" else Lymow_SelectedZones.state.toString
+
+    if (selected == "Standard") {
+        Lymow_StartZones.sendCommand("DEFAULT")
+    } else {
+        Lymow_StartZones.sendCommand(selected)
+    }
+
+    Lymow_Ui_StartSelected.postUpdate(OFF)
+end

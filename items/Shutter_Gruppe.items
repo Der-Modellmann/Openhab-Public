@@ -1,0 +1,8 @@
+// ============================================================================
+// Datei      : Shutter_Gruppe.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Group:Rollershutter:AVG  ShutterAll  "Rollladen [%d %%]" <rollershutter>

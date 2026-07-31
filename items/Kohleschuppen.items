@@ -1,0 +1,13 @@
+// ============================================================================
+// Datei      : Kohleschuppen.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Kohleschuppen
+// ----------------------------------------------------------------------------
+Switch Light_Kohleschuppen      "Roberto"                      	(alle_lichter)   						{ga="Light",channel="mqtt:topic:tasmota:Kohleschuppen:PowerSwitch"}  
+Switch PIR_Kohleschuppen		"Bewegungserkennung"													{channel="mqtt:topic:tasmota:Kohleschuppen:PIR"}
+Number KsDelay         			"Leuchtzeit [%d]"

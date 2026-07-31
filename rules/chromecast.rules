@@ -1,0 +1,38 @@
+// ============================================================================
+// Datei      : chromecast.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+rule "TTS Fernseher Küche"
+when
+    Item Test_TTS_fernseherKueche changed to ON
+then
+    // direkte Ansage ueber den TTS-Channel
+    say("Dies ist eine Testnachricht auf dem Fernseher in der Kueche.", "googletts:deDEStandardG", "chromecast:chromecast:fernseherKueche")
+    
+    // 2 s warten, um Doppelausloesungen zu vermeiden
+    Thread::sleep(2000)
+
+    // Schalter automatisch zuruecksetzen
+    Test_TTS_fernseherKueche.postUpdate(OFF)
+end
+
+
+
+
+
+rule "TTS Küche Display"
+when
+    Item Test_TTS_kuecheDisplay changed to ON
+then
+    // direkte Ansage ueber den TTS-Channel des Nest Hub (Kueche Display)
+    say("Dies ist eine Testnachricht auf dem Kuechen-Display.", "googletts:deDEStandardG", "chromecast:chromecast:kuecheDisplay")
+
+    // 2 s warten, um Doppelausloesungen zu vermeiden
+    Thread::sleep(2000)
+
+    // Test-Schalter automatisch zuruecksetzen
+    Test_TTS_kuecheDisplay.postUpdate(OFF)
+end

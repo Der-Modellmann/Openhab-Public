@@ -1,0 +1,13 @@
+// ============================================================================
+// Datei      : google_hub_timers.things
+// Bereich    : things
+// Zweck      : Exec-Poller fuer Google Nest Hub Timer
+// Stand      : 2026-07-27
+// ============================================================================
+
+Thing exec:command:kueche_display_timers "Kueche Display Timer Poller" [
+    command="/usr/bin/env python3 /etc/openhab/scripts/google_hub_kueche_timers.py --config /etc/openhab/services/google_hub_kueche_timers.json",
+    interval=15,
+    timeout=20,
+    autorun=true
+]

@@ -1,0 +1,66 @@
+// ============================================================================
+// Datei      : Rauchmelder.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Thing mqtt:topic:zigbee2mqtt:HerrenzimmerRauchmelder "Rauchmelder Herrenzimmer" (mqtt:broker:mosquitto)  
+{
+    Channels:
+        // Works great
+        Type string : smokeDetected	"Smoke Detected"	[ stateTopic="zigbee2mqtt/HerrenzimmerRauchmelder", transformationPattern="JSONPATH:$.smoke"]
+		Type string : batteryLow	"Battery Low"		[stateTopic="zigbee2mqtt/HerrenzimmerRauchmelder", transformationPattern="JSONPATH:$.battery_low" ]
+		Type string : tamper		"Tamper"			[stateTopic="zigbee2mqtt/HerrenzimmerRauchmelder", transformationPattern="JSONPATH:$.tamper" ]
+	 	Type number : battery		"Battery"			[stateTopic="zigbee2mqtt/HerrenzimmerRauchmelder", transformationPattern="JSONPATH:$.battery" ]
+		Type number : smokeDensity	"Smoke Density" 	[stateTopic="zigbee2mqtt/HerrenzimmerRauchmelder", transformationPattern="JSONPATH:$.smoke_density" ]
+		Type number : linkQuality	"Link Quality" 		[stateTopic="zigbee2mqtt/HerrenzimmerRauchmelder", transformationPattern="JSONPATH:$.linkquality" ]
+		Type number : voltage		"Spannung" 		[stateTopic="zigbee2mqtt/HerrenzimmerRauchmelder", transformationPattern="JSONPATH:$.voltage" ]
+        // Does not work
+        //Type string : sensitivity	"Sensitivity"		[stateTopic="zigbee2mqtt/HerrenzimmerRauchmelder/get", commandTopic="zigbee2mqtt/HerrenzimmerRauchmelder/set", formatBeforePublish="{\"sensitivity\": %s}", transformationPattern="JSONPATH:$.sensitivity", allowedStates="low, medium, high" ]
+}
+	
+Thing mqtt:topic:zigbee2mqtt:SchlafzimmerRauchmelder "Rauchmelder Schlafzimmer" (mqtt:broker:mosquitto)  
+{
+    Channels:
+        // Works great
+        Type string : smokeDetected	"Smoke Detected"	[ stateTopic="zigbee2mqtt/SchlafzimmerRauchmelder", transformationPattern="JSONPATH:$.smoke"]
+		Type string : batteryLow	"Battery Low"		[stateTopic="zigbee2mqtt/SchlafzimmerRauchmelder", transformationPattern="JSONPATH:$.battery_low" ]
+		Type string : tamper		"Tamper"			[stateTopic="zigbee2mqtt/SchlafzimmerRauchmelder", transformationPattern="JSONPATH:$.tamper" ]
+	 	Type number : battery		"Battery"			[stateTopic="zigbee2mqtt/SchlafzimmerRauchmelder", transformationPattern="JSONPATH:$.battery" ]
+		Type number : smokeDensity	"Smoke Density" 	[stateTopic="zigbee2mqtt/SchlafzimmerRauchmelder", transformationPattern="JSONPATH:$.smoke_density" ]
+		Type number : linkQuality	"Link Quality" 		[stateTopic="zigbee2mqtt/SchlafzimmerRauchmelder", transformationPattern="JSONPATH:$.linkquality" ]
+		Type number : voltage		"Spannung" 		[stateTopic="zigbee2mqtt/SchlafzimmerRauchmelder", transformationPattern="JSONPATH:$.voltage" ]
+        // Does not work
+        //Type string : sensitivity	"Sensitivity"		[stateTopic="zigbee2mqtt/SchlafzimmerRauchmelder/get", commandTopic="zigbee2mqtt/SchlafzimmerRauchmelder/set", formatBeforePublish="{\"sensitivity\": %s}", transformationPattern="JSONPATH:$.sensitivity", allowedStates="low, medium, high" ]
+}	
+
+Thing mqtt:topic:zigbee2mqtt:WohnzimmerRauchmelder "Rauchmelder Wohnzimmer" (mqtt:broker:mosquitto)  
+{
+    Channels:
+        // Works great
+        Type string : smokeDetected	"Smoke Detected"	[ stateTopic="zigbee2mqtt/WohnzimmerRauchmelder", transformationPattern="JSONPATH:$.smoke"]
+		Type string : batteryLow	"Battery Low"		[stateTopic="zigbee2mqtt/WohnzimmerRauchmelder", transformationPattern="JSONPATH:$.battery_low" ]
+		Type string : tamper		"Tamper"			[stateTopic="zigbee2mqtt/WohnzimmerRauchmelder", transformationPattern="JSONPATH:$.tamper" ]
+	 	Type number : battery		"Battery"			[stateTopic="zigbee2mqtt/WohnzimmerRauchmelder", transformationPattern="JSONPATH:$.battery" ]
+		Type number : smokeDensity	"Smoke Density" 	[stateTopic="zigbee2mqtt/WohnzimmerRauchmelder", transformationPattern="JSONPATH:$.smoke_density" ]
+		Type number : linkQuality	"Link Quality" 		[stateTopic="zigbee2mqtt/WohnzimmerRauchmelder", transformationPattern="JSONPATH:$.linkquality" ]
+		Type number : voltage		"Spannung" 		[stateTopic="zigbee2mqtt/WohnzimmerRauchmelder", transformationPattern="JSONPATH:$.voltage" ]
+        // Does not work
+        //Type string : sensitivity	"Sensitivity"		[stateTopic="zigbee2mqtt/WohnzimmerRauchmelder/get", commandTopic="zigbee2mqtt/WohnzimmerRauchmelder/set", formatBeforePublish="{\"sensitivity\": %s}", transformationPattern="JSONPATH:$.sensitivity", allowedStates="low, medium, high" ]
+}
+
+Thing mqtt:topic:zigbee2mqtt:KuecheRauchmelder "Rauchmelder Kueche" (mqtt:broker:mosquitto)  
+{
+    Channels:
+        // Works great
+        Type string : smokeDetected	"Smoke Detected"	[ stateTopic="zigbee2mqtt/KuecheRauchmelder", transformationPattern="JSONPATH:$.smoke"]
+		Type string : batteryLow	"Battery Low"		[stateTopic="zigbee2mqtt/KuecheRauchmelder", transformationPattern="JSONPATH:$.battery_low" ]
+		Type string : tamper		"Tamper"			[stateTopic="zigbee2mqtt/KuecheRauchmelder", transformationPattern="JSONPATH:$.tamper" ]
+	 	Type number : battery		"Battery"			[stateTopic="zigbee2mqtt/KuecheRauchmelder", transformationPattern="JSONPATH:$.battery" ]
+		Type number : smokeDensity	"Smoke Density" 	[stateTopic="zigbee2mqtt/KuecheRauchmelder", transformationPattern="JSONPATH:$.smoke_density" ]
+		Type number : linkQuality	"Link Quality" 		[stateTopic="zigbee2mqtt/KuecheRauchmelder", transformationPattern="JSONPATH:$.linkquality" ]
+		Type number : voltage		"Spannung" 		[stateTopic="zigbee2mqtt/KuecheRauchmelder", transformationPattern="JSONPATH:$.voltage" ]
+        // Does not work
+        //Type string : sensitivity	"Sensitivity"		[stateTopic="zigbee2mqtt/KuecheRauchmelder/get", commandTopic="zigbee2mqtt/KuecheRauchmelder/set", formatBeforePublish="{\"sensitivity\": %s}", transformationPattern="JSONPATH:$.sensitivity", allowedStates="low, medium, high" ]
+}

@@ -1,0 +1,25 @@
+// ============================================================================
+// Datei      : AI_Interface.items
+// Bereich    : items
+// Zweck      : Regelbetrieb (ohne KI-Container)
+// Stand      : 2026-04-15
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Trendwerte fuer Heizungsanalyse
+// ----------------------------------------------------------------------------
+Number:Temperature Delta_Vorlauf_5min       "Delta Vorlauf 5min [%.2f °C]"
+Number:Temperature Delta_Brauchwasser_30min "Delta Brauchwasser 30min [%.2f °C]"
+Number:Temperature Delta_Indoor_10min       "Delta Innen 10min [%.2f °C]"
+
+// ----------------------------------------------------------------------------
+// Heizungssteuerung - Konfiguration regelbasiert
+// ----------------------------------------------------------------------------
+Number:Temperature AIH_Set_Hysterese    "Raum-Hysterese [%.1f °C]"    <temperature> (Heating_Config)
+Number:Temperature AIH_Set_BW_Target     "Brauchwasser-Soll [%.1f °C]" <temperature> (Heating_Config)
+Number:Temperature AIH_Set_BW_Hysterese  "BW-Hysterese [%.1f °C]"      <temperature> (Heating_Config)
+Number:Temperature AIH_Set_VL_Min        "Vorlauf-Minimum [%.1f °C]"   <temperature> (Heating_Config)
+Number:Temperature AIH_Set_VL_Max        "Vorlauf-Maximum [%.1f °C]"   <temperature> (Heating_Config)
+Number:Temperature AIH_Set_Indoor_Safety "Notschaltung ab [%.1f °C]"   <temperature> (Heating_Config)
+Switch             AIH_Set_Eco_Mode      "Eco-Modus aktiv"             <energy>      (Heating_Config)
+String             AIH_StatusText         "Status [%s]"                 <text>        (Heating_Status)

@@ -1,0 +1,25 @@
+// ============================================================================
+// Datei      : Tasmota_RGBCWWW.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-07-24
+// ============================================================================
+
+Group Athom_LB01 { ga="Light" [ useKelvin=true, colorTemperatureRange="2700,6500" ] }
+
+Switch Athom_LB01_Power       "Athom_LB01 LED Power"      { channel="mqtt:topic:tasmota:Athom_LB01:PowerSwitch" }
+Switch Athom_LB01_Reachable   "Athom_LB01 LED reachable"  { channel="mqtt:topic:tasmota:Athom_LB01:Reachable" }
+Dimmer Athom_LB01_Dimmer      "Athom_LB01 LED Dimmer"     { channel="mqtt:topic:tasmota:Athom_LB01:Dim" }
+Color  Athom_LB01_Color       "Athom_LB01 LED Color"      { channel="mqtt:topic:tasmota:Athom_LB01:Rgb" }
+Number Athom_LB01_ColorTemp   "Athom_LB01 LED Color Temp" { channel="mqtt:topic:tasmota:Athom_LB01:ColorTemp" }
+Number Athom_LB01_ColorPreset "Athom_LB01 Color Preset"   { channel="mqtt:topic:tasmota:Athom_LB01:ColorPreset" }
+
+// Tasmota Status
+String Athom_LB01_TasmotaVersion "Tasmota Version [%s]" { channel="mqtt:topic:tasmota:Athom_LB01:Version", channel="mqtt:topic:tasmota:Athom_LB01:Version2" }
+
+// Diagnostics
+String Athom_LB01_Tasmota_RestartReason "Restart Reason [%s]" { channel="mqtt:topic:tasmota:Athom_LB01:RestartReason" }
+Number Athom_LB01_Tasmota_RSSI          "Signal [%d %%]"      { channel="mqtt:topic:tasmota:Athom_LB01:RSSI" }
+String Athom_LB01_Tasmota_WifiDowntime  "Wifi Downtime [%s]"  { channel="mqtt:topic:tasmota:Athom_LB01:WifiDowntime" }
+Number Athom_LB01_Tasmota_LoadAvg       "Load [%d %%]"        { channel="mqtt:topic:tasmota:Athom_LB01:LoadAvg" }
+String Athom_LB01_Tasmota_Result        "Result [%s]"         { channel="mqtt:topic:tasmota:Athom_LB01:Result" }

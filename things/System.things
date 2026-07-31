@@ -1,0 +1,30 @@
+// ============================================================================
+// Datei      : System.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+//Thing systeminfo:computer:work [interval_high=3, interval_medium=60]
+
+
+// ----------------------------------------------------------------------------
+// System Info Things
+// ----------------------------------------------------------------------------
+
+// Lokaler Rechner (openHAB Host)
+// Alle Items in system.items binden an dieses Thing: systeminfo:computer:work
+
+Thing systeminfo:computer:work "System Info - Work" [
+    hostname="localhost",   // Hostname oder IP des Rechners
+    interval=60             // Aktualisierungsintervall in Sekunden
+]
+
+// ----------------------------------------------------------------------------
+// Beispiel fuer einen zusaetzlichen Server oder Host // Falls du weitere Rechner ueberwachen willst, kannst du das Muster // einfach kopieren und anpassen (z. B. "server1", "nas", "rpi4"). // Dann muesstest du in den Items die UID entsprechend anpassen.
+// ----------------------------------------------------------------------------
+// Thing systeminfo:computer:server1 "System Info - Server 1" [
+//     hostname="192.0.2.10",
+//     interval=60
+// ]
+// ==================================================================

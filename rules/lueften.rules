@@ -1,0 +1,9 @@
+// ============================================================================
+// Datei      : lueften.rules
+// Bereich    : rules
+// Zweck      : Dokumentations-Stub
+// Stand      : 2026-07-30
+// Hinweis    : Die Keller-Lueftungsempfehlung laeuft jetzt robust ueber
+//              automation/js/keller_lueftung_text.js, damit echte
+//              lastStateUpdate-Zeitpunkte der Quell-Items ausgewertet werden.
+// ============================================================================

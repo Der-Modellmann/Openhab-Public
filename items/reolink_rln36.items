@@ -1,0 +1,507 @@
+// ============================================================================
+// Datei      : reolink_rln36.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+// openHAB 5 - Classic Items
+// Datei: reolink_rln36_ext.items
+//
+// Hinweis:
+// - Der dynamische Kameraname kommt als Reolink_chXX_Name.
+// - Classic Sitemap: Name als eigene Zeile anzeigen (Text item=Reolink_chXX_Name).
+
+Group gReolink "Reolink"
+Group gReolinkBridge "RLN36 Bridge" (gReolink)
+Group gReolinkCams "Kameras" (gReolink)
+Group gReolinkDebug "Debug (RAW JSON)" (gReolink)
+
+String Reolink_RLN36_Status   "Bridge-Status [%s]"                (gReolinkBridge) { channel="mqtt:topic:mosquitto:rln36_bridge:status" }
+String Reolink_RLN36_Token    "Token"                             (gReolinkBridge) { channel="mqtt:topic:mosquitto:rln36_bridge:token" }
+String Reolink_RLN36_Info     "Info (JSON)"                       (gReolinkBridge) { channel="mqtt:topic:mosquitto:rln36_bridge:info" }
+String Reolink_RLN36_DevInfo  "Geräteinfo (JSON)"                 (gReolinkBridge) { channel="mqtt:topic:mosquitto:rln36_bridge:devinfo" }
+String Reolink_RLN36_AbilityRAW "Fähigkeiten (RAW JSON)"          (gReolinkDebug)  { channel="mqtt:topic:mosquitto:rln36_bridge:ability_raw" }
+String Reolink_RLN36_ChannelStatusRAW "Channelstatus (RAW JSON)"  (gReolinkDebug)  { channel="mqtt:topic:mosquitto:rln36_bridge:channelstatus_raw" }
+String Reolink_RLN36_Refresh  "Aktualisieren (Befehl)"             (gReolinkBridge) { channel="mqtt:topic:mosquitto:rln36_bridge:refresh_cmd" }
+
+Group gReolink_ch01 "Kamera ch01 (E1 Pro)" (gReolinkCams)
+Group gReolinkDebug_ch01 "Kamera ch01 (E1 Pro) – Debug" (gReolinkDebug)
+String Reolink_ch01_Name       "E1 Pro – Kameraname [%s]"               (gReolink_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:name" }
+Switch Reolink_ch01_Online     "E1 Pro – Online [%s]"                  (gReolink_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:online" }
+String Reolink_ch01_TypeInfo   "E1 Pro – Typ/Modell [%s]"               (gReolink_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:typeInfo" }
+String Reolink_ch01_Info       "E1 Pro – Info (JSON)"                   (gReolink_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:info" }
+String Reolink_ch01_Features   "E1 Pro – Funktionen (JSON)"             (gReolink_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:features" }
+String Reolink_ch01_StateJSON  "E1 Pro – Zustand (JSON)"                (gReolink_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:statejson" }
+String Reolink_ch01_Refresh    "E1 Pro – Aktualisieren (Befehl)"         (gReolink_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:refresh_cmd" }
+
+Switch Reolink_ch01_PushSchedule   "E1 Pro – Push-Zeitplan [%s]"             (gReolink_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:pushSched" }
+Switch Reolink_ch01_EmailSchedule  "E1 Pro – E-Mail-Zeitplan [%s]"          (gReolink_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:emailSched" }
+Switch Reolink_ch01_AudioAlarm     "E1 Pro – Sirene [%s]"                   (gReolink_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:audioAlarm" }
+Number Reolink_ch01_WhiteLedMode   "E1 Pro – Spotlight-Modus [%d]"          (gReolink_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:wlMode" }
+Dimmer Reolink_ch01_WhiteLedBright "E1 Pro – Spotlight-Helligkeit [%d %%]"  (gReolink_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:wlBright" }
+
+Switch Reolink_ch01_Motion     "E1 Pro – Bewegung [%s]"                   (gReolink_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:motion" }
+Switch Reolink_ch01_AI_People  "E1 Pro – KI Person [%s]"                   (gReolink_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:aiPeople" }
+Switch Reolink_ch01_AI_Vehicle "E1 Pro – KI Fahrzeug [%s]"                 (gReolink_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:aiVehicle" }
+Switch Reolink_ch01_AI_DogCat  "E1 Pro – KI Tier [%s]"                     (gReolink_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:aiDogCat" }
+Switch Reolink_ch01_AI_Face    "E1 Pro – KI Gesicht [%s]"                  (gReolink_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:aiFace" }
+
+String Reolink_ch01_ChannelStatusRAW "E1 Pro – Channelstatus (RAW JSON)"   (gReolinkDebug_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:channelstatus_raw" }
+String Reolink_ch01_RAW_MdState       "E1 Pro – RAW MdState"               (gReolinkDebug_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:raw_md_state" }
+String Reolink_ch01_RAW_AiState       "E1 Pro – RAW AiState"               (gReolinkDebug_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:raw_ai_state" }
+String Reolink_ch01_RAW_PushV20       "E1 Pro – RAW PushV20"               (gReolinkDebug_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:raw_push_v20" }
+String Reolink_ch01_RAW_EmailV20      "E1 Pro – RAW EmailV20"              (gReolinkDebug_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:raw_email_v20" }
+String Reolink_ch01_RAW_AudioAlarm    "E1 Pro – RAW AudioAlarmV20"         (gReolinkDebug_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:raw_audio_alarm_v20" }
+String Reolink_ch01_RAW_WhiteLed      "E1 Pro – RAW WhiteLed"              (gReolinkDebug_ch01) { channel="mqtt:topic:mosquitto:rln36_ch01:raw_whiteled" }
+
+Group gReolink_ch02 "Kamera ch02 (RLC-540a)" (gReolinkCams)
+Group gReolinkDebug_ch02 "Kamera ch02 (RLC-540a) – Debug" (gReolinkDebug)
+String Reolink_ch02_Name       "RLC-540a – Kameraname [%s]"               (gReolink_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:name" }
+Switch Reolink_ch02_Online     "RLC-540a – Online [%s]"                  (gReolink_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:online" }
+String Reolink_ch02_TypeInfo   "RLC-540a – Typ/Modell [%s]"               (gReolink_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:typeInfo" }
+String Reolink_ch02_Info       "RLC-540a – Info (JSON)"                   (gReolink_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:info" }
+String Reolink_ch02_Features   "RLC-540a – Funktionen (JSON)"             (gReolink_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:features" }
+String Reolink_ch02_StateJSON  "RLC-540a – Zustand (JSON)"                (gReolink_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:statejson" }
+String Reolink_ch02_Refresh    "RLC-540a – Aktualisieren (Befehl)"         (gReolink_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:refresh_cmd" }
+
+Switch Reolink_ch02_PushSchedule   "RLC-540a – Push-Zeitplan [%s]"             (gReolink_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:pushSched" }
+Switch Reolink_ch02_EmailSchedule  "RLC-540a – E-Mail-Zeitplan [%s]"          (gReolink_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:emailSched" }
+Switch Reolink_ch02_AudioAlarm     "RLC-540a – Sirene [%s]"                   (gReolink_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:audioAlarm" }
+Number Reolink_ch02_WhiteLedMode   "RLC-540a – Spotlight-Modus [%d]"          (gReolink_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:wlMode" }
+Dimmer Reolink_ch02_WhiteLedBright "RLC-540a – Spotlight-Helligkeit [%d %%]"  (gReolink_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:wlBright" }
+
+Switch Reolink_ch02_Motion     "RLC-540a – Bewegung [%s]"                   (gReolink_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:motion" }
+Switch Reolink_ch02_AI_People  "RLC-540a – KI Person [%s]"                   (gReolink_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:aiPeople" }
+Switch Reolink_ch02_AI_Vehicle "RLC-540a – KI Fahrzeug [%s]"                 (gReolink_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:aiVehicle" }
+Switch Reolink_ch02_AI_DogCat  "RLC-540a – KI Tier [%s]"                     (gReolink_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:aiDogCat" }
+Switch Reolink_ch02_AI_Face    "RLC-540a – KI Gesicht [%s]"                  (gReolink_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:aiFace" }
+
+String Reolink_ch02_ChannelStatusRAW "RLC-540a – Channelstatus (RAW JSON)"   (gReolinkDebug_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:channelstatus_raw" }
+String Reolink_ch02_RAW_MdState       "RLC-540a – RAW MdState"               (gReolinkDebug_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:raw_md_state" }
+String Reolink_ch02_RAW_AiState       "RLC-540a – RAW AiState"               (gReolinkDebug_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:raw_ai_state" }
+String Reolink_ch02_RAW_PushV20       "RLC-540a – RAW PushV20"               (gReolinkDebug_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:raw_push_v20" }
+String Reolink_ch02_RAW_EmailV20      "RLC-540a – RAW EmailV20"              (gReolinkDebug_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:raw_email_v20" }
+String Reolink_ch02_RAW_AudioAlarm    "RLC-540a – RAW AudioAlarmV20"         (gReolinkDebug_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:raw_audio_alarm_v20" }
+String Reolink_ch02_RAW_WhiteLed      "RLC-540a – RAW WhiteLed"              (gReolinkDebug_ch02) { channel="mqtt:topic:mosquitto:rln36_ch02:raw_whiteled" }
+
+Group gReolink_ch03 "Kamera ch03" (gReolinkCams)
+Group gReolinkDebug_ch03 "Kamera ch03 – Debug" (gReolinkDebug)
+String Reolink_ch03_Name       "ch03 – Kameraname [%s]"               (gReolink_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:name" }
+Switch Reolink_ch03_Online     "ch03 – Online [%s]"                  (gReolink_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:online" }
+String Reolink_ch03_TypeInfo   "ch03 – Typ/Modell [%s]"               (gReolink_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:typeInfo" }
+String Reolink_ch03_Info       "ch03 – Info (JSON)"                   (gReolink_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:info" }
+String Reolink_ch03_Features   "ch03 – Funktionen (JSON)"             (gReolink_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:features" }
+String Reolink_ch03_StateJSON  "ch03 – Zustand (JSON)"                (gReolink_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:statejson" }
+String Reolink_ch03_Refresh    "ch03 – Aktualisieren (Befehl)"         (gReolink_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:refresh_cmd" }
+
+Switch Reolink_ch03_PushSchedule   "ch03 – Push-Zeitplan [%s]"             (gReolink_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:pushSched" }
+Switch Reolink_ch03_EmailSchedule  "ch03 – E-Mail-Zeitplan [%s]"          (gReolink_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:emailSched" }
+Switch Reolink_ch03_AudioAlarm     "ch03 – Sirene [%s]"                   (gReolink_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:audioAlarm" }
+Number Reolink_ch03_WhiteLedMode   "ch03 – Spotlight-Modus [%d]"          (gReolink_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:wlMode" }
+Dimmer Reolink_ch03_WhiteLedBright "ch03 – Spotlight-Helligkeit [%d %%]"  (gReolink_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:wlBright" }
+
+Switch Reolink_ch03_Motion     "ch03 – Bewegung [%s]"                   (gReolink_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:motion" }
+Switch Reolink_ch03_AI_People  "ch03 – KI Person [%s]"                   (gReolink_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:aiPeople" }
+Switch Reolink_ch03_AI_Vehicle "ch03 – KI Fahrzeug [%s]"                 (gReolink_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:aiVehicle" }
+Switch Reolink_ch03_AI_DogCat  "ch03 – KI Tier [%s]"                     (gReolink_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:aiDogCat" }
+Switch Reolink_ch03_AI_Face    "ch03 – KI Gesicht [%s]"                  (gReolink_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:aiFace" }
+
+String Reolink_ch03_ChannelStatusRAW "ch03 – Channelstatus (RAW JSON)"   (gReolinkDebug_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:channelstatus_raw" }
+String Reolink_ch03_RAW_MdState       "ch03 – RAW MdState"               (gReolinkDebug_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:raw_md_state" }
+String Reolink_ch03_RAW_AiState       "ch03 – RAW AiState"               (gReolinkDebug_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:raw_ai_state" }
+String Reolink_ch03_RAW_PushV20       "ch03 – RAW PushV20"               (gReolinkDebug_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:raw_push_v20" }
+String Reolink_ch03_RAW_EmailV20      "ch03 – RAW EmailV20"              (gReolinkDebug_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:raw_email_v20" }
+String Reolink_ch03_RAW_AudioAlarm    "ch03 – RAW AudioAlarmV20"         (gReolinkDebug_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:raw_audio_alarm_v20" }
+String Reolink_ch03_RAW_WhiteLed      "ch03 – RAW WhiteLed"              (gReolinkDebug_ch03) { channel="mqtt:topic:mosquitto:rln36_ch03:raw_whiteled" }
+
+Group gReolink_ch04 "Kamera ch04" (gReolinkCams)
+Group gReolinkDebug_ch04 "Kamera ch04 – Debug" (gReolinkDebug)
+String Reolink_ch04_Name       "ch04 – Kameraname [%s]"               (gReolink_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:name" }
+Switch Reolink_ch04_Online     "ch04 – Online [%s]"                  (gReolink_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:online" }
+String Reolink_ch04_TypeInfo   "ch04 – Typ/Modell [%s]"               (gReolink_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:typeInfo" }
+String Reolink_ch04_Info       "ch04 – Info (JSON)"                   (gReolink_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:info" }
+String Reolink_ch04_Features   "ch04 – Funktionen (JSON)"             (gReolink_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:features" }
+String Reolink_ch04_StateJSON  "ch04 – Zustand (JSON)"                (gReolink_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:statejson" }
+String Reolink_ch04_Refresh    "ch04 – Aktualisieren (Befehl)"         (gReolink_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:refresh_cmd" }
+
+Switch Reolink_ch04_PushSchedule   "ch04 – Push-Zeitplan [%s]"             (gReolink_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:pushSched" }
+Switch Reolink_ch04_EmailSchedule  "ch04 – E-Mail-Zeitplan [%s]"          (gReolink_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:emailSched" }
+Switch Reolink_ch04_AudioAlarm     "ch04 – Sirene [%s]"                   (gReolink_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:audioAlarm" }
+Number Reolink_ch04_WhiteLedMode   "ch04 – Spotlight-Modus [%d]"          (gReolink_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:wlMode" }
+Dimmer Reolink_ch04_WhiteLedBright "ch04 – Spotlight-Helligkeit [%d %%]"  (gReolink_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:wlBright" }
+
+Switch Reolink_ch04_Motion     "ch04 – Bewegung [%s]"                   (gReolink_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:motion" }
+Switch Reolink_ch04_AI_People  "ch04 – KI Person [%s]"                   (gReolink_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:aiPeople" }
+Switch Reolink_ch04_AI_Vehicle "ch04 – KI Fahrzeug [%s]"                 (gReolink_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:aiVehicle" }
+Switch Reolink_ch04_AI_DogCat  "ch04 – KI Tier [%s]"                     (gReolink_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:aiDogCat" }
+Switch Reolink_ch04_AI_Face    "ch04 – KI Gesicht [%s]"                  (gReolink_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:aiFace" }
+
+String Reolink_ch04_ChannelStatusRAW "ch04 – Channelstatus (RAW JSON)"   (gReolinkDebug_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:channelstatus_raw" }
+String Reolink_ch04_RAW_MdState       "ch04 – RAW MdState"               (gReolinkDebug_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:raw_md_state" }
+String Reolink_ch04_RAW_AiState       "ch04 – RAW AiState"               (gReolinkDebug_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:raw_ai_state" }
+String Reolink_ch04_RAW_PushV20       "ch04 – RAW PushV20"               (gReolinkDebug_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:raw_push_v20" }
+String Reolink_ch04_RAW_EmailV20      "ch04 – RAW EmailV20"              (gReolinkDebug_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:raw_email_v20" }
+String Reolink_ch04_RAW_AudioAlarm    "ch04 – RAW AudioAlarmV20"         (gReolinkDebug_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:raw_audio_alarm_v20" }
+String Reolink_ch04_RAW_WhiteLed      "ch04 – RAW WhiteLed"              (gReolinkDebug_ch04) { channel="mqtt:topic:mosquitto:rln36_ch04:raw_whiteled" }
+
+Group gReolink_ch05 "Kamera ch05" (gReolinkCams)
+Group gReolinkDebug_ch05 "Kamera ch05 – Debug" (gReolinkDebug)
+String Reolink_ch05_Name       "ch05 – Kameraname [%s]"               (gReolink_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:name" }
+Switch Reolink_ch05_Online     "ch05 – Online [%s]"                  (gReolink_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:online" }
+String Reolink_ch05_TypeInfo   "ch05 – Typ/Modell [%s]"               (gReolink_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:typeInfo" }
+String Reolink_ch05_Info       "ch05 – Info (JSON)"                   (gReolink_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:info" }
+String Reolink_ch05_Features   "ch05 – Funktionen (JSON)"             (gReolink_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:features" }
+String Reolink_ch05_StateJSON  "ch05 – Zustand (JSON)"                (gReolink_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:statejson" }
+String Reolink_ch05_Refresh    "ch05 – Aktualisieren (Befehl)"         (gReolink_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:refresh_cmd" }
+
+Switch Reolink_ch05_PushSchedule   "ch05 – Push-Zeitplan [%s]"             (gReolink_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:pushSched" }
+Switch Reolink_ch05_EmailSchedule  "ch05 – E-Mail-Zeitplan [%s]"          (gReolink_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:emailSched" }
+Switch Reolink_ch05_AudioAlarm     "ch05 – Sirene [%s]"                   (gReolink_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:audioAlarm" }
+Number Reolink_ch05_WhiteLedMode   "ch05 – Spotlight-Modus [%d]"          (gReolink_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:wlMode" }
+Dimmer Reolink_ch05_WhiteLedBright "ch05 – Spotlight-Helligkeit [%d %%]"  (gReolink_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:wlBright" }
+
+Switch Reolink_ch05_Motion     "ch05 – Bewegung [%s]"                   (gReolink_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:motion" }
+Switch Reolink_ch05_AI_People  "ch05 – KI Person [%s]"                   (gReolink_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:aiPeople" }
+Switch Reolink_ch05_AI_Vehicle "ch05 – KI Fahrzeug [%s]"                 (gReolink_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:aiVehicle" }
+Switch Reolink_ch05_AI_DogCat  "ch05 – KI Tier [%s]"                     (gReolink_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:aiDogCat" }
+Switch Reolink_ch05_AI_Face    "ch05 – KI Gesicht [%s]"                  (gReolink_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:aiFace" }
+
+String Reolink_ch05_ChannelStatusRAW "ch05 – Channelstatus (RAW JSON)"   (gReolinkDebug_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:channelstatus_raw" }
+String Reolink_ch05_RAW_MdState       "ch05 – RAW MdState"               (gReolinkDebug_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:raw_md_state" }
+String Reolink_ch05_RAW_AiState       "ch05 – RAW AiState"               (gReolinkDebug_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:raw_ai_state" }
+String Reolink_ch05_RAW_PushV20       "ch05 – RAW PushV20"               (gReolinkDebug_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:raw_push_v20" }
+String Reolink_ch05_RAW_EmailV20      "ch05 – RAW EmailV20"              (gReolinkDebug_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:raw_email_v20" }
+String Reolink_ch05_RAW_AudioAlarm    "ch05 – RAW AudioAlarmV20"         (gReolinkDebug_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:raw_audio_alarm_v20" }
+String Reolink_ch05_RAW_WhiteLed      "ch05 – RAW WhiteLed"              (gReolinkDebug_ch05) { channel="mqtt:topic:mosquitto:rln36_ch05:raw_whiteled" }
+
+Group gReolink_ch06 "Kamera ch06" (gReolinkCams)
+Group gReolinkDebug_ch06 "Kamera ch06 – Debug" (gReolinkDebug)
+String Reolink_ch06_Name       "ch06 – Kameraname [%s]"               (gReolink_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:name" }
+Switch Reolink_ch06_Online     "ch06 – Online [%s]"                  (gReolink_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:online" }
+String Reolink_ch06_TypeInfo   "ch06 – Typ/Modell [%s]"               (gReolink_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:typeInfo" }
+String Reolink_ch06_Info       "ch06 – Info (JSON)"                   (gReolink_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:info" }
+String Reolink_ch06_Features   "ch06 – Funktionen (JSON)"             (gReolink_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:features" }
+String Reolink_ch06_StateJSON  "ch06 – Zustand (JSON)"                (gReolink_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:statejson" }
+String Reolink_ch06_Refresh    "ch06 – Aktualisieren (Befehl)"         (gReolink_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:refresh_cmd" }
+
+Switch Reolink_ch06_PushSchedule   "ch06 – Push-Zeitplan [%s]"             (gReolink_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:pushSched" }
+Switch Reolink_ch06_EmailSchedule  "ch06 – E-Mail-Zeitplan [%s]"          (gReolink_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:emailSched" }
+Switch Reolink_ch06_AudioAlarm     "ch06 – Sirene [%s]"                   (gReolink_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:audioAlarm" }
+Number Reolink_ch06_WhiteLedMode   "ch06 – Spotlight-Modus [%d]"          (gReolink_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:wlMode" }
+Dimmer Reolink_ch06_WhiteLedBright "ch06 – Spotlight-Helligkeit [%d %%]"  (gReolink_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:wlBright" }
+
+Switch Reolink_ch06_Motion     "ch06 – Bewegung [%s]"                   (gReolink_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:motion" }
+Switch Reolink_ch06_AI_People  "ch06 – KI Person [%s]"                   (gReolink_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:aiPeople" }
+Switch Reolink_ch06_AI_Vehicle "ch06 – KI Fahrzeug [%s]"                 (gReolink_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:aiVehicle" }
+Switch Reolink_ch06_AI_DogCat  "ch06 – KI Tier [%s]"                     (gReolink_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:aiDogCat" }
+Switch Reolink_ch06_AI_Face    "ch06 – KI Gesicht [%s]"                  (gReolink_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:aiFace" }
+
+String Reolink_ch06_ChannelStatusRAW "ch06 – Channelstatus (RAW JSON)"   (gReolinkDebug_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:channelstatus_raw" }
+String Reolink_ch06_RAW_MdState       "ch06 – RAW MdState"               (gReolinkDebug_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:raw_md_state" }
+String Reolink_ch06_RAW_AiState       "ch06 – RAW AiState"               (gReolinkDebug_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:raw_ai_state" }
+String Reolink_ch06_RAW_PushV20       "ch06 – RAW PushV20"               (gReolinkDebug_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:raw_push_v20" }
+String Reolink_ch06_RAW_EmailV20      "ch06 – RAW EmailV20"              (gReolinkDebug_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:raw_email_v20" }
+String Reolink_ch06_RAW_AudioAlarm    "ch06 – RAW AudioAlarmV20"         (gReolinkDebug_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:raw_audio_alarm_v20" }
+String Reolink_ch06_RAW_WhiteLed      "ch06 – RAW WhiteLed"              (gReolinkDebug_ch06) { channel="mqtt:topic:mosquitto:rln36_ch06:raw_whiteled" }
+
+Group gReolink_ch07 "Kamera ch07" (gReolinkCams)
+Group gReolinkDebug_ch07 "Kamera ch07 – Debug" (gReolinkDebug)
+String Reolink_ch07_Name       "ch07 – Kameraname [%s]"               (gReolink_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:name" }
+Switch Reolink_ch07_Online     "ch07 – Online [%s]"                  (gReolink_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:online" }
+String Reolink_ch07_TypeInfo   "ch07 – Typ/Modell [%s]"               (gReolink_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:typeInfo" }
+String Reolink_ch07_Info       "ch07 – Info (JSON)"                   (gReolink_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:info" }
+String Reolink_ch07_Features   "ch07 – Funktionen (JSON)"             (gReolink_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:features" }
+String Reolink_ch07_StateJSON  "ch07 – Zustand (JSON)"                (gReolink_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:statejson" }
+String Reolink_ch07_Refresh    "ch07 – Aktualisieren (Befehl)"         (gReolink_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:refresh_cmd" }
+
+Switch Reolink_ch07_PushSchedule   "ch07 – Push-Zeitplan [%s]"             (gReolink_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:pushSched" }
+Switch Reolink_ch07_EmailSchedule  "ch07 – E-Mail-Zeitplan [%s]"          (gReolink_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:emailSched" }
+Switch Reolink_ch07_AudioAlarm     "ch07 – Sirene [%s]"                   (gReolink_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:audioAlarm" }
+Number Reolink_ch07_WhiteLedMode   "ch07 – Spotlight-Modus [%d]"          (gReolink_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:wlMode" }
+Dimmer Reolink_ch07_WhiteLedBright "ch07 – Spotlight-Helligkeit [%d %%]"  (gReolink_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:wlBright" }
+
+Switch Reolink_ch07_Motion     "ch07 – Bewegung [%s]"                   (gReolink_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:motion" }
+Switch Reolink_ch07_AI_People  "ch07 – KI Person [%s]"                   (gReolink_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:aiPeople" }
+Switch Reolink_ch07_AI_Vehicle "ch07 – KI Fahrzeug [%s]"                 (gReolink_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:aiVehicle" }
+Switch Reolink_ch07_AI_DogCat  "ch07 – KI Tier [%s]"                     (gReolink_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:aiDogCat" }
+Switch Reolink_ch07_AI_Face    "ch07 – KI Gesicht [%s]"                  (gReolink_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:aiFace" }
+
+String Reolink_ch07_ChannelStatusRAW "ch07 – Channelstatus (RAW JSON)"   (gReolinkDebug_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:channelstatus_raw" }
+String Reolink_ch07_RAW_MdState       "ch07 – RAW MdState"               (gReolinkDebug_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:raw_md_state" }
+String Reolink_ch07_RAW_AiState       "ch07 – RAW AiState"               (gReolinkDebug_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:raw_ai_state" }
+String Reolink_ch07_RAW_PushV20       "ch07 – RAW PushV20"               (gReolinkDebug_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:raw_push_v20" }
+String Reolink_ch07_RAW_EmailV20      "ch07 – RAW EmailV20"              (gReolinkDebug_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:raw_email_v20" }
+String Reolink_ch07_RAW_AudioAlarm    "ch07 – RAW AudioAlarmV20"         (gReolinkDebug_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:raw_audio_alarm_v20" }
+String Reolink_ch07_RAW_WhiteLed      "ch07 – RAW WhiteLed"              (gReolinkDebug_ch07) { channel="mqtt:topic:mosquitto:rln36_ch07:raw_whiteled" }
+
+Group gReolink_ch08 "Kamera ch08" (gReolinkCams)
+Group gReolinkDebug_ch08 "Kamera ch08 – Debug" (gReolinkDebug)
+String Reolink_ch08_Name       "ch08 – Kameraname [%s]"               (gReolink_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:name" }
+Switch Reolink_ch08_Online     "ch08 – Online [%s]"                  (gReolink_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:online" }
+String Reolink_ch08_TypeInfo   "ch08 – Typ/Modell [%s]"               (gReolink_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:typeInfo" }
+String Reolink_ch08_Info       "ch08 – Info (JSON)"                   (gReolink_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:info" }
+String Reolink_ch08_Features   "ch08 – Funktionen (JSON)"             (gReolink_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:features" }
+String Reolink_ch08_StateJSON  "ch08 – Zustand (JSON)"                (gReolink_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:statejson" }
+String Reolink_ch08_Refresh    "ch08 – Aktualisieren (Befehl)"         (gReolink_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:refresh_cmd" }
+
+Switch Reolink_ch08_PushSchedule   "ch08 – Push-Zeitplan [%s]"             (gReolink_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:pushSched" }
+Switch Reolink_ch08_EmailSchedule  "ch08 – E-Mail-Zeitplan [%s]"          (gReolink_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:emailSched" }
+Switch Reolink_ch08_AudioAlarm     "ch08 – Sirene [%s]"                   (gReolink_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:audioAlarm" }
+Number Reolink_ch08_WhiteLedMode   "ch08 – Spotlight-Modus [%d]"          (gReolink_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:wlMode" }
+Dimmer Reolink_ch08_WhiteLedBright "ch08 – Spotlight-Helligkeit [%d %%]"  (gReolink_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:wlBright" }
+
+Switch Reolink_ch08_Motion     "ch08 – Bewegung [%s]"                   (gReolink_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:motion" }
+Switch Reolink_ch08_AI_People  "ch08 – KI Person [%s]"                   (gReolink_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:aiPeople" }
+Switch Reolink_ch08_AI_Vehicle "ch08 – KI Fahrzeug [%s]"                 (gReolink_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:aiVehicle" }
+Switch Reolink_ch08_AI_DogCat  "ch08 – KI Tier [%s]"                     (gReolink_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:aiDogCat" }
+Switch Reolink_ch08_AI_Face    "ch08 – KI Gesicht [%s]"                  (gReolink_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:aiFace" }
+
+String Reolink_ch08_ChannelStatusRAW "ch08 – Channelstatus (RAW JSON)"   (gReolinkDebug_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:channelstatus_raw" }
+String Reolink_ch08_RAW_MdState       "ch08 – RAW MdState"               (gReolinkDebug_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:raw_md_state" }
+String Reolink_ch08_RAW_AiState       "ch08 – RAW AiState"               (gReolinkDebug_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:raw_ai_state" }
+String Reolink_ch08_RAW_PushV20       "ch08 – RAW PushV20"               (gReolinkDebug_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:raw_push_v20" }
+String Reolink_ch08_RAW_EmailV20      "ch08 – RAW EmailV20"              (gReolinkDebug_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:raw_email_v20" }
+String Reolink_ch08_RAW_AudioAlarm    "ch08 – RAW AudioAlarmV20"         (gReolinkDebug_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:raw_audio_alarm_v20" }
+String Reolink_ch08_RAW_WhiteLed      "ch08 – RAW WhiteLed"              (gReolinkDebug_ch08) { channel="mqtt:topic:mosquitto:rln36_ch08:raw_whiteled" }
+
+Group gReolink_ch09 "Kamera ch09" (gReolinkCams)
+Group gReolinkDebug_ch09 "Kamera ch09 – Debug" (gReolinkDebug)
+String Reolink_ch09_Name       "ch09 – Kameraname [%s]"               (gReolink_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:name" }
+Switch Reolink_ch09_Online     "ch09 – Online [%s]"                  (gReolink_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:online" }
+String Reolink_ch09_TypeInfo   "ch09 – Typ/Modell [%s]"               (gReolink_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:typeInfo" }
+String Reolink_ch09_Info       "ch09 – Info (JSON)"                   (gReolink_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:info" }
+String Reolink_ch09_Features   "ch09 – Funktionen (JSON)"             (gReolink_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:features" }
+String Reolink_ch09_StateJSON  "ch09 – Zustand (JSON)"                (gReolink_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:statejson" }
+String Reolink_ch09_Refresh    "ch09 – Aktualisieren (Befehl)"         (gReolink_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:refresh_cmd" }
+
+Switch Reolink_ch09_PushSchedule   "ch09 – Push-Zeitplan [%s]"             (gReolink_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:pushSched" }
+Switch Reolink_ch09_EmailSchedule  "ch09 – E-Mail-Zeitplan [%s]"          (gReolink_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:emailSched" }
+Switch Reolink_ch09_AudioAlarm     "ch09 – Sirene [%s]"                   (gReolink_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:audioAlarm" }
+Number Reolink_ch09_WhiteLedMode   "ch09 – Spotlight-Modus [%d]"          (gReolink_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:wlMode" }
+Dimmer Reolink_ch09_WhiteLedBright "ch09 – Spotlight-Helligkeit [%d %%]"  (gReolink_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:wlBright" }
+
+Switch Reolink_ch09_Motion     "ch09 – Bewegung [%s]"                   (gReolink_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:motion" }
+Switch Reolink_ch09_AI_People  "ch09 – KI Person [%s]"                   (gReolink_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:aiPeople" }
+Switch Reolink_ch09_AI_Vehicle "ch09 – KI Fahrzeug [%s]"                 (gReolink_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:aiVehicle" }
+Switch Reolink_ch09_AI_DogCat  "ch09 – KI Tier [%s]"                     (gReolink_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:aiDogCat" }
+Switch Reolink_ch09_AI_Face    "ch09 – KI Gesicht [%s]"                  (gReolink_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:aiFace" }
+
+String Reolink_ch09_ChannelStatusRAW "ch09 – Channelstatus (RAW JSON)"   (gReolinkDebug_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:channelstatus_raw" }
+String Reolink_ch09_RAW_MdState       "ch09 – RAW MdState"               (gReolinkDebug_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:raw_md_state" }
+String Reolink_ch09_RAW_AiState       "ch09 – RAW AiState"               (gReolinkDebug_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:raw_ai_state" }
+String Reolink_ch09_RAW_PushV20       "ch09 – RAW PushV20"               (gReolinkDebug_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:raw_push_v20" }
+String Reolink_ch09_RAW_EmailV20      "ch09 – RAW EmailV20"              (gReolinkDebug_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:raw_email_v20" }
+String Reolink_ch09_RAW_AudioAlarm    "ch09 – RAW AudioAlarmV20"         (gReolinkDebug_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:raw_audio_alarm_v20" }
+String Reolink_ch09_RAW_WhiteLed      "ch09 – RAW WhiteLed"              (gReolinkDebug_ch09) { channel="mqtt:topic:mosquitto:rln36_ch09:raw_whiteled" }
+
+Group gReolink_ch10 "Kamera ch10" (gReolinkCams)
+Group gReolinkDebug_ch10 "Kamera ch10 – Debug" (gReolinkDebug)
+String Reolink_ch10_Name       "ch10 – Kameraname [%s]"               (gReolink_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:name" }
+Switch Reolink_ch10_Online     "ch10 – Online [%s]"                  (gReolink_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:online" }
+String Reolink_ch10_TypeInfo   "ch10 – Typ/Modell [%s]"               (gReolink_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:typeInfo" }
+String Reolink_ch10_Info       "ch10 – Info (JSON)"                   (gReolink_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:info" }
+String Reolink_ch10_Features   "ch10 – Funktionen (JSON)"             (gReolink_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:features" }
+String Reolink_ch10_StateJSON  "ch10 – Zustand (JSON)"                (gReolink_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:statejson" }
+String Reolink_ch10_Refresh    "ch10 – Aktualisieren (Befehl)"         (gReolink_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:refresh_cmd" }
+
+Switch Reolink_ch10_PushSchedule   "ch10 – Push-Zeitplan [%s]"             (gReolink_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:pushSched" }
+Switch Reolink_ch10_EmailSchedule  "ch10 – E-Mail-Zeitplan [%s]"          (gReolink_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:emailSched" }
+Switch Reolink_ch10_AudioAlarm     "ch10 – Sirene [%s]"                   (gReolink_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:audioAlarm" }
+Number Reolink_ch10_WhiteLedMode   "ch10 – Spotlight-Modus [%d]"          (gReolink_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:wlMode" }
+Dimmer Reolink_ch10_WhiteLedBright "ch10 – Spotlight-Helligkeit [%d %%]"  (gReolink_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:wlBright" }
+
+Switch Reolink_ch10_Motion     "ch10 – Bewegung [%s]"                   (gReolink_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:motion" }
+Switch Reolink_ch10_AI_People  "ch10 – KI Person [%s]"                   (gReolink_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:aiPeople" }
+Switch Reolink_ch10_AI_Vehicle "ch10 – KI Fahrzeug [%s]"                 (gReolink_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:aiVehicle" }
+Switch Reolink_ch10_AI_DogCat  "ch10 – KI Tier [%s]"                     (gReolink_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:aiDogCat" }
+Switch Reolink_ch10_AI_Face    "ch10 – KI Gesicht [%s]"                  (gReolink_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:aiFace" }
+
+String Reolink_ch10_ChannelStatusRAW "ch10 – Channelstatus (RAW JSON)"   (gReolinkDebug_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:channelstatus_raw" }
+String Reolink_ch10_RAW_MdState       "ch10 – RAW MdState"               (gReolinkDebug_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:raw_md_state" }
+String Reolink_ch10_RAW_AiState       "ch10 – RAW AiState"               (gReolinkDebug_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:raw_ai_state" }
+String Reolink_ch10_RAW_PushV20       "ch10 – RAW PushV20"               (gReolinkDebug_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:raw_push_v20" }
+String Reolink_ch10_RAW_EmailV20      "ch10 – RAW EmailV20"              (gReolinkDebug_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:raw_email_v20" }
+String Reolink_ch10_RAW_AudioAlarm    "ch10 – RAW AudioAlarmV20"         (gReolinkDebug_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:raw_audio_alarm_v20" }
+String Reolink_ch10_RAW_WhiteLed      "ch10 – RAW WhiteLed"              (gReolinkDebug_ch10) { channel="mqtt:topic:mosquitto:rln36_ch10:raw_whiteled" }
+
+Group gReolink_ch11 "Kamera ch11" (gReolinkCams)
+Group gReolinkDebug_ch11 "Kamera ch11 – Debug" (gReolinkDebug)
+String Reolink_ch11_Name       "ch11 – Kameraname [%s]"               (gReolink_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:name" }
+Switch Reolink_ch11_Online     "ch11 – Online [%s]"                  (gReolink_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:online" }
+String Reolink_ch11_TypeInfo   "ch11 – Typ/Modell [%s]"               (gReolink_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:typeInfo" }
+String Reolink_ch11_Info       "ch11 – Info (JSON)"                   (gReolink_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:info" }
+String Reolink_ch11_Features   "ch11 – Funktionen (JSON)"             (gReolink_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:features" }
+String Reolink_ch11_StateJSON  "ch11 – Zustand (JSON)"                (gReolink_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:statejson" }
+String Reolink_ch11_Refresh    "ch11 – Aktualisieren (Befehl)"         (gReolink_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:refresh_cmd" }
+
+Switch Reolink_ch11_PushSchedule   "ch11 – Push-Zeitplan [%s]"             (gReolink_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:pushSched" }
+Switch Reolink_ch11_EmailSchedule  "ch11 – E-Mail-Zeitplan [%s]"          (gReolink_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:emailSched" }
+Switch Reolink_ch11_AudioAlarm     "ch11 – Sirene [%s]"                   (gReolink_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:audioAlarm" }
+Number Reolink_ch11_WhiteLedMode   "ch11 – Spotlight-Modus [%d]"          (gReolink_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:wlMode" }
+Dimmer Reolink_ch11_WhiteLedBright "ch11 – Spotlight-Helligkeit [%d %%]"  (gReolink_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:wlBright" }
+
+Switch Reolink_ch11_Motion     "ch11 – Bewegung [%s]"                   (gReolink_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:motion" }
+Switch Reolink_ch11_AI_People  "ch11 – KI Person [%s]"                   (gReolink_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:aiPeople" }
+Switch Reolink_ch11_AI_Vehicle "ch11 – KI Fahrzeug [%s]"                 (gReolink_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:aiVehicle" }
+Switch Reolink_ch11_AI_DogCat  "ch11 – KI Tier [%s]"                     (gReolink_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:aiDogCat" }
+Switch Reolink_ch11_AI_Face    "ch11 – KI Gesicht [%s]"                  (gReolink_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:aiFace" }
+
+String Reolink_ch11_ChannelStatusRAW "ch11 – Channelstatus (RAW JSON)"   (gReolinkDebug_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:channelstatus_raw" }
+String Reolink_ch11_RAW_MdState       "ch11 – RAW MdState"               (gReolinkDebug_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:raw_md_state" }
+String Reolink_ch11_RAW_AiState       "ch11 – RAW AiState"               (gReolinkDebug_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:raw_ai_state" }
+String Reolink_ch11_RAW_PushV20       "ch11 – RAW PushV20"               (gReolinkDebug_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:raw_push_v20" }
+String Reolink_ch11_RAW_EmailV20      "ch11 – RAW EmailV20"              (gReolinkDebug_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:raw_email_v20" }
+String Reolink_ch11_RAW_AudioAlarm    "ch11 – RAW AudioAlarmV20"         (gReolinkDebug_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:raw_audio_alarm_v20" }
+String Reolink_ch11_RAW_WhiteLed      "ch11 – RAW WhiteLed"              (gReolinkDebug_ch11) { channel="mqtt:topic:mosquitto:rln36_ch11:raw_whiteled" }
+
+Group gReolink_ch12 "Kamera ch12" (gReolinkCams)
+Group gReolinkDebug_ch12 "Kamera ch12 – Debug" (gReolinkDebug)
+String Reolink_ch12_Name       "ch12 – Kameraname [%s]"               (gReolink_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:name" }
+Switch Reolink_ch12_Online     "ch12 – Online [%s]"                  (gReolink_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:online" }
+String Reolink_ch12_TypeInfo   "ch12 – Typ/Modell [%s]"               (gReolink_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:typeInfo" }
+String Reolink_ch12_Info       "ch12 – Info (JSON)"                   (gReolink_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:info" }
+String Reolink_ch12_Features   "ch12 – Funktionen (JSON)"             (gReolink_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:features" }
+String Reolink_ch12_StateJSON  "ch12 – Zustand (JSON)"                (gReolink_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:statejson" }
+String Reolink_ch12_Refresh    "ch12 – Aktualisieren (Befehl)"         (gReolink_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:refresh_cmd" }
+
+Switch Reolink_ch12_PushSchedule   "ch12 – Push-Zeitplan [%s]"             (gReolink_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:pushSched" }
+Switch Reolink_ch12_EmailSchedule  "ch12 – E-Mail-Zeitplan [%s]"          (gReolink_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:emailSched" }
+Switch Reolink_ch12_AudioAlarm     "ch12 – Sirene [%s]"                   (gReolink_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:audioAlarm" }
+Number Reolink_ch12_WhiteLedMode   "ch12 – Spotlight-Modus [%d]"          (gReolink_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:wlMode" }
+Dimmer Reolink_ch12_WhiteLedBright "ch12 – Spotlight-Helligkeit [%d %%]"  (gReolink_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:wlBright" }
+
+Switch Reolink_ch12_Motion     "ch12 – Bewegung [%s]"                   (gReolink_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:motion" }
+Switch Reolink_ch12_AI_People  "ch12 – KI Person [%s]"                   (gReolink_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:aiPeople" }
+Switch Reolink_ch12_AI_Vehicle "ch12 – KI Fahrzeug [%s]"                 (gReolink_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:aiVehicle" }
+Switch Reolink_ch12_AI_DogCat  "ch12 – KI Tier [%s]"                     (gReolink_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:aiDogCat" }
+Switch Reolink_ch12_AI_Face    "ch12 – KI Gesicht [%s]"                  (gReolink_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:aiFace" }
+
+String Reolink_ch12_ChannelStatusRAW "ch12 – Channelstatus (RAW JSON)"   (gReolinkDebug_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:channelstatus_raw" }
+String Reolink_ch12_RAW_MdState       "ch12 – RAW MdState"               (gReolinkDebug_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:raw_md_state" }
+String Reolink_ch12_RAW_AiState       "ch12 – RAW AiState"               (gReolinkDebug_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:raw_ai_state" }
+String Reolink_ch12_RAW_PushV20       "ch12 – RAW PushV20"               (gReolinkDebug_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:raw_push_v20" }
+String Reolink_ch12_RAW_EmailV20      "ch12 – RAW EmailV20"              (gReolinkDebug_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:raw_email_v20" }
+String Reolink_ch12_RAW_AudioAlarm    "ch12 – RAW AudioAlarmV20"         (gReolinkDebug_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:raw_audio_alarm_v20" }
+String Reolink_ch12_RAW_WhiteLed      "ch12 – RAW WhiteLed"              (gReolinkDebug_ch12) { channel="mqtt:topic:mosquitto:rln36_ch12:raw_whiteled" }
+
+Group gReolink_ch13 "Kamera ch13" (gReolinkCams)
+Group gReolinkDebug_ch13 "Kamera ch13 – Debug" (gReolinkDebug)
+String Reolink_ch13_Name       "ch13 – Kameraname [%s]"               (gReolink_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:name" }
+Switch Reolink_ch13_Online     "ch13 – Online [%s]"                  (gReolink_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:online" }
+String Reolink_ch13_TypeInfo   "ch13 – Typ/Modell [%s]"               (gReolink_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:typeInfo" }
+String Reolink_ch13_Info       "ch13 – Info (JSON)"                   (gReolink_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:info" }
+String Reolink_ch13_Features   "ch13 – Funktionen (JSON)"             (gReolink_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:features" }
+String Reolink_ch13_StateJSON  "ch13 – Zustand (JSON)"                (gReolink_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:statejson" }
+String Reolink_ch13_Refresh    "ch13 – Aktualisieren (Befehl)"         (gReolink_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:refresh_cmd" }
+
+Switch Reolink_ch13_PushSchedule   "ch13 – Push-Zeitplan [%s]"             (gReolink_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:pushSched" }
+Switch Reolink_ch13_EmailSchedule  "ch13 – E-Mail-Zeitplan [%s]"          (gReolink_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:emailSched" }
+Switch Reolink_ch13_AudioAlarm     "ch13 – Sirene [%s]"                   (gReolink_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:audioAlarm" }
+Number Reolink_ch13_WhiteLedMode   "ch13 – Spotlight-Modus [%d]"          (gReolink_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:wlMode" }
+Dimmer Reolink_ch13_WhiteLedBright "ch13 – Spotlight-Helligkeit [%d %%]"  (gReolink_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:wlBright" }
+
+Switch Reolink_ch13_Motion     "ch13 – Bewegung [%s]"                   (gReolink_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:motion" }
+Switch Reolink_ch13_AI_People  "ch13 – KI Person [%s]"                   (gReolink_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:aiPeople" }
+Switch Reolink_ch13_AI_Vehicle "ch13 – KI Fahrzeug [%s]"                 (gReolink_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:aiVehicle" }
+Switch Reolink_ch13_AI_DogCat  "ch13 – KI Tier [%s]"                     (gReolink_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:aiDogCat" }
+Switch Reolink_ch13_AI_Face    "ch13 – KI Gesicht [%s]"                  (gReolink_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:aiFace" }
+
+String Reolink_ch13_ChannelStatusRAW "ch13 – Channelstatus (RAW JSON)"   (gReolinkDebug_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:channelstatus_raw" }
+String Reolink_ch13_RAW_MdState       "ch13 – RAW MdState"               (gReolinkDebug_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:raw_md_state" }
+String Reolink_ch13_RAW_AiState       "ch13 – RAW AiState"               (gReolinkDebug_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:raw_ai_state" }
+String Reolink_ch13_RAW_PushV20       "ch13 – RAW PushV20"               (gReolinkDebug_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:raw_push_v20" }
+String Reolink_ch13_RAW_EmailV20      "ch13 – RAW EmailV20"              (gReolinkDebug_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:raw_email_v20" }
+String Reolink_ch13_RAW_AudioAlarm    "ch13 – RAW AudioAlarmV20"         (gReolinkDebug_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:raw_audio_alarm_v20" }
+String Reolink_ch13_RAW_WhiteLed      "ch13 – RAW WhiteLed"              (gReolinkDebug_ch13) { channel="mqtt:topic:mosquitto:rln36_ch13:raw_whiteled" }
+
+Group gReolink_ch14 "Kamera ch14" (gReolinkCams)
+Group gReolinkDebug_ch14 "Kamera ch14 – Debug" (gReolinkDebug)
+String Reolink_ch14_Name       "ch14 – Kameraname [%s]"               (gReolink_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:name" }
+Switch Reolink_ch14_Online     "ch14 – Online [%s]"                  (gReolink_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:online" }
+String Reolink_ch14_TypeInfo   "ch14 – Typ/Modell [%s]"               (gReolink_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:typeInfo" }
+String Reolink_ch14_Info       "ch14 – Info (JSON)"                   (gReolink_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:info" }
+String Reolink_ch14_Features   "ch14 – Funktionen (JSON)"             (gReolink_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:features" }
+String Reolink_ch14_StateJSON  "ch14 – Zustand (JSON)"                (gReolink_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:statejson" }
+String Reolink_ch14_Refresh    "ch14 – Aktualisieren (Befehl)"         (gReolink_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:refresh_cmd" }
+
+Switch Reolink_ch14_PushSchedule   "ch14 – Push-Zeitplan [%s]"             (gReolink_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:pushSched" }
+Switch Reolink_ch14_EmailSchedule  "ch14 – E-Mail-Zeitplan [%s]"          (gReolink_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:emailSched" }
+Switch Reolink_ch14_AudioAlarm     "ch14 – Sirene [%s]"                   (gReolink_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:audioAlarm" }
+Number Reolink_ch14_WhiteLedMode   "ch14 – Spotlight-Modus [%d]"          (gReolink_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:wlMode" }
+Dimmer Reolink_ch14_WhiteLedBright "ch14 – Spotlight-Helligkeit [%d %%]"  (gReolink_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:wlBright" }
+
+Switch Reolink_ch14_Motion     "ch14 – Bewegung [%s]"                   (gReolink_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:motion" }
+Switch Reolink_ch14_AI_People  "ch14 – KI Person [%s]"                   (gReolink_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:aiPeople" }
+Switch Reolink_ch14_AI_Vehicle "ch14 – KI Fahrzeug [%s]"                 (gReolink_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:aiVehicle" }
+Switch Reolink_ch14_AI_DogCat  "ch14 – KI Tier [%s]"                     (gReolink_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:aiDogCat" }
+Switch Reolink_ch14_AI_Face    "ch14 – KI Gesicht [%s]"                  (gReolink_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:aiFace" }
+
+String Reolink_ch14_ChannelStatusRAW "ch14 – Channelstatus (RAW JSON)"   (gReolinkDebug_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:channelstatus_raw" }
+String Reolink_ch14_RAW_MdState       "ch14 – RAW MdState"               (gReolinkDebug_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:raw_md_state" }
+String Reolink_ch14_RAW_AiState       "ch14 – RAW AiState"               (gReolinkDebug_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:raw_ai_state" }
+String Reolink_ch14_RAW_PushV20       "ch14 – RAW PushV20"               (gReolinkDebug_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:raw_push_v20" }
+String Reolink_ch14_RAW_EmailV20      "ch14 – RAW EmailV20"              (gReolinkDebug_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:raw_email_v20" }
+String Reolink_ch14_RAW_AudioAlarm    "ch14 – RAW AudioAlarmV20"         (gReolinkDebug_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:raw_audio_alarm_v20" }
+String Reolink_ch14_RAW_WhiteLed      "ch14 – RAW WhiteLed"              (gReolinkDebug_ch14) { channel="mqtt:topic:mosquitto:rln36_ch14:raw_whiteled" }
+
+Group gReolink_ch15 "Kamera ch15" (gReolinkCams)
+Group gReolinkDebug_ch15 "Kamera ch15 – Debug" (gReolinkDebug)
+String Reolink_ch15_Name       "ch15 – Kameraname [%s]"               (gReolink_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:name" }
+Switch Reolink_ch15_Online     "ch15 – Online [%s]"                  (gReolink_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:online" }
+String Reolink_ch15_TypeInfo   "ch15 – Typ/Modell [%s]"               (gReolink_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:typeInfo" }
+String Reolink_ch15_Info       "ch15 – Info (JSON)"                   (gReolink_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:info" }
+String Reolink_ch15_Features   "ch15 – Funktionen (JSON)"             (gReolink_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:features" }
+String Reolink_ch15_StateJSON  "ch15 – Zustand (JSON)"                (gReolink_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:statejson" }
+String Reolink_ch15_Refresh    "ch15 – Aktualisieren (Befehl)"         (gReolink_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:refresh_cmd" }
+
+Switch Reolink_ch15_PushSchedule   "ch15 – Push-Zeitplan [%s]"             (gReolink_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:pushSched" }
+Switch Reolink_ch15_EmailSchedule  "ch15 – E-Mail-Zeitplan [%s]"          (gReolink_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:emailSched" }
+Switch Reolink_ch15_AudioAlarm     "ch15 – Sirene [%s]"                   (gReolink_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:audioAlarm" }
+Number Reolink_ch15_WhiteLedMode   "ch15 – Spotlight-Modus [%d]"          (gReolink_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:wlMode" }
+Dimmer Reolink_ch15_WhiteLedBright "ch15 – Spotlight-Helligkeit [%d %%]"  (gReolink_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:wlBright" }
+
+Switch Reolink_ch15_Motion     "ch15 – Bewegung [%s]"                   (gReolink_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:motion" }
+Switch Reolink_ch15_AI_People  "ch15 – KI Person [%s]"                   (gReolink_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:aiPeople" }
+Switch Reolink_ch15_AI_Vehicle "ch15 – KI Fahrzeug [%s]"                 (gReolink_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:aiVehicle" }
+Switch Reolink_ch15_AI_DogCat  "ch15 – KI Tier [%s]"                     (gReolink_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:aiDogCat" }
+Switch Reolink_ch15_AI_Face    "ch15 – KI Gesicht [%s]"                  (gReolink_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:aiFace" }
+
+String Reolink_ch15_ChannelStatusRAW "ch15 – Channelstatus (RAW JSON)"   (gReolinkDebug_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:channelstatus_raw" }
+String Reolink_ch15_RAW_MdState       "ch15 – RAW MdState"               (gReolinkDebug_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:raw_md_state" }
+String Reolink_ch15_RAW_AiState       "ch15 – RAW AiState"               (gReolinkDebug_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:raw_ai_state" }
+String Reolink_ch15_RAW_PushV20       "ch15 – RAW PushV20"               (gReolinkDebug_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:raw_push_v20" }
+String Reolink_ch15_RAW_EmailV20      "ch15 – RAW EmailV20"              (gReolinkDebug_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:raw_email_v20" }
+String Reolink_ch15_RAW_AudioAlarm    "ch15 – RAW AudioAlarmV20"         (gReolinkDebug_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:raw_audio_alarm_v20" }
+String Reolink_ch15_RAW_WhiteLed      "ch15 – RAW WhiteLed"              (gReolinkDebug_ch15) { channel="mqtt:topic:mosquitto:rln36_ch15:raw_whiteled" }
+
+Group gReolink_ch16 "Kamera ch16" (gReolinkCams)
+Group gReolinkDebug_ch16 "Kamera ch16 – Debug" (gReolinkDebug)
+String Reolink_ch16_Name       "ch16 – Kameraname [%s]"               (gReolink_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:name" }
+Switch Reolink_ch16_Online     "ch16 – Online [%s]"                  (gReolink_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:online" }
+String Reolink_ch16_TypeInfo   "ch16 – Typ/Modell [%s]"               (gReolink_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:typeInfo" }
+String Reolink_ch16_Info       "ch16 – Info (JSON)"                   (gReolink_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:info" }
+String Reolink_ch16_Features   "ch16 – Funktionen (JSON)"             (gReolink_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:features" }
+String Reolink_ch16_StateJSON  "ch16 – Zustand (JSON)"                (gReolink_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:statejson" }
+String Reolink_ch16_Refresh    "ch16 – Aktualisieren (Befehl)"         (gReolink_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:refresh_cmd" }
+
+Switch Reolink_ch16_PushSchedule   "ch16 – Push-Zeitplan [%s]"             (gReolink_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:pushSched" }
+Switch Reolink_ch16_EmailSchedule  "ch16 – E-Mail-Zeitplan [%s]"          (gReolink_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:emailSched" }
+Switch Reolink_ch16_AudioAlarm     "ch16 – Sirene [%s]"                   (gReolink_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:audioAlarm" }
+Number Reolink_ch16_WhiteLedMode   "ch16 – Spotlight-Modus [%d]"          (gReolink_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:wlMode" }
+Dimmer Reolink_ch16_WhiteLedBright "ch16 – Spotlight-Helligkeit [%d %%]"  (gReolink_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:wlBright" }
+
+Switch Reolink_ch16_Motion     "ch16 – Bewegung [%s]"                   (gReolink_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:motion" }
+Switch Reolink_ch16_AI_People  "ch16 – KI Person [%s]"                   (gReolink_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:aiPeople" }
+Switch Reolink_ch16_AI_Vehicle "ch16 – KI Fahrzeug [%s]"                 (gReolink_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:aiVehicle" }
+Switch Reolink_ch16_AI_DogCat  "ch16 – KI Tier [%s]"                     (gReolink_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:aiDogCat" }
+Switch Reolink_ch16_AI_Face    "ch16 – KI Gesicht [%s]"                  (gReolink_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:aiFace" }
+
+String Reolink_ch16_ChannelStatusRAW "ch16 – Channelstatus (RAW JSON)"   (gReolinkDebug_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:channelstatus_raw" }
+String Reolink_ch16_RAW_MdState       "ch16 – RAW MdState"               (gReolinkDebug_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:raw_md_state" }
+String Reolink_ch16_RAW_AiState       "ch16 – RAW AiState"               (gReolinkDebug_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:raw_ai_state" }
+String Reolink_ch16_RAW_PushV20       "ch16 – RAW PushV20"               (gReolinkDebug_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:raw_push_v20" }
+String Reolink_ch16_RAW_EmailV20      "ch16 – RAW EmailV20"              (gReolinkDebug_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:raw_email_v20" }
+String Reolink_ch16_RAW_AudioAlarm    "ch16 – RAW AudioAlarmV20"         (gReolinkDebug_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:raw_audio_alarm_v20" }
+String Reolink_ch16_RAW_WhiteLed      "ch16 – RAW WhiteLed"              (gReolinkDebug_ch16) { channel="mqtt:topic:mosquitto:rln36_ch16:raw_whiteled" }
+

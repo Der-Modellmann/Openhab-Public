@@ -1,0 +1,10 @@
+// ============================================================================
+// Datei      : google_keep_refresh.items
+// Bereich    : items
+// Zweck      : Statuskanal fuer Google Keep Dashboard Refresh
+// Stand      : 2026-07-30
+// ============================================================================
+
+Group gGoogleKeepDashboardRefresh "Google Keep Dashboard Refresh"
+
+String GoogleKeepDashboard_RefreshOutput "Keep Refresh Output [%s]" (gGoogleKeepDashboardRefresh) { channel="exec:command:google_keep_dashboard_refresh:output" }

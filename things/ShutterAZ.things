@@ -1,0 +1,39 @@
+// ============================================================================
+// Datei      : ShutterAZ.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Thing mqtt:topic:tasmota:ShutterAZ "ShutterAZ" (mqtt:broker:mosquitto) [ availabilityTopic="tele/ShutterAZ/LWT", payloadAvailable="Online", payloadNotAvailable="Offline" ] 
+{
+    Channels:
+        // Sonoff Basic / Sonoff S20 Smart Socket (Read and switch on-state)
+		
+        Type rollershutter : ShutterPosition  		[stateTopic="stat/ShutterAZ/ShutterPosition1",   commandTopic="cmnd/ShutterAZ/ShutterPosition1",
+            transformationPattern="JSONPATH:$.Shutter1.Position",
+            stop="STOP",
+            retained=false]
+
+        // Sonoff Pow (read current wattage; for read and switch on-state see above)
+        //Type number : Power        	[stateTopic="tele/ShutterAZ/SENSOR", transformationPattern="JSONPATH:$.ENERGY.Power"]
+
+        // devices including AM2301 temperature sensor
+        //Type number : Temperature  	[stateTopic="tele/ShutterAZ/SENSOR",  transformationPattern="JSONPATH:$.AM2301.Temperature"]
+		//Type number : Humidity  		[stateTopic="tele/ShutterAZ/SENSOR",  transformationPattern="JSONPATH:$.AM2301.Humidity"]
+        // Tasmota Status
+        Type string : Version      		[stateTopic="stat/ShutterAZ/STATUS2", transformationPattern="JSONPATH:$.StatusFWR.Version"]
+        Type switch : Reachable    		[stateTopic="tele/ShutterAZ/LWT",     transformationPattern="MAP:tasmota-reachable.map"]
+
+        // Diagnostics: Define specific for what you really need on a regular basis, use standalone MQTT client for troubleshooting
+        Type string : RestartReason 	[stateTopic="tele/ShutterAZ/INFO3", transformationPattern="JSONPATH:$.Info3.RestartReason"]
+        // old one, have to query it
+        Type string : Version2      	[stateTopic="stat/ShutterAZ/STATUS2", transformationPattern="JSONPATH:$.StatusFWR.Version"]
+        // new one - comes for free at startup
+        Type string : Version       	[stateTopic="tele/ShutterAZ/INFO1", transformationPattern="JSONPATH:$.Info1.Version"]
+        Type number : RSSI          	[stateTopic="tele/ShutterAZ/STATE", transformationPattern="JSONPATH:$.Wifi.RSSI"]
+        Type string : WifiDowntime  	[stateTopic="tele/ShutterAZ/STATE", transformationPattern="JSONPATH:$.Wifi.Downtime"]
+        Type number : LoadAvg       	[stateTopic="tele/ShutterAZ/STATE", transformationPattern="JSONPATH:$.LoadAvg"]
+        //Type number : Uptime        	[stateTopic="tele/ShutterAZ/STATE", transformationPattern="JSONPATH:$.Uptime"]
+        Type string : Result        	[stateTopic="stat/ShutterAZ/RESULT"]
+}

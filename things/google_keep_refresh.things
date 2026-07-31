@@ -1,0 +1,13 @@
+// ============================================================================
+// Datei      : google_keep_refresh.things
+// Bereich    : things
+// Zweck      : Exec-Refresh fuer Google Keep Dashboard Feeds
+// Stand      : 2026-07-30
+// ============================================================================
+
+Thing exec:command:google_keep_dashboard_refresh "Google Keep Dashboard Refresh" [
+    command="/usr/bin/env bash /etc/openhab/html/google-tv-dashboard/refresh-google-keep-lists.sh",
+    interval=300,
+    timeout=240,
+    autorun=true
+]

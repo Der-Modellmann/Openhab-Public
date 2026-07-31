@@ -1,0 +1,13 @@
+// ============================================================================
+// Datei      : Astro.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+DateTime Sonnenuntergang            "Sonnenuntergang [%1$tH:%1$tM]"         	                    <sunset>                        { channel="astro:sun:local:set#start" }
+DateTime Sonnenaufgang      	    "Sonnenaufgang [%1$tH:%1$tM]"        	                    <sunrise>     	                { channel="astro:sun:local:rise#start" }
+
+
+DateTime Abenddaemmerung            "Abenddämmerung [%1$tH:%1$tM]"         	                    <sunset>                        { channel="astro:sun:local:civilDusk#start" }
+																																	  

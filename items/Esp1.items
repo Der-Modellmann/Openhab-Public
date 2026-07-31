@@ -1,0 +1,29 @@
+// ============================================================================
+// Datei      : Esp1.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Switch 			Esp1_PowerSwitch              "Esp1 PowerSwitch"             		{channel="mqtt:topic:tasmota:Esp1:PowerSwitch"}  
+
+// device specific properties																			
+Number 			Esp1_Temp 					"Temperatur [%.1f °C]" 			<temperature> 	{channel="mqtt:topic:tasmota:Esp1:Temperature"}
+Number 			Esp1_Hum 					"Luftfeuchtigkeit [%.1f %%]" 	<humidity> 		{channel="mqtt:topic:tasmota:Esp1:Humidity"}
+//Number 		Esp1_Power          		"Power [%.1f W]"                 				{channel="mqtt:topic:tasmota:Esp1:Power"}
+
+// Tasmota Status
+String             	Esp1_TasmotaVersion   			"Tasmota Version [%s]" {channel="mqtt:topic:tasmota:Esp1:Version", channel="mqtt:topic:tasmota:Esp1:Version2"}
+Switch             	Esp1_TasmotaReachable 			"Reachable"            {channel="mqtt:topic:tasmota:Esp1:Reachable"}
+
+// Diagnostics
+String				Esp1_Tasmota_RestartReason 		"Restart Reason [%s]"  {channel="mqtt:topic:tasmota:Esp1:RestartReason"}
+Number	 			Esp1_Tasmota_RSSI          		"Signal [%d %%]"       {channel="mqtt:topic:tasmota:Esp1:RSSI"}
+String				Esp1_Tasmota_WifiDowntime  		"Wifi Downtime [%s]"   {channel="mqtt:topic:tasmota:Esp1:WifiDowntime"}
+Number				Esp1_Tasmota_LoadAvg       		"Load [%d %%]"         {channel="mqtt:topic:tasmota:Esp1:LoadAvg"}
+String				Esp1_Tasmota_Result        		"Result [%s]"          {channel="mqtt:topic:tasmota:Esp1:Result"}
+//Number				Esp1_Tasmota_Uptime        		"Uptime [%.1f s]"      {channel="mqtt:topic:tasmota:Esp1:Uptime"}
+
+Number Esp1_dPoint				"Taupunkt [%.1f °C]"	<temperature>
+Number Esp1_absHum				"abs. Luftfeuchtigkeit [%.1f g/m³]"	<humidity>
+String	ShowMessageLueften  "[%s]"

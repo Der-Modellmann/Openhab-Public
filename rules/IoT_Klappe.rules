@@ -1,0 +1,137 @@
+// ============================================================================
+// Datei      : IoT_Klappe.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+import java.time.ZonedDateTime
+import java.util.Map
+
+// Entprellung (Doppelempfang verhindern)
+var ZonedDateTime lastScan = ZonedDateTime.now().minusSeconds(10)
+
+// Laender (optional erweiterbar)
+val Map<Integer, String> countryNames = newHashMap(
+  276 -> "Deutschland",
+  70  -> "Bosnien und Herzegowina"
+)
+
+// Chip-ID -> Name
+val Map<String, String> knownChips = newHashMap(
+  "070246000046875" -> "Helga",
+  "276095300065650" -> "Buddy",
+  "276094502050312" -> "Berta",
+  "276094502033994" -> "Bonny",
+  "276094502050311" -> "Cleo",
+  "276099200098996" -> "Der Testchip"
+)
+
+rule "RFID WL134 dekodieren (openHAB 5 / DSL)"
+when
+  Item RFID_Raw received update
+then
+  // 1) Entprellen
+  if (lastScan.isAfter(ZonedDateTime.now().minusSeconds(2))) { return; }
+  if (RFID_Raw.state == NULL || RFID_Raw.state == UNDEF) { return; }
+
+  // 2) Rohwert saeubern (nur HEX behalten)
+  var String raw = RFID_Raw.state.toString.trim.toUpperCase
+  raw = raw.replaceAll("[^0-9A-F]", "")
+  if (raw.length < 14) { return; }
+
+  // 3) Payload extrahieren
+  var String payload = ""
+
+  // Fall A: HEX-Dump der seriellen Bytes (02 ... 03)
+  if (raw.startsWith("02") && (raw.length % 2 == 0)) {
+
+    var int i = 2
+    var boolean stop = false
+
+    while ((i + 2 <= raw.length) && !stop) {
+      val int b = Integer::parseInt(raw.substring(i, i + 2), 16)
+
+      if (b == 3) { // ETX
+        stop = true
+      } else {
+        // Nur ASCII-Hexzeichen uebernehmen (0-9, A-F)
+        if ((b >= 0x30 && b <= 0x39) || (b >= 0x41 && b <= 0x46)) {
+          payload = payload + String::format("%c", b)
+        }
+      }
+
+      i = i + 2
+    }
+
+  } else {
+    // Fall B: direkter Payload
+    payload = raw
+  }
+
+  if (payload.length < 14) {
+    logWarn("RFID", "Payload zu kurz. RAW=" + raw + " PAYLOAD=" + payload)
+    return;
+  }
+
+  lastScan = ZonedDateTime.now()
+
+  // 4) WL134 Dekodierung:
+  // - erste 10 Zeichen: ID (rueckwaerts)
+  // - naechste 4 Zeichen: Country (rueckwaerts)
+  val String tagRev     = payload.substring(0, 10)
+  val String countryRev = payload.substring(10, 14)
+
+  val String tagHex     = new StringBuilder(tagRev).reverse.toString
+  val String countryHex = new StringBuilder(countryRev).reverse.toString
+
+  val long nationalId  = Long::parseLong(tagHex, 16)
+  val int  countryCode = Integer::parseInt(countryHex, 16)
+
+  val String fullId = String::format("%03d%012d", countryCode, nationalId)
+
+  // 5) Laendername
+  var String countryName = countryNames.get(countryCode)
+  if (countryName === null) {
+    countryName = "Unbekannt (" + String::format("%03d", countryCode) + ")"
+  }
+
+  // 6) Tiername (falls bekannt)
+  val String animalName = knownChips.get(fullId)
+  var String nameForLog = "unbekannt"
+  if (animalName !== null) {
+    nameForLog = animalName
+  }
+
+  // 7) Items updaten
+  RFID_Land.postUpdate(countryName)
+  RFID_TierID_Lang.postUpdate(fullId)
+
+  if (animalName !== null) {
+    RFID_TierID.postUpdate(animalName)
+  } else {
+    RFID_TierID.postUpdate(fullId)
+  }
+
+  // 8) Telegram Nachricht
+  val telegramAction = getActions("telegram", "telegram:telegramBot:Telegram_Bot")
+  if (telegramAction === null) {
+    logWarn("RFID", "Telegram Action nicht verfügbar (Binding/Thing UID prüfen).")
+  } else {
+    var String msg = ""
+    if (animalName !== null) {
+      msg = animalName + " geht durch die Klappe."
+    } else {
+      msg = "Unbekanntes Tier geht durch die Klappe. Transpondernummer: " + fullId
+    }
+    telegramAction.sendTelegram(msg)
+  }
+
+  // 9) Logging (inkl. Name)
+  logDebug("RFID",
+    "RAW=" + raw +
+    " PAYLOAD=" + payload +
+    " => " + fullId +
+    " (" + countryName + "), Tier=" + nameForLog
+  )
+end

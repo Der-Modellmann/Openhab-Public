@@ -1,0 +1,42 @@
+// ============================================================================
+// Datei      : WundergrounReceiver.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+//wundergroundupdatereceiver:wundergroundUpdateReceiver:IBADBE131:wind#winddir
+
+Number:Angle WS3500WindDir "Windrichtung [%.1f %unit%]" <wind> { channel="wundergroundupdatereceiver:wundergroundUpdateReceiver:WS3500:wind#winddir" }
+Number:Speed WS3500WindSpd "Windgeschwindigkeit [%.1f %unit%]" <wind> { channel="wundergroundupdatereceiver:wundergroundUpdateReceiver:WS3500:wind#windspeedmph" }
+
+//Temperature
+Number:Temperature WS3500OutTemp 	"Außentemperatur [%.1f %unit%]" <temperature> { channel="wundergroundupdatereceiver:wundergroundUpdateReceiver:WS3500:temperature#tempf" }
+Number:Temperature WS3500InTemp 	"Innentemperatur [%.1f %unit%]" <temperature> { channel="wundergroundupdatereceiver:wundergroundUpdateReceiver:WS3500:temperature#indoortempf" }
+
+//Humidity
+Number WS3500OutHum 	"Luftfeuchtigkeit [%.1f %%]" <humidity> { channel="wundergroundupdatereceiver:wundergroundUpdateReceiver:WS3500:humidity#humidity" }
+Number WS3500InHum 		"Luftfeuchtigkeit [%.1f %%]" <humidity> { channel="wundergroundupdatereceiver:wundergroundUpdateReceiver:WS3500:humidity#indoorhumidity" }
+
+//rain
+Number WS3500RainPerDay 		"Regen am Tag [%.1f]" <rain> { channel="wundergroundupdatereceiver:wundergroundUpdateReceiver:WS3500:rain#rainin" }
+
+// ----------------------------------------------------------------------------
+// Gefilterte & geglaettete Items (neu)
+// ----------------------------------------------------------------------------
+
+// Temperatur (aussen)
+Number:Temperature WS3500OutTempFiltered  "Außentemperatur (gefiltert) [%.1f %unit%]" <temperature>
+Number:Temperature WS3500OutTempSmoothed  "Außentemperatur (geglättet) [%.1f %unit%]" <temperature>
+
+// Temperatur (innen)
+Number:Temperature WS3500InTempFiltered   "Innentemperatur (gefiltert) [%.1f %unit%]"  <temperature>
+Number:Temperature WS3500InTempSmoothed   "Innentemperatur (geglättet) [%.1f %unit%]"  <temperature>
+
+// Luftfeuchte (aussen)
+Number WS3500OutHumFiltered               "Außen-Luftfeuchte (gefiltert) [%.1f %%]"    <humidity>
+Number WS3500OutHumSmoothed               "Außen-Luftfeuchte (geglättet) [%.1f %%]"    <humidity>
+
+// Luftfeuchte (innen)
+Number WS3500InHumFiltered                "Innen-Luftfeuchte (gefiltert) [%.1f %%]"    <humidity>
+Number WS3500InHumSmoothed                "Innen-Luftfeuchte (geglättet) [%.1f %%]"    <humidity>

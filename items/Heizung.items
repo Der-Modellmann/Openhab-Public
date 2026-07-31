@@ -1,0 +1,55 @@
+// ============================================================================
+// Datei      : Heizung.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+
+// ----------------------------------------------------------------------------
+// TV-Zimmer
+// ----------------------------------------------------------------------------
+Group   fernsehzimmer_thermostat	"Fernsehzimmer Thermostat"      																			[ "Thermostat" ]                           												
+Number  fernsehzimmer_temp   		"Akt. Temperatur [%.1f °C]"     	<temperature>	(fernsehzimmer_thermostat) 								[ "CurrentTemperature" ]							
+Number  fernsehzimmer_setpoint 		"Solltemperatur [%.1f °C]"  	<temperature>   (fernsehzimmer_thermostat,temp_ohne_schlafzimmer_werkstatt,AlleHeizungen)	[ "TargetTemperature" ]	
+String  fernsehzimmer_modus   		"Heizmodus [%s]"
+Switch  fernsehzimmer_thermostat_akku     
+Number  fernsehzimmer_valve         "Ventilstellung [%d %%]"
+
+
+
+
+// ----------------------------------------------------------------------------
+// Werkstatt
+// ----------------------------------------------------------------------------
+Group   werkstatt_thermostat   	"Werkstatt Thermostat"                                															[ "Thermostat" ] 											 
+Number  werkstatt_temp          "Akt. Temperatur [%.1f °C]"    <temperature>	(werkstatt_thermostat)    									[ "CurrentTemperature" ]  									    
+Number  werkstatt_setpoint      "Solltemperatur [%.1f °C]"     <temperature> 	(werkstatt_thermostat,AlleHeizungen)							[ "TargetTemperature" ]										
+String  werkstatt_modus         "Heizmodus [%s]"
+Switch  werkstatt_thermostat_akku     
+Switch  werkstatt_fenster_akku
+Number  werkstatt_valve             "Ventilstellung [%d %%]"
+
+Contact werkstatt_kontakt       "Werkstattfenster [%s]"
+
+
+// ----------------------------------------------------------------------------
+// rules
+// ----------------------------------------------------------------------------
+
+Number  TagesTemp_setpoint     	"Tagestemperatur [%.1f °C]"   	<temperature>
+Number  NachtTemp_setpoint     	"Nachttemperatur [%.1f °C]"   	<temperature>
+Switch  TempInterlock         	"Temperatursperre" 				<flowpipe>
+
+Number  WohnzimmerTagesTemp_setpoint     	"Tagestemperatur [%.1f °C]"   	<temperature>
+Number  WohnzimmerNachtTemp_setpoint     	"Nachttemperatur [%.1f °C]"   	<temperature>
+Number  KuecheTagesTemp_setpoint     		"Tagestemperatur [%.1f °C]"   	<temperature>
+Number  KuecheNachtTemp_setpoint     		"Nachttemperatur [%.1f °C]"   	<temperature>
+Number  FernsehzimmerTagesTemp_setpoint     "Tagestemperatur [%.1f °C]"   	<temperature>
+Number  FernsehzimmerNachtTemp_setpoint     "Nachttemperatur [%.1f °C]"   	<temperature>
+Number  SchlafzimmerTagesTemp_setpoint     	"Tagestemperatur [%.1f °C]"   	<temperature>
+Number  SchlafzimmerNachtTemp_setpoint     	"Nachttemperatur [%.1f °C]"   	<temperature>
+Number  WerkstattTagesTemp_setpoint     	"Tagestemperatur [%.1f °C]"   	<temperature>
+Number  WerkstattNachtTemp_setpoint     	"Nachttemperatur [%.1f °C]"   	<temperature>
+Number  BadTagesTemp_setpoint     			"Tagestemperatur [%.1f °C]"   	<temperature>
+Number  BadNachtTemp_setpoint     			"Nachttemperatur [%.1f °C]"   	<temperature>

@@ -1,0 +1,20 @@
+// ============================================================================
+// Datei      : ExterneGarageTor.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-07-29
+// ============================================================================
+
+Switch ExterneGarageTor_PowerSwitch         "Garagentor Externe Garage" <garagedoor> { channel="mqtt:topic:tasmota:ExterneGarageTor:PowerSwitch" }
+
+// Tasmota Status
+String ExterneGarageTor_TasmotaVersion      "Tasmota Version [%s]" { channel="mqtt:topic:tasmota:ExterneGarageTor:Version" }
+Switch ExterneGarageTor_TasmotaReachable    "Reachable" <network>  { channel="mqtt:topic:tasmota:ExterneGarageTor:Reachable" }
+
+// Diagnostics
+String ExterneGarageTor_Tasmota_RestartReason "Restart Reason [%s]" { channel="mqtt:topic:tasmota:ExterneGarageTor:RestartReason" }
+Number ExterneGarageTor_Tasmota_RSSI          "Signal [%d %%]"      { channel="mqtt:topic:tasmota:ExterneGarageTor:RSSI" }
+String ExterneGarageTor_Tasmota_WifiDowntime  "Wifi Downtime [%s]"  { channel="mqtt:topic:tasmota:ExterneGarageTor:WifiDowntime" }
+Number ExterneGarageTor_Tasmota_LoadAvg       "Load [%d %%]"        { channel="mqtt:topic:tasmota:ExterneGarageTor:LoadAvg" }
+String ExterneGarageTor_Tasmota_Result        "Result [%s]"         { channel="mqtt:topic:tasmota:ExterneGarageTor:Result" }
+String ExterneGarageTor_Tasmota_Uptime        "Uptime [%s]"         { channel="mqtt:topic:tasmota:ExterneGarageTor:Uptime" }

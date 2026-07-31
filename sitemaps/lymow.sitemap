@@ -1,0 +1,167 @@
+sitemap lymow label="Lymow"
+{
+    Frame label="Lymow" {
+        Text label="Lymow Uebersicht" icon="robot" {
+            Text item=Lymow_Online
+            Text item=Lymow_Battery
+            Text item=Lymow_WorkStatus
+            Text item=Lymow_CutHeight
+            Text item=Lymow_CutSpeed
+            Text item=Lymow_CurrentZone
+            Text item=Lymow_TaskProgress
+            Text item=Lymow_ErrorMessage
+            Text item=Lymow_RtkQuality
+            Text item=Lymow_HorizontalAccuracy
+        }
+    }
+
+    Frame label="Steuerung" {
+        Selection item=Lymow_Action label="Aktion" mappings=[START="Start", PAUSE="Pause", DOCK="Dock", DOCK_CANCEL_TASK="Dock + Abbrechen", CANCEL_TASK="Stop + Reset", REFRESH="Refresh"]
+        Selection item=Lymow_StartZones label="Zonenstart" mappings=["DEFAULT"="Standard", "zyIXJMrf"="zyIXJMrf", "JvMIpBif"="JvMIpBif", "4bdnECwF"="4bdnECwF", "aAKhkw5D"="aAKhkw5D", "RVgQwfcs"="RVgQwfcs", "FQmZSiC0"="FQmZSiC0", "uKPypImZ"="uKPypImZ", "BHaACn63"="BHaACn63", "xu0VIeYl"="xu0VIeYl"]
+        Switch item=Lymow_AutoRecharge label="Auto Recharge"
+        Setpoint item=Lymow_RechargeThreshold label="Dock bei [%.0f %%]" minValue=5 maxValue=50 step=1
+        Setpoint item=Lymow_ResumeThreshold label="Weiter bei [%.0f %%]" minValue=50 maxValue=100 step=1
+    }
+
+    Frame label="Karte" {
+        Image url="http://192.0.2.10:8080/static/lymow/map.png" refresh=2000
+    }
+
+    Frame label="Status" {
+        Text item=Lymow_Charging
+        Text item=Lymow_Recharging
+        Text item=Lymow_TaskZones
+        Text item=Lymow_TaskArea
+        Text item=Lymow_MowTime
+        Text item=Lymow_NextSchedule
+        Text item=Lymow_LastMowDuration
+        Text item=Lymow_LastMowZones
+        Text item=Lymow_LastMowEndType
+        Text item=Lymow_AvailableZones
+    }
+
+    Frame label="Maehprofil" {
+        Text item=Lymow_CutHeight
+        Text item=Lymow_CutSpeed
+        Text item=Lymow_MoveSpeed
+    }
+
+    Frame label="Zonen" {
+        Text label="Zone zyIXJMrf" icon="floorplan" {
+            Text item=Lymow_ZoneData_zyIXJMrf_Name
+            Text item=Lymow_ZoneData_zyIXJMrf_Area
+            Text item=Lymow_ZoneData_zyIXJMrf_Enabled
+            Text item=Lymow_ZoneData_zyIXJMrf_InTask
+            Text item=Lymow_ZoneData_zyIXJMrf_Current
+            Text item=Lymow_ZoneData_zyIXJMrf_MowCount
+            Text item=Lymow_ZoneData_zyIXJMrf_LastSession
+            Text item=Lymow_ZoneData_zyIXJMrf_LastMowed
+        }
+        Text label="Zone JvMIpBif" icon="floorplan" {
+            Text item=Lymow_ZoneData_JvMIpBif_Name
+            Text item=Lymow_ZoneData_JvMIpBif_Area
+            Text item=Lymow_ZoneData_JvMIpBif_Enabled
+            Text item=Lymow_ZoneData_JvMIpBif_InTask
+            Text item=Lymow_ZoneData_JvMIpBif_Current
+            Text item=Lymow_ZoneData_JvMIpBif_MowCount
+            Text item=Lymow_ZoneData_JvMIpBif_LastSession
+            Text item=Lymow_ZoneData_JvMIpBif_LastMowed
+        }
+        Text label="Zone 4bdnECwF" icon="floorplan" {
+            Text item=Lymow_ZoneData_4bdnECwF_Name
+            Text item=Lymow_ZoneData_4bdnECwF_Area
+            Text item=Lymow_ZoneData_4bdnECwF_Enabled
+            Text item=Lymow_ZoneData_4bdnECwF_InTask
+            Text item=Lymow_ZoneData_4bdnECwF_Current
+            Text item=Lymow_ZoneData_4bdnECwF_MowCount
+            Text item=Lymow_ZoneData_4bdnECwF_LastSession
+            Text item=Lymow_ZoneData_4bdnECwF_LastMowed
+        }
+        Text label="Zone aAKhkw5D" icon="floorplan" {
+            Text item=Lymow_ZoneData_aAKhkw5D_Name
+            Text item=Lymow_ZoneData_aAKhkw5D_Area
+            Text item=Lymow_ZoneData_aAKhkw5D_Enabled
+            Text item=Lymow_ZoneData_aAKhkw5D_InTask
+            Text item=Lymow_ZoneData_aAKhkw5D_Current
+            Text item=Lymow_ZoneData_aAKhkw5D_MowCount
+            Text item=Lymow_ZoneData_aAKhkw5D_LastSession
+            Text item=Lymow_ZoneData_aAKhkw5D_LastMowed
+        }
+        Text label="Zone RVgQwfcs" icon="floorplan" {
+            Text item=Lymow_ZoneData_RVgQwfcs_Name
+            Text item=Lymow_ZoneData_RVgQwfcs_Area
+            Text item=Lymow_ZoneData_RVgQwfcs_Enabled
+            Text item=Lymow_ZoneData_RVgQwfcs_InTask
+            Text item=Lymow_ZoneData_RVgQwfcs_Current
+            Text item=Lymow_ZoneData_RVgQwfcs_MowCount
+            Text item=Lymow_ZoneData_RVgQwfcs_LastSession
+            Text item=Lymow_ZoneData_RVgQwfcs_LastMowed
+        }
+        Text label="Zone FQmZSiC0" icon="floorplan" {
+            Text item=Lymow_ZoneData_FQmZSiC0_Name
+            Text item=Lymow_ZoneData_FQmZSiC0_Area
+            Text item=Lymow_ZoneData_FQmZSiC0_Enabled
+            Text item=Lymow_ZoneData_FQmZSiC0_InTask
+            Text item=Lymow_ZoneData_FQmZSiC0_Current
+            Text item=Lymow_ZoneData_FQmZSiC0_MowCount
+            Text item=Lymow_ZoneData_FQmZSiC0_LastSession
+            Text item=Lymow_ZoneData_FQmZSiC0_LastMowed
+        }
+        Text label="Zone uKPypImZ" icon="floorplan" {
+            Text item=Lymow_ZoneData_uKPypImZ_Name
+            Text item=Lymow_ZoneData_uKPypImZ_Area
+            Text item=Lymow_ZoneData_uKPypImZ_Enabled
+            Text item=Lymow_ZoneData_uKPypImZ_InTask
+            Text item=Lymow_ZoneData_uKPypImZ_Current
+            Text item=Lymow_ZoneData_uKPypImZ_MowCount
+            Text item=Lymow_ZoneData_uKPypImZ_LastSession
+            Text item=Lymow_ZoneData_uKPypImZ_LastMowed
+        }
+        Text label="Zone BHaACn63" icon="floorplan" {
+            Text item=Lymow_ZoneData_BHaACn63_Name
+            Text item=Lymow_ZoneData_BHaACn63_Area
+            Text item=Lymow_ZoneData_BHaACn63_Enabled
+            Text item=Lymow_ZoneData_BHaACn63_InTask
+            Text item=Lymow_ZoneData_BHaACn63_Current
+            Text item=Lymow_ZoneData_BHaACn63_MowCount
+            Text item=Lymow_ZoneData_BHaACn63_LastSession
+            Text item=Lymow_ZoneData_BHaACn63_LastMowed
+        }
+        Text label="Zone xu0VIeYl" icon="floorplan" {
+            Text item=Lymow_ZoneData_xu0VIeYl_Name
+            Text item=Lymow_ZoneData_xu0VIeYl_Area
+            Text item=Lymow_ZoneData_xu0VIeYl_Enabled
+            Text item=Lymow_ZoneData_xu0VIeYl_InTask
+            Text item=Lymow_ZoneData_xu0VIeYl_Current
+            Text item=Lymow_ZoneData_xu0VIeYl_MowCount
+            Text item=Lymow_ZoneData_xu0VIeYl_LastSession
+            Text item=Lymow_ZoneData_xu0VIeYl_LastMowed
+        }
+    }
+
+    Frame label="Firmware" {
+        Text item=Lymow_FirmwareUpdateAvailable
+        Text item=Lymow_FirmwareUpdateInProgress
+        Text item=Lymow_FirmwareInstalledVersion
+        Text item=Lymow_FirmwareLatestVersion
+    }
+
+    Frame label="Diagnose" {
+        Text item=Lymow_ErrorCode
+        Text item=Lymow_WarningCode
+        Text item=Lymow_WifiSignal
+        Text item=Lymow_LteSignal
+        Text item=Lymow_Firmware
+        Text item=Lymow_IpAddress
+        Text item=Lymow_TaskArea
+        Text item=Lymow_TotalMappedArea
+        Text item=Lymow_MowerLatitude
+        Text item=Lymow_MowerLongitude
+        Text item=Lymow_RtkBaseLatitude
+        Text item=Lymow_RtkBaseLongitude
+        Text item=Lymow_Region
+        Text item=Lymow_ThingName
+        Text item=Lymow_DeviceName
+        Text item=Lymow_LastCommand
+    }
+}

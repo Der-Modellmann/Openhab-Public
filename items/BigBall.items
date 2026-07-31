@@ -1,0 +1,19 @@
+// ============================================================================
+// Datei      : BigBall.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-07-24
+// ============================================================================
+
+Switch BigBall "BigBall" (alle_lichter, schummerlicht) { ga="Light", channel="mqtt:topic:tasmota:BigBall:PowerSwitch" }
+
+// Tasmota Status
+String BigBall_TasmotaVersion   "Tasmota Version [%s]" { channel="mqtt:topic:tasmota:BigBall:Version", channel="mqtt:topic:tasmota:BigBall:Version2" }
+Switch BigBall_TasmotaReachable "Reachable"            { channel="mqtt:topic:tasmota:BigBall:Reachable" }
+
+// Diagnostics
+String BigBall_Tasmota_RestartReason "Restart Reason [%s]" { channel="mqtt:topic:tasmota:BigBall:RestartReason" }
+Number BigBall_Tasmota_RSSI          "Signal [%d %%]"      { channel="mqtt:topic:tasmota:BigBall:RSSI" }
+String BigBall_Tasmota_WifiDowntime  "Wifi Downtime [%s]"  { channel="mqtt:topic:tasmota:BigBall:WifiDowntime" }
+Number BigBall_Tasmota_LoadAvg       "Load [%d %%]"        { channel="mqtt:topic:tasmota:BigBall:LoadAvg" }
+String BigBall_Tasmota_Result        "Result [%s]"         { channel="mqtt:topic:tasmota:BigBall:Result" }

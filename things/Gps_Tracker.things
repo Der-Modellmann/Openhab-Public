@@ -1,0 +1,56 @@
+// ============================================================================
+// Datei      : Gps_Tracker.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Thing gpstracker:tracker:resident_a  "ResidentAus" [trackerId="resident_a"] {
+    Channels:
+            Type regionDistance : homeDistance "Distance from Home" [
+                regionName="Home",
+                regionCenterLocation="51.02417081524206,8.472546816054384",
+                regionRadius=200,
+				accuracyThreshold=40
+            ]
+			Type regionDistance : workDistance "Distance from Work" [
+                regionName="Work",
+                regionCenterLocation="50.9198494,8.4034041",
+                regionRadius=300,
+				accuracyThreshold=75
+            ]
+			Type regionDistance : 50KmDistance "Distance from 50Km" [
+                regionName="50Km",
+                regionCenterLocation="51.02417081524206,8.472546816054384",
+                regionRadius=50000,
+				accuracyThreshold=100
+            ]
+			Type regionDistance : sdiDistance "Distance from SDI" [
+                regionName="SDI",
+                regionCenterLocation="35.619496,-89.954004", //28.059663,-97.464829
+                regionRadius=2000,
+				accuracyThreshold=100
+            ]
+}
+
+Thing gpstracker:tracker:resident_b  "Resident B Position" [trackerId="resident_b"] {
+    Channels:
+            Type regionDistance : homeDistance "Distance from Home" [
+                regionName="Home",
+                regionCenterLocation="51.02417081524206,8.472546816054384",
+                regionRadius=150,
+				accuracyThreshold=40
+            ]
+			Type regionDistance : workDistance "Distance from Work" [
+                regionName="Work",
+                regionCenterLocation="50.920045081907766,8.40414005839284",
+                regionRadius=300,
+				accuracyThreshold=75
+            ]
+			Type regionDistance : 50KmDistance "Distance from 50Km" [
+                regionName="50Km",
+                regionCenterLocation="51.02417081524206,8.472546816054384",
+                regionRadius=50000,
+				accuracyThreshold=100
+            ]
+}

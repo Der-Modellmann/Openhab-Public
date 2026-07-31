@@ -1,0 +1,8 @@
+// ============================================================================
+// Datei      : Telegram.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Thing telegram:telegramBot:Telegram_Bot [ chatIds="123456789", botToken="<REDACTED_SECRET>" ]

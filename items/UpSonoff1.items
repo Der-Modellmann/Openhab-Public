@@ -1,0 +1,25 @@
+// ============================================================================
+// Datei      : UpSonoff1.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Switch				UpSonoff1_PowerSwitch           		"Wohnzimmer Deckenlampe"  (alle_lichter, schummerlicht)   		{ga="Light",channel="mqtt:topic:tasmota:UpSonoff1:PowerSwitch"}  
+
+// device specific properties
+//Number 			UpSonoff1_Temp 						"Temperatur [%.1f degC]" <temperature> {channel="mqtt:topic:tasmota:UpSonoff1:Temperature"}
+//Number 			UpSonoff1_Hum 						"Luftfeuchtigkeit [%.1f %%]" <humidity> {channel="mqtt:topic:tasmota:UpSonoff1:Humidity"}
+//Number 			UpSonoff1_Power          				"Power [%.1f W]"                      {channel="mqtt:topic:tasmota:UpSonoff1:Power"}
+
+// Tasmota Status
+String             	UpSonoff1_TasmotaVersion   			"Tasmota Version [%s]" {channel="mqtt:topic:tasmota:UpSonoff1:Version"}
+//Switch             	UpSonoff1_TasmotaReachable 			"Reachable"            {channel="mqtt:topic:tasmota:UpSonoff1:Reachable"}
+
+// Diagnostics
+String				UpSonoff1_Tasmota_RestartReason 		"Restart Reason [%s]"  {channel="mqtt:topic:tasmota:UpSonoff1:RestartReason"}
+Number	 			UpSonoff1_Tasmota_RSSI          		"Signal [%d %%]"       {channel="mqtt:topic:tasmota:UpSonoff1:RSSI"}
+String				UpSonoff1_Tasmota_WifiDowntime  		"Wifi Downtime [%s]"   {channel="mqtt:topic:tasmota:UpSonoff1:WifiDowntime"}
+Number				UpSonoff1_Tasmota_LoadAvg       		"Load [%d %%]"         {channel="mqtt:topic:tasmota:UpSonoff1:LoadAvg"}
+String				UpSonoff1_Tasmota_Result        		"Result [%s]"          {channel="mqtt:topic:tasmota:UpSonoff1:Result"}
+//String				UpSonoff1_Tasmota_Uptime        		"Uptime [%s]"      		{channel="mqtt:topic:tasmota:UpSonoff1:Uptime"}

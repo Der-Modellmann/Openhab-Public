@@ -1,0 +1,333 @@
+// ============================================================================
+// Datei      : RoboCock.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// Reload     : 2026-07-29 08:58
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Roborock - vollstaendiges Items File (alle Channels + Deutsch + Icons) // Thing UID: roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9
+// ----------------------------------------------------------------------------
+
+
+// ----------------------------------------------------------------------------
+// Gruppenstruktur
+// ----------------------------------------------------------------------------
+
+Group gRoborock "Roborock" <robot>
+
+Group gRoborockOverview "Übersicht" <status> (gRoborock)
+
+Group gRoborockActions "Aktionen" <settings> (gRoborock)
+
+Group gRoborockStatus "Status" <status> (gRoborock)
+Group gRoborockStatusState "Zustand" <status> (gRoborockStatus)
+Group gRoborockStatusCleaning "Reinigung" <robot> (gRoborockStatus)
+Group gRoborockStatusDevice "Gerät / Dock / Mop" <settings> (gRoborockStatus)
+
+Group gRoborockConsumables "Verschleiß" <settings> (gRoborock)
+Group gRoborockConsumablesPercent "Verschleiß (Prozent)" <settings> (gRoborockConsumables)
+Group gRoborockConsumablesTime "Verschleiß (Zeit)" <time> (gRoborockConsumables)
+
+Group gRoborockDND "Nicht stören" <moon> (gRoborock)
+
+Group gRoborockHistory "Historie" <chart> (gRoborock)
+
+Group gRoborockLastClean "Letzte Reinigung" <time> (gRoborock)
+Group gRoborockLastCleanTime "Letzte Reinigung (Zeiten)" <time> (gRoborockLastClean)
+Group gRoborockLastCleanResult "Letzte Reinigung (Ergebnis)" <status> (gRoborockLastClean)
+
+Group gRoborockMap "Karte" <chart> (gRoborock)
+
+Group gRoborockNetwork "Netzwerk" <network> (gRoborock)
+Group gRoborockInfo "Info / Zuordnungen" <text> (gRoborock)
+
+
+// ----------------------------------------------------------------------------
+// Aktionen
+// ----------------------------------------------------------------------------
+
+String RoboCock_Control "Steuerung [%s]" <robot> (gRoborockActions)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:actions#control" }
+
+String RoboCock_Commands "Direkter Befehl [%s]" <text> (gRoborockActions)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:actions#commands" }
+
+String RoboCock_RPC "Cloud-RPC [%s]" <text> (gRoborockActions)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:actions#rpc" }
+
+Number RoboCock_FanLevel "Saugstufe (Befehl) [%.0f]" <fan> (gRoborockActions)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:actions#fan" }
+
+Switch RoboCock_VacuumOnOff "Saugen EIN/AUS" <switch> (gRoborockActions)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:actions#vacuum" }
+
+Number RoboCock_Segment "Raumreinigung (room#) [%.0f]" <movecontrol> (gRoborockActions)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:actions#segment" }
+
+String RoboCock_Routine "Routine starten [%s]" <movecontrol> (gRoborockActions)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:actions#routine" }
+
+Switch RoboCock_Room_Flur2 "Raum Flur2" <switch> (gRoborockActions)
+Switch RoboCock_Room_Kueche1 "Raum Kueche1" <switch> (gRoborockActions)
+Switch RoboCock_Room_Speisekammer "Raum Speisekammer" <switch> (gRoborockActions)
+Switch RoboCock_Room_Schlafzimmer "Raum Schlafzimmer" <switch> (gRoborockActions)
+Switch RoboCock_Room_Flur1 "Raum Flur1" <switch> (gRoborockActions)
+Switch RoboCock_Room_Bad1 "Raum Bad1" <switch> (gRoborockActions)
+Switch RoboCock_Room_KellerEG "Raum Keller EG" <switch> (gRoborockActions)
+Switch RoboCock_Room_Flur "Raum Flur" <switch> (gRoborockActions)
+Switch RoboCock_RoomSelectionStart "Mehrraum Start" <movecontrol> (gRoborockActions)
+Switch RoboCock_RoomSelectionReset "Mehrraum Auswahl loeschen" <switch> (gRoborockActions)
+String RoboCock_RoomSelectionStatus "Mehrraum Status [%s]" <text> (gRoborockActions)
+
+Switch RoboCock_GA_Flur2Sauber "Flur zwei reinigen" <movecontrol> (gRoborockActions) { ga="Switch" [ name="Flur zwei reinigen", roomHint="Flur" ], synonyms="Flur zwei sauber, Flur 2 reinigen, Flur 2 sauber, mach Flur zwei sauber, reinige Flur zwei" }
+Switch RoboCock_GA_KuecheSauber "Kueche reinigen" <movecontrol> (gRoborockActions) { ga="Switch" [ name="Kueche reinigen", roomHint="Kueche" ], synonyms="Kueche sauber, mach die Kueche sauber, reinige die Kueche" }
+Switch RoboCock_GA_SpeisekammerSauber "Speisekammer reinigen" <movecontrol> (gRoborockActions) { ga="Switch" [ name="Speisekammer reinigen", roomHint="Kueche" ], synonyms="Speisekammer sauber, mach die Speisekammer sauber, reinige die Speisekammer" }
+Switch RoboCock_GA_SchlafzimmerSauber "Schlafzimmer reinigen" <movecontrol> (gRoborockActions) { ga="Switch" [ name="Schlafzimmer reinigen", roomHint="Schlafzimmer" ], synonyms="Schlafzimmer sauber, mach das Schlafzimmer sauber, reinige das Schlafzimmer" }
+Switch RoboCock_GA_Flur1Sauber "Flur eins reinigen" <movecontrol> (gRoborockActions) { ga="Switch" [ name="Flur eins reinigen", roomHint="Flur" ], synonyms="Flur eins sauber, Flur 1 reinigen, Flur 1 sauber, mach Flur eins sauber, reinige Flur eins" }
+Switch RoboCock_GA_BadSauber "Bad reinigen" <movecontrol> (gRoborockActions) { ga="Switch" [ name="Bad reinigen", roomHint="Bad" ], synonyms="Bad sauber, Badezimmer reinigen, Badezimmer sauber, mach das Bad sauber, reinige das Bad, mach das Badezimmer sauber, reinige das Badezimmer" }
+Switch RoboCock_GA_KellerEGSauber "Keller EG reinigen" <movecontrol> (gRoborockActions) { ga="Switch" [ name="Keller EG reinigen", roomHint="Keller" ], synonyms="Keller EG sauber, Keller Erdgeschoss reinigen, Keller Erdgeschoss sauber, mach den Keller sauber, reinige den Keller" }
+Switch RoboCock_GA_FlurSauber "Flur reinigen" <movecontrol> (gRoborockActions) { ga="Switch" [ name="Flur reinigen", roomHint="Flur" ], synonyms="Flur sauber, mach den Flur sauber, reinige den Flur" }
+
+Switch RoboCock_CollectDust "Staubabsaugung starten" <movecontrol> (gRoborockActions)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:actions#collect-dust" }
+
+Switch RoboCock_MopWashStart "Moppwäsche starten" <water> (gRoborockActions)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:actions#clean-mop-start" }
+
+Switch RoboCock_MopWashStop "Moppwäsche stoppen" <water> (gRoborockActions)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:actions#clean-mop-stop" }
+
+
+// ----------------------------------------------------------------------------
+// Status - Uebersicht (zusaetzlich in gRoborockOverview)
+// ----------------------------------------------------------------------------
+
+Number RoboCock_Battery "Batterie [%.0f %%]" <battery> (gRoborockStatusCleaning, gRoborockOverview)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#battery" }
+
+Switch RoboCock_InCleaning "Reinigung läuft [%s]" <robot> (gRoborockStatusCleaning, gRoborockOverview)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#in-cleaning" }
+
+Number:Dimensionless RoboCock_CleanPercent "Fortschritt [%d %%]" <line> (gRoborockStatusCleaning, gRoborockOverview)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#clean-percent" }
+
+Number RoboCock_CleanPercentUi "Fortschritt Anzeige [%.0f %%]" <line>
+
+Number:Time RoboCock_CleanTime "Reinigungszeit [%s]" <time> (gRoborockStatusCleaning, gRoborockOverview)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#clean-time" }
+
+Number:Area RoboCock_CleanArea "Reinigungsfläche [%.2f %unit%]" <floorplan> (gRoborockStatusCleaning, gRoborockOverview)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#clean-area" }
+
+String RoboCock_ErrorCode "Fehlercode [%s]" <error> (gRoborockStatusState, gRoborockOverview)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#error-code" }
+
+Switch RoboCock_DndEnabled "Nicht stören aktiv" <moon> (gRoborockDND, gRoborockOverview)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#dnd-enabled" }
+
+Image RoboCock_Map "Karte" <chart> (gRoborockMap, gRoborockOverview)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:cleaning#map" }
+
+
+// ----------------------------------------------------------------------------
+// Status - Zustand / IDs / Map&Segment Status
+// ----------------------------------------------------------------------------
+
+Number RoboCock_StateId "Status-ID [%.0f]" <status> (gRoborockStatusState)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#state-id" }
+
+Number RoboCock_DockStateId "Dock-Status-ID [%.0f]" <status> (gRoborockStatusState)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#dock-state-id" }
+
+Number RoboCock_ErrorId "Fehler-ID [%.0f]" <error> (gRoborockStatusState)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#error-id" }
+
+Switch RoboCock_MapPresent "Karte vorhanden" <chart> (gRoborockStatusCleaning)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#map-present" }
+
+String RoboCock_MapStatus "Kartenstatus [%s]" <status> (gRoborockStatusCleaning)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#map-status" }
+
+String RoboCock_SegmentStatus "Segmentstatus [%s]" <status> (gRoborockStatusCleaning)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#segment-status" }
+
+
+// ----------------------------------------------------------------------------
+// Status - Leistung / aktuelle Werte
+// ----------------------------------------------------------------------------
+
+Number RoboCock_FanPower "Saugkraft (aktuell) [%.0f]" <fan> (gRoborockStatusCleaning)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#fan-power" }
+
+
+// ----------------------------------------------------------------------------
+// Status - Geraet / Dock / Mop
+// ----------------------------------------------------------------------------
+
+Switch RoboCock_LedStatus "LEDs" <light> (gRoborockStatusDevice)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#led-status" }
+
+Switch RoboCock_LockStatus "Tastensperre" <lock> (gRoborockStatusDevice)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#lock-status" }
+
+Switch RoboCock_IsLocating "Roboter orten" <movecontrol> (gRoborockStatusDevice)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#is-locating" }
+
+Switch RoboCock_IsMopDrying "Mopp trocknet [%s]" <water> (gRoborockStatusDevice)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#is-mop-drying" }
+
+Switch RoboCock_MopForbidden "Rohstatus Mop-Verbot [%s]" <water> (gRoborockStatusDevice)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#mop-forbidden-enable" }
+
+Number RoboCock_WaterBoxMode "Wassertank-Modus [%.0f]" <water> (gRoborockStatusDevice)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#water-box-mode" }
+
+Switch RoboCock_WaterBoxStatus "Wassertank erkannt [%s]" <water> (gRoborockStatusDevice)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#water-box-status" }
+
+Number RoboCock_MopMode "Wischmodus [%.0f]" <water> (gRoborockStatusDevice)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#mop-mode" }
+
+Number:Time RoboCock_MopDryingTime "Mopp-Trockenzeit [%s]" <time> (gRoborockStatusDevice)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#mop-drying-time" }
+
+Switch RoboCock_WaterBoxCarriage "Wassertank eingesetzt [%s]" <water> (gRoborockStatusDevice)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:status#water-box-carriage-status" }
+
+
+// ----------------------------------------------------------------------------
+// Verschleiss - Prozent
+// ----------------------------------------------------------------------------
+
+Number RoboCock_MainBrushPct "Hauptbürste Rest [%.0f %%]" <settings> (gRoborockConsumablesPercent)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:consumables#main-brush-percent" }
+
+Number RoboCock_SideBrushPct "Seitenbürste Rest [%.0f %%]" <settings> (gRoborockConsumablesPercent)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:consumables#side-brush-percent" }
+
+Number RoboCock_FilterPct "Filter Rest [%.0f %%]" <settings> (gRoborockConsumablesPercent)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:consumables#filter-percent" }
+
+Number RoboCock_SensorDirtPct "Sensorreinigung Rest [%.0f %%]" <settings> (gRoborockConsumablesPercent)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:consumables#sensor-dirt-percent" }
+
+
+// ----------------------------------------------------------------------------
+// Verschleiss - Zeit
+// ----------------------------------------------------------------------------
+
+Number:Time RoboCock_MainBrushTime "Hauptbürste Zeit [%s]" <time> (gRoborockConsumablesTime)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:consumables#main-brush-time" }
+
+Number:Time RoboCock_SideBrushTime "Seitenbürste Zeit [%s]" <time> (gRoborockConsumablesTime)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:consumables#side-brush-time" }
+
+Number:Time RoboCock_FilterTime "Filter Zeit [%s]" <time> (gRoborockConsumablesTime)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:consumables#filter-time" }
+
+Number:Time RoboCock_SensorDirtTime "Sensorreinigung Zeit [%s]" <time> (gRoborockConsumablesTime)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:consumables#sensor-dirt-time" }
+
+String RoboCock_ConsumableReset "Verschleiß zurücksetzen [%s]" <settings> (gRoborockConsumables)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:consumables#consumable-reset" }
+
+
+// ----------------------------------------------------------------------------
+// Nicht stoeren (DND)
+// ----------------------------------------------------------------------------
+
+Switch RoboCock_DndFunction "Nicht stören Funktion" <moon> (gRoborockDND)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:dnd#dnd-function" }
+
+String RoboCock_DndStart "Nicht stören Start [%s]" <moon> (gRoborockDND)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:dnd#dnd-start" }
+
+String RoboCock_DndEnd "Nicht stören Ende [%s]" <moon> (gRoborockDND)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:dnd#dnd-end" }
+
+
+// ----------------------------------------------------------------------------
+// Historie
+// ----------------------------------------------------------------------------
+
+Number:Area RoboCock_TotalCleanArea "Gesamtfläche [%.2f %unit%]" <floorplan> (gRoborockHistory)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:history#total-clean-area" }
+
+Number:Time RoboCock_TotalCleanTime "Gesamtzeit [%s]" <time> (gRoborockHistory)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:history#total-clean-time" }
+
+Number RoboCock_TotalCleanCount "Gesamtreinigungen [%.0f]" <status> (gRoborockHistory)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:history#total-clean-count" }
+
+
+// ----------------------------------------------------------------------------
+// Letzte Reinigung - Zeiten
+// ----------------------------------------------------------------------------
+
+DateTime RoboCock_LastCleanStart "Start [%1$tF %1$tR]" <time> (gRoborockLastCleanTime)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:cleaning#last-clean-start-time" }
+
+DateTime RoboCock_LastCleanEnd "Ende [%1$tF %1$tR]" <time> (gRoborockLastCleanTime)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:cleaning#last-clean-end-time" }
+
+Number:Time RoboCock_LastCleanDuration "Dauer [%s]" <time> (gRoborockLastCleanTime)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:cleaning#last-clean-duration" }
+
+
+// ----------------------------------------------------------------------------
+// Letzte Reinigung - Ergebnis
+// ----------------------------------------------------------------------------
+
+Number:Area RoboCock_LastCleanArea "Fläche [%.2f %unit%]" <floorplan> (gRoborockLastCleanResult)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:cleaning#last-clean-area" }
+
+Number RoboCock_LastCleanError "Fehler [%.0f]" <error> (gRoborockLastCleanResult)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:cleaning#last-clean-error" }
+
+Number RoboCock_LastCleanFinish "Abgeschlossen [%.0f]" <status> (gRoborockLastCleanResult)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:cleaning#last-clean-finish" }
+
+Number RoboCock_LastCleanFinishReason "Abschlussgrund [%.0f]" <status> (gRoborockLastCleanResult)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:cleaning#last-clean-finish-reason" }
+
+Number RoboCock_LastCleanDustCollectionStatus "Staubabsaugung Status [%.0f]" <status> (gRoborockLastCleanResult)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:cleaning#last-clean-dustcollection-status" }
+
+String RoboCock_LastCleanRecord "Reinigungsprotokoll [%s]" <text> (gRoborockLastCleanResult)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:cleaning#last-clean-record" }
+
+
+// ----------------------------------------------------------------------------
+// Netzwerk
+// ----------------------------------------------------------------------------
+
+String RoboCock_SSID "WLAN SSID [%s]" <network> (gRoborockNetwork)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:network#ssid" }
+
+String RoboCock_BSSID "WLAN BSSID [%s]" <network> (gRoborockNetwork)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:network#bssid" }
+
+Number RoboCock_RSSI "WLAN Signal [%.0f dBm]" <signal> (gRoborockNetwork)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:network#rssi" }
+
+
+// ----------------------------------------------------------------------------
+// Info / Zuordnungen
+// ----------------------------------------------------------------------------
+
+String RoboCock_MultiMapsList "Kartenliste [%s]" <text> (gRoborockInfo)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:info#multi-maps-list" }
+
+String RoboCock_RoomMapping "Raumzuordnung [%s]" <text> (gRoborockInfo)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:info#room-mapping" }
+
+String RoboCock_RoutineMapping "Routinen [%s]" <text> (gRoborockInfo)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:info#routine-mapping" }
+
+Switch RoboCock_CustomizeCleanMode "Individueller Reinigungsmodus" <settings> (gRoborockInfo)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:info#customize-clean-mode" }
+
+Switch RoboCock_CarpetMode "Teppichmodus" <settings> (gRoborockInfo)
+{ channel="roborock:vacuum:594f832e1f:6FiJjNQWDG0vhLm3wxu7F9:info#carpet-mode" }

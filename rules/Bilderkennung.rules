@@ -1,0 +1,25 @@
+// ============================================================================
+// Datei      : Bilderkennung.rules
+// Bereich    : rules
+// Zweck      : Meldungen aus der Bilderkennung
+// Stand      : 2026-03-20
+// ============================================================================
+
+rule "Dacia Vorgarten Status -> Telegram"
+when
+    Item bk_cam_vorgarten_dacia_state changed
+then
+    if (previousState == NULL || previousState == UNDEF) return
+
+    val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+    if (telegramAction === null) {
+        logWarn("DaciaVorgarten", "Telegram Action nicht verfuegbar.")
+        return
+    }
+
+    if (bk_cam_vorgarten_dacia_state.state == ON) {
+        telegramAction.sendTelegram("Der Dacia ist gekommen.")
+    } else if (bk_cam_vorgarten_dacia_state.state == OFF) {
+        telegramAction.sendTelegram("Der Dacia ist weggefahren.")
+    }
+end

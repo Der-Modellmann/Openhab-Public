@@ -1,0 +1,73 @@
+// ============================================================================
+// Datei      : WLED.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+val String WLED = "http://192.0.2.10"
+
+// Zeiten
+val long WIPE_DELAY_MS = 300     // ON: Wipe -> Solid
+val int  FADE_MS       = 1000    // OFF: 1s Fade
+val int  FADE_STEPS    = 50      // 10 Schritte = alle 100ms
+
+// Presets
+val int PRESET_WIPE  = 5
+val int PRESET_SOLID = 2
+
+var org.openhab.core.model.script.actions.Timer fadeTimer = null
+
+rule "WLED an mit Wipe / aus mit Fade (ohne WLED transitions)"
+when
+  Item WLED_WarmWipe received command
+then
+  // laufenden Fade abbrechen, falls du schnell hin/her schaltest
+  if (fadeTimer !== null) {
+    fadeTimer.cancel()
+    fadeTimer = null
+  }
+
+  if (receivedCommand == ON) {
+
+    // Wipe
+    sendHttpPostRequest(WLED + "/json/state", "application/json",
+      '{"on":true,"ps":' + PRESET_WIPE + '}'
+    )
+
+    // dann Solid
+    createTimer(now.plusNanos(WIPE_DELAY_MS * 1000000L), [ |
+      sendHttpPostRequest(WLED + "/json/state", "application/json",
+        '{"on":true,"ps":' + PRESET_SOLID + '}'
+      )
+    ])
+
+  } else if (receivedCommand == OFF) {
+
+    // sicherstellen: Solid als Ausgangszustand fuers Fade
+    sendHttpPostRequest(WLED + "/json/state", "application/json",
+      '{"on":true,"ps":' + PRESET_SOLID + '}'
+    )
+
+    // 1s Fade in 10 Schritten (255 -> 0)
+    val int stepDelayMs = FADE_MS / FADE_STEPS
+
+    for (var int i = 0; i <= FADE_STEPS; i++) {
+      val int bri = Math.round(255 - (255.0 * i / FADE_STEPS)) as int
+      val long offsetNs = (i * stepDelayMs) * 1000000L
+
+      fadeTimer = createTimer(now.plusNanos(offsetNs), [ |
+        sendHttpPostRequest(WLED + "/json/state", "application/json",
+          '{"on":true,"bri":' + bri + '}'
+        )
+
+        // ganz am Ende wirklich aus
+        if (bri <= 0) {
+          sendHttpPostRequest(WLED + "/json/state", "application/json",
+            '{"on":false}'
+          )
+        }
+      ])
+    }
+  }
+end

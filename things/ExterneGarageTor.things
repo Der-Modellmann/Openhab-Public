@@ -1,0 +1,25 @@
+// ============================================================================
+// Datei      : ExterneGarageTor.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-07-29
+// ============================================================================
+
+Thing mqtt:topic:tasmota:ExterneGarageTor "Garagentor Externe Garage" (mqtt:broker:mosquitto) [ availabilityTopic="tele/ExterneGarageTor/LWT", payloadAvailable="Online", payloadNotAvailable="Offline" ]
+{
+    Channels:
+        // POWER1 gibt auf dem Board einen 0.5 s Impuls fuer den Garagentorantrieb.
+        Type switch : PowerSwitch      [ stateTopic="stat/ExterneGarageTor/POWER1", commandTopic="cmnd/ExterneGarageTor/POWER1", on="ON", off="OFF" ]
+
+        // Tasmota Status
+        Type switch : Reachable        [ stateTopic="tele/ExterneGarageTor/LWT", transformationPattern="MAP:tasmota-reachable.map" ]
+
+        // Diagnostics
+        Type string : RestartReason    [ stateTopic="tele/ExterneGarageTor/INFO3", transformationPattern="JSONPATH:$.Info3.RestartReason" ]
+        Type string : Version          [ stateTopic="tele/ExterneGarageTor/INFO1", transformationPattern="JSONPATH:$.Info1.Version" ]
+        Type number : RSSI             [ stateTopic="tele/ExterneGarageTor/STATE", transformationPattern="JSONPATH:$.Wifi.RSSI" ]
+        Type string : WifiDowntime     [ stateTopic="tele/ExterneGarageTor/STATE", transformationPattern="JSONPATH:$.Wifi.Downtime" ]
+        Type number : LoadAvg          [ stateTopic="tele/ExterneGarageTor/STATE", transformationPattern="JSONPATH:$.LoadAvg" ]
+        Type string : Uptime           [ stateTopic="tele/ExterneGarageTor/STATE", transformationPattern="JSONPATH:$.Uptime" ]
+        Type string : Result           [ stateTopic="stat/ExterneGarageTor/RESULT" ]
+}

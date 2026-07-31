@@ -1,0 +1,135 @@
+// ============================================================================
+// Datei      : sma_availability.rules
+// Bereich    : rules
+// Zweck      : Telegram-Alarm bei SMA-/Home-Manager-Ausfall
+// Stand      : 2026-07-22
+// ============================================================================
+
+import org.openhab.core.library.types.DateTimeType
+
+val int SMA_AVAILABILITY_TIMEOUT_MINUTES = 10
+val String SMA_TELEGRAM_ACTION_UID = "telegram:telegramBot:Telegram_Bot"
+val mapSmaState = [ String rawState |
+    if (rawState === null || rawState == "NULL" || rawState == "UNDEF") "unbekannt"
+    else {
+        val mappedState = transform("MAP", "sma.map", rawState)
+        if (mappedState === null || mappedState == rawState) rawState else mappedState
+    }
+]
+
+rule "SMA Verfuegbarkeit - Telegram Versand"
+when
+    Item SMA_Availability_TelegramMessage received command
+then
+    val telegramAction = getActions("telegram", SMA_TELEGRAM_ACTION_UID)
+    if (telegramAction === null) {
+        logWarn("SMA_AVAIL", "Telegram Action nicht verfuegbar: {}", receivedCommand.toString)
+    } else {
+        telegramAction.sendTelegram(receivedCommand.toString)
+        logInfo("SMA_AVAIL", "Telegram-Nachricht gesendet: {}", receivedCommand.toString)
+    }
+end
+
+rule "SMA Verfuegbarkeit - Initialisieren"
+when
+    System started
+then
+    val startupTimestamp = now.toString("yyyy-MM-dd'T'HH:mm:ssZ")
+
+    SMA_Tripower_LastSeen.postUpdate(startupTimestamp)
+    SMA_SunnyIsland_LastSeen.postUpdate(startupTimestamp)
+    SMA_HomeManager_LastSeen.postUpdate(startupTimestamp)
+
+    SMA_Tripower_OfflineAlarmActive.postUpdate(OFF)
+    SMA_SunnyIsland_OfflineAlarmActive.postUpdate(OFF)
+    SMA_HomeManager_OfflineAlarmActive.postUpdate(OFF)
+end
+
+rule "SMA Verfuegbarkeit - Tripower Lebenszeichen"
+when
+    Item Tripower_Status received update
+then
+    SMA_Tripower_LastSeen.postUpdate(now.toString("yyyy-MM-dd'T'HH:mm:ssZ"))
+
+    if (SMA_Tripower_OfflineAlarmActive.state == ON) {
+        SMA_Availability_TelegramMessage.sendCommand("Entwarnung: SMA Tripower 10.0 liefert wieder Daten.")
+        SMA_Tripower_OfflineAlarmActive.postUpdate(OFF)
+    }
+end
+
+rule "SMA Verfuegbarkeit - Sunny Island Lebenszeichen"
+when
+    Item SunnyIsland_Status received update
+then
+    SMA_SunnyIsland_LastSeen.postUpdate(now.toString("yyyy-MM-dd'T'HH:mm:ssZ"))
+
+    if (SMA_SunnyIsland_OfflineAlarmActive.state == ON) {
+        SMA_Availability_TelegramMessage.sendCommand("Entwarnung: SMA Sunny Island 8.0H liefert wieder Daten.")
+        SMA_SunnyIsland_OfflineAlarmActive.postUpdate(OFF)
+    }
+end
+
+rule "SMA Verfuegbarkeit - Home Manager Lebenszeichen"
+when
+    Item Netzbezug received update or
+    Item Einspeisung received update
+then
+    SMA_HomeManager_LastSeen.postUpdate(now.toString("yyyy-MM-dd'T'HH:mm:ssZ"))
+
+    if (SMA_HomeManager_OfflineAlarmActive.state == ON) {
+        SMA_Availability_TelegramMessage.sendCommand("Entwarnung: SMA Home Manager 2.0 liefert wieder Daten.")
+        SMA_HomeManager_OfflineAlarmActive.postUpdate(OFF)
+    }
+end
+
+rule "SMA Verfuegbarkeit - Fallback Check"
+when
+    Time cron "0 * * * * ?"
+then
+    val tripowerLastSeen =
+        if (SMA_Tripower_LastSeen.state == NULL || SMA_Tripower_LastSeen.state == UNDEF) null
+        else DateTimeType.valueOf(SMA_Tripower_LastSeen.state.toString).zonedDateTime
+
+    if (tripowerLastSeen !== null && tripowerLastSeen.isBefore(now.minusMinutes(SMA_AVAILABILITY_TIMEOUT_MINUTES)) && SMA_Tripower_OfflineAlarmActive.state != ON) {
+        SMA_Availability_TelegramMessage.sendCommand("Alarm: SMA Tripower 10.0 liefert seit mehr als 10 Minuten keine Daten mehr.\nLetztes Lebenszeichen: " + SMA_Tripower_LastSeen.state.toString)
+        SMA_Tripower_OfflineAlarmActive.postUpdate(ON)
+    }
+
+    val sunnyIslandLastSeen =
+        if (SMA_SunnyIsland_LastSeen.state == NULL || SMA_SunnyIsland_LastSeen.state == UNDEF) null
+        else DateTimeType.valueOf(SMA_SunnyIsland_LastSeen.state.toString).zonedDateTime
+
+    if (sunnyIslandLastSeen !== null && sunnyIslandLastSeen.isBefore(now.minusMinutes(SMA_AVAILABILITY_TIMEOUT_MINUTES)) && SMA_SunnyIsland_OfflineAlarmActive.state != ON) {
+        SMA_Availability_TelegramMessage.sendCommand("Alarm: SMA Sunny Island 8.0H liefert seit mehr als 10 Minuten keine Daten mehr.\nLetztes Lebenszeichen: " + SMA_SunnyIsland_LastSeen.state.toString)
+        SMA_SunnyIsland_OfflineAlarmActive.postUpdate(ON)
+    }
+
+    val homeManagerLastSeen =
+        if (SMA_HomeManager_LastSeen.state == NULL || SMA_HomeManager_LastSeen.state == UNDEF) null
+        else DateTimeType.valueOf(SMA_HomeManager_LastSeen.state.toString).zonedDateTime
+
+    if (homeManagerLastSeen !== null && homeManagerLastSeen.isBefore(now.minusMinutes(SMA_AVAILABILITY_TIMEOUT_MINUTES)) && SMA_HomeManager_OfflineAlarmActive.state != ON) {
+        SMA_Availability_TelegramMessage.sendCommand("Alarm: SMA Home Manager 2.0 liefert seit mehr als 10 Minuten keine Daten mehr.\nLetztes Lebenszeichen: " + SMA_HomeManager_LastSeen.state.toString)
+        SMA_HomeManager_OfflineAlarmActive.postUpdate(ON)
+    }
+end
+
+rule "SMA Verfuegbarkeit - Telegram Test"
+when
+    Item SMA_Availability_TestTelegram changed from OFF to ON
+then
+    val tripowerState = mapSmaState.apply(if (Tripower_Status.state == NULL || Tripower_Status.state == UNDEF) null else Tripower_Status.state.toString)
+    val sunnyIslandState = mapSmaState.apply(if (SunnyIsland_Status.state == NULL || SunnyIsland_Status.state == UNDEF) null else SunnyIsland_Status.state.toString)
+    val netzbezugState = if (Netzbezug.state == NULL || Netzbezug.state == UNDEF) "unbekannt" else Netzbezug.state.toString
+    val einspeisungState = if (Einspeisung.state == NULL || Einspeisung.state == UNDEF) "unbekannt" else Einspeisung.state.toString
+
+    SMA_Availability_TelegramMessage.sendCommand(
+        "Test: SMA-Verfuegbarkeitsalarm funktioniert.\n" +
+        "Tripower_Status: " + tripowerState + "\n" +
+        "SunnyIsland_Status: " + sunnyIslandState + "\n" +
+        "Netzbezug: " + netzbezugState + "\n" +
+        "Einspeisung: " + einspeisungState
+    )
+
+    SMA_Availability_TestTelegram.postUpdate(OFF)
+end

@@ -1,0 +1,38 @@
+// ============================================================================
+// Datei      : Rauchmelder.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+rule "Küche Rauchmelder"
+when
+    Item KuecheRauchmelderAlarm changed from OFF to ON
+then
+val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+	telegramAction.sendTelegram("Feueralarm in der Küche")
+end
+
+rule "Wohnzimmer Rauchmelder"
+when
+    Item WohnzimmerRauchmelderAlarm changed from OFF to ON
+then
+val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+	telegramAction.sendTelegram("Feueralarm im Wohnzimmer")
+end
+
+rule "Schlafzimmer Rauchmelder"
+when
+    Item SchlafzimmerRauchmelderAlarm changed from OFF to ON
+then
+val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+	telegramAction.sendTelegram("Feueralarm im Schlafzimmer")
+end
+
+rule "Herrenzimmer Rauchmelder"
+when
+    Item HerrenzimmerRauchmelderAlarm changed from OFF to ON
+then
+val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+	telegramAction.sendTelegram("Feueralarm im Herrenzimmer")
+end

@@ -1,0 +1,37 @@
+// ============================================================================
+// Datei      : SzThermostat.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+//Switch				SzThermostat_PowerSwitch           		"SzThermostat"     		{channel="mqtt:topic:tasmota:SzThermostat:PowerSwitch"}  
+
+// device specific properties
+//Number 			SzThermostat_Temp 						"Temperatur [%.1f degC]" <temperature> {channel="mqtt:topic:tasmota:SzThermostat:Temperature"}
+//Number 			SzThermostat_Hum 						"Luftfeuchtigkeit [%.1f %%]" <humidity> {channel="mqtt:topic:tasmota:SzThermostat:Humidity"}
+
+Number:Temperature			SzThermostat_Temp          				"Temperatur [%.1f %unit%]"        <heating>              {channel="mqtt:topic:tasmota:SzThermostat:Temp"}
+Number:Temperature			SzThermostat_SetTemp           			"Solltemperatur [%.1f %unit%]"	<heating> 	{channel="mqtt:topic:tasmota:SzThermostat:SetTemp"}               
+//String 			SzThermostat_SetTempString          		
+
+//Number 			SzThermostat_Power          				"Power [%.1f W]"                      {channel="mqtt:topic:tasmota:SzThermostat:Power"}
+//Number 			SzThermostat_Voltage          				"Voltage [%.1f V]"                      {channel="mqtt:topic:tasmota:SzThermostat:Voltage"}
+//Number 			SzThermostat_Current          				"Current [%.1f A]"                      {channel="mqtt:topic:tasmota:SzThermostat:Current"}
+//Number 			SzThermostat_Total          				"Total [%.1f kWh]"                      {channel="mqtt:topic:tasmota:SzThermostat:Total"}
+
+
+// Tasmota Status
+//String             	SzThermostat_TasmotaVersion   			"Tasmota Version [%s]" {channel="mqtt:topic:tasmota:SzThermostat:Version", channel="mqtt:topic:tasmota:SzThermostat:Version2"}
+Switch             	SzThermostat_TasmotaReachable 			"Reachable"            {channel="mqtt:topic:tasmota:SzThermostat:Reachable"}
+
+// Diagnostics
+String				SzThermostat_Tasmota_RestartReason 		"Restart Reason [%s]"  {channel="mqtt:topic:tasmota:SzThermostat:RestartReason"}
+Number	 			SzThermostat_Tasmota_RSSI          		"Signal [%d %%]"       {channel="mqtt:topic:tasmota:SzThermostat:RSSI"}
+String				SzThermostat_Tasmota_WifiDowntime  		"Wifi Downtime [%s]"   {channel="mqtt:topic:tasmota:SzThermostat:WifiDowntime"}
+Number				SzThermostat_Tasmota_LoadAvg       		"Load [%d %%]"         {channel="mqtt:topic:tasmota:SzThermostat:LoadAvg"}
+String				SzThermostat_Tasmota_Result        		"Result [%s]"          {channel="mqtt:topic:tasmota:SzThermostat:Result"}
+//Number				SzThermostat_Tasmota_Uptime        		"Uptime [%.1f s]"      {channel="mqtt:topic:tasmota:SzThermostat:Uptime"}
+
+// Maintenance (described below)
+//String Tasmota_Action "Tasmota Action"

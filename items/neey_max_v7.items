@@ -1,0 +1,137 @@
+// =============================================================================
+// Datei: neey_max_v7.items
+// Zweck: Items für Max-Ausbau ESP32 liest NEEY per BLE und openHAB verarbeitet
+// =============================================================================
+
+Group gNeeyRaw "NEEY Rohdaten vom ESP32-BLE"
+Group gNeeyCells "NEEY Zellspannungen"
+Group gNeeyRes "NEEY Zellwiderstände"
+Group gNeeyUI "NEEY Display UI v7"
+Group gNeeyHistory "NEEY Display History"
+Group gNeeyEvents "NEEY Alarme/Eventlog"
+Group gNeeyAnalysis "NEEY Zellanalyse"
+
+Switch Neey_BLE_Online "NEEY BLE Online [%s]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:ble_online" }
+String Neey_Operation_Status "NEEY Operation Status [%s]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:operation_status" }
+Switch Neey_Balancing "NEEY Balancing [%s]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:balancing" }
+Number Neey_Min_Cell_Voltage "Min Zellspannung [%.3f V]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:min_cell_voltage" }
+Number Neey_Max_Cell_Voltage "Max Zellspannung [%.3f V]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:max_cell_voltage" }
+Number Neey_Min_Voltage_Cell "Min Zelle [%.0f]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:min_voltage_cell" }
+Number Neey_Max_Voltage_Cell "Max Zelle [%.0f]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:max_voltage_cell" }
+Number Neey_Delta_Cell_Voltage "Delta Zellspannung [%.3f V]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:delta_cell_voltage" }
+Number Neey_Average_Cell_Voltage "Ø Zellspannung [%.3f V]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:average_cell_voltage" }
+Number Neey_Total_Voltage "Packspannung [%.3f V]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:total_voltage" }
+Number Neey_Balancing_Current "Balancerstrom [%.2f A]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:balancing_current" }
+Number Neey_Temperature_1 "Temperatur 1 [%.1f °C]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:temperature_1" }
+Number Neey_Temperature_2 "Temperatur 2 [%.1f °C]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:temperature_2" }
+Number Neey_ESP_RSSI "ESP RSSI [%.0f dBm]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:wifi_rssi" }
+Number Neey_Runtime_Seconds "Runtime [%.0f s]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:runtime_seconds" }
+Number Neey_OVP_Bitmask "OVP Bitmask [%.0f]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:ovp_bitmask" }
+Number Neey_UVP_Bitmask "UVP Bitmask [%.0f]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:uvp_bitmask" }
+Number Neey_LineR_Bitmask "LineR Bitmask [%.0f]" (gNeeyRaw) { channel="mqtt:topic:neey_esp_ble_v7:line_resistance_bitmask" }
+Number Neey_Cell_01_Voltage "Zelle 01 [%.3f V]" (gNeeyRaw,gNeeyCells) { channel="mqtt:topic:neey_esp_ble_v7:cell_01_voltage" }
+Number Neey_Cell_01_Resistance "Zelle 01 Widerstand [%.3f]" (gNeeyRaw,gNeeyRes) { channel="mqtt:topic:neey_esp_ble_v7:cell_01_resistance" }
+Number Neey_Cell_02_Voltage "Zelle 02 [%.3f V]" (gNeeyRaw,gNeeyCells) { channel="mqtt:topic:neey_esp_ble_v7:cell_02_voltage" }
+Number Neey_Cell_02_Resistance "Zelle 02 Widerstand [%.3f]" (gNeeyRaw,gNeeyRes) { channel="mqtt:topic:neey_esp_ble_v7:cell_02_resistance" }
+Number Neey_Cell_03_Voltage "Zelle 03 [%.3f V]" (gNeeyRaw,gNeeyCells) { channel="mqtt:topic:neey_esp_ble_v7:cell_03_voltage" }
+Number Neey_Cell_03_Resistance "Zelle 03 Widerstand [%.3f]" (gNeeyRaw,gNeeyRes) { channel="mqtt:topic:neey_esp_ble_v7:cell_03_resistance" }
+Number Neey_Cell_04_Voltage "Zelle 04 [%.3f V]" (gNeeyRaw,gNeeyCells) { channel="mqtt:topic:neey_esp_ble_v7:cell_04_voltage" }
+Number Neey_Cell_04_Resistance "Zelle 04 Widerstand [%.3f]" (gNeeyRaw,gNeeyRes) { channel="mqtt:topic:neey_esp_ble_v7:cell_04_resistance" }
+Number Neey_Cell_05_Voltage "Zelle 05 [%.3f V]" (gNeeyRaw,gNeeyCells) { channel="mqtt:topic:neey_esp_ble_v7:cell_05_voltage" }
+Number Neey_Cell_05_Resistance "Zelle 05 Widerstand [%.3f]" (gNeeyRaw,gNeeyRes) { channel="mqtt:topic:neey_esp_ble_v7:cell_05_resistance" }
+Number Neey_Cell_06_Voltage "Zelle 06 [%.3f V]" (gNeeyRaw,gNeeyCells) { channel="mqtt:topic:neey_esp_ble_v7:cell_06_voltage" }
+Number Neey_Cell_06_Resistance "Zelle 06 Widerstand [%.3f]" (gNeeyRaw,gNeeyRes) { channel="mqtt:topic:neey_esp_ble_v7:cell_06_resistance" }
+Number Neey_Cell_07_Voltage "Zelle 07 [%.3f V]" (gNeeyRaw,gNeeyCells) { channel="mqtt:topic:neey_esp_ble_v7:cell_07_voltage" }
+Number Neey_Cell_07_Resistance "Zelle 07 Widerstand [%.3f]" (gNeeyRaw,gNeeyRes) { channel="mqtt:topic:neey_esp_ble_v7:cell_07_resistance" }
+Number Neey_Cell_08_Voltage "Zelle 08 [%.3f V]" (gNeeyRaw,gNeeyCells) { channel="mqtt:topic:neey_esp_ble_v7:cell_08_voltage" }
+Number Neey_Cell_08_Resistance "Zelle 08 Widerstand [%.3f]" (gNeeyRaw,gNeeyRes) { channel="mqtt:topic:neey_esp_ble_v7:cell_08_resistance" }
+Number Neey_Cell_09_Voltage "Zelle 09 [%.3f V]" (gNeeyRaw,gNeeyCells) { channel="mqtt:topic:neey_esp_ble_v7:cell_09_voltage" }
+Number Neey_Cell_09_Resistance "Zelle 09 Widerstand [%.3f]" (gNeeyRaw,gNeeyRes) { channel="mqtt:topic:neey_esp_ble_v7:cell_09_resistance" }
+Number Neey_Cell_10_Voltage "Zelle 10 [%.3f V]" (gNeeyRaw,gNeeyCells) { channel="mqtt:topic:neey_esp_ble_v7:cell_10_voltage" }
+Number Neey_Cell_10_Resistance "Zelle 10 Widerstand [%.3f]" (gNeeyRaw,gNeeyRes) { channel="mqtt:topic:neey_esp_ble_v7:cell_10_resistance" }
+Number Neey_Cell_11_Voltage "Zelle 11 [%.3f V]" (gNeeyRaw,gNeeyCells) { channel="mqtt:topic:neey_esp_ble_v7:cell_11_voltage" }
+Number Neey_Cell_11_Resistance "Zelle 11 Widerstand [%.3f]" (gNeeyRaw,gNeeyRes) { channel="mqtt:topic:neey_esp_ble_v7:cell_11_resistance" }
+Number Neey_Cell_12_Voltage "Zelle 12 [%.3f V]" (gNeeyRaw,gNeeyCells) { channel="mqtt:topic:neey_esp_ble_v7:cell_12_voltage" }
+Number Neey_Cell_12_Resistance "Zelle 12 Widerstand [%.3f]" (gNeeyRaw,gNeeyRes) { channel="mqtt:topic:neey_esp_ble_v7:cell_12_resistance" }
+Number Neey_Cell_13_Voltage "Zelle 13 [%.3f V]" (gNeeyRaw,gNeeyCells) { channel="mqtt:topic:neey_esp_ble_v7:cell_13_voltage" }
+Number Neey_Cell_13_Resistance "Zelle 13 Widerstand [%.3f]" (gNeeyRaw,gNeeyRes) { channel="mqtt:topic:neey_esp_ble_v7:cell_13_resistance" }
+Number Neey_Cell_14_Voltage "Zelle 14 [%.3f V]" (gNeeyRaw,gNeeyCells) { channel="mqtt:topic:neey_esp_ble_v7:cell_14_voltage" }
+Number Neey_Cell_14_Resistance "Zelle 14 Widerstand [%.3f]" (gNeeyRaw,gNeeyRes) { channel="mqtt:topic:neey_esp_ble_v7:cell_14_resistance" }
+Number Neey_Cell_15_Voltage "Zelle 15 [%.3f V]" (gNeeyRaw,gNeeyCells) { channel="mqtt:topic:neey_esp_ble_v7:cell_15_voltage" }
+Number Neey_Cell_15_Resistance "Zelle 15 Widerstand [%.3f]" (gNeeyRaw,gNeeyRes) { channel="mqtt:topic:neey_esp_ble_v7:cell_15_resistance" }
+Number Neey_Cell_16_Voltage "Zelle 16 [%.3f V]" (gNeeyRaw,gNeeyCells) { channel="mqtt:topic:neey_esp_ble_v7:cell_16_voltage" }
+Number Neey_Cell_16_Resistance "Zelle 16 Widerstand [%.3f]" (gNeeyRaw,gNeeyRes) { channel="mqtt:topic:neey_esp_ble_v7:cell_16_resistance" }
+Number Neey_UI_SOC "SOC [%.1f %%]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_soc" }
+Number Neey_UI_Energy_kWh "Energie [%.2f kWh]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_energy_kwh" }
+Number Neey_UI_Power_W "Batterieleistung [%.0f W]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_power_w" }
+Number Neey_UI_Current_A "Batteriestrom [%.2f A]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_current_a" }
+Number Neey_UI_SOH "SOH [%.1f %%]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_soh" }
+Number Neey_UI_Capacity_kWh "Kapazität [%.2f kWh]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_capacity_kwh" }
+Number Neey_UI_Capacity_Ah "Kapazität [%.1f Ah]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_capacity_ah" }
+Number Neey_UI_EFC "EFC [%.1f]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_efc" }
+Number Neey_UI_Efficiency "Wirkungsgrad [%.1f %%]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_efficiency" }
+Number Neey_UI_Cabinet_Temp "Schranktemperatur [%.1f °C]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_cabinet_temp" }
+Number Neey_UI_Cabinet_Humidity "Schrankfeuchte [%.1f %%]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_cabinet_humidity" }
+Number Neey_UI_Dewpoint "Taupunkt [%.1f °C]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_dewpoint" }
+Number Neey_UI_Charged_Today_kWh "Heute geladen [%.2f kWh]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_charged_today_kwh" }
+Number Neey_UI_Discharged_Today_kWh "Heute entladen [%.2f kWh]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_discharged_today_kwh" }
+Number Neey_UI_Max_Delta_Today "Max Delta heute [%.3f V]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_max_delta_today" }
+Number Neey_UI_Balancer_Time_Today_h "Balancerzeit heute [%.2f h]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_balancer_time_today_h" }
+Number Neey_UI_Health_Score "Health Score [%.0f %%]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_health_score" }
+Number Neey_UI_Data_Age_s "Datenalter [%.0f s]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_data_age_s" }
+Number Neey_UI_BLE_Reconnects "BLE Reconnects [%.0f]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_ble_reconnects" }
+Number Neey_UI_MQTT_Latency_ms "MQTT Latenz [%.0f ms]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_mqtt_latency_ms" }
+Number Neey_UI_PV_Power_W "PV Leistung [%.0f W]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_pv_power_w" }
+Number Neey_UI_House_Power_W "Hausverbrauch [%.0f W]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_house_power_w" }
+Number Neey_UI_Grid_Power_W "Netzleistung [%.0f W]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_grid_power_w" }
+Number Neey_UI_Balance_Score "Analyse-Score [%.0f %%]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_balance_score" }
+Number Neey_UI_Balance_Window_Pct "Analyse-Fenster [%.0f %%]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_balance_window_pct" }
+Number Neey_UI_CapTest_Progress_Pct "Kapazitätstest Fortschritt [%.0f %%]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_captest_progress_pct" }
+Number Neey_UI_CapTest_Discharged_kWh "Kapazitätstest entladen [%.2f kWh]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_captest_discharged_kwh" }
+Number Neey_UI_CapTest_Ah "Kapazitätstest Ah [%.1f Ah]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_captest_ah" }
+Number Neey_UI_CapTest_Min_Cell_V "Kapazitätstest Min-Zelle [%.2f V]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_captest_min_cell_v" }
+String Neey_UI_Health_State "Neey_UI_Health_State [%s]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_health_state" }
+String Neey_UI_Health_Reason "Neey_UI_Health_Reason [%s]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_health_reason" }
+String Neey_UI_Balance_Advice "Neey_UI_Balance_Advice [%s]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_balance_advice" }
+String Neey_UI_CapTest_State "Neey_UI_CapTest_State [%s]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_captest_state" }
+String Neey_UI_SunnyIsland_State "Neey_UI_SunnyIsland_State [%s]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_sunny_island_state" }
+String Neey_UI_Tripower_State "Neey_UI_Tripower_State [%s]" (gNeeyUI) { channel="mqtt:topic:neey_ui_v7:ui_tripower_state" }
+String Neey_UI_Event_1 "Neey_UI_Event_1 [%s]" (gNeeyEvents) { channel="mqtt:topic:neey_ui_v7:ui_event_1" }
+String Neey_UI_Event_2 "Neey_UI_Event_2 [%s]" (gNeeyEvents) { channel="mqtt:topic:neey_ui_v7:ui_event_2" }
+String Neey_UI_Event_3 "Neey_UI_Event_3 [%s]" (gNeeyEvents) { channel="mqtt:topic:neey_ui_v7:ui_event_3" }
+String Neey_UI_Event_4 "Neey_UI_Event_4 [%s]" (gNeeyEvents) { channel="mqtt:topic:neey_ui_v7:ui_event_4" }
+String Neey_UI_Event_5 "Neey_UI_Event_5 [%s]" (gNeeyEvents) { channel="mqtt:topic:neey_ui_v7:ui_event_5" }
+String Neey_UI_Event_6 "Neey_UI_Event_6 [%s]" (gNeeyEvents) { channel="mqtt:topic:neey_ui_v7:ui_event_6" }
+String Neey_History_Request "History Request [%s]" (gNeeyHistory) { channel="mqtt:topic:neey_ui_v7:history_request" }
+String Neey_History_Response "History Response [%s]" (gNeeyHistory) { channel="mqtt:topic:neey_ui_v7:history_response" }
+Number Neey_Analysis_Min_Cell "Niedrigste Zelle [%.0f]" (gNeeyAnalysis)
+Number Neey_Analysis_Max_Cell "Hoechste Zelle [%.0f]" (gNeeyAnalysis)
+Number Neey_Analysis_Worst_Voltage_Cell "Spannungsausreisser [%.0f]" (gNeeyAnalysis)
+Number Neey_Analysis_Best_Voltage_Cell "Spannung am stabilsten [%.0f]" (gNeeyAnalysis)
+Number Neey_Analysis_Worst_Resistance_Cell "Widerstand kritisch [%.0f]" (gNeeyAnalysis)
+Number Neey_Analysis_Best_Resistance_Cell "Widerstand am besten [%.0f]" (gNeeyAnalysis)
+Number Neey_Analysis_Worst_Overall_Cell "Schlechteste Zelle gesamt [%.0f]" (gNeeyAnalysis)
+Number Neey_Analysis_Best_Overall_Cell "Beste Zelle gesamt [%.0f]" (gNeeyAnalysis)
+Number Neey_Analysis_Worst_Voltage_Deviation_mV "Spannungsabweichung [%.1f mV]" (gNeeyAnalysis)
+Number Neey_Analysis_Best_Voltage_Deviation_mV "Kleinste Spannungsabweichung [%.1f mV]" (gNeeyAnalysis)
+Number Neey_Analysis_Worst_Resistance_Value "Hoester Zellwiderstand [%.3f]" (gNeeyAnalysis)
+Number Neey_Analysis_Best_Resistance_Value "Niedrigster Zellwiderstand [%.3f]" (gNeeyAnalysis)
+String Neey_Analysis_Voltage_Ranking "Spannungsranking [%s]" (gNeeyAnalysis)
+String Neey_Analysis_Resistance_Ranking "Widerstandsranking [%s]" (gNeeyAnalysis)
+String Neey_Analysis_Overall_Ranking "Gesamtranking [%s]" (gNeeyAnalysis)
+String Neey_Analysis_Summary "Zellanalyse [%s]" (gNeeyAnalysis)
+Number Neey_Longterm_Worst_Overall_Cell_7d "Langzeit schlecht 7 Tage [%.0f]" (gNeeyAnalysis)
+Number Neey_Longterm_Best_Overall_Cell_7d "Langzeit gut 7 Tage [%.0f]" (gNeeyAnalysis)
+Number Neey_Longterm_Worst_Overall_Cell_30d "Langzeit schlecht 30 Tage [%.0f]" (gNeeyAnalysis)
+Number Neey_Longterm_Best_Overall_Cell_30d "Langzeit gut 30 Tage [%.0f]" (gNeeyAnalysis)
+Number Neey_Longterm_Worst_Voltage_Cell_7d "Spannungstrend schlecht 7 Tage [%.0f]" (gNeeyAnalysis)
+Number Neey_Longterm_Worst_Voltage_Cell_30d "Spannungstrend schlecht 30 Tage [%.0f]" (gNeeyAnalysis)
+Number Neey_Longterm_Worst_Resistance_Cell_7d "Widerstandstrend schlecht 7 Tage [%.0f]" (gNeeyAnalysis)
+Number Neey_Longterm_Worst_Resistance_Cell_30d "Widerstandstrend schlecht 30 Tage [%.0f]" (gNeeyAnalysis)
+String Neey_Longterm_Voltage_Ranking_7d "Langzeit Spannungsranking 7 Tage [%s]" (gNeeyAnalysis)
+String Neey_Longterm_Voltage_Ranking_30d "Langzeit Spannungsranking 30 Tage [%s]" (gNeeyAnalysis)
+String Neey_Longterm_Resistance_Ranking_7d "Langzeit Widerstandsranking 7 Tage [%s]" (gNeeyAnalysis)
+String Neey_Longterm_Resistance_Ranking_30d "Langzeit Widerstandsranking 30 Tage [%s]" (gNeeyAnalysis)
+String Neey_Longterm_Overall_Ranking_7d "Langzeit Gesamtranking 7 Tage [%s]" (gNeeyAnalysis)
+String Neey_Longterm_Overall_Ranking_30d "Langzeit Gesamtranking 30 Tage [%s]" (gNeeyAnalysis)
+String Neey_Longterm_Trend_Summary "Langzeittrend [%s]" (gNeeyAnalysis)

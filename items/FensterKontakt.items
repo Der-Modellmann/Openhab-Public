@@ -1,0 +1,13 @@
+// ============================================================================
+// Datei      : FensterKontakt.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+
+
+
+Contact FensterKontakt_Schlafzimmer1   		"Schlafzimmerfenster 1 [%s]"	<window>		{channel="homematic:HG-BC-SC-Rd-WM-2:ccu:MKF0064431:1#STATE"}
+Contact FensterKontakt_Schlafzimmer2      	"Schlafzimmerfenster 2 [%s]"	<window>		{channel="homematic:HG-BC-SC-Rd-WM-2:ccu:MKF0072269:1#STATE"}
+Contact Bad_Fenster_State 					"Badfenster"    				<window>     	{channel="homematic:HG-BC-SC-Rd-WM-2:ccu:MEQ1481792:1#STATE"}

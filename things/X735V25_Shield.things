@@ -1,0 +1,20 @@
+// ============================================================================
+// Datei      : X735V25_Shield.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Thing exec:command:x735cputemp "X735 CPU Temp" [
+    command="/usr/bin/cat /var/run/x735-temp",
+    interval=10,
+    timeout=5,
+    autorun=true
+]
+
+Thing exec:command:x735fanstatus "X735 Fan Status" [
+    command="/usr/bin/cat /var/run/x735-fan-status",
+    interval=10,
+    timeout=5,
+    autorun=true
+]

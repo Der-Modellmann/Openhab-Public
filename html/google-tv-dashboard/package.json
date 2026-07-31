@@ -1,0 +1,18 @@
+{
+  "name": "google-tv-dashboard",
+  "version": "1.0.0",
+  "description": "Diese Seite liegt unter:",
+  "main": "app.js",
+  "scripts": {
+    "keep:auth": "node google-keep-auth.mjs",
+    "keep:sync": "node sync-google-keep-shopping.mjs",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright-core": "^1.62.0"
+  }
+}

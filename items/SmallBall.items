@@ -1,0 +1,8 @@
+// ============================================================================
+// Datei      : SmallBall.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Switch SmallBall           "SmallBall"            		(alle_lichter, schummerlicht)   		{ga="Light",channel="mqtt:topic:tasmota:SmallBall:PowerSwitch"}

@@ -1,0 +1,61 @@
+// ============================================================================
+// Datei      : Lymow.things
+// Bereich    : things
+// Zweck      : Auto-generierte Thing-Definitionen fuer Lymow
+// Quelle     : lymow-openhab-gateway
+// ============================================================================
+
+Thing mqtt:topic:lymow:main "Lymow" (mqtt:broker:mosquitto) [
+    availabilityTopic="lymow/main/availability",
+    payloadAvailable="online",
+    payloadNotAvailable="offline"
+] {
+    Channels:
+        Type string : action                 "Aktion"                 [ stateTopic="lymow/main/state/last_command", commandTopic="lymow/main/cmd/action" ]
+        Type string : start_zones            "Zonenstart"             [ stateTopic="lymow/main/state/last_zone_command", commandTopic="lymow/main/cmd/start_zones" ]
+        Type switch : auto_recharge          "Auto Recharge"          [ stateTopic="lymow/main/state/auto_recharge", commandTopic="lymow/main/cmd/auto_recharge", on="ON", off="OFF" ]
+        Type number : recharge_threshold     "Recharge Threshold"     [ stateTopic="lymow/main/state/recharge_threshold", commandTopic="lymow/main/cmd/recharge_threshold" ]
+        Type number : resume_threshold       "Resume Threshold"       [ stateTopic="lymow/main/state/resume_threshold", commandTopic="lymow/main/cmd/resume_threshold" ]
+        Type switch : online                 "Online"                 [ stateTopic="lymow/main/state/online", on="ON", off="OFF" ]
+        Type switch : charging               "Charging"               [ stateTopic="lymow/main/state/charging", on="ON", off="OFF" ]
+        Type switch : recharging             "Recharging"             [ stateTopic="lymow/main/state/recharging", on="ON", off="OFF" ]
+        Type number : battery                "Battery"                [ stateTopic="lymow/main/state/battery" ]
+        Type string : work_status            "Work Status"            [ stateTopic="lymow/main/state/work_status" ]
+        Type string : robot_status           "Robot Status"           [ stateTopic="lymow/main/state/robot_status" ]
+        Type string : current_zone           "Current Zone"           [ stateTopic="lymow/main/state/current_zone" ]
+        Type string : task_zones             "Task Zones"             [ stateTopic="lymow/main/state/task_zones" ]
+        Type number : task_progress          "Task Progress"          [ stateTopic="lymow/main/state/task_progress" ]
+        Type number : mow_time               "Mow Time"               [ stateTopic="lymow/main/state/mow_time" ]
+        Type string : next_schedule          "Next Schedule"          [ stateTopic="lymow/main/state/next_schedule" ]
+        Type string : error_message          "Error Message"          [ stateTopic="lymow/main/state/error_message" ]
+        Type number : error_code             "Error Code"             [ stateTopic="lymow/main/state/error_code" ]
+        Type number : warning_code           "Warning Code"           [ stateTopic="lymow/main/state/warning_code" ]
+        Type string : rtk_quality            "RTK Quality"            [ stateTopic="lymow/main/state/rtk_quality" ]
+        Type number : horizontal_accuracy    "Horizontal Accuracy"    [ stateTopic="lymow/main/state/horizontal_accuracy" ]
+        Type number : wifi_signal            "Wifi Signal"            [ stateTopic="lymow/main/state/wifi_signal" ]
+        Type number : lte_signal             "LTE Signal"             [ stateTopic="lymow/main/state/lte_signal" ]
+        Type string : firmware               "Firmware"               [ stateTopic="lymow/main/state/firmware" ]
+        Type string : ip_address             "IP Address"             [ stateTopic="lymow/main/state/ip_address" ]
+        Type number : task_area              "Task Area"              [ stateTopic="lymow/main/state/task_area" ]
+        Type number : total_mapped_area      "Mapped Area"            [ stateTopic="lymow/main/state/total_mapped_area" ]
+        Type number : last_mow_duration      "Last Mow Duration"      [ stateTopic="lymow/main/state/last_mow_duration" ]
+        Type number : last_mow_battery_used  "Last Mow Battery Used"  [ stateTopic="lymow/main/state/last_mow_battery_used" ]
+        Type string : last_mow_zones         "Last Mow Zones"         [ stateTopic="lymow/main/state/last_mow_zones" ]
+        Type string : last_mow_end_type      "Last Mow End Type"      [ stateTopic="lymow/main/state/last_mow_end_type" ]
+        Type string : available_zones        "Available Zones"        [ stateTopic="lymow/main/state/available_zones" ]
+        Type string : cut_speed              "Cut Speed"              [ stateTopic="lymow/main/state/cut_speed" ]
+        Type number : cut_height             "Cut Height"             [ stateTopic="lymow/main/state/cut_height" ]
+        Type number : move_speed             "Move Speed"             [ stateTopic="lymow/main/state/move_speed" ]
+        Type switch : firmware_update_available "Firmware Update"     [ stateTopic="lymow/main/state/firmware_update_available", on="ON", off="OFF" ]
+        Type switch : firmware_update_in_progress "Firmware Update Running" [ stateTopic="lymow/main/state/firmware_update_in_progress", on="ON", off="OFF" ]
+        Type string : firmware_installed_version "Firmware Installed" [ stateTopic="lymow/main/state/firmware_installed_version" ]
+        Type string : firmware_latest_version "Firmware Latest"       [ stateTopic="lymow/main/state/firmware_latest_version" ]
+        Type number : mower_latitude         "Mower Latitude"         [ stateTopic="lymow/main/state/mower_latitude" ]
+        Type number : mower_longitude        "Mower Longitude"        [ stateTopic="lymow/main/state/mower_longitude" ]
+        Type number : rtk_base_latitude      "RTK Base Latitude"      [ stateTopic="lymow/main/state/rtk_base_latitude" ]
+        Type number : rtk_base_longitude     "RTK Base Longitude"     [ stateTopic="lymow/main/state/rtk_base_longitude" ]
+        Type string : region                 "Region"                 [ stateTopic="lymow/main/meta/region" ]
+        Type string : thing_name             "Thing Name"             [ stateTopic="lymow/main/meta/thing_name" ]
+        Type string : device_name            "Device Name"            [ stateTopic="lymow/main/meta/device_name" ]
+        Type string : state_json             "State JSON"             [ stateTopic="lymow/main/state/raw_json" ]
+}

@@ -1,0 +1,176 @@
+// ============================================================================
+// Datei      : forecastsolar_correction.rules
+// Bereich    : rules
+// Zweck      : Hybrid-Korrektur fuer PV-Vorhersage
+// Stand      : 2026-07-30
+// ============================================================================
+
+import org.openhab.core.library.types.QuantityType
+
+val pvAsNumber = [ Object state, String unit |
+    if (state === null || state == NULL || state == UNDEF) {
+        null
+    } else if (state instanceof QuantityType) {
+        if (unit != "")
+            (state as QuantityType<Number>).toUnit(unit).doubleValue
+        else
+            (state as QuantityType<Number>).doubleValue
+    } else if (state instanceof Number) {
+        (state as Number).doubleValue
+    } else {
+        null
+    }
+]
+
+rule "SolarForecast Correction: defaults"
+when
+    System started
+then
+    if (PV_Forecast_Config_InstalledKwp.state == NULL || PV_Forecast_Config_InstalledKwp.state == UNDEF) {
+        PV_Forecast_Config_InstalledKwp.postUpdate(10.5)
+    }
+    if (PV_Forecast_Config_ModelKwp.state == NULL || PV_Forecast_Config_ModelKwp.state == UNDEF) {
+        PV_Forecast_Config_ModelKwp.postUpdate(8.0)
+    }
+    if (PV_Forecast_Config_BaseFactor.state == NULL || PV_Forecast_Config_BaseFactor.state == UNDEF) {
+        PV_Forecast_Config_BaseFactor.postUpdate(1.0)
+    }
+    if (PV_Forecast_Config_TempCoeffPerDeg.state == NULL || PV_Forecast_Config_TempCoeffPerDeg.state == UNDEF) {
+        PV_Forecast_Config_TempCoeffPerDeg.postUpdate(0.004)
+    }
+    if (PV_Forecast_Config_ModuleTempOffset.state == NULL || PV_Forecast_Config_ModuleTempOffset.state == UNDEF) {
+        PV_Forecast_Config_ModuleTempOffset.postUpdate(18.0)
+    }
+    if (PV_Forecast_Config_LiveWeight.state == NULL || PV_Forecast_Config_LiveWeight.state == UNDEF) {
+        PV_Forecast_Config_LiveWeight.postUpdate(0.55)
+    }
+end
+
+rule "SolarForecast Correction: calculate"
+when
+    System started or
+    Item Forecast_Energy_Today changed or
+    Item Forecast_Energy_Tomorrow changed or
+    Item Forecast_Energy_Actual changed or
+    Item Tripower_Yield_Daily changed or
+    Item Weather_Today_MaxTemp changed or
+    Item Weather_Tomorrow_MaxTemp changed or
+    Item Weather_Today_DayTemp changed or
+    Item WS3500OutTempSmoothed changed or
+    Item PV_Forecast_Config_InstalledKwp changed or
+    Item PV_Forecast_Config_ModelKwp changed or
+    Item PV_Forecast_Config_BaseFactor changed or
+    Item PV_Forecast_Config_TempCoeffPerDeg changed or
+    Item PV_Forecast_Config_ModuleTempOffset changed or
+    Item PV_Forecast_Config_LiveWeight changed or
+    Time cron "0 */10 * * * ?"
+then
+    val baseToday = pvAsNumber.apply(Forecast_Energy_Today.state, "kWh")
+    val baseTomorrow = pvAsNumber.apply(Forecast_Energy_Tomorrow.state, "kWh")
+    val baseActualNow = pvAsNumber.apply(Forecast_Energy_Actual.state, "kWh")
+    val actualToday = pvAsNumber.apply(Tripower_Yield_Daily.state, "kWh")
+
+    val installedKwpState = pvAsNumber.apply(PV_Forecast_Config_InstalledKwp.state, "")
+    val modelKwpState = pvAsNumber.apply(PV_Forecast_Config_ModelKwp.state, "")
+    val baseFactorCfg = pvAsNumber.apply(PV_Forecast_Config_BaseFactor.state, "")
+    val tempCoeff = pvAsNumber.apply(PV_Forecast_Config_TempCoeffPerDeg.state, "")
+    val moduleOffset = pvAsNumber.apply(PV_Forecast_Config_ModuleTempOffset.state, "")
+    val liveWeightCfg = pvAsNumber.apply(PV_Forecast_Config_LiveWeight.state, "")
+
+    if (baseToday === null) {
+        return
+    }
+
+    var double installedKwp = if (installedKwpState !== null && installedKwpState.doubleValue > 0) installedKwpState.doubleValue else 10.5
+    var double modelKwp = if (modelKwpState !== null && modelKwpState.doubleValue > 0) modelKwpState.doubleValue else 8.0
+
+    if (PV_Forecast_Config_InstalledKwp.state == NULL || PV_Forecast_Config_InstalledKwp.state == UNDEF) {
+        PV_Forecast_Config_InstalledKwp.postUpdate(installedKwp)
+    }
+    if (PV_Forecast_Config_ModelKwp.state == NULL || PV_Forecast_Config_ModelKwp.state == UNDEF) {
+        PV_Forecast_Config_ModelKwp.postUpdate(modelKwp)
+    }
+    if (PV_Forecast_Config_BaseFactor.state == NULL || PV_Forecast_Config_BaseFactor.state == UNDEF) {
+        PV_Forecast_Config_BaseFactor.postUpdate(1.0)
+    }
+    if (PV_Forecast_Config_TempCoeffPerDeg.state == NULL || PV_Forecast_Config_TempCoeffPerDeg.state == UNDEF) {
+        PV_Forecast_Config_TempCoeffPerDeg.postUpdate(0.004)
+    }
+    if (PV_Forecast_Config_ModuleTempOffset.state == NULL || PV_Forecast_Config_ModuleTempOffset.state == UNDEF) {
+        PV_Forecast_Config_ModuleTempOffset.postUpdate(18.0)
+    }
+    if (PV_Forecast_Config_LiveWeight.state == NULL || PV_Forecast_Config_LiveWeight.state == UNDEF) {
+        PV_Forecast_Config_LiveWeight.postUpdate(0.55)
+    }
+
+    var double kwpFactor = installedKwp / modelKwp
+    var double empiricalFactor = if (baseFactorCfg !== null && baseFactorCfg.doubleValue > 0) baseFactorCfg.doubleValue else 1.0
+    var double scaleFactor = kwpFactor * empiricalFactor
+
+    val todayMax = pvAsNumber.apply(Weather_Today_MaxTemp.state, "°C")
+    val todayDay = pvAsNumber.apply(Weather_Today_DayTemp.state, "°C")
+    val outsideNow = pvAsNumber.apply(WS3500OutTempSmoothed.state, "°C")
+    val tomorrowMax = pvAsNumber.apply(Weather_Tomorrow_MaxTemp.state, "°C")
+
+    var double todayAmbient = 25.0
+    if (todayMax !== null) {
+        todayAmbient = todayMax.doubleValue
+    } else if (todayDay !== null) {
+        todayAmbient = todayDay.doubleValue
+    } else if (outsideNow !== null) {
+        todayAmbient = outsideNow.doubleValue
+    }
+
+    var double tomorrowAmbient = 25.0
+    if (tomorrowMax !== null) {
+        tomorrowAmbient = tomorrowMax.doubleValue
+    }
+
+    val tc = if (tempCoeff !== null && tempCoeff.doubleValue > 0) tempCoeff.doubleValue else 0.004
+    val tempOffset = if (moduleOffset !== null) moduleOffset.doubleValue else 18.0
+
+    var double moduleToday = todayAmbient + tempOffset
+    var double moduleTomorrow = tomorrowAmbient + tempOffset
+
+    var double tempFactorToday = 1.0 - (tc * Math::max(0.0, moduleToday - 25.0))
+    var double tempFactorTomorrow = 1.0 - (tc * Math::max(0.0, moduleTomorrow - 25.0))
+
+    if (tempFactorToday < 0.70) tempFactorToday = 0.70
+    if (tempFactorToday > 1.05) tempFactorToday = 1.05
+    if (tempFactorTomorrow < 0.70) tempFactorTomorrow = 0.70
+    if (tempFactorTomorrow > 1.05) tempFactorTomorrow = 1.05
+
+    var double correctedFactorToday = scaleFactor * tempFactorToday
+    var double correctedFactorTomorrow = scaleFactor * tempFactorTomorrow
+
+    if (baseActualNow !== null && actualToday !== null && baseActualNow.doubleValue >= 2.0 && actualToday.doubleValue >= 2.0) {
+        var double liveRatio = actualToday.doubleValue / baseActualNow.doubleValue
+        if (liveRatio < 0.75) liveRatio = 0.75
+        if (liveRatio > 1.35) liveRatio = 1.35
+
+        var double liveWeight = if (liveWeightCfg !== null) liveWeightCfg.doubleValue else 0.55
+        if (liveWeight < 0.0) liveWeight = 0.0
+        if (liveWeight > 1.0) liveWeight = 1.0
+
+        correctedFactorToday = (correctedFactorToday * (1.0 - liveWeight)) + (liveRatio * liveWeight)
+    }
+
+    val correctedToday = baseToday.doubleValue * correctedFactorToday
+    Forecast_Correction_Factor_Today.postUpdate(correctedFactorToday)
+    Forecast_Energy_Today_Corrected.postUpdate(correctedToday)
+
+    if (baseTomorrow !== null) {
+        val correctedTomorrow = baseTomorrow.doubleValue * correctedFactorTomorrow
+        Forecast_Correction_Factor_Tomorrow.postUpdate(correctedFactorTomorrow)
+        Forecast_Energy_Tomorrow_Corrected.postUpdate(correctedTomorrow)
+    }
+
+    val reason =
+        "kWp x" + String::format("%.2f", kwpFactor) +
+        " | Basis x" + String::format("%.2f", empiricalFactor) +
+        " | Temp heute x" + String::format("%.2f", tempFactorToday) +
+        " | Temp morgen x" + String::format("%.2f", tempFactorTomorrow) +
+        " | Ist " + (if (actualToday !== null) String::format("%.1f", actualToday.doubleValue) else "-") +
+        " kWh / Forecast jetzt " + (if (baseActualNow !== null) String::format("%.1f", baseActualNow.doubleValue) else "-") + " kWh"
+    Forecast_Correction_Reason.postUpdate(reason)
+end

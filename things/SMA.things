@@ -1,0 +1,263 @@
+// ============================================================================
+// Datei      : SMA.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// openHAB-Konfiguration fuer SMA Sunny Tripower 10.0 + Sunny Island 8.0H-13
+// Erstellt fuer Resident A - Stand: Oktober 2025
+// Firmwarestaende: Tripower 10.0 FW 3.30.07.R / Sunny Island 8.0H-13 FW 3.30.12.R
+// ----------------------------------------------------------------------------
+// Hinweise:
+// - IDs, Namen und Channel bleiben unveraendert (kompatibel zu Items).
+// - Nur problematische Modbus-Bloecke aufgeteilt, keine Logik geaendert.
+// - Optimierte Timeouts und Poll-Intervalle fuer stabile Kommunikation.
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Wechselrichter 1 - SMA Sunny Tripower 10.0
+// ----------------------------------------------------------------------------
+
+Bridge modbus:tcp:inverter1 "SMA Tripower 10.0 (Modbus-Bridge)" [
+    host="192.0.2.10",
+    port=502,
+    id=3,
+    connectMaxTries=2,
+    afterConnectionDelayMillis=1000,
+    reconnectAfterMillis=60000,
+    timeBetweenReconnectMillis=5000,
+    timeBetweenTransactionsMillis=1000,
+    timeoutMillis=5000
+] {
+
+    // Geraetetyp / Modellbezeichnung
+    Bridge poller DevType "Gerätetyp" [ start=30053, length=2, refresh=60000, type="input" ] {
+        Thing data type "Gerätetyp" [ readStart="30053", readValueType="uint32" ]
+    }
+
+    // Geraetestatus und Betriebsdaten, in kleinere Poller aufgeteilt
+    Bridge poller Tripower_StatusCore "Gerätestatus" [ start=30201, length=2, refresh=30000, type="input" ] {
+        Thing data status          "Betriebszustand"             [ readStart="30201", readValueType="int32" ]
+    }
+
+    Bridge poller Tripower_GridRelay "Netzschütz" [ start=30217, length=2, refresh=30000, type="input" ] {
+        Thing data Grid_Contactor  "Netzschütz"                  [ readStart="30217", readValueType="int32" ]
+    }
+
+    Bridge poller Tripower_PowerLimits "Leistungsgrenzen" [ start=30231, length=4, refresh=30000, type="input" ] {
+        Thing data Max_Power       "Maximale Leistung [W]"       [ readStart="30231", readValueType="int32" ]
+        Thing data Set_Max_Power   "Maximalleistung Soll [W]"    [ readStart="30233", readValueType="int32" ]
+    }
+
+    // Netzbezug und Einspeisung
+    Bridge poller PowerDrawn "Netzleistung (Einspeisung/Bezug)" [ start=30865, length=4, refresh=15000, type="input" ] {
+        Thing data PowerDrawn      "Bezugsleistung [W]"          [ readStart="30865", readValueType="int32", readTransform="JS(smalimit.js)" ]
+        Thing data PowerGridFeedIn "Einspeiseleistung [W]"       [ readStart="30867", readValueType="int32", readTransform="JS(smalimit.js)" ]
+    }
+
+    // Energieertraege
+    Bridge poller Tripower_Yield_Total "Gesamtertrag" [ start=30531, length=2, refresh=60000, type="input" ] {
+        Thing data Total_Yield "Gesamtertrag [kWh]"             [ readStart="30531", readValueType="int32", readTransform="JS(smalimit_undef.js)" ]
+    }
+
+    Bridge poller Tripower_Yield_Daily "Tagesertrag" [ start=30537, length=2, refresh=60000, type="input" ] {
+        Thing data Day_Yield   "Tagesertrag [kWh]"              [ readStart="30537", readValueType="int32", readTransform="JS(smalimit_undef.js)" ]
+    }
+
+    // DC-Eingang A und Gesamtleistung
+    Bridge poller power_a_dc "DC-Eingang A und Gesamtleistung Teil 1" [ start=30769, length=10, refresh=15000, type="input" ] {
+        Thing data currentA_input "DC-Strom Eingang A [A]"      [ readStart="30769", readValueType="int32", readTransform="JS(smalimit1000.js)" ]
+        Thing data voltageA_input "DC-Spannung Eingang A [V]"   [ readStart="30771", readValueType="int32", readTransform="JS(smalimit100.js)" ]
+        Thing data powerA_input   "Leistung Strang A [W]"       [ readStart="30773", readValueType="int32", readTransform="JS(smalimit.js)" ]
+        Thing data active_power   "Gesamt-AC-Leistung [W]"      [ readStart="30775", readValueType="int32", readTransform="JS(smalimit.js)" ]
+        Thing data power_L1       "Leistung Phase L1 [W]"       [ readStart="30777", readValueType="int32", readTransform="JS(smalimit.js)" ]
+    }
+
+    Bridge poller power_a_ac "DC-Eingang A und Gesamtleistung Teil 2" [ start=30779, length=10, refresh=15000, type="input" ] {
+        Thing data power_L2       "Leistung Phase L2 [W]"       [ readStart="30779", readValueType="int32", readTransform="JS(smalimit.js)" ]
+        Thing data power_L3       "Leistung Phase L3 [W]"       [ readStart="30781", readValueType="int32", readTransform="JS(smalimit.js)" ]
+        Thing data volt_G1        "Netzspannung L1 [V]"         [ readStart="30783", readValueType="int32", readTransform="JS(smalimit100.js)" ]
+        Thing data volt_G2        "Netzspannung L2 [V]"         [ readStart="30785", readValueType="int32", readTransform="JS(smalimit100.js)" ]
+        Thing data volt_G3        "Netzspannung L3 [V]"         [ readStart="30787", readValueType="int32", readTransform="JS(smalimit100.js)" ]
+    }
+
+    // DC-Eingang B
+    Bridge poller power_b "DC-Eingang B" [ start=30957, length=6, refresh=15000, type="input" ] {
+        Thing data currentB_input "DC-Strom Eingang B [A]"      [ readStart="30957", readValueType="int32", readTransform="JS(smalimit1000.js)" ]
+        Thing data voltageB_input "DC-Spannung Eingang B [V]"   [ readStart="30959", readValueType="int32", readTransform="JS(smalimit100.js)" ]
+        Thing data powerB_input   "Leistung Strang B [W]"       [ readStart="30961", readValueType="int32", readTransform="JS(smalimit.js)" ]
+    }
+
+    // Temperatur intern
+    Bridge poller InternalTemperature "Geräteinnentemperatur" [ start=34113, length=2, refresh=30000, type="input" ] {
+        Thing data InternalTemperature "Temperatur Innen [°C]"  [ readStart="34113", readValueType="int32", readTransform="JS(smalimit10_undef.js)" ]
+    }
+
+    // Betriebsmodus
+    Bridge poller SMA_Status_Operate "Betriebsmodus" [ start=40029, length=2, refresh=30000, type="holding" ] {
+        Thing data operatestatus "Betriebsmodus" [ readStart="40029", readValueType="uint32" ]
+    }
+}
+
+
+// ----------------------------------------------------------------------------
+// Wechselrichter 2 - SMA Sunny Island 8.0H-13
+// ----------------------------------------------------------------------------
+
+Bridge modbus:tcp:inverter2 "SMA Sunny Island 8.0H-13" [
+    host="192.0.2.11",
+    port=502,
+    id=3,
+    connectMaxTries=2,
+    reconnectAfterMillis=60000,
+    timeBetweenTransactionsMillis=1000,
+    timeoutMillis=3000
+]{
+
+    // Grid Guard Login / Logout (Register 43090, Unit ID 3)
+    Thing data GridGuard "Grid Guard Login" [ writeStart="43090", writeValueType="int32", writeType="holding" ]
+
+    // Geraetetyp
+    Bridge poller device_typ "Gerätetyp" [ start=30053, length=4, refresh=60000, type="input" ] {
+        Thing data device_typ "Gerätetyp" [ readStart="30053", readValueType="int32" ]
+    }
+
+    // Geraetestatus
+    Bridge poller status "Betriebszustand" [ start=30201, length=4, refresh=15000, type="input" ] {
+        Thing data status "Betriebszustand" [ readStart="30201", readValueType="int32" ]
+    }
+
+    // Netz-Relais ein/aus
+    Bridge poller GridRelay "Netz-Relais" [ start=30217, length=4, refresh=10000, type="input" ] {
+        Thing data GridRelay "Netz-Relais" [ readStart="30217", readValueType="int32" ]
+    }
+
+    // Energieertraege
+    Bridge poller TotalYield "Gesamtertrag" [ start=30531, length=4, refresh=60000, type="input" ] {
+        Thing data TotalYield "Gesamtertrag" [ readStart="30531", readValueType="int32", readTransform="JS(smalimit_undef.js)" ]
+    }
+
+    Bridge poller DayYield "Tagesertrag" [ start=30537, length=4, refresh=60000, type="input" ] {
+        Thing data DayYield "Tagesertrag" [ readStart="30537", readValueType="int32" ]
+    }
+
+    // Leistung gesamt / Phase L1
+    Bridge poller Power "Leistung" [ start=30775, length=4, refresh=10000, type="input" ] {
+        Thing data Power   "Gesamtleistung [W]" [ readStart="30775", readValueType="int32" ]
+        Thing data PowerL1 "Leistung L1 [W]"    [ readStart="30777", readValueType="int32", readTransform="JS(smalimit.js)" ]
+    }
+
+    // Netzspannung L1
+    Bridge poller GVoltageL1 "Netzspannung L1" [ start=30783, length=4, refresh=10000, type="input" ] {
+        Thing data GVoltageL1 "Netzspannung L1 [V]" [ readStart="30783", readValueType="int32", readTransform="JS(smalimit100.js)" ]
+    }
+
+    // Batteriezustand, Kapazitaet und Temperatur
+    Bridge poller CurrentBatStatCharge "Batteriestatus" [ start=30843, length=10, refresh=10000, type="input" ] {
+        Thing data CurrentBatStatCharge "Batterieladezustand [%]" [ readStart="30845", readValueType="int32" ]
+        Thing data CurrentBatcapacity    "Verfügbare Batteriekapazität [%]" [ readStart="30847", readValueType="int32" ]
+        Thing data CurrentBatTemp        "Batterietemperatur [°C]" [ readStart="30849", readValueType="int32", readTransform="JS(smalimit10_undef.js)" ]
+    }
+
+    Bridge poller CurrentBatElectrical "Batteriestrom und -spannung" [ start=30843, length=10, refresh=10000, type="input" ] {
+        Thing data CurrentBatCurrent "Batteriestrom [A]" [ readStart="30843", readValueType="int32", readTransform="JS(smalimit1000.js)" ]
+        Thing data CurrentBatVoltage "Batteriespannung [V]" [ readStart="30851", readValueType="int32", readTransform="JS(smalimit100.js)" ]
+    }
+
+    // Netzbezug / Einspeisung gesamt
+    Bridge poller PowerDrawn "Netzleistung (Bezug/Einspeisung)" [ start=30865, length=4, refresh=10000, type="input" ] {
+        Thing data PowerDrawn      "Leistung Netzbezug [W]" [ readStart="30865", readValueType="int32" ]
+        Thing data PowerGridFeedIn "Leistung Einspeisung [W]" [ readStart="30867", readValueType="int32" ]
+    }
+
+    // Batteriebetriebsstatus
+    Bridge poller BatteryStatus "Batteriestatus" [ start=30955, length=4, refresh=30000, type="input" ] {
+        Thing data BatteryStatus "Batteriestatus" [ readStart="30955", readValueType="int32" ]
+    }
+
+    // Generatorstatus
+    Bridge poller GeneratorStatus "Generatorstatus" [ start=30917, length=2, refresh=30000, type="input" ] {
+        Thing data GeneratorStatus "Generatorstatus" [ readStart="30917", readValueType="uint32" ]
+    }
+
+    // Batterie-Anwendungsbereich
+    Bridge poller BatteryAppArea "Anwendungsbereich Batterie" [ start=31057, length=4, refresh=30000, type="input" ] {
+        Thing data BatteryAppArea "Anwendungsbereich Batterie" [ readStart="31057", readValueType="int32" ]
+    }
+
+    // Untere Entladegrenze im Eigenverbrauchsbereich
+    Bridge poller LowerDischargeLimit "Entladegrenze Eigenverbrauch" [ start=31009, length=2, refresh=30000, type="input" ] {
+        Thing data LowerDischargeLimit "Untere Entladegrenze [%]" [ readStart="31009", readValueType="uint32" ]
+    }
+
+    // Phasenweise Einspeise- und Bezugsleistungen
+    Bridge poller PowerDrawnGridL1 "Phasenleistungen (Netz)" [ start=31259, length=16, refresh=10000, type="input" ] {
+        Thing data PowerGridFeedL1  "Einspeiseleistung L1 [W]" [ readStart="31259", readValueType="int32" ]
+        Thing data PowerGridFeedL2  "Einspeiseleistung L2 [W]" [ readStart="31261", readValueType="int32" ]
+        Thing data PowerGridFeedL3  "Einspeiseleistung L3 [W]" [ readStart="31263", readValueType="int32" ]
+        Thing data PowerDrawnGridL1 "Bezugsleistung L1 [W]"    [ readStart="31265", readValueType="int32" ]
+        Thing data PowerDrawnGridL2 "Bezugsleistung L2 [W]"    [ readStart="31267", readValueType="int32" ]
+        Thing data PowerDrawnGridL3 "Bezugsleistung L3 [W]"    [ readStart="31269", readValueType="int32" ]
+    }
+
+    // Aktuelle Batterie-Lade- und Entladeleistung
+    Bridge poller PresBatCharge "Batterieleistung aktuell" [ start=31393, length=4, refresh=10000, type="input" ] {
+        Thing data PresBatCharge     "Batterieladung aktuell [W]"     [ readStart="31393", readValueType="int32" ]
+        Thing data PresBattDischarge "Batterieentladung aktuell [W]"  [ readStart="31395", readValueType="int32" ]
+    }
+
+    // Innentemperatur
+    Bridge poller InternalTemperature "Innentemperatur" [ start=34113, length=2, refresh=15000, type="input" ] {
+        Thing data InternalTemperature "Innentemperatur [°C]" [ readStart="34113", readValueType="int32", readTransform="JS(smalimit10_undef.js)" ]
+    }
+
+    // Betriebsart
+    Bridge poller OperatingStatus "Betriebsart" [ start=33003, length=2, refresh=30000, type="input" ] {
+        Thing data OperatingStatus "Betriebsart" [ readStart="33003", readValueType="uint32" ]
+    }
+
+    // Nennkapazitaet der Batterie
+    Bridge poller BattNormCap "Batterie-Nennkapazität" [ start=40187, length=2, refresh=300000, type="input" ] {
+        Thing data BattNorminalcapac "Batterie-Nennkapazität [Wh]" [ readStart="40187", readValueType="int32", readTransform="JS(smalimit1000.js)" ]
+    }
+
+    // ----------------------------------------------------------------------------
+    // Sunny Island - SOC-Grenzen & Leistungsvorgabe (aufgeteilt <=50 Register)
+    // ----------------------------------------------------------------------------
+
+
+ Bridge poller SI_SOC_Limits "SOC-Grenzen" [ start=40679, length=30, refresh=60000, type="holding" ] {
+        Thing data Feed_Allowed   "Netzeinspeisung erlaubt" [ readStart="40679", readValueType="uint32",writeStart="40679", writeValueType="int32", writeType="holding" ]
+        Thing data SOC_Upper      "Oberer Ladezustand [%]"   [ readStart="40705", readValueType="uint32",writeStart="40705", writeValueType="int32", writeType="holding" ]
+        Thing data SOC_Lower      "Unterer Ladezustand [%]"  [ readStart="40707", readValueType="uint32",writeStart="40707", writeValueType="int32", writeType="holding" ]
+    }
+
+
+    Bridge poller SI_WCtrl_Config "Wirkleistungs-Fallback und Timeout" [ start=41193, length=4, refresh=60000, type="holding" ] {
+        Thing data WCtrl_Fallback_RW "Wirkleistungs-Rueckfall"   [ readStart="41193", readValueType="uint32",writeStart="41193", writeValueType="int32", writeType="holding" ]
+        Thing data WCtrl_Timeout_RW  "Wirkleistungs-Timeout [s]"[ readStart="41195", readValueType="uint32", writeStart="41195", writeValueType="int32", writeType="holding" ]
+    }
+
+    Bridge poller SI_ModeCtrl "Betriebsmodus externe Wirkleistung" [ start=40210, length=2, refresh=60000, type="holding" ] {
+        Thing data PCTRL_Mode "Betriebsmodus Wirkleistung" [ readStart="40210", readValueType="uint32", writeStart="40210", writeValueType="int32", writeType="holding" ]
+    }
+
+    Bridge poller SI_SelfConsumption "Eigenverbrauchsmodus" [ start=40075, length=2, refresh=60000, type="holding" ] {
+        Thing data SelfConsumption "Eigenverbrauch aktiv" [ readStart="40075", readValueType="uint32", writeStart="40075", writeValueType="int32", writeType="holding" ]
+    }
+
+    // Teil 1: Register 40149-40198
+    Bridge poller SI_PowerCtrl_1 "Leistungssteuerung Teil 1" [ start=40149, length=50, refresh=60000, type="holding" ] {
+        Thing data PCTRL_Enable  "Kommunikationsregelung aktiv"      [ readStart="40151", readValueType="uint32", writeStart="40151", writeValueType="int32", writeType="holding" ]
+        Thing data PCTRL_SetW    "Wirkleistungsvorgabe [W]"         [ readStart="40149", readValueType="int32",  writeStart="40149", writeValueType="int32", writeType="holding" ]
+    }
+
+    Bridge poller SI_PowerCtrl_2 "Leistungssteuerung Teil 2" [ start=44029, length=14, refresh=60000, type="holding" ] {
+        Thing data PCTRL_RampLimit "Rampenbegrenzung aktiv" [ readStart="44029", readValueType="uint32", writeStart="44029", writeValueType="int32", writeType="holding" ]
+        Thing data PCTRL_RampUp    "Ramp-Up Rate [%/s]" [ readStart="44031", readValueType="uint32", readTransform="JS(smalimit100.js)", writeStart="44031", writeValueType="int32", writeType="holding", writeTransform="JS(smawrite100.js)" ]
+        Thing data PCTRL_RampDown  "Ramp-Down Rate [%/s]" [ readStart="44033", readValueType="uint32", readTransform="JS(smalimit100.js)", writeStart="44033", writeValueType="int32", writeType="holding", writeTransform="JS(smawrite100.js)" ]
+        Thing data PCTRL_FallbackW "Fallback Maximalleistung [W]" [ readStart="44037", readValueType="int32", readTransform="JS(smalimit100.js)", writeStart="44037", writeValueType="int32", writeType="holding", writeTransform="JS(smawrite100.js)" ]
+    }
+}

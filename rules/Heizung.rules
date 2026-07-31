@@ -1,0 +1,62 @@
+// ============================================================================
+// Datei      : Heizung.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-06-22
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Akkuwarnungen Heizung
+// ----------------------------------------------------------------------------
+// Hinweis:
+// Einige alte Triggernamen wie bad_fenster_akku oder schlafzimmer_thermostat_akku
+// existieren in der aktuellen Item-Konfiguration nicht mehr. Es bleiben deshalb
+// nur Regeln aktiv, die auf reale Items gemappt werden koennen.
+
+rule "Badthermostatakku leer"
+when
+    Item BAD_Heizung_Battery changed from OFF to ON
+then
+    val telegramAction = getActions("telegram", "telegram:telegramBot:Telegram_Bot")
+    telegramAction.sendTelegram("Badthermostatakku leer")
+end
+
+rule "Wohnzimmerthermostatakku leer"
+when
+    Item WZ_Heizung_Battery changed from OFF to ON
+then
+    val telegramAction = getActions("telegram", "telegram:telegramBot:Telegram_Bot")
+    telegramAction.sendTelegram("Wohnzimmerthermostatakku leer")
+end
+
+rule "Kuechenthermostatakku leer"
+when
+    Item KUE_Heizung_Battery changed from OFF to ON
+then
+    val telegramAction = getActions("telegram", "telegram:telegramBot:Telegram_Bot")
+    telegramAction.sendTelegram("Kuechenthermostatakku leer")
+end
+
+rule "Werkstattfensterakku leer"
+when
+    Item werkstatt_fenster_akku changed from OFF to ON
+then
+    val telegramAction = getActions("telegram", "telegram:telegramBot:Telegram_Bot")
+    telegramAction.sendTelegram("Werkstattfensterakku leer")
+end
+
+rule "Werkstattthermostatakku leer"
+when
+    Item werkstatt_thermostat_akku changed from OFF to ON
+then
+    val telegramAction = getActions("telegram", "telegram:telegramBot:Telegram_Bot")
+    telegramAction.sendTelegram("Werkstattthermostatakku leer")
+end
+
+rule "TV-Zimmerthermostatakku leer"
+when
+    Item fernsehzimmer_thermostat_akku changed from OFF to ON
+then
+    val telegramAction = getActions("telegram", "telegram:telegramBot:Telegram_Bot")
+    telegramAction.sendTelegram("TV-Zimmerthermostatakku leer")
+end

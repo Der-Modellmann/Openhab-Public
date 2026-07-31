@@ -1,0 +1,65 @@
+// ============================================================================
+// Datei      : EpsonDrucker.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// OPENHAB - AUTOMATISCHER & MANUELLER TESTDRUCK
+// ----------------------------------------------------------------------------
+// Dieses Regelpaket enthaelt:
+// 1. Eine Auto-Reset-Regel fuer den manuellen "Drucken"-Button
+// 2. Eine Zeitregel fuer den woechentlichen Testdruck am Montag 05:00 Uhr
+//
+// Voraussetzungen:
+//   - Der Exec-Thing-Befehl "lp -d ET2850 /usr/share/cups/data/testprint"
+//     ist in der Whitelist unter /etc/openhab/misc/exec.whitelist eingetragen.
+// - Item "Print_Test" ist mit dem Exec-Thing verknuepft.
+
+
+
+// ----------------------------------------------------------------------------
+// 1. BUTTON AUTO-RESET
+// ----------------------------------------------------------------------------
+
+rule "Print button auto-reset"
+when
+    Item Print_Test changed to ON
+then
+    logInfo("print", "Testdruck wird gestartet...")
+    
+    // kurze Pause, damit der Exec-Befehl sicher ausgeloest wird
+    Thread::sleep(2000)
+    
+    // Button in der Sitemap wieder zuruecksetzen
+    Print_Test.postUpdate(OFF)
+    
+    logInfo("print", "Testdruck beendet – Schalter wurde automatisch zurückgesetzt.")
+end
+
+
+
+// ----------------------------------------------------------------------------
+// 2. WOeCHENTLICHER AUTOMATISCHER TESTDRUCK
+// ----------------------------------------------------------------------------
+
+rule "Wöchentlicher Testdruck Montag 5 Uhr"
+when
+    // Zeitplan: jeden Montag um 05:00 Uhr morgens
+    Time cron "0 0 5 ? * MON"
+then
+    logInfo("print", "Starte wöchentlichen automatischen Testdruck (über Exec Thing)...")
+    
+    // Befehl wird ueber das Print_Test Item ausgeloest
+    Print_Test.sendCommand(ON)
+    
+    logInfo("print", "Wöchentlicher Testdruck wurde ausgelöst.")
+end
+
+
+
+// ----------------------------------------------------------------------------
+// ENDE DER PRINT.RULES
+// ----------------------------------------------------------------------------
+// Logs findest du unter: /var/log/openhab/openhab.log

@@ -1,0 +1,176 @@
+// ============================================================================
+// Datei      : Anwesenheit.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// ResidentB Status
+// ----------------------------------------------------------------------------
+
+rule "ResidentB Status"
+when
+    Item ResidentBImNetz changed
+then
+if (ResidentBImNetz.state==OFF) 
+    {
+	val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+	telegramAction.sendTelegram("ResidentB geht")
+    }  
+else 
+    {
+	val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+	telegramAction.sendTelegram("ResidentB kommt")
+    }
+end
+
+// ----------------------------------------------------------------------------
+// ResidentA Status
+// ----------------------------------------------------------------------------
+
+rule "ResidentA Status"
+when
+    Item atHomeResidentA changed
+then
+if (atHomeResidentA.state==OFF) 
+    {
+	val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+	telegramAction.sendTelegram("ResidentA geht")
+    }  
+else 
+    {
+    val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+	telegramAction.sendTelegram("ResidentA kommt")
+    }
+end
+
+// ----------------------------------------------------------------------------
+// ResidentA SDI
+// ----------------------------------------------------------------------------
+
+rule "ResidentA Status"
+when
+    Item atWorksiteResidentA changed
+then
+if (atWorksiteResidentA.state==OFF) 
+    {
+	val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+    telegramAction.sendTelegram( "ResidentA macht Feierabend")
+    }  
+else 
+    {
+	val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+    telegramAction.sendTelegram( "ResidentA fängt an zu arbeiten")
+    }
+end
+
+// ----------------------------------------------------------------------------
+// Licht aus wenn keiner zuhaus
+// ----------------------------------------------------------------------------
+rule "licht aus wenn keiner zuhaus"
+when
+    Item atHomeResidentA changed or Item ResidentBImNetz changed
+then
+if (atHomeResidentA.state==OFF && ResidentBImNetz.state==OFF) 
+    {
+    Anwesenheit.sendCommand(OFF)
+	alle_lichter.sendCommand(OFF)
+	
+	val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+	telegramAction.sendTelegram("Abwesenheit Licht aus")
+    }  
+else 
+    {
+    Anwesenheit.sendCommand(ON)
+    }
+end
+
+// ----------------------------------------------------------------------------
+// Licht aus wenn keiner zuhaus
+// ----------------------------------------------------------------------------
+rule "licht aus wenn keiner zuhaus"
+when
+    Item atHomeResidentA changed or Item ResidentBImNetz changed 
+then
+if (atHomeResidentA.state==OFF && ResidentBImNetz.state==OFF) 
+    {
+	val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+	
+	telegramAction.sendTelegram("Bad Temperatur auf %s", BadNachtTemp_setpoint.state.toString )
+	BAD_Heizung_SetTemp.sendCommand(BadNachtTemp_setpoint.state as Number)
+	
+	
+	KUE_Heizung_SetTemp.sendCommand(KuecheNachtTemp_setpoint.state as Number)
+	telegramAction.sendTelegram("Küche Temperatur auf %s", KuecheNachtTemp_setpoint.state.toString)
+	
+	WZ_Heizung_SetTemp.sendCommand(WohnzimmerNachtTemp_setpoint.state as Number)
+	telegramAction.sendTelegram("Wohnzimmer Temperatur auf %s", WohnzimmerNachtTemp_setpoint.state.toString )
+	
+	//schlafzimmer_setpoint.sendCommand(SchlafzimmerNachtTemp_setpoint.state as Number)
+	//telegramAction.sendTelegram("Schlafzimmer Temperatur auf %s", SchlafzimmerNachtTemp_setpoint.state.toString )
+	
+	//werkstatt_setpoint.sendCommand(WerkstattNachtTemp_setpoint.state as Number)
+	//telegramAction.sendTelegram("WerkstattTemperatur auf %s", WerkstattNachtTemp_setpoint.state.toString)
+	
+	
+    }  
+else 
+    {
+	val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+	
+	
+	BAD_Heizung_SetTemp.sendCommand(BadTagesTemp_setpoint.state as Number)
+	telegramAction.sendTelegram("Bad Temperatur auf %s", BadTagesTemp_setpoint.state.toString )
+	
+	KUE_Heizung_SetTemp.sendCommand(KuecheTagesTemp_setpoint.state as Number)
+	telegramAction.sendTelegram("Küche Temperatur auf %s", KuecheTagesTemp_setpoint.state.toString )
+	
+	WZ_Heizung_SetTemp.sendCommand(WohnzimmerTagesTemp_setpoint.state as Number)
+	telegramAction.sendTelegram("Wohnzimmer Temperatur auf %s", WohnzimmerTagesTemp_setpoint.state.toString )
+	
+	//schlafzimmer_setpoint.sendCommand(SchlafzimmerTagesTemp_setpoint.state as Number)
+	//telegramAction.sendTelegram("Schlafzimmer Temperatur auf %s", SchlafzimmerTagesTemp_setpoint.state.toString )
+	
+	//werkstatt_setpoint.sendCommand(WerkstattTagesTemp_setpoint.state as Number)
+	//telegramAction.sendTelegram("WerkstattTemperatur auf %s", WerkstattTagesTemp_setpoint.state.toString )
+    }
+end
+
+// ----------------------------------------------------------------------------
+// Licht aus wenn keiner zuhaus
+// ----------------------------------------------------------------------------
+rule "Heizung an wenn näher als 50km"
+when
+    Item at50KmResidentA changed or Item at50KmResidentB changed
+then
+if (at50KmResidentA.state==ON && at50KmResidentB.state==ON) 
+    {
+	BAD_Heizung_SetTemp.sendCommand(BadTagesTemp_setpoint.state as Number)
+	//fernsehzimmer_setpoint.sendCommand(FernsehzimmerTagesTemp_setpoint.state as Number)
+	KUE_Heizung_SetTemp.sendCommand(KuecheTagesTemp_setpoint.state as Number)
+	WZ_Heizung_SetTemp.sendCommand(WohnzimmerTagesTemp_setpoint.state as Number)
+	//schlafzimmer_setpoint.sendCommand(SchlafzimmerTagesTemp_setpoint.state as Number)
+	//werkstatt_setpoint.sendCommand(WerkstattTagesTemp_setpoint.state as Number)
+	
+	val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+	telegramAction.sendTelegram( "Innerhalb des 50km Umkreis --> Heizung auf TagesTemperatur")
+    }  
+if (at50KmResidentA.state==OFF && at50KmResidentB.state==OFF) 
+    {
+	BAD_Heizung_SetTemp.sendCommand(BadNachtTemp_setpoint.state as Number)
+	//fernsehzimmer_setpoint.sendCommand(FernsehzimmerNachtTemp_setpoint.state as Number)
+	KUE_Heizung_SetTemp.sendCommand(KuecheNachtTemp_setpoint.state as Number)
+	WZ_Heizung_SetTemp.sendCommand(WohnzimmerNachtTemp_setpoint.state as Number)
+	//schlafzimmer_setpoint.sendCommand(SchlafzimmerNachtTemp_setpoint.state as Number)
+	//werkstatt_setpoint.sendCommand(WerkstattNachtTemp_setpoint.state as Number)
+	
+	val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+	telegramAction.sendTelegram( "Ausserhalb des 50km Umkreis --> Heizung auf Nachttemperatur")
+    }
+end
+       
+
+
+       
+

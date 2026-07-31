@@ -1,0 +1,14 @@
+{
+  "device_name": "Kueche Display",
+  "device_ip": "192.0.2.10",
+  "max_timers": 5,
+  "poll_timeout_seconds": 8,
+  "local_auth_token": "<REDACTED_SECRET>",
+  "google_master_token": "<REDACTED_SECRET>",
+  "google_username": "example-user",
+  "google_password": "<REDACTED_SECRET>",
+  "android_id": "07acf80605ac3301",
+  "vendor_path": "/etc/openhab/scripts/google_hub_timer_vendor",
+  "token_cache_file": "<REDACTED_SECRET>",
+  "auth_retry_cooldown_seconds": 1800
+}

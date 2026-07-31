@@ -1,0 +1,11 @@
+// ============================================================================
+// Datei      : de.map
+// Bereich    : transform
+// Zweck      : Mapping-Transformation
+// Stand      : 2026-03-16
+// ============================================================================
+
+CLOSED=zu
+OPEN=offen
+NULL=undefiniert
+UNDEF=unbekannt

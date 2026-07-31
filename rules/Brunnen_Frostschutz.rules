@@ -1,0 +1,85 @@
+// ============================================================================
+// Datei      : Brunnen_Frostschutz.rules
+// Bereich    : rules
+// Zweck      : Brunnen bei anhaltender Frostlage und Eisgefahr abschalten
+// Stand      : 2026-04-15
+// ============================================================================
+
+import java.time.ZonedDateTime
+import org.openhab.core.library.types.QuantityType
+
+// ----------------------------------------------------------------------------
+// Frostschutz-Schwellwerte (bei Bedarf anpassen)
+// ----------------------------------------------------------------------------
+val int    BRUNNEN_FROST_LOOKBACK_HOURS = 72
+val double BRUNNEN_FROST_AVG_MAX_C      = 1.0   // "langfristig frostig"
+val double BRUNNEN_ICE_CURRENT_MAX_C    = 2.0   // akute Eisgefahr
+val double BRUNNEN_ICE_FORECAST3H_MAX_C = 1.0   // kurzfristige Eisgefahr
+val double BRUNNEN_ICE_DAYMIN_MAX_C     = 0.5   // Tagesminimum heute/morgen
+
+rule "Brunnen Frostschutz"
+when
+    Item WS3500OutTempSmoothed received update or
+    Item Weather_Forecast3h_Temp received update or
+    Item Weather_Today_MinTemp received update or
+    Item Weather_Tomorrow_MinTemp received update or
+    Time cron "0 0/15 * * * ?"
+then
+    if (WS3500OutTempSmoothed.state == NULL || WS3500OutTempSmoothed.state == UNDEF) return
+
+    val currentTempC = (WS3500OutTempSmoothed.state as QuantityType<Number>).toUnit("°C").doubleValue
+
+    val avgState = WS3500OutTempSmoothed.averageSince(ZonedDateTime.now.minusHours(BRUNNEN_FROST_LOOKBACK_HOURS), "rrd4j")
+    val avg72hTempC =
+        if (avgState !== null)
+            (avgState as QuantityType<Number>).toUnit("°C").doubleValue
+        else
+            currentTempC
+
+    val forecast3hC =
+        if (Weather_Forecast3h_Temp.state != NULL && Weather_Forecast3h_Temp.state != UNDEF)
+            (Weather_Forecast3h_Temp.state as QuantityType<Number>).toUnit("°C").doubleValue
+        else
+            99.0
+
+    val todayMinC =
+        if (Weather_Today_MinTemp.state != NULL && Weather_Today_MinTemp.state != UNDEF)
+            (Weather_Today_MinTemp.state as QuantityType<Number>).toUnit("°C").doubleValue
+        else
+            99.0
+
+    val tomorrowMinC =
+        if (Weather_Tomorrow_MinTemp.state != NULL && Weather_Tomorrow_MinTemp.state != UNDEF)
+            (Weather_Tomorrow_MinTemp.state as QuantityType<Number>).toUnit("°C").doubleValue
+        else
+            99.0
+
+    val longFrost = avg72hTempC <= BRUNNEN_FROST_AVG_MAX_C
+    val iceRisk   = currentTempC <= BRUNNEN_ICE_CURRENT_MAX_C ||
+                    forecast3hC  <= BRUNNEN_ICE_FORECAST3H_MAX_C ||
+                    todayMinC    <= BRUNNEN_ICE_DAYMIN_MAX_C ||
+                    tomorrowMinC <= BRUNNEN_ICE_DAYMIN_MAX_C
+
+    if (longFrost && iceRisk && sonoff8_PowerSwitch.state == ON) {
+        sonoff8_PowerSwitch.sendCommand(OFF)
+        val msg = "Brunnen wurde wegen Frostschutz ausgeschaltet.\n"
+                + "72h-Mittel: " + String::format("%.1f", avg72hTempC) + " C\n"
+                + "Aktuell: " + String::format("%.1f", currentTempC) + " C\n"
+                + "Forecast +3h: " + String::format("%.1f", forecast3hC) + " C\n"
+                + "Tmin heute/morgen: "
+                + String::format("%.1f", todayMinC) + " / " + String::format("%.1f", tomorrowMinC) + " C\n"
+                + "Zeit: " + now.toString("dd.MM.yyyy HH:mm:ss")
+
+        val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+        if (telegramAction !== null) {
+            telegramAction.sendTelegram(msg)
+        } else {
+            logWarn("BrunnenFrost", "Telegram Action nicht verfuegbar: {}", msg)
+        }
+        logWarn(
+            "BrunnenFrost",
+            "Brunnen AUS: avg72h={}°C, aktuell={}°C, +3h={}°C, Tmin heute={}°C, Tmin morgen={}°C",
+            avg72hTempC, currentTempC, forecast3hC, todayMinC, tomorrowMinC
+        )
+    }
+end

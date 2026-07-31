@@ -1,0 +1,14 @@
+// ============================================================================
+// Datei      : Tasmota_Update.items
+// Bereich    : items
+// Zweck      : Manuelle, abgesicherte OTA-Updates fuer freigegebene Tasmotas
+// Stand      : 2026-07-24
+// ============================================================================
+
+String Tasmota_Update_Target  "Tasmota Update Ziel [%s]"
+String Tasmota_Update_OtaUrl  "Tasmota OTA URL [%s]"
+Switch Tasmota_Update_Execute "Tasmota Update starten"
+Switch Tasmota_Update_All_Execute "Tasmota Update an alle starten"
+String Tasmota_Update_Status  "Tasmota Update Status [%s]"
+Switch Tasmota_Firmware_Refresh "Tasmota Firmware abrufen"
+String Tasmota_Firmware_Status  "Tasmota Firmware Status [%s]"

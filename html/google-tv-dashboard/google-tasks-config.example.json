@@ -1,0 +1,9 @@
+{
+  "googleTasks": {
+    "clientId": "DEIN_GOOGLE_OAUTH_CLIENT_ID",
+    "clientSecret": "<REDACTED_SECRET>",
+    "refreshToken": "<REDACTED_SECRET>",
+    "tasklistTitle": "Einkaufsliste",
+    "tasklistId": ""
+  }
+}

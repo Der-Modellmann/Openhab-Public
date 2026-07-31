@@ -1,0 +1,27 @@
+// ============================================================================
+// Datei      : Gosund1.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-07-24
+// ============================================================================
+
+Thing mqtt:topic:tasmota:Gosund1 "Gosund1" (mqtt:broker:mosquitto) [ availabilityTopic="tele/Gosund1/LWT", payloadAvailable="Online", payloadNotAvailable="Offline" ]
+{
+    Channels:
+        Type switch : PowerSwitch  "Power"             [ stateTopic="stat/Gosund1/RESULT", commandTopic="cmnd/Gosund1/POWER", transformationPattern="JSONPATH:$.POWER" ]
+        Type switch : Reachable    "Reachable"         [ stateTopic="tele/Gosund1/LWT", on="Online", off="Offline" ]
+        Type dimmer : Dim          "Dimmer"            [ stateTopic="stat/Gosund1/RESULT", commandTopic="cmnd/Gosund1/DIMMER", transformationPattern="REGEX:(.*Dimmer.*)∩JSONPATH:$.Dimmer" ]
+        Type dimmer : White        "Weiss"             [ stateTopic="stat/Gosund1/RESULT", commandTopic="cmnd/Gosund1/White", transformationPattern="REGEX:(.*White.*)∩JSONPATH:$.White" ]
+        Type color : Rgb           "Color"             [ stateTopic="stat/Gosund1/RESULT", commandTopic="cmnd/Gosund1/HSBColor", transformationPattern="REGEX:(.*HSBColor.*)∩JSONPATH:$.HSBColor", rgb=true ]
+        Type number : ColorTemp    "Color Temperature" [ stateTopic="stat/Gosund1/RESULT", commandTopic="cmnd/Gosund1/CT", transformationPattern="REGEX:(.*CT.*)∩JSONPATH:$.CT" ]
+        Type string : ColorPreset  "Color Preset"      [ stateTopic="stat/Gosund1/RESULT", commandTopic="cmnd/Gosund1/Color", transformationPattern="REGEX:(.*Color.*)∩JSONPATH:$.Color" ]
+
+        // Tasmota Status
+        Type string : Version       "Version"          [ stateTopic="tele/Gosund1/INFO1", transformationPattern="JSONPATH:$.Info1.Version" ]
+        Type string : Version2      "Version2"         [ stateTopic="stat/Gosund1/STATUS2", transformationPattern="JSONPATH:$.StatusFWR.Version" ]
+        Type string : RestartReason "RestartReason"    [ stateTopic="tele/Gosund1/INFO3", transformationPattern="JSONPATH:$.Info3.RestartReason" ]
+        Type number : RSSI          "RSSI"             [ stateTopic="tele/Gosund1/STATE", transformationPattern="JSONPATH:$.Wifi.RSSI" ]
+        Type string : WifiDowntime  "WifiDowntime"     [ stateTopic="tele/Gosund1/STATE", transformationPattern="JSONPATH:$.Wifi.Downtime" ]
+        Type number : LoadAvg       "LoadAvg"          [ stateTopic="tele/Gosund1/STATE", transformationPattern="JSONPATH:$.LoadAvg" ]
+        Type string : Result        "Result"           [ stateTopic="stat/Gosund1/RESULT" ]
+}

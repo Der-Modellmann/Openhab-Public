@@ -1,0 +1,50 @@
+// ============================================================================
+// Datei      : google_hub_timers.items
+// Bereich    : items
+// Zweck      : Google Nest Hub Timer fuer Kueche Display
+// Stand      : 2026-07-27
+// ============================================================================
+
+Group gNestHubKuecheTimer "Nest Hub Kueche Timer" <time>
+
+String   NestHubKueche_TimerRaw        "Nest Hub Kueche Timer Raw [%s]"         (gNestHubKuecheTimer) { channel="exec:command:kueche_display_timers:output" }
+Switch   NestHubKueche_TimerActive     "Nest Hub Kueche Timer aktiv [%s]"       (gNestHubKuecheTimer)
+Number   NestHubKueche_TimerCount      "Nest Hub Kueche Timer Anzahl [%.0f]"    (gNestHubKuecheTimer)
+String   NestHubKueche_TimerSummary    "Nest Hub Kueche Timer Uebersicht [%s]"  (gNestHubKuecheTimer)
+String   NestHubKueche_TimerError      "Nest Hub Kueche Timer Fehler [%s]"      (gNestHubKuecheTimer)
+String   NestHubKueche_TimerLastSync   "Nest Hub Kueche Timer Sync [%s]"        (gNestHubKuecheTimer)
+
+String   NestHubKueche_Timer1_Id               "Timer 1 ID [%s]"                (gNestHubKuecheTimer)
+String   NestHubKueche_Timer1_Label            "Timer 1 Label [%s]"             (gNestHubKuecheTimer)
+String   NestHubKueche_Timer1_FireTime         "Timer 1 Endzeit [%s]"           (gNestHubKuecheTimer)
+Number   NestHubKueche_Timer1_RemainingSeconds "Timer 1 Rest [%.0f s]"          (gNestHubKuecheTimer)
+String   NestHubKueche_Timer1_Status           "Timer 1 Status [%s]"            (gNestHubKuecheTimer)
+Switch   NestHubKueche_Timer1_Active           "Timer 1 aktiv [%s]"             (gNestHubKuecheTimer)
+
+String   NestHubKueche_Timer2_Id               "Timer 2 ID [%s]"                (gNestHubKuecheTimer)
+String   NestHubKueche_Timer2_Label            "Timer 2 Label [%s]"             (gNestHubKuecheTimer)
+String   NestHubKueche_Timer2_FireTime         "Timer 2 Endzeit [%s]"           (gNestHubKuecheTimer)
+Number   NestHubKueche_Timer2_RemainingSeconds "Timer 2 Rest [%.0f s]"          (gNestHubKuecheTimer)
+String   NestHubKueche_Timer2_Status           "Timer 2 Status [%s]"            (gNestHubKuecheTimer)
+Switch   NestHubKueche_Timer2_Active           "Timer 2 aktiv [%s]"             (gNestHubKuecheTimer)
+
+String   NestHubKueche_Timer3_Id               "Timer 3 ID [%s]"                (gNestHubKuecheTimer)
+String   NestHubKueche_Timer3_Label            "Timer 3 Label [%s]"             (gNestHubKuecheTimer)
+String   NestHubKueche_Timer3_FireTime         "Timer 3 Endzeit [%s]"           (gNestHubKuecheTimer)
+Number   NestHubKueche_Timer3_RemainingSeconds "Timer 3 Rest [%.0f s]"          (gNestHubKuecheTimer)
+String   NestHubKueche_Timer3_Status           "Timer 3 Status [%s]"            (gNestHubKuecheTimer)
+Switch   NestHubKueche_Timer3_Active           "Timer 3 aktiv [%s]"             (gNestHubKuecheTimer)
+
+String   NestHubKueche_Timer4_Id               "Timer 4 ID [%s]"                (gNestHubKuecheTimer)
+String   NestHubKueche_Timer4_Label            "Timer 4 Label [%s]"             (gNestHubKuecheTimer)
+String   NestHubKueche_Timer4_FireTime         "Timer 4 Endzeit [%s]"           (gNestHubKuecheTimer)
+Number   NestHubKueche_Timer4_RemainingSeconds "Timer 4 Rest [%.0f s]"          (gNestHubKuecheTimer)
+String   NestHubKueche_Timer4_Status           "Timer 4 Status [%s]"            (gNestHubKuecheTimer)
+Switch   NestHubKueche_Timer4_Active           "Timer 4 aktiv [%s]"             (gNestHubKuecheTimer)
+
+String   NestHubKueche_Timer5_Id               "Timer 5 ID [%s]"                (gNestHubKuecheTimer)
+String   NestHubKueche_Timer5_Label            "Timer 5 Label [%s]"             (gNestHubKuecheTimer)
+String   NestHubKueche_Timer5_FireTime         "Timer 5 Endzeit [%s]"           (gNestHubKuecheTimer)
+Number   NestHubKueche_Timer5_RemainingSeconds "Timer 5 Rest [%.0f s]"          (gNestHubKuecheTimer)
+String   NestHubKueche_Timer5_Status           "Timer 5 Status [%s]"            (gNestHubKuecheTimer)
+Switch   NestHubKueche_Timer5_Active           "Timer 5 aktiv [%s]"             (gNestHubKuecheTimer)

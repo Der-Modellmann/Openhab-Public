@@ -1,0 +1,53 @@
+// ============================================================================
+// Datei      : Thermostat1.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+// Wohnzimmer
+Number WZ_Heizung_RSSI              "RSSI [%d dBm]"                                  <temperature>      (Heating_WZ,RSSI_Group)               {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0058469:0#RSSI_DEVICE"}
+Switch WZ_Heizung_Unreach           "unreachable"                                    <siren>           (Heating_WZ,Unreach_Group)            {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0058469:0#UNREACH"}
+Switch WZ_Heizung_Pending           "config pending"                                 <siren>           (Heating_WZ,Pending_Group)            {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0058469:0#CONFIG_PENDING"}
+Switch WZ_Heizung_Battery           "Batteriezustand [%.1f V]"                       <battery>   (Heating_WZ,Bat_Volts)                {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0058469:0#LOWBAT"}
+//String WZ_Heizung_Fault           "Fehlerwert [MAP(HM-CC-RT-DN.map):%s]"           <error2>        (Heating_WZ,Error_Group)              {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0058469:4#FAULT_REPORTING"}
+Number WZ_Heizung_ActTemp           "Ist-Temperatur [%.1f °C]"                       <temperature>     (Heating_WZ,WZ,Temperatures)          {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0058469:1#ACTUAL_TEMPERATURE"}
+Number:Temperature WZ_Heizung_SetTemp           "Soll-Temperatur [%.1f °C]"                      <temperature>     (Heating_WZ,WZ,Heating_TargetTemps)   {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0058469:1#SET_TEMPERATURE"}
+Number WZ_Heizung_Valve             "Ventilstellung [%d %%]"                         <heating>         (Heating_WZ,WZ,Heating_ValveSettings) {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0058469:1#VALVE_STATE"}
+String WZ_Heizung_Mode              "Betriebsart [%s]"          						<heating-off>   (Heating_WZ,WZ,Heating_OpModes)       {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0058469:1#CONTROL_MODE"}
+Switch WZ_Heizung_Auto              "Auto-Mode"                                      <temperature>     (Heating_WZ)                          {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0058469:1#AUTO_MODE"}
+Number WZ_Heizung_Manu              "Temperatur Manuell [%.1f °C]"                            <heating>    (Heating_WZ)                          {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0058469:1#MANU_MODE"}
+Switch WZ_Heizung_BoostMode         "Boost-Mode"                                     <fire>            (Heating_WZ)                          {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0058469:1#BOOST_MODE"}
+String WZ_Heizung_BoostTime         "Boost-Restdauer [%d min]"                       <clock-on>      (Heating_WZ)                          {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0058469:1#BOOST_TIME_PERIOD"}
+
+
+//Kueche
+Number KUE_Heizung_RSSI              "RSSI [%d dBm]"                                  <signal>      (Heating_KUE,RSSI_Group)               {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0059979:0#RSSI_DEVICE"}
+Switch KUE_Heizung_Unreach           "unreachable"                                    <siren>           (Heating_KUE,Unreach_Group)            {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0059979:0#UNREACH"}
+Switch KUE_Heizung_Pending           "config pending"                                 <siren>           (Heating_KUE,Pending_Group)            {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0059979:0#CONFIG_PENDING"}
+Switch KUE_Heizung_Battery           "Batteriezustand [%.1f V]"                       <battery>   (Heating_KUE,Bat_Volts)                {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0059979:0#LOWBAT"}
+//String KUE_Heizung_Fault           "Fehlerwert [MAP(HM-CC-RT-DN.map):%s]"           <error2>          (Heating_KUE,Error_Group)              {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0059979:4#FAULT_REPORTING"}
+Number KUE_Heizung_ActTemp           "Ist-Temperatur [%.1f °C]"                       <temperature>     (Heating_KUE,KUE,Temperatures)          {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0059979:1#ACTUAL_TEMPERATURE"}
+Number:Temperature KUE_Heizung_SetTemp           "Soll-Temperatur [%.1f °C]"                      <temperature>     (Heating_KUE,KUE,Heating_TargetTemps)   {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0059979:1#SET_TEMPERATURE"}
+Number KUE_Heizung_Valve             "Ventilstellung [%d %%]"                         <heating>         (Heating_KUE,KUE,Heating_ValveSettings) {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0059979:1#VALVE_STATE"}
+String KUE_Heizung_Mode              "Betriebsart [%s]"          						<heating-off>   (Heating_KUE,KUE,Heating_OpModes)       {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0059979:1#CONTROL_MODE"}
+Switch KUE_Heizung_Auto              "Auto-Mode"                                      <temperature>     (Heating_KUE)                          {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0059979:1#AUTO_MODE"}
+Number KUE_Heizung_Manu              "Temperatur Manuell [%.1f °C]"                            <heating>    (Heating_KUE)                          {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0059979:1#MANU_MODE"}
+Switch KUE_Heizung_BoostMode         "Boost-Mode"                                     <fire>            (Heating_KUE)                          {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0059979:1#BOOST_MODE"}
+String KUE_Heizung_BoostTime         "Boost-Restdauer [%d min]"                       <clock-on>      (Heating_KUE)                          {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0059979:1#BOOST_TIME_PERIOD"}
+
+//Bad
+Number BAD_Heizung_RSSI              "RSSI [%d dBm]"                                  <signal>      (Heating_BAD,RSSI_Group)               {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0062299:0#RSSI_DEVICE"}
+Switch BAD_Heizung_Unreach           "unreachable"                                    <siren>           (Heating_BAD,Unreach_Group)            {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0062299:0#UNREACH"}
+Switch BAD_Heizung_Pending           "config pending"                                 <siren>           (Heating_BAD,Pending_Group)            {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0062299:0#CONFIG_PENDING"}
+Switch BAD_Heizung_Battery           "Batteriezustand [%.1f V]"                       <battery>   (Heating_BAD,Bat_Volts)                {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0062299:0#LOWBAT"}
+//String BAD_Heizung_Fault           "Fehlerwert [MAP(HM-CC-RT-DN.map):%s]"           <error2>          (Heating_BAD,Error_Group)              {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0062299:4#FAULT_REPORTING"}
+Number BAD_Heizung_ActTemp           "Ist-Temperatur [%.1f °C]"                       <temperature>     (Heating_BAD,BAD,Temperatures)          {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0062299:1#ACTUAL_TEMPERATURE"}
+Number:Temperature BAD_Heizung_SetTemp           "Soll-Temperatur [%.1f °C]"                      <temperature>     (Heating_BAD,BAD,Heating_TargetTemps)   {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0062299:1#SET_TEMPERATURE"}
+Number BAD_Heizung_Valve             "Ventilstellung [%d %%]"                         <heating>         (Heating_BAD,BAD,Heating_ValveSettings) {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0062299:1#VALVE_STATE"}
+String BAD_Heizung_Mode              "Betriebsart [%s]"          						<heating>   (Heating_BAD,BAD,Heating_OpModes)       {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0062299:1#CONTROL_MODE"}
+Switch BAD_Heizung_Auto              "Auto-Mode"                                      <temperature>     (Heating_BAD)                          {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0062299:1#AUTO_MODE"}
+Number BAD_Heizung_Manu              "Temperatur Manuell [%.1f °C]"                            <heating>    (Heating_BAD)                          {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0062299:1#MANU_MODE"}
+Switch BAD_Heizung_BoostMode         "Boost-Mode"                                     <fire>            (Heating_BAD)                          {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0062299:1#BOOST_MODE"}
+String BAD_Heizung_BoostTime         "Boost-Restdauer [%d min]"                       <clock>      (Heating_BAD)                          {channel="homematic:HG-BC-RT-TRX-CyN:ccu:MKF0062299:1#BOOST_TIME_PERIOD"}
+

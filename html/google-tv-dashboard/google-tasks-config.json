@@ -1,0 +1,9 @@
+{
+  "googleTasks": {
+    "clientId": "371587324477-0cunjtc8536c5fjdafcf2bkgq9ql5jqm.apps.googleusercontent.com",
+    "clientSecret": "<REDACTED_SECRET>",
+    "refreshToken": "<REDACTED_SECRET>",
+    "tasklistTitle": "Einkaufsliste",
+    "tasklistId": "MDIwODU2NTQzOTg0MTc5NTc0MzY6MDow"
+  }
+}

@@ -1,0 +1,52 @@
+// ============================================================================
+// Datei      : TTS.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+rule "TTS an alle Audio-Sinks"
+when
+  Item TTS_All received command
+then
+  val String msg   = receivedCommand.toString
+  val String voice = "googletts:deDEStandardG"   // alternativ: deDEStandardH
+
+  // Trage hier exakt die Sink-IDs ein, wie sie bei `openhab:audio sinks` angezeigt werden:
+  val sinks = newArrayList(
+    "chromecast:audio:WohnzimmerDot",
+    //"chromecast:chromecast:fernseherKueche",
+    //"chromecast:chromecast:kuecheDisplay",
+	//"chromecast:chromecast:baustelle_dot",
+	//"chromecast:chromecast:garage_dot",
+	//"chromecast:chromecast:hwr_dot",
+	//"chromecast:chromecast:hz_tv",
+	"chromecast:chromecast:sz_display",
+	"chromecast:chromecast:bad_dot"
+  )
+
+  logInfo("tts.all", "TRIGGER: '{}'", msg)
+
+  sinks.forEach[ s |
+    try {
+      logInfo("tts.all", "-> Sink: {}", s)
+      say(msg, voice, s)
+      Thread::sleep(150) // mini spacing, damit nicht alles gleichzeitig cached
+    } catch (Exception e) {
+      logWarn("tts.all", "TTS fehlgeschlagen für {}: {}", s, e.toString)
+    }
+  ]
+end
+/*
+ Bad Dot (chromecast:chromecast:bad_dot)
+  Baustelle Dot (chromecast:chromecast:baustelle_dot)
+  Garage Dot (chromecast:chromecast:garage_dot)
+  HWR Dot (chromecast:chromecast:hwr_dot)
+  Herrenzimmer TV (chromecast:chromecast:hz_tv)
+  Küche Display (chromecast:chromecast:kuecheDisplay)
+  Küche TV (chromecast:chromecast:fernseherKueche)
+  Schlafzimmer Display (chromecast:chromecast:sz_display)
+  System Speaker (enhancedjavasound)
+  Web Audio (webaudio)
+* Wohnzimmer Dot (chromecast:audio:WohnzimmerDot)
+*/

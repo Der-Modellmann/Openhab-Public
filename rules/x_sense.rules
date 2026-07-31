@@ -1,0 +1,76 @@
+// ============================================================================
+// Datei      : x_sense.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// X-Sense -> Telegram (openHAB 5 Rules DSL) // Datei: conf/rules/xsense-telegram.rules
+// ----------------------------------------------------------------------------
+
+rule "X-Sense Rauchalarm -> Telegram (LAUT & AUFFAELLIG)"
+when
+  Member of gXSense_AlarmItems changed to ON
+then
+  val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+
+  val itemName = triggeringItem.name
+  var String room = itemName
+
+  // RM_<Raum>_<Typ> -> Raum extrahieren
+  if (room.startsWith("RM_")) {
+    room = room.substring(3)
+  }
+  if (room.contains("_")) {
+    room = room.substring(0, room.lastIndexOf("_"))
+  }
+
+  // "schoene" Raumnamen
+  if (room == "Kueche") {
+    room = "Küche"
+  } else if (room == "KellerEG") {
+    room = "Keller EG"
+  } else if (room == "ExterneGarage") {
+    room = "Externe Garage"
+  }
+
+  val ts = now.toString("dd.MM.yyyy HH:mm:ss")
+
+  // EXTRA gut sichtbar: mehrfach + sehr klare Marker
+  telegramAction.sendTelegram("🚨🚨🚨 RAUCHALARM !!! 🚨🚨🚨\n📍 ORT: " + room + "\n🕒 ZEIT: " + ts + "\n🔊 SOFORT PRÜFEN!\n(" + itemName + ")")
+  Thread::sleep(800)
+  telegramAction.sendTelegram("🚨🚨🚨 ALARM WIEDERHOLUNG 🚨🚨🚨\n📍 " + room + "\n🔊🔊🔊")
+  Thread::sleep(800)
+  telegramAction.sendTelegram("🚨🚨🚨 RAUCHALARM !!! 🚨🚨🚨\n📍 " + room + "\n‼️ NICHT IGNORIEREN ‼️")
+end
+
+
+rule "X-Sense Batterie niedrig -> Telegram"
+when
+  Member of gXSense_BatteryLowItems changed to ON
+then
+  val telegramAction = getActions("telegram","telegram:telegramBot:Telegram_Bot")
+
+  val itemName = triggeringItem.name
+  var String room = itemName
+
+  if (room.startsWith("RM_")) {
+    room = room.substring(3)
+  }
+  if (room.contains("_")) {
+    room = room.substring(0, room.lastIndexOf("_"))
+  }
+
+  if (room == "Kueche") {
+    room = "Küche"
+  } else if (room == "KellerEG") {
+    room = "Keller EG"
+  } else if (room == "ExterneGarage") {
+    room = "Externe Garage"
+  }
+
+  val ts = now.toString("dd.MM.yyyy HH:mm:ss")
+
+  telegramAction.sendTelegram("🪫 BATTERIE NIEDRIG\n📍 ORT: " + room + "\n🕒 ZEIT: " + ts + "\n➡️ Bitte Batterie tauschen.\n(" + itemName + ")")
+end

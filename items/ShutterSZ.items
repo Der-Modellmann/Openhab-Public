@@ -1,0 +1,29 @@
+// ============================================================================
+// Datei      : ShutterSZ.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+//Switch				ShutterSZ_PowerSwitch           		"ShutterSZ"  (alle_lichter, baustelle)   		{ga="Light",channel="mqtt:topic:tasmota:ShutterSZ:PowerSwitch"}  
+Rollershutter             	ShutterSZ_Percentage 						"Rolladen"			(ShutterAll) 		{ga="Shutter"[ inverted=true ],channel="mqtt:topic:tasmota:ShutterSZ:ShutterPosition"}
+
+// device specific properties
+//Number 			ShutterSZ_Temp 						"Temperatur [%.1f degC]" <temperature> {channel="mqtt:topic:tasmota:ShutterSZ:Temperature"}
+//Number 			ShutterSZ_Hum 						"Luftfeuchtigkeit [%.1f %%]" <humidity> {channel="mqtt:topic:tasmota:ShutterSZ:Humidity"}
+//Number 			ShutterSZ_Power          				"Power [%.1f W]"                      {channel="mqtt:topic:tasmota:ShutterSZ:Power"}
+
+// Tasmota Status
+String             	ShutterSZ_TasmotaVersion   			"Tasmota Version [%s]" {channel="mqtt:topic:tasmota:ShutterSZ:Version", channel="mqtt:topic:tasmota:ShutterSZ:Version2"}
+Switch             	ShutterSZ_TasmotaReachable 			"Reachable"            {channel="mqtt:topic:tasmota:ShutterSZ:Reachable"}
+
+// Diagnostics
+String				ShutterSZ_Tasmota_RestartReason 		"Restart Reason [%s]"  {channel="mqtt:topic:tasmota:ShutterSZ:RestartReason"}
+Number	 			ShutterSZ_Tasmota_RSSI          		"Signal [%d %%]"       {channel="mqtt:topic:tasmota:ShutterSZ:RSSI"}
+String				ShutterSZ_Tasmota_WifiDowntime  		"Wifi Downtime [%s]"   {channel="mqtt:topic:tasmota:ShutterSZ:WifiDowntime"}
+Number				ShutterSZ_Tasmota_LoadAvg       		"Load [%d %%]"         {channel="mqtt:topic:tasmota:ShutterSZ:LoadAvg"}
+String				ShutterSZ_Tasmota_Result        		"Result [%s]"          {channel="mqtt:topic:tasmota:ShutterSZ:Result"}
+//Number				ShutterSZ_Tasmota_Uptime        		"Uptime [%.1f s]"      {channel="mqtt:topic:tasmota:ShutterSZ:Uptime"}
+
+// Maintenance (described below)
+//String Tasmota_Action "Tasmota Action"

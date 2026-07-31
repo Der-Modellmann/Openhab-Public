@@ -1,0 +1,35 @@
+// ============================================================================
+// Datei      : Anwesenheit.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Anwesenheit
+// ----------------------------------------------------------------------------
+Switch  Anwesenheit     "Anwesenheit"     <presence>
+
+Location    locationResidentANeu													{channel="gpstracker:tracker:resident_a:lastLocation"}
+Number   	ResidentANeuLatitude      	"Resident A Breitengrad [%s]" 					
+Number      ResidentANeuLongitude     	"Resident A Längengrad [%s]" 
+Number      ResidentANeuAccuracy      	"Resident A Standortgenauigkeit [%s m]"			{channel="gpstracker:tracker:resident_a:gpsAccuracy"}
+Number      BatterieResidentANeu      	"Resident A Batterie [%s%%]" <battery>			{channel="gpstracker:tracker:resident_a:batteryLevel"}
+Number		DistanceHomeNew			"Distanz [%2f m]"							{channel="gpstracker:tracker:resident_a:homeDistance"}
+
+Switch atHomeResidentA "Zuhause" 			{channel="gpstracker:tracker:resident_a:regionTrigger" [profile="gpstracker:trigger-geofence", regionName="Home"]}
+Switch atWorksiteResidentA "Arbeitsbereich" {channel="gpstracker:tracker:resident_a:regionTrigger" [profile="gpstracker:trigger-geofence", regionName="Worksite"]}
+Switch atWorkResidentA "Arbeit" 		{channel="gpstracker:tracker:resident_a:regionTrigger" [profile="gpstracker:trigger-geofence", regionName="Work"]}
+Switch at50KmResidentA "50 Km Umkreis" {channel="gpstracker:tracker:resident_a:regionTrigger" [profile="gpstracker:trigger-geofence", regionName="50Km"]}
+
+
+Location    ResidentBlocationNeu {channel="gpstracker:tracker:resident_b:lastLocation"}
+Number   	ResidentBNeuLatitude      	"Resident B Breitengrad [%s]" 						
+Number      ResidentBNeuLongitude     	"Resident B Längengrad [%s]"
+Number      ResidentBNeuAccuracy      	"Resident B Standortgenauigkeit [%s m]"			{channel="gpstracker:tracker:resident_b:gpsAccuracy"}
+Number      ResidentBBatterieNeu      	"Resident B Batterie [%s%%]" <battery>				{channel="gpstracker:tracker:resident_b:batteryLevel"}
+Number		ResidentBDistanceHomeNew	"Distanz von Zuhause [%2f km]"					{channel="gpstracker:tracker:resident_b:homeDistance"}
+
+Switch atHomeResidentB "Zuhause" 		{channel="gpstracker:tracker:resident_b:regionTrigger" [profile="gpstracker:trigger-geofence", regionName="Home"]}
+Switch atWorkResidentB "Arbeit" 		{channel="gpstracker:tracker:resident_b:regionTrigger" [profile="gpstracker:trigger-geofence", regionName="Work"]}
+Switch at50KmResidentB "50 Km Umkreis" {channel="gpstracker:tracker:resident_b:regionTrigger" [profile="gpstracker:trigger-geofence", regionName="50Km"]}

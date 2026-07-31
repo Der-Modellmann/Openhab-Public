@@ -1,0 +1,17 @@
+// ============================================================================
+// Datei      : SensorSchlafzimmer_IR.items
+// Bereich    : items
+// Zweck      : Alt-Items fuer den Schlafzimmer-IR-Sender
+// Stand      : 2026-07-24
+// ============================================================================
+
+Switch Stern "Stern" (alle_lichter) ["Lighting"]
+
+// Historischer IR-Sendekanal fuer das Nachtlicht im Schlafzimmer.
+// Aktiv gelassen als Referenz fuer die alten IR-Regeln.
+//String IrSchlafzimmer "IrSchlafzimmer" { mqtt=">[mosquitto:cmnd/SensorSchlafzimmer/IRsend:command:*:default]" }
+
+// Hinweis:
+// Fuer SensorSchlafzimmer liegt aktuell kein eigenes textuelles Tasmota-Thing
+// mit mqtt:topic:tasmota:... Channels vor. Deshalb kann der Standard-
+// Tasmota-Infosatz hier erst nach einer Thing-Definition sauber ergaenzt werden.

@@ -1,0 +1,20 @@
+// ============================================================================
+// Datei      : homegear.things
+// Bereich    : things
+// Zweck      : Thing-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+Bridge homematic:bridge:ccu "CCU Homegear Bridge" @ "Serverraum" [ gatewayAddress="192.0.2.10" ]
+{
+Thing GATEWAY-EXTRAS-CCU   	GWE00000000
+
+Thing HG-BC-RT-TRX-CyN		MKF0058469		"Thermostat_Wohnzimmer" @ "Wohnzimmer"
+Thing HG-BC-SC-Rd-WM-2		MEQ1481792
+Thing HG-BC-RT-TRX-CyN		MKF0058727
+Thing HG-BC-RT-TRX-CyN		MKF0058941
+Thing HG-BC-RT-TRX-CyN		MKF0059979		"Thermostat_Küche" @ "Wüche"
+Thing HG-BC-RT-TRX-CyN		MKF0062299		"Thermostat_Bad" @ "Bad"
+Thing HG-BC-RT-TRX-CyN		MKF0062532
+Thing HG-BC-SC-Rd-WM-2		MKF0064431
+}

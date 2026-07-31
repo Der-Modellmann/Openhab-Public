@@ -1,0 +1,29 @@
+// ============================================================================
+// Datei      : Lymow_UI.items
+// Bereich    : items
+// Zweck      : UI-Hilfsitems fuer Lymow Classic Sitemap
+// ============================================================================
+
+Group gLymowUi "Lymow UI"
+Group gLymowZoneSelect "Lymow Zonenwahl" (gLymowUi)
+
+Switch Lymow_Ui_Start "Start" <movecontrol> (gLymowUi)
+Switch Lymow_Ui_Pause "Pause" <pause> (gLymowUi)
+Switch Lymow_Ui_Dock "Dock" <returnpipe> (gLymowUi)
+Switch Lymow_Ui_DockCancel "Dock + Abbrechen" <returnpipe> (gLymowUi)
+Switch Lymow_Ui_CancelTask "Stop + Reset" <stop> (gLymowUi)
+Switch Lymow_Ui_Refresh "Refresh" <settings> (gLymowUi)
+Switch Lymow_Ui_StartSelected "Auswahl starten" <robot> (gLymowUi)
+Switch Lymow_Ui_ClearZones "Zonenwahl loeschen" <reset> (gLymowUi)
+
+String Lymow_SelectedZones "Gewaehlte Zonen [%s]" <text> (gLymowUi)
+
+Switch Lymow_Zone_4bdnECwF "Zone 4bdnECwF" <switch> (gLymowZoneSelect)
+Switch Lymow_Zone_aAKhkw5D "Zone aAKhkw5D" <switch> (gLymowZoneSelect)
+Switch Lymow_Zone_BHaACn63 "Zone BHaACn63" <switch> (gLymowZoneSelect)
+Switch Lymow_Zone_FQmZSiC0 "Zone FQmZSiC0" <switch> (gLymowZoneSelect)
+Switch Lymow_Zone_JvMIpBif "Zone JvMIpBif" <switch> (gLymowZoneSelect)
+Switch Lymow_Zone_RVgQwfcs "Zone RVgQwfcs" <switch> (gLymowZoneSelect)
+Switch Lymow_Zone_uKPypImZ "Zone uKPypImZ" <switch> (gLymowZoneSelect)
+Switch Lymow_Zone_xu0VIeYl "Zone xu0VIeYl" <switch> (gLymowZoneSelect)
+Switch Lymow_Zone_zyIXJMrf "Zone zyIXJMrf" <switch> (gLymowZoneSelect)

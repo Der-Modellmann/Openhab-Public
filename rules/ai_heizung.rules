@@ -1,0 +1,148 @@
+// ============================================================================
+// Datei      : ai_heizung.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+import java.time.ZonedDateTime
+import org.openhab.core.library.types.QuantityType
+
+// ----------------------------------------------------------------------------
+// Hilfsfunktion: Temperatur zu degC (typisiert + null-sicher)
+// ----------------------------------------------------------------------------
+val toC = [ QuantityType<Number> st |
+  if (st !== null && st != UNDEF && st != NULL)
+    st.toUnit("\u00B0C").doubleValue
+  else null
+]
+
+// ----------------------------------------------------------------------------
+// Globale Variable
+// ----------------------------------------------------------------------------
+var Number lastStartMs = 0
+
+// ----------------------------------------------------------------------------
+// Temperatur-Trends (Traegheit) berechnen
+// ----------------------------------------------------------------------------
+rule "AIH - Berechne Temperatur-Delta"
+when
+  Time cron "0 */5 * * * ?"
+then
+  val nowZ = ZonedDateTime.now
+
+  val vlNow = if (AIH_Heating_VL.state instanceof QuantityType)
+    toC.apply(AIH_Heating_VL.state as QuantityType<Number>)
+  else null
+  val bwNow = if (AIH_Heating_BW.state instanceof QuantityType)
+    toC.apply(AIH_Heating_BW.state as QuantityType<Number>)
+  else null
+  val inNow = if (WS3500InTempFiltered.state instanceof QuantityType)
+    toC.apply(WS3500InTempFiltered.state as QuantityType<Number>)
+  else null
+
+  val vl5Hist  = AIH_Heating_VL.persistedState(nowZ.minusMinutes(5), "rrd4j")
+  val bw30Hist = AIH_Heating_BW.persistedState(nowZ.minusMinutes(30), "rrd4j")
+  val in10Hist = WS3500InTempFiltered.persistedState(nowZ.minusMinutes(10), "rrd4j")
+
+  if (vlNow !== null && vl5Hist !== null && vl5Hist.state instanceof QuantityType)
+    Delta_Vorlauf_5min.postUpdate(vlNow - toC.apply(vl5Hist.state as QuantityType<Number>))
+  if (bwNow !== null && bw30Hist !== null && bw30Hist.state instanceof QuantityType)
+    Delta_Brauchwasser_30min.postUpdate(bwNow - toC.apply(bw30Hist.state as QuantityType<Number>))
+  if (inNow !== null && in10Hist !== null && in10Hist.state instanceof QuantityType)
+    Delta_Indoor_10min.postUpdate(inNow - toC.apply(in10Hist.state as QuantityType<Number>))
+
+  logDebug("AIH-Delta", "ΔVL=" + Delta_Vorlauf_5min.state + " ΔBW=" + Delta_Brauchwasser_30min.state + " ΔIN=" + Delta_Indoor_10min.state)
+end
+
+
+// ----------------------------------------------------------------------------
+// Heizzyklen zaehlen + Laufzeit erfassen (Zyklus + Tag kombiniert)
+// ----------------------------------------------------------------------------
+
+rule "AIH - Heizungszyklen erfassen"
+when
+    Item Zentralheizung_Run changed
+then
+    val nowMs = ZonedDateTime.now.toInstant.toEpochMilli
+
+    // ----------------------------------------------------------------------------
+    // Einschalten
+    // ----------------------------------------------------------------------------
+    if (Zentralheizung_Run.state == ON) {
+        lastStartMs = nowMs
+
+        // ----------------------------------------------------------------------------
+        // Tages-Zykluszaehler erhoehen
+        // ----------------------------------------------------------------------------
+        var Number cycles = 0
+        if (Heizung_Zyklen_Tag.state !== NULL && Heizung_Zyklen_Tag.state !== UNDEF) {
+            cycles = (Heizung_Zyklen_Tag.state as Number)
+        }
+        Heizung_Zyklen_Tag.postUpdate(cycles.intValue + 1)
+        logInfo("AIH-Zyklus", "Heizung gestartet – heutige Starts: " + (cycles.intValue + 1))
+    }
+
+    // ----------------------------------------------------------------------------
+    // Ausschalten
+    // ----------------------------------------------------------------------------
+    else if (previousState == ON && lastStartMs > 0) {
+        val laufzeit = (nowMs - lastStartMs) / 60000.0
+        lastStartMs = 0
+
+        // ----------------------------------------------------------------------------
+        // Einzelzyklus speichern
+        // ----------------------------------------------------------------------------
+        Heizung_Laufzeit_Zyklus.postUpdate(laufzeit)
+
+        // ----------------------------------------------------------------------------
+        // Tageslaufzeit erhoehen
+        // ----------------------------------------------------------------------------
+        var Number alt = 0.0
+        if (Heizung_Laufzeit_Tag.state !== NULL && Heizung_Laufzeit_Tag.state !== UNDEF) {
+            alt = (Heizung_Laufzeit_Tag.state as Number)
+        }
+
+        Heizung_Laufzeit_Tag.postUpdate(alt.doubleValue + laufzeit)
+
+        logInfo("AIH-Zyklus", String::format("Heizung AUS – Zyklusdauer: %.1f min (Tagesgesamt: %.1f min)", laufzeit, alt.doubleValue + laufzeit))
+    }
+end
+
+
+// ----------------------------------------------------------------------------
+// Mitternachts-Reset (Tageswerte auf 0, Zyklus bleibt erhalten)
+// ----------------------------------------------------------------------------
+rule "AIH - Mitternachts Reset Heizungswerte"
+when
+    Time cron "0 0 0 * * ?"
+then
+    if (Heizung_Laufzeit_Tag.state !== NULL && Heizung_Laufzeit_Tag.state !== UNDEF)
+        Heizung_Laufzeit_Gestern.postUpdate(Heizung_Laufzeit_Tag.state)
+    if (Heizung_Zyklen_Tag.state !== NULL && Heizung_Zyklen_Tag.state !== UNDEF)
+        Heizung_Zyklen_Gestern.postUpdate(Heizung_Zyklen_Tag.state)
+
+    Heizung_Laufzeit_Tag.postUpdate(0)
+    Heizung_Zyklen_Tag.postUpdate(0)
+
+    logInfo("AIH-Reset", "Mitternachts-Reset durchgeführt – Tageswerte auf 0 gesetzt.")
+end
+
+
+
+
+// ----------------------------------------------------------------------------
+// Initialisierung der Tageszaehler
+// ----------------------------------------------------------------------------
+rule "AIH - Initialisiere Heizungswerte"
+when
+    System started
+then
+    if (Heizung_Laufzeit_Tag.state == NULL || Heizung_Laufzeit_Tag.state == UNDEF)
+        Heizung_Laufzeit_Tag.postUpdate(0)
+    if (Heizung_Zyklen_Tag.state == NULL || Heizung_Zyklen_Tag.state == UNDEF)
+        Heizung_Zyklen_Tag.postUpdate(0)
+end
+
+
+

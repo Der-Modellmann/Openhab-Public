@@ -1,0 +1,194 @@
+// ============================================================================
+// Datei      : x_sense.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// X-Sense SBS50 + 6x XS01-M // openHAB 5 Items (Textual) // Datei: conf/items/xsense.items
+// ----------------------------------------------------------------------------
+
+// ----------------------------------------------------------------------------
+// Hauptgruppen
+// ----------------------------------------------------------------------------
+Group gXSense "X-Sense Rauchmelder" <smoke>
+Group gSBS50  "X-Sense SBS50 Zentrale" <network> (gXSense)
+
+// ----------------------------------------------------------------------------
+// Trigger-Gruppen fuer Telegram Rules
+// ----------------------------------------------------------------------------
+Group gXSense_AlarmItems      "X-Sense Alarm Trigger"
+Group gXSense_BatteryLowItems "X-Sense Batterie Low Trigger"
+
+// ----------------------------------------------------------------------------
+// Meta-/Config-Gruppen (optional, zum Darstellen/Debuggen)
+// ----------------------------------------------------------------------------
+Group gXSense_Meta   "X-Sense Meta"   <text>
+Group gXSense_Config "X-Sense Config" <text>
+
+// ----------------------------------------------------------------------------
+// Aggregationen (SBS50 / Gesamtstatus)
+// ----------------------------------------------------------------------------
+Group:Switch:AND(ON,OFF) SBS50_AllOnline   "Alle Melder online [%s]"            <network> (gSBS50)
+Group:Switch:OR(ON,OFF)  SBS50_AnyOffline  "Mindestens ein Melder offline [%s]" <error>   (gSBS50)
+Group:Switch:OR(ON,OFF)  SBS50_AnyAlarm    "Rauchalarm irgendwo [%s]"           <siren>   (gSBS50)
+Group:Switch:OR(ON,OFF)  SBS50_AnyFault    "Störung irgendwo [%s]"              <error>   (gSBS50)
+Group:Switch:OR(ON,OFF)  SBS50_AnyBattLow  "Batterie schwach irgendwo [%s]"     <battery> (gSBS50)
+Group:Switch:OR(ON,OFF)  SBS50_AnyLifeEnd  "End of Life irgendwo [%s]"          <text>    (gSBS50)
+
+
+// ----------------------------------------------------------------------------
+// 1 = Keller (Thing: mqtt:topic:xsense:rm_01)
+// ----------------------------------------------------------------------------
+Group gRM_Keller "Keller" <smoke> (gXSense)
+
+Switch RM_Keller_Alarm      "Keller: Rauchalarm [%s]"        <siren>   (gRM_Keller, gXSense_AlarmItems, SBS50_AnyAlarm)   { channel="mqtt:topic:xsense:rm_01:smokealarm" }
+Switch RM_Keller_Fault      "Keller: Störung [%s]"           <error>   (gRM_Keller, SBS50_AnyFault)                      { channel="mqtt:topic:xsense:rm_01:smokefault" }
+Switch RM_Keller_BatteryLow "Keller: Batterie schwach [%s]"  <battery> (gRM_Keller, gXSense_BatteryLowItems, SBS50_AnyBattLow) { channel="mqtt:topic:xsense:rm_01:batterylow" }
+Switch RM_Keller_LifeEnd    "Keller: End of Life [%s]"       <text>    (gRM_Keller, SBS50_AnyLifeEnd)                    { channel="mqtt:topic:xsense:rm_01:lifeend" }
+Switch RM_Keller_Online     "Keller: Online [%s]"            <network> (gRM_Keller, SBS50_AllOnline)                     { channel="mqtt:topic:xsense:rm_01:online" }
+Switch RM_Keller_Offline    "Keller: Offline [%s]"           <error>   (gRM_Keller, SBS50_AnyOffline)                    { channel="mqtt:topic:xsense:rm_01:offline" }
+
+// ----------------------------------------------------------------------------
+// Meta (aus ..._online/config)
+// ----------------------------------------------------------------------------
+String RM_Keller_DeviceName    "Keller: Device Name [%s]"     <text> (gRM_Keller, gXSense_Meta) { channel="mqtt:topic:xsense:rm_01:meta_device_name" }
+String RM_Keller_Manufacturer  "Keller: Hersteller [%s]"      <text> (gRM_Keller, gXSense_Meta) { channel="mqtt:topic:xsense:rm_01:meta_manufacturer" }
+String RM_Keller_Model         "Keller: Modell [%s]"          <text> (gRM_Keller, gXSense_Meta) { channel="mqtt:topic:xsense:rm_01:meta_model" }
+String RM_Keller_SWVersion     "Keller: Firmware [%s]"        <text> (gRM_Keller, gXSense_Meta) { channel="mqtt:topic:xsense:rm_01:meta_sw_version" }
+String RM_Keller_Identifier    "Keller: Identifier [%s]"      <text> (gRM_Keller, gXSense_Meta) { channel="mqtt:topic:xsense:rm_01:meta_identifier" }
+
+// ----------------------------------------------------------------------------
+// RAW-Config (damit du wirklich ALLES siehst)
+// ----------------------------------------------------------------------------
+String RM_Keller_CFG_Online_Raw     "Keller: CFG Online RAW [%s]"     <text> (gRM_Keller, gXSense_Config) { channel="mqtt:topic:xsense:rm_01:cfg_online_raw" }
+String RM_Keller_CFG_Battery_Raw    "Keller: CFG Battery RAW [%s]"    <text> (gRM_Keller, gXSense_Config) { channel="mqtt:topic:xsense:rm_01:cfg_battery_raw" }
+String RM_Keller_CFG_LifeEnd_Raw    "Keller: CFG LifeEnd RAW [%s]"    <text> (gRM_Keller, gXSense_Config) { channel="mqtt:topic:xsense:rm_01:cfg_lifeend_raw" }
+String RM_Keller_CFG_SmokeAlarm_Raw "Keller: CFG SmokeAlarm RAW [%s]" <text> (gRM_Keller, gXSense_Config) { channel="mqtt:topic:xsense:rm_01:cfg_smokealarm_raw" }
+String RM_Keller_CFG_SmokeFault_Raw "Keller: CFG SmokeFault RAW [%s]" <text> (gRM_Keller, gXSense_Config) { channel="mqtt:topic:xsense:rm_01:cfg_smokefault_raw" }
+
+
+// ----------------------------------------------------------------------------
+// 2 = Garage (Thing: mqtt:topic:xsense:rm_02)
+// ----------------------------------------------------------------------------
+Group gRM_Garage "Garage" <smoke> (gXSense)
+
+Switch RM_Garage_Alarm      "Garage: Rauchalarm [%s]"        <siren>   (gRM_Garage, gXSense_AlarmItems, SBS50_AnyAlarm)   { channel="mqtt:topic:xsense:rm_02:smokealarm" }
+Switch RM_Garage_Fault      "Garage: Störung [%s]"           <error>   (gRM_Garage, SBS50_AnyFault)                      { channel="mqtt:topic:xsense:rm_02:smokefault" }
+Switch RM_Garage_BatteryLow "Garage: Batterie schwach [%s]"  <battery> (gRM_Garage, gXSense_BatteryLowItems, SBS50_AnyBattLow) { channel="mqtt:topic:xsense:rm_02:batterylow" }
+Switch RM_Garage_LifeEnd    "Garage: End of Life [%s]"       <text>    (gRM_Garage, SBS50_AnyLifeEnd)                    { channel="mqtt:topic:xsense:rm_02:lifeend" }
+Switch RM_Garage_Online     "Garage: Online [%s]"            <network> (gRM_Garage, SBS50_AllOnline)                     { channel="mqtt:topic:xsense:rm_02:online" }
+Switch RM_Garage_Offline    "Garage: Offline [%s]"           <error>   (gRM_Garage, SBS50_AnyOffline)                    { channel="mqtt:topic:xsense:rm_02:offline" }
+
+String RM_Garage_DeviceName    "Garage: Device Name [%s]"    <text> (gRM_Garage, gXSense_Meta) { channel="mqtt:topic:xsense:rm_02:meta_device_name" }
+String RM_Garage_Manufacturer  "Garage: Hersteller [%s]"     <text> (gRM_Garage, gXSense_Meta) { channel="mqtt:topic:xsense:rm_02:meta_manufacturer" }
+String RM_Garage_Model         "Garage: Modell [%s]"         <text> (gRM_Garage, gXSense_Meta) { channel="mqtt:topic:xsense:rm_02:meta_model" }
+String RM_Garage_SWVersion     "Garage: Firmware [%s]"       <text> (gRM_Garage, gXSense_Meta) { channel="mqtt:topic:xsense:rm_02:meta_sw_version" }
+String RM_Garage_Identifier    "Garage: Identifier [%s]"     <text> (gRM_Garage, gXSense_Meta) { channel="mqtt:topic:xsense:rm_02:meta_identifier" }
+
+String RM_Garage_CFG_Online_Raw     "Garage: CFG Online RAW [%s]"     <text> (gRM_Garage, gXSense_Config) { channel="mqtt:topic:xsense:rm_02:cfg_online_raw" }
+String RM_Garage_CFG_Battery_Raw    "Garage: CFG Battery RAW [%s]"    <text> (gRM_Garage, gXSense_Config) { channel="mqtt:topic:xsense:rm_02:cfg_battery_raw" }
+String RM_Garage_CFG_LifeEnd_Raw    "Garage: CFG LifeEnd RAW [%s]"    <text> (gRM_Garage, gXSense_Config) { channel="mqtt:topic:xsense:rm_02:cfg_lifeend_raw" }
+String RM_Garage_CFG_SmokeAlarm_Raw "Garage: CFG SmokeAlarm RAW [%s]" <text> (gRM_Garage, gXSense_Config) { channel="mqtt:topic:xsense:rm_02:cfg_smokealarm_raw" }
+String RM_Garage_CFG_SmokeFault_Raw "Garage: CFG SmokeFault RAW [%s]" <text> (gRM_Garage, gXSense_Config) { channel="mqtt:topic:xsense:rm_02:cfg_smokefault_raw" }
+
+
+// ----------------------------------------------------------------------------
+// 3 = Schlafzimmer (Thing: mqtt:topic:xsense:rm_03)
+// ----------------------------------------------------------------------------
+Group gRM_Schlafzimmer "Schlafzimmer" <smoke> (gXSense)
+
+Switch RM_Schlafzimmer_Alarm      "Schlafzimmer: Rauchalarm [%s]"        <siren>   (gRM_Schlafzimmer, gXSense_AlarmItems, SBS50_AnyAlarm) { channel="mqtt:topic:xsense:rm_03:smokealarm" }
+Switch RM_Schlafzimmer_Fault      "Schlafzimmer: Störung [%s]"           <error>   (gRM_Schlafzimmer, SBS50_AnyFault)                    { channel="mqtt:topic:xsense:rm_03:smokefault" }
+Switch RM_Schlafzimmer_BatteryLow "Schlafzimmer: Batterie schwach [%s]"  <battery> (gRM_Schlafzimmer, gXSense_BatteryLowItems, SBS50_AnyBattLow) { channel="mqtt:topic:xsense:rm_03:batterylow" }
+Switch RM_Schlafzimmer_LifeEnd    "Schlafzimmer: End of Life [%s]"       <text>    (gRM_Schlafzimmer, SBS50_AnyLifeEnd)                  { channel="mqtt:topic:xsense:rm_03:lifeend" }
+Switch RM_Schlafzimmer_Online     "Schlafzimmer: Online [%s]"            <network> (gRM_Schlafzimmer, SBS50_AllOnline)                   { channel="mqtt:topic:xsense:rm_03:online" }
+Switch RM_Schlafzimmer_Offline    "Schlafzimmer: Offline [%s]"           <error>   (gRM_Schlafzimmer, SBS50_AnyOffline)                  { channel="mqtt:topic:xsense:rm_03:offline" }
+
+String RM_Schlafzimmer_DeviceName    "Schlafzimmer: Device Name [%s]"   <text> (gRM_Schlafzimmer, gXSense_Meta) { channel="mqtt:topic:xsense:rm_03:meta_device_name" }
+String RM_Schlafzimmer_Manufacturer  "Schlafzimmer: Hersteller [%s]"    <text> (gRM_Schlafzimmer, gXSense_Meta) { channel="mqtt:topic:xsense:rm_03:meta_manufacturer" }
+String RM_Schlafzimmer_Model         "Schlafzimmer: Modell [%s]"        <text> (gRM_Schlafzimmer, gXSense_Meta) { channel="mqtt:topic:xsense:rm_03:meta_model" }
+String RM_Schlafzimmer_SWVersion     "Schlafzimmer: Firmware [%s]"      <text> (gRM_Schlafzimmer, gXSense_Meta) { channel="mqtt:topic:xsense:rm_03:meta_sw_version" }
+String RM_Schlafzimmer_Identifier    "Schlafzimmer: Identifier [%s]"    <text> (gRM_Schlafzimmer, gXSense_Meta) { channel="mqtt:topic:xsense:rm_03:meta_identifier" }
+
+String RM_Schlafzimmer_CFG_Online_Raw     "Schlafzimmer: CFG Online RAW [%s]"     <text> (gRM_Schlafzimmer, gXSense_Config) { channel="mqtt:topic:xsense:rm_03:cfg_online_raw" }
+String RM_Schlafzimmer_CFG_Battery_Raw    "Schlafzimmer: CFG Battery RAW [%s]"    <text> (gRM_Schlafzimmer, gXSense_Config) { channel="mqtt:topic:xsense:rm_03:cfg_battery_raw" }
+String RM_Schlafzimmer_CFG_LifeEnd_Raw    "Schlafzimmer: CFG LifeEnd RAW [%s]"    <text> (gRM_Schlafzimmer, gXSense_Config) { channel="mqtt:topic:xsense:rm_03:cfg_lifeend_raw" }
+String RM_Schlafzimmer_CFG_SmokeAlarm_Raw "Schlafzimmer: CFG SmokeAlarm RAW [%s]" <text> (gRM_Schlafzimmer, gXSense_Config) { channel="mqtt:topic:xsense:rm_03:cfg_smokealarm_raw" }
+String RM_Schlafzimmer_CFG_SmokeFault_Raw "Schlafzimmer: CFG SmokeFault RAW [%s]" <text> (gRM_Schlafzimmer, gXSense_Config) { channel="mqtt:topic:xsense:rm_03:cfg_smokefault_raw" }
+
+
+// ----------------------------------------------------------------------------
+// 4 = Keller EG (Thing: mqtt:topic:xsense:rm_04)
+// ----------------------------------------------------------------------------
+Group gRM_KellerEG "Keller EG" <smoke> (gXSense)
+
+Switch RM_KellerEG_Alarm      "Keller EG: Rauchalarm [%s]"        <siren>   (gRM_KellerEG, gXSense_AlarmItems, SBS50_AnyAlarm) { channel="mqtt:topic:xsense:rm_04:smokealarm" }
+Switch RM_KellerEG_Fault      "Keller EG: Störung [%s]"           <error>   (gRM_KellerEG, SBS50_AnyFault)                    { channel="mqtt:topic:xsense:rm_04:smokefault" }
+Switch RM_KellerEG_BatteryLow "Keller EG: Batterie schwach [%s]"  <battery> (gRM_KellerEG, gXSense_BatteryLowItems, SBS50_AnyBattLow) { channel="mqtt:topic:xsense:rm_04:batterylow" }
+Switch RM_KellerEG_LifeEnd    "Keller EG: End of Life [%s]"       <text>    (gRM_KellerEG, SBS50_AnyLifeEnd)                  { channel="mqtt:topic:xsense:rm_04:lifeend" }
+Switch RM_KellerEG_Online     "Keller EG: Online [%s]"            <network> (gRM_KellerEG, SBS50_AllOnline)                   { channel="mqtt:topic:xsense:rm_04:online" }
+Switch RM_KellerEG_Offline    "Keller EG: Offline [%s]"           <error>   (gRM_KellerEG, SBS50_AnyOffline)                  { channel="mqtt:topic:xsense:rm_04:offline" }
+
+String RM_KellerEG_DeviceName    "Keller EG: Device Name [%s]"   <text> (gRM_KellerEG, gXSense_Meta) { channel="mqtt:topic:xsense:rm_04:meta_device_name" }
+String RM_KellerEG_Manufacturer  "Keller EG: Hersteller [%s]"    <text> (gRM_KellerEG, gXSense_Meta) { channel="mqtt:topic:xsense:rm_04:meta_manufacturer" }
+String RM_KellerEG_Model         "Keller EG: Modell [%s]"        <text> (gRM_KellerEG, gXSense_Meta) { channel="mqtt:topic:xsense:rm_04:meta_model" }
+String RM_KellerEG_SWVersion     "Keller EG: Firmware [%s]"      <text> (gRM_KellerEG, gXSense_Meta) { channel="mqtt:topic:xsense:rm_04:meta_sw_version" }
+String RM_KellerEG_Identifier    "Keller EG: Identifier [%s]"    <text> (gRM_KellerEG, gXSense_Meta) { channel="mqtt:topic:xsense:rm_04:meta_identifier" }
+
+String RM_KellerEG_CFG_Online_Raw     "Keller EG: CFG Online RAW [%s]"     <text> (gRM_KellerEG, gXSense_Config) { channel="mqtt:topic:xsense:rm_04:cfg_online_raw" }
+String RM_KellerEG_CFG_Battery_Raw    "Keller EG: CFG Battery RAW [%s]"    <text> (gRM_KellerEG, gXSense_Config) { channel="mqtt:topic:xsense:rm_04:cfg_battery_raw" }
+String RM_KellerEG_CFG_LifeEnd_Raw    "Keller EG: CFG LifeEnd RAW [%s]"    <text> (gRM_KellerEG, gXSense_Config) { channel="mqtt:topic:xsense:rm_04:cfg_lifeend_raw" }
+String RM_KellerEG_CFG_SmokeAlarm_Raw "Keller EG: CFG SmokeAlarm RAW [%s]" <text> (gRM_KellerEG, gXSense_Config) { channel="mqtt:topic:xsense:rm_04:cfg_smokealarm_raw" }
+String RM_KellerEG_CFG_SmokeFault_Raw "Keller EG: CFG SmokeFault RAW [%s]" <text> (gRM_KellerEG, gXSense_Config) { channel="mqtt:topic:xsense:rm_04:cfg_smokefault_raw" }
+
+
+// ----------------------------------------------------------------------------
+// 5 = Kueche (Thing: mqtt:topic:xsense:rm_05)
+// ----------------------------------------------------------------------------
+Group gRM_Kueche "Küche" <smoke> (gXSense)
+
+Switch RM_Kueche_Alarm      "Küche: Rauchalarm [%s]"        <siren>   (gRM_Kueche, gXSense_AlarmItems, SBS50_AnyAlarm) { channel="mqtt:topic:xsense:rm_05:smokealarm" }
+Switch RM_Kueche_Fault      "Küche: Störung [%s]"           <error>   (gRM_Kueche, SBS50_AnyFault)                    { channel="mqtt:topic:xsense:rm_05:smokefault" }
+Switch RM_Kueche_BatteryLow "Küche: Batterie schwach [%s]"  <battery> (gRM_Kueche, gXSense_BatteryLowItems, SBS50_AnyBattLow) { channel="mqtt:topic:xsense:rm_05:batterylow" }
+Switch RM_Kueche_LifeEnd    "Küche: End of Life [%s]"       <text>    (gRM_Kueche, SBS50_AnyLifeEnd)                  { channel="mqtt:topic:xsense:rm_05:lifeend" }
+Switch RM_Kueche_Online     "Küche: Online [%s]"            <network> (gRM_Kueche, SBS50_AllOnline)                   { channel="mqtt:topic:xsense:rm_05:online" }
+Switch RM_Kueche_Offline    "Küche: Offline [%s]"           <error>   (gRM_Kueche, SBS50_AnyOffline)                  { channel="mqtt:topic:xsense:rm_05:offline" }
+
+String RM_Kueche_DeviceName    "Küche: Device Name [%s]"   <text> (gRM_Kueche, gXSense_Meta) { channel="mqtt:topic:xsense:rm_05:meta_device_name" }
+String RM_Kueche_Manufacturer  "Küche: Hersteller [%s]"    <text> (gRM_Kueche, gXSense_Meta) { channel="mqtt:topic:xsense:rm_05:meta_manufacturer" }
+String RM_Kueche_Model         "Küche: Modell [%s]"        <text> (gRM_Kueche, gXSense_Meta) { channel="mqtt:topic:xsense:rm_05:meta_model" }
+String RM_Kueche_SWVersion     "Küche: Firmware [%s]"      <text> (gRM_Kueche, gXSense_Meta) { channel="mqtt:topic:xsense:rm_05:meta_sw_version" }
+String RM_Kueche_Identifier    "Küche: Identifier [%s]"    <text> (gRM_Kueche, gXSense_Meta) { channel="mqtt:topic:xsense:rm_05:meta_identifier" }
+
+String RM_Kueche_CFG_Online_Raw     "Küche: CFG Online RAW [%s]"     <text> (gRM_Kueche, gXSense_Config) { channel="mqtt:topic:xsense:rm_05:cfg_online_raw" }
+String RM_Kueche_CFG_Battery_Raw    "Küche: CFG Battery RAW [%s]"    <text> (gRM_Kueche, gXSense_Config) { channel="mqtt:topic:xsense:rm_05:cfg_battery_raw" }
+String RM_Kueche_CFG_LifeEnd_Raw    "Küche: CFG LifeEnd RAW [%s]"    <text> (gRM_Kueche, gXSense_Config) { channel="mqtt:topic:xsense:rm_05:cfg_lifeend_raw" }
+String RM_Kueche_CFG_SmokeAlarm_Raw "Küche: CFG SmokeAlarm RAW [%s]" <text> (gRM_Kueche, gXSense_Config) { channel="mqtt:topic:xsense:rm_05:cfg_smokealarm_raw" }
+String RM_Kueche_CFG_SmokeFault_Raw "Küche: CFG SmokeFault RAW [%s]" <text> (gRM_Kueche, gXSense_Config) { channel="mqtt:topic:xsense:rm_05:cfg_smokefault_raw" }
+
+
+// ----------------------------------------------------------------------------
+// 6 = Externe Garage (Thing: mqtt:topic:xsense:rm_06)
+// ----------------------------------------------------------------------------
+Group gRM_ExterneGarage "Externe Garage" <smoke> (gXSense)
+
+Switch RM_ExterneGarage_Alarm      "Externe Garage: Rauchalarm [%s]"        <siren>   (gRM_ExterneGarage, gXSense_AlarmItems, SBS50_AnyAlarm) { channel="mqtt:topic:xsense:rm_06:smokealarm" }
+Switch RM_ExterneGarage_Fault      "Externe Garage: Störung [%s]"           <error>   (gRM_ExterneGarage, SBS50_AnyFault)                    { channel="mqtt:topic:xsense:rm_06:smokefault" }
+Switch RM_ExterneGarage_BatteryLow "Externe Garage: Batterie schwach [%s]"  <battery> (gRM_ExterneGarage, gXSense_BatteryLowItems, SBS50_AnyBattLow) { channel="mqtt:topic:xsense:rm_06:batterylow" }
+Switch RM_ExterneGarage_LifeEnd    "Externe Garage: End of Life [%s]"       <text>    (gRM_ExterneGarage, SBS50_AnyLifeEnd)                  { channel="mqtt:topic:xsense:rm_06:lifeend" }
+Switch RM_ExterneGarage_Online     "Externe Garage: Online [%s]"            <network> (gRM_ExterneGarage, SBS50_AllOnline)                   { channel="mqtt:topic:xsense:rm_06:online" }
+Switch RM_ExterneGarage_Offline    "Externe Garage: Offline [%s]"           <error>   (gRM_ExterneGarage, SBS50_AnyOffline)                  { channel="mqtt:topic:xsense:rm_06:offline" }
+
+String RM_ExterneGarage_DeviceName    "Externe Garage: Device Name [%s]"   <text> (gRM_ExterneGarage, gXSense_Meta) { channel="mqtt:topic:xsense:rm_06:meta_device_name" }
+String RM_ExterneGarage_Manufacturer  "Externe Garage: Hersteller [%s]"    <text> (gRM_ExterneGarage, gXSense_Meta) { channel="mqtt:topic:xsense:rm_06:meta_manufacturer" }
+String RM_ExterneGarage_Model         "Externe Garage: Modell [%s]"        <text> (gRM_ExterneGarage, gXSense_Meta) { channel="mqtt:topic:xsense:rm_06:meta_model" }
+String RM_ExterneGarage_SWVersion     "Externe Garage: Firmware [%s]"      <text> (gRM_ExterneGarage, gXSense_Meta) { channel="mqtt:topic:xsense:rm_06:meta_sw_version" }
+String RM_ExterneGarage_Identifier    "Externe Garage: Identifier [%s]"    <text> (gRM_ExterneGarage, gXSense_Meta) { channel="mqtt:topic:xsense:rm_06:meta_identifier" }
+
+String RM_ExterneGarage_CFG_Online_Raw     "Externe Garage: CFG Online RAW [%s]"     <text> (gRM_ExterneGarage, gXSense_Config) { channel="mqtt:topic:xsense:rm_06:cfg_online_raw" }
+String RM_ExterneGarage_CFG_Battery_Raw    "Externe Garage: CFG Battery RAW [%s]"    <text> (gRM_ExterneGarage, gXSense_Config) { channel="mqtt:topic:xsense:rm_06:cfg_battery_raw" }
+String RM_ExterneGarage_CFG_LifeEnd_Raw    "Externe Garage: CFG LifeEnd RAW [%s]"    <text> (gRM_ExterneGarage, gXSense_Config) { channel="mqtt:topic:xsense:rm_06:cfg_lifeend_raw" }
+String RM_ExterneGarage_CFG_SmokeAlarm_Raw "Externe Garage: CFG SmokeAlarm RAW [%s]" <text> (gRM_ExterneGarage, gXSense_Config) { channel="mqtt:topic:xsense:rm_06:cfg_smokealarm_raw" }
+String RM_ExterneGarage_CFG_SmokeFault_Raw "Externe Garage: CFG SmokeFault RAW [%s]" <text> (gRM_ExterneGarage, gXSense_Config) { channel="mqtt:topic:xsense:rm_06:cfg_smokefault_raw" }

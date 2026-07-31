@@ -1,0 +1,27 @@
+// ============================================================================
+// Datei      : Kohleschuppen.rules
+// Bereich    : rules
+// Zweck      : Regeln und Automatisierung
+// Stand      : 2026-03-16
+// ============================================================================
+
+var Timer KsLightTimer = null
+
+rule "Kohleschuppen_Licht"
+when
+	Item PIR_Kohleschuppen changed to ON
+then
+	Light_Kohleschuppen.sendCommand(ON)
+	if(KsLightTimer === null) 
+	{
+		KsLightTimer = createTimer(now.plusSeconds((KsDelay.state as Number).intValue),
+		[|
+			Light_Kohleschuppen.sendCommand(OFF)
+			KsLightTimer = null
+		])
+    } 
+	else
+	{
+	KsLightTimer.reschedule(now.plusSeconds((KsDelay.state as Number).intValue))
+    }
+end

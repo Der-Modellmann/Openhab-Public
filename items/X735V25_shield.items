@@ -1,0 +1,12 @@
+// ============================================================================
+// Datei      : X735V25_shield.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+String X735_CpuTempText "CPU Temp raw [%s]" { channel="exec:command:x735cputemp:output" }
+String X735_FanStatus   "Lüfter [%s]"       { channel="exec:command:x735fanstatus:output" }
+
+// Optional Shutdown
+Switch  X735_Shutdown   "X735 Shutdown"   { channel="exec:command:x735shutdown:run" }

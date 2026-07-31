@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lymow Karte</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h1>Lymow</h1>
+      <div class="pill" id="status-pill">verbinde...</div>
+      <div class="stats">
+        <div><span>Batterie</span><strong id="battery">-</strong></div>
+        <div><span>Status</span><strong id="work-status">-</strong></div>
+        <div><span>Zone</span><strong id="current-zone">-</strong></div>
+        <div><span>RTK</span><strong id="rtk-quality">-</strong></div>
+      </div>
+      <div class="actions">
+        <button data-action="START">Start</button>
+        <button data-action="PAUSE">Pause</button>
+        <button data-action="DOCK">Dock</button>
+        <button data-action="CANCEL_TASK">Reset</button>
+        <button data-action="REFRESH">Refresh</button>
+      </div>
+      <div class="zonebox">
+        <h2>Zonen</h2>
+        <div id="zone-list"></div>
+      </div>
+      <div class="legend">
+        <div><span class="swatch swatch-current"></span>Aktuelle Zone</div>
+        <div><span class="swatch swatch-task"></span>Auftragszone</div>
+        <div><span class="swatch swatch-channel"></span>Kanal</div>
+      </div>
+      <div class="comparebox">
+        <h2>Kartenvergleich</h2>
+        <div class="variant-switch">
+          <button type="button" class="variant-btn active" data-map-variant="base">Original</button>
+          <button type="button" class="variant-btn" data-map-variant="experimental">Experiment</button>
+        </div>
+        <small id="map-variant-note">Experiment glättet testweise nur den grünen Mähweg aus derselben HA-Karte.</small>
+      </div>
+    </aside>
+    <main class="canvas-wrap">
+      <canvas id="map"></canvas>
+      <div class="hint">Mausrad zoomt, Ziehen verschiebt, Zonenstart erfolgt rechts.</div>
+    </main>
+  </div>
+  <script>window.LYMOW_GATEWAY_BASE = "http://192.0.2.10:8091";</script>
+  <script src="./app.js"></script>
+</body>
+</html>

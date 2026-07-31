@@ -1,0 +1,404 @@
+// ============================================================================
+// Datei      : Energy_Heating_KPI.rules
+// Bereich    : rules
+// Zweck      : KPI-Berechnungen fuer Energie und Heizung
+// Stand      : 2026-07-30
+// ============================================================================
+
+import java.time.ZonedDateTime
+import org.openhab.core.library.types.QuantityType
+
+// ----------------------------------------------------------------------------
+// Helper: Zustand -> Zahl
+// ----------------------------------------------------------------------------
+val asNumber = [ Object state, String unit |
+    if (state === null || state == NULL || state == UNDEF) {
+        null
+    } else if (state instanceof QuantityType) {
+        if (unit != "")
+            (state as QuantityType<Number>).toUnit(unit).doubleValue
+        else
+            (state as QuantityType<Number>).doubleValue
+    } else if (state instanceof Number) {
+        (state as Number).doubleValue
+    } else {
+        null
+    }
+]
+
+// ----------------------------------------------------------------------------
+// Energie-KPIs live berechnen
+// ----------------------------------------------------------------------------
+rule "Energy KPI - Live"
+when
+    Item Tripower_AC_ActivePower received update or
+    Item Tripower_GridFeedInPower received update or
+    Item Tripower_GridDrawPower received update or
+    Item TotalPowerConsumption received update or
+    Item SunnyIsland_Battery_ChargePower received update or
+    Item SunnyIsland_Battery_SOC received update
+then
+    try {
+        val nowZ = ZonedDateTime.now
+
+        val pv       = asNumber.apply(Tripower_AC_ActivePower.state, "W")
+        val feedIn   = asNumber.apply(Tripower_GridFeedInPower.state, "W")
+        val gridDraw = asNumber.apply(Tripower_GridDrawPower.state, "W")
+        val house    = asNumber.apply(TotalPowerConsumption.state, "W")
+        val batCharge = asNumber.apply(SunnyIsland_Battery_ChargePower.state, "W")
+
+        if (pv !== null && feedIn !== null && pv.doubleValue > 0) {
+            val ownUsePct = Math::max(0.0, Math::min(100.0, ((pv.doubleValue - feedIn.doubleValue) / pv.doubleValue) * 100.0))
+            Energy_Eigenverbrauch_Aktuell.postUpdate(ownUsePct)
+        }
+
+        if (house !== null && gridDraw !== null && house.doubleValue > 0) {
+            val autarkyPct = Math::max(0.0, Math::min(100.0, (1.0 - (gridDraw.doubleValue / house.doubleValue)) * 100.0))
+            Energy_Autarkie_Aktuell.postUpdate(autarkyPct)
+        }
+
+        if (pv !== null && house !== null && batCharge !== null) {
+            Energy_PV_Ueberschuss.postUpdate(pv.doubleValue - house.doubleValue - batCharge.doubleValue)
+        }
+
+        if (house !== null) {
+            val currentPeak = asNumber.apply(Energy_Peak_Last_Heute.state, "W")
+            if (currentPeak === null || house.doubleValue > currentPeak.doubleValue) {
+                Energy_Peak_Last_Heute.postUpdate(house.doubleValue)
+                Energy_Peak_Last_Heute_Zeit.postUpdate(String::format("%02d:%02d", Integer::valueOf(nowZ.getHour), Integer::valueOf(nowZ.getMinute)))
+            }
+
+            if (nowZ.getHour >= 2 && nowZ.getHour < 4) {
+                val currentBaseload = asNumber.apply(Energy_Grundlast_Nacht.state, "W")
+                if (currentBaseload === null || currentBaseload.doubleValue <= 0 || house.doubleValue < currentBaseload.doubleValue) {
+                    Energy_Grundlast_Nacht.postUpdate(house.doubleValue)
+                }
+            }
+        }
+
+        val soc = asNumber.apply(SunnyIsland_Battery_SOC.state, "")
+        if (soc !== null) {
+            val socMin = asNumber.apply(Energy_Battery_SOC_Min_Heute.state, "")
+            val socMax = asNumber.apply(Energy_Battery_SOC_Max_Heute.state, "")
+
+            if (socMin === null || socMin.doubleValue <= 0 || soc.doubleValue < socMin.doubleValue) {
+                Energy_Battery_SOC_Min_Heute.postUpdate(soc.doubleValue)
+            }
+            if (socMax === null || soc.doubleValue > socMax.doubleValue) {
+                Energy_Battery_SOC_Max_Heute.postUpdate(soc.doubleValue)
+            }
+        }
+    } catch (Exception e) {
+        logWarn("ENERGY_KPI", "Live-Berechnung fehlgeschlagen: {}", e.toString)
+    }
+end
+
+// ----------------------------------------------------------------------------
+// Energie-KPIs ueber den Tag integrieren
+// ----------------------------------------------------------------------------
+rule "Energy KPI - Tageszaehler"
+when
+    Time cron "5 * * * * ?"
+then
+    try {
+        val house = asNumber.apply(TotalPowerConsumption.state, "W")
+        val gridDraw = asNumber.apply(Tripower_GridDrawPower.state, "W")
+        val feedIn = asNumber.apply(Tripower_GridFeedInPower.state, "W")
+        val batCharge = asNumber.apply(SunnyIsland_Battery_ChargePower.state, "W")
+        val batDischarge = asNumber.apply(SunnyIsland_Battery_DischargePower.state, "W")
+
+        val currentHouse = asNumber.apply(Energy_Verbrauch_Heute_kWh.state, "")
+        val currentImport = asNumber.apply(Energy_Netzimport_Heute_kWh.state, "")
+        val currentExport = asNumber.apply(Energy_Netzeinspeisung_Heute_kWh.state, "")
+        val currentCharge = asNumber.apply(Energy_Batterie_Ladung_Heute_kWh.state, "")
+        val currentDischarge = asNumber.apply(Energy_Batterie_Entladung_Heute_kWh.state, "")
+
+        if (house !== null) {
+            Energy_Verbrauch_Heute_kWh.postUpdate((if (currentHouse !== null) currentHouse.doubleValue else 0.0) + (Math::max(0.0, house.doubleValue) / 60000.0))
+        }
+        if (gridDraw !== null) {
+            Energy_Netzimport_Heute_kWh.postUpdate((if (currentImport !== null) currentImport.doubleValue else 0.0) + (Math::max(0.0, gridDraw.doubleValue) / 60000.0))
+        }
+        if (feedIn !== null) {
+            Energy_Netzeinspeisung_Heute_kWh.postUpdate((if (currentExport !== null) currentExport.doubleValue else 0.0) + (Math::max(0.0, feedIn.doubleValue) / 60000.0))
+        }
+        if (batCharge !== null) {
+            Energy_Batterie_Ladung_Heute_kWh.postUpdate((if (currentCharge !== null) currentCharge.doubleValue else 0.0) + (Math::max(0.0, batCharge.doubleValue) / 60000.0))
+        }
+        if (batDischarge !== null) {
+            Energy_Batterie_Entladung_Heute_kWh.postUpdate((if (currentDischarge !== null) currentDischarge.doubleValue else 0.0) + (Math::max(0.0, batDischarge.doubleValue) / 60000.0))
+        }
+    } catch (Exception e) {
+        logWarn("ENERGY_KPI", "Tageszaehler fehlgeschlagen: {}", e.toString)
+    }
+end
+
+// ----------------------------------------------------------------------------
+// Energie-KPIs aus Tageswerten ableiten
+// ----------------------------------------------------------------------------
+rule "Energy KPI - Tageswerte"
+when
+    Item Tripower_Yield_Daily received update or
+    Item Energy_Verbrauch_Heute_kWh received update or
+    Item Energy_Netzimport_Heute_kWh received update or
+    Item Energy_Netzeinspeisung_Heute_kWh received update or
+    Item Energy_Batterie_Ladung_Heute_kWh received update or
+    Item Energy_Batterie_Entladung_Heute_kWh received update or
+    Item Forecast_Energy_Actual received update or
+    Time cron "0 */5 * * * ?"
+then
+    try {
+        val pvToday = asNumber.apply(Tripower_Yield_Daily.state, "kWh")
+        val houseToday = asNumber.apply(Energy_Verbrauch_Heute_kWh.state, "")
+        val importToday = asNumber.apply(Energy_Netzimport_Heute_kWh.state, "")
+        val exportToday = asNumber.apply(Energy_Netzeinspeisung_Heute_kWh.state, "")
+        val dischargeToday = asNumber.apply(Energy_Batterie_Entladung_Heute_kWh.state, "")
+        val nominalBatteryWh = asNumber.apply(SunnyIsland_Battery_NominalCapacity.state, "Wh")
+        val forecastActual = asNumber.apply(Forecast_Energy_Actual.state, "kWh")
+
+        if (pvToday !== null && exportToday !== null) {
+            val ownUseToday = Math::max(0.0, pvToday.doubleValue - exportToday.doubleValue)
+            Energy_Eigenverbrauch_Heute_kWh.postUpdate(ownUseToday)
+
+            if (pvToday.doubleValue > 0.05) {
+                Energy_Eigenverbrauch_Heute_Pct.postUpdate(Math::max(0.0, Math::min(100.0, (ownUseToday / pvToday.doubleValue) * 100.0)))
+            }
+        }
+
+        if (houseToday !== null && importToday !== null) {
+            val autarkyToday = Math::max(0.0, houseToday.doubleValue - importToday.doubleValue)
+            Energy_Autarkie_Heute_kWh.postUpdate(autarkyToday)
+
+            if (houseToday.doubleValue > 0.05) {
+                Energy_Autarkie_Heute_Pct.postUpdate(Math::max(0.0, Math::min(100.0, (autarkyToday / houseToday.doubleValue) * 100.0)))
+            }
+        }
+
+        if (dischargeToday !== null && nominalBatteryWh !== null && nominalBatteryWh.doubleValue > 0) {
+            Energy_Batterie_Vollzyklen_Heute.postUpdate(dischargeToday.doubleValue / (nominalBatteryWh.doubleValue / 1000.0))
+        }
+
+        if (pvToday !== null && forecastActual !== null && forecastActual.doubleValue >= 0.2) {
+            Energy_Forecast_Abweichung_Aktuell.postUpdate(((pvToday.doubleValue - forecastActual.doubleValue) / forecastActual.doubleValue) * 100.0)
+        }
+    } catch (Exception e) {
+        logWarn("ENERGY_KPI", "Tageswerte-Berechnung fehlgeschlagen: {}", e.toString)
+    }
+end
+
+// ----------------------------------------------------------------------------
+// Energie-KPIs initialisieren / Tagesreset
+// ----------------------------------------------------------------------------
+rule "Energy KPI - Systemstart"
+when
+    System started
+then
+    val house = asNumber.apply(TotalPowerConsumption.state, "W")
+    val soc = asNumber.apply(SunnyIsland_Battery_SOC.state, "")
+
+    if (house !== null) {
+        Energy_Peak_Last_Heute.postUpdate(house.doubleValue)
+        Energy_Peak_Last_Heute_Zeit.postUpdate(String::format("%02d:%02d", Integer::valueOf(ZonedDateTime.now.getHour), Integer::valueOf(ZonedDateTime.now.getMinute)))
+    }
+
+    if (soc !== null) {
+        Energy_Battery_SOC_Min_Heute.postUpdate(soc.doubleValue)
+        Energy_Battery_SOC_Max_Heute.postUpdate(soc.doubleValue)
+    }
+
+    if (Energy_Verbrauch_Heute_kWh.state == NULL || Energy_Verbrauch_Heute_kWh.state == UNDEF) Energy_Verbrauch_Heute_kWh.postUpdate(0)
+    if (Energy_Netzimport_Heute_kWh.state == NULL || Energy_Netzimport_Heute_kWh.state == UNDEF) Energy_Netzimport_Heute_kWh.postUpdate(0)
+    if (Energy_Netzeinspeisung_Heute_kWh.state == NULL || Energy_Netzeinspeisung_Heute_kWh.state == UNDEF) Energy_Netzeinspeisung_Heute_kWh.postUpdate(0)
+    if (Energy_Batterie_Ladung_Heute_kWh.state == NULL || Energy_Batterie_Ladung_Heute_kWh.state == UNDEF) Energy_Batterie_Ladung_Heute_kWh.postUpdate(0)
+    if (Energy_Batterie_Entladung_Heute_kWh.state == NULL || Energy_Batterie_Entladung_Heute_kWh.state == UNDEF) Energy_Batterie_Entladung_Heute_kWh.postUpdate(0)
+end
+
+rule "Energy KPI - Tagesreset"
+when
+    Time cron "0 0 0 * * ?"
+then
+    Energy_Eigenverbrauch_Heute_kWh.postUpdate(0)
+    Energy_Eigenverbrauch_Heute_Pct.postUpdate(0)
+    Energy_Autarkie_Heute_kWh.postUpdate(0)
+    Energy_Autarkie_Heute_Pct.postUpdate(0)
+    Energy_Verbrauch_Heute_kWh.postUpdate(0)
+    Energy_Netzimport_Heute_kWh.postUpdate(0)
+    Energy_Netzeinspeisung_Heute_kWh.postUpdate(0)
+    Energy_Batterie_Ladung_Heute_kWh.postUpdate(0)
+    Energy_Batterie_Entladung_Heute_kWh.postUpdate(0)
+    Energy_Batterie_Vollzyklen_Heute.postUpdate(0)
+    Energy_Forecast_Abweichung_Aktuell.postUpdate(0)
+    Energy_Peak_Last_Heute.postUpdate(0)
+    Energy_Peak_Last_Heute_Zeit.postUpdate("--:--")
+    Energy_Grundlast_Nacht.postUpdate(0)
+
+    val soc = asNumber.apply(SunnyIsland_Battery_SOC.state, "")
+    if (soc !== null) {
+        Energy_Battery_SOC_Min_Heute.postUpdate(soc.doubleValue)
+        Energy_Battery_SOC_Max_Heute.postUpdate(soc.doubleValue)
+    } else {
+        Energy_Battery_SOC_Min_Heute.postUpdate(0)
+        Energy_Battery_SOC_Max_Heute.postUpdate(0)
+    }
+end
+
+rule "Energy KPI - Grundlastfenster reset"
+when
+    Time cron "0 0 2 * * ?"
+then
+    Energy_Grundlast_Nacht.postUpdate(0)
+end
+
+// ----------------------------------------------------------------------------
+// Energiebericht aktualisieren
+// ----------------------------------------------------------------------------
+rule "Energy KPI - Bericht"
+when
+    Item Energy_Eigenverbrauch_Aktuell received update or
+    Item Energy_Autarkie_Aktuell received update or
+    Item Energy_PV_Ueberschuss received update or
+    Item Energy_Eigenverbrauch_Heute_kWh received update or
+    Item Energy_Eigenverbrauch_Heute_Pct received update or
+    Item Energy_Autarkie_Heute_kWh received update or
+    Item Energy_Autarkie_Heute_Pct received update or
+    Item Energy_Verbrauch_Heute_kWh received update or
+    Item Energy_Netzimport_Heute_kWh received update or
+    Item Energy_Netzeinspeisung_Heute_kWh received update or
+    Item Energy_Batterie_Entladung_Heute_kWh received update or
+    Item Energy_Batterie_Vollzyklen_Heute received update or
+    Item Energy_Forecast_Abweichung_Aktuell received update or
+    Item Energy_Peak_Last_Heute received update or
+    Item Energy_Grundlast_Nacht received update or
+    Item Energy_Battery_SOC_Min_Heute received update or
+    Item Energy_Battery_SOC_Max_Heute received update or
+    Time cron "0 */5 * * * ?"
+then
+    val pvToday = asNumber.apply(Tripower_Yield_Daily.state, "kWh")
+    val gridNow = asNumber.apply(Netzbezug.state, "")
+    val feedNow = asNumber.apply(Einspeisung.state, "")
+    val ownUse = asNumber.apply(Energy_Eigenverbrauch_Aktuell.state, "")
+    val autarky = asNumber.apply(Energy_Autarkie_Aktuell.state, "")
+    val ownUseToday = asNumber.apply(Energy_Eigenverbrauch_Heute_kWh.state, "")
+    val ownUseTodayPct = asNumber.apply(Energy_Eigenverbrauch_Heute_Pct.state, "")
+    val autarkyToday = asNumber.apply(Energy_Autarkie_Heute_kWh.state, "")
+    val autarkyTodayPct = asNumber.apply(Energy_Autarkie_Heute_Pct.state, "")
+    val houseToday = asNumber.apply(Energy_Verbrauch_Heute_kWh.state, "")
+    val importToday = asNumber.apply(Energy_Netzimport_Heute_kWh.state, "")
+    val exportToday = asNumber.apply(Energy_Netzeinspeisung_Heute_kWh.state, "")
+    val batteryCycles = asNumber.apply(Energy_Batterie_Vollzyklen_Heute.state, "")
+    val forecastDeviation = asNumber.apply(Energy_Forecast_Abweichung_Aktuell.state, "")
+    val socMin = asNumber.apply(Energy_Battery_SOC_Min_Heute.state, "")
+    val socMax = asNumber.apply(Energy_Battery_SOC_Max_Heute.state, "")
+    val peak = asNumber.apply(Energy_Peak_Last_Heute.state, "")
+    val baseload = asNumber.apply(Energy_Grundlast_Nacht.state, "")
+
+    val summary =
+        "PV heute " + (if (pvToday !== null) String::format("%.1f", pvToday.doubleValue) + " kWh" else "-") +
+        " | Verbrauch " + (if (houseToday !== null) String::format("%.1f", houseToday.doubleValue) + " kWh" else "-") +
+        " | Import " + (if (importToday !== null) String::format("%.1f", importToday.doubleValue) + " kWh" else "-") +
+        " | Export " + (if (exportToday !== null) String::format("%.1f", exportToday.doubleValue) + " kWh" else "-") +
+        " | EV heute " + (if (ownUseToday !== null && ownUseTodayPct !== null) String::format("%.1f", ownUseToday.doubleValue) + " kWh (" + String::format("%.0f", ownUseTodayPct.doubleValue) + " %)" else if (ownUse !== null) String::format("%.0f", ownUse.doubleValue) + " %" else "-") +
+        " | Autarkie heute " + (if (autarkyToday !== null && autarkyTodayPct !== null) String::format("%.1f", autarkyToday.doubleValue) + " kWh (" + String::format("%.0f", autarkyTodayPct.doubleValue) + " %)" else if (autarky !== null) String::format("%.0f", autarky.doubleValue) + " %" else "-") +
+        " | Forecast " + (if (forecastDeviation !== null) String::format("%+.0f", forecastDeviation.doubleValue) + " %" else "-") +
+        " | Zyklen " + (if (batteryCycles !== null) String::format("%.2f", batteryCycles.doubleValue) else "-") +
+        " | SOC " + (if (socMin !== null && socMax !== null) String::format("%.0f", socMin.doubleValue) + "-" + String::format("%.0f", socMax.doubleValue) + " %" else "-") +
+        " | Netz jetzt " + (if (gridNow !== null) String::format("%.0f", gridNow.doubleValue) + " W" else "-") +
+        " | Einspeisung jetzt " + (if (feedNow !== null) String::format("%.0f", feedNow.doubleValue) + " W" else "-") +
+        " | Peak " + (if (peak !== null) String::format("%.0f", peak.doubleValue) + " W um " + Energy_Peak_Last_Heute_Zeit.state.toString else "-") +
+        " | Grundlast " + (if (baseload !== null && baseload.doubleValue > 0) String::format("%.0f", baseload.doubleValue) + " W" else "-")
+
+    Energy_Tagesbericht.postUpdate(summary)
+end
+
+// ----------------------------------------------------------------------------
+// Heizungs-KPIs live berechnen
+// ----------------------------------------------------------------------------
+rule "Heating KPI - Live"
+when
+    Item AIH_Heating_VL received update or
+    Item AIH_Heating_RL received update or
+    Item Heizung_Laufzeit_Tag received update or
+    Item Heizung_Zyklen_Tag received update or
+    Item WZ_Heizung_ActTemp received update or
+    Item WZ_Heizung_SetTemp received update or
+    Item KUE_Heizung_ActTemp received update or
+    Item KUE_Heizung_SetTemp received update or
+    Item BAD_Heizung_ActTemp received update or
+    Item BAD_Heizung_SetTemp received update or
+    Time cron "0 */5 * * * ?"
+then
+    try {
+        val vl = asNumber.apply(AIH_Heating_VL.state, "\u00B0C")
+        val rl = asNumber.apply(AIH_Heating_RL.state, "\u00B0C")
+        if (vl !== null && rl !== null) {
+            Heating_Delta_VL_RL.postUpdate(vl.doubleValue - rl.doubleValue)
+        }
+
+        val cycles = asNumber.apply(Heizung_Zyklen_Tag.state, "")
+        val runtime = asNumber.apply(Heizung_Laufzeit_Tag.state, "")
+        if (cycles !== null && runtime !== null) {
+            if (cycles.doubleValue > 0) {
+                Heating_Mittlere_Brennerlaufzeit.postUpdate(runtime.doubleValue / cycles.doubleValue)
+            } else {
+                Heating_Mittlere_Brennerlaufzeit.postUpdate(0)
+            }
+
+            val nowZ = ZonedDateTime.now
+            val hoursToday = nowZ.getHour + (nowZ.getMinute / 60.0)
+            if (hoursToday > 0) {
+                Heating_Taktrate_Heute.postUpdate(cycles.doubleValue / hoursToday)
+            }
+        }
+
+        val wzSet = asNumber.apply(WZ_Heizung_SetTemp.state, "\u00B0C")
+        val wzAct = asNumber.apply(WZ_Heizung_ActTemp.state, "")
+        if (wzSet !== null && wzAct !== null) {
+            WZ_Heizung_SollIst_Delta.postUpdate(wzSet.doubleValue - wzAct.doubleValue)
+        }
+
+        val kueSet = asNumber.apply(KUE_Heizung_SetTemp.state, "\u00B0C")
+        val kueAct = asNumber.apply(KUE_Heizung_ActTemp.state, "")
+        if (kueSet !== null && kueAct !== null) {
+            KUE_Heizung_SollIst_Delta.postUpdate(kueSet.doubleValue - kueAct.doubleValue)
+        }
+
+        val badSet = asNumber.apply(BAD_Heizung_SetTemp.state, "\u00B0C")
+        val badAct = asNumber.apply(BAD_Heizung_ActTemp.state, "")
+        if (badSet !== null && badAct !== null) {
+            BAD_Heizung_SollIst_Delta.postUpdate(badSet.doubleValue - badAct.doubleValue)
+        }
+    } catch (Exception e) {
+        logWarn("HEATING_KPI", "Live-Berechnung fehlgeschlagen: {}", e.toString)
+    }
+end
+
+// ----------------------------------------------------------------------------
+// Heizungsbericht aktualisieren
+// ----------------------------------------------------------------------------
+rule "Heating KPI - Bericht"
+when
+    Item Heating_Mittlere_Brennerlaufzeit received update or
+    Item Heating_Taktrate_Heute received update or
+    Item Heating_Delta_VL_RL received update or
+    Item WZ_Heizung_SollIst_Delta received update or
+    Item KUE_Heizung_SollIst_Delta received update or
+    Item BAD_Heizung_SollIst_Delta received update or
+    Time cron "0 */5 * * * ?"
+then
+    val deltaVlRl = asNumber.apply(Heating_Delta_VL_RL.state, "")
+    val avgRuntime = asNumber.apply(Heating_Mittlere_Brennerlaufzeit.state, "")
+    val takt = asNumber.apply(Heating_Taktrate_Heute.state, "")
+    val wzDelta = asNumber.apply(WZ_Heizung_SollIst_Delta.state, "")
+    val kueDelta = asNumber.apply(KUE_Heizung_SollIst_Delta.state, "")
+    val badDelta = asNumber.apply(BAD_Heizung_SollIst_Delta.state, "")
+
+    val summary =
+        "VL/RL " + (if (deltaVlRl !== null) String::format("%.2f", deltaVlRl.doubleValue) + " C" else "-") +
+        " | Zyklus " + (if (avgRuntime !== null) String::format("%.1f", avgRuntime.doubleValue) + " min" else "-") +
+        " | Taktrate " + (if (takt !== null) String::format("%.2f", takt.doubleValue) + " /h" else "-") +
+        " | WZ " + (if (wzDelta !== null) String::format("%.2f", wzDelta.doubleValue) + " C" else "-") +
+        " | KUE " + (if (kueDelta !== null) String::format("%.2f", kueDelta.doubleValue) + " C" else "-") +
+        " | BAD " + (if (badDelta !== null) String::format("%.2f", badDelta.doubleValue) + " C" else "-")
+
+    Heating_Tagesbericht.postUpdate(summary)
+end

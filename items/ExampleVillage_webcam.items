@@ -1,0 +1,8 @@
+// ============================================================================
+// Datei      : ExampleVillage_webcam.items
+// Bereich    : items
+// Zweck      : Item-Definitionen
+// Stand      : 2026-03-16
+// ============================================================================
+
+String WebcamExampleRegionPriorityUrl "Webcam ExampleRegion URL [%s]"
