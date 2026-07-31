@@ -1,10 +1,23 @@
-# Public openHAB Example
+# openHAB Smart Home Configuration and Home Automation Example
 
-This repository is a sanitized public copy of a real openHAB setup.
+This is a sanitized, reusable **openHAB 5 smart home configuration** for home
+automation, building automation and DIY IoT projects. It contains practical
+openHAB Things, Items, rules, JavaScript automations, sitemaps and scripts for
+MQTT, Tasmota, Chromecast, WLED, SMA energy monitoring, solar forecasting,
+heating, sensors, cameras and robot devices.
+
+The project is useful as an **openHAB example configuration**, a starting point
+for **openHAB rules and DSL**, and a reference for **smart home automation in
+German or English environments**.
 
 The configuration in this repository is provided under the MIT License. This
 does not replace or relicense openHAB itself or third-party components; their
 original licenses continue to apply.
+
+Search terms: openHAB configuration, openHAB 5, openHAB rules, openHAB Things,
+openHAB Items, home automation, smart home, Hausautomation, Gebäudeautomation,
+MQTT, Tasmota, Chromecast, WLED, SMA, SolarForecast, heating automation and
+DIY IoT.
 
 What was removed or replaced:
 - passwords, tokens, API keys, usernames, email addresses, MAC addresses and other secrets
