@@ -14,10 +14,12 @@ The configuration in this repository is provided under the MIT License. This
 does not replace or relicense openHAB itself or third-party components; their
 original licenses continue to apply.
 
-Search terms: openHAB configuration, openHAB 5, openHAB rules, openHAB Things,
-openHAB Items, home automation, smart home, Hausautomation, Gebäudeautomation,
-MQTT, Tasmota, Chromecast, WLED, SMA, SolarForecast, heating automation and
+Topics covered include openHAB configuration, openHAB 5 rules and Things,
+home automation, smart home, Hausautomation, Gebäudeautomation, MQTT, Tasmota,
+Chromecast, WLED, SMA energy monitoring, SolarForecast, heating automation and
 DIY IoT.
+
+Project website: [openHAB Smart Home Configuration](https://der-modellmann.github.io/Openhab-Public/)
 
 What was removed or replaced:
 - passwords, tokens, API keys, usernames, email addresses, MAC addresses and other secrets
