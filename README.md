@@ -102,3 +102,16 @@ JavaScript automation modules in `automation/js/` and helper scripts in
 The configuration also includes 13 JavaScript automation modules and 10 helper
 scripts. All credentials and runtime values must be supplied locally by the
 person installing the example.
+
+## Deutsch
+
+Dies ist eine bereinigte und wiederverwendbare **openHAB-5-Konfiguration** fuer
+Smart Home, Hausautomation und DIY-IoT. Sie enthaelt Things, Items, DSL-Regeln,
+JavaScript-Automationen, Sitemaps und Beispiele fuer MQTT, Tasmota, Chromecast,
+WLED, SMA-Energiemonitoring, Solarprognosen, Heizung, Sensoren und Kameras.
+
+Die oeffentliche Kopie enthaelt keine privaten Namen, Ortsangaben, Adressen,
+Passwoerter, Tokens oder Laufzeitdaten. Vor der Verwendung muessen alle
+Platzhalter lokal durch eigene Werte ersetzt werden. Die [deutsche und
+englische Projektseite](https://der-modellmann.github.io/Openhab-Public/) bietet
+einen schnellen Einstieg.
