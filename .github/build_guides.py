@@ -40,8 +40,9 @@ def build():
   <link rel="stylesheet" href="../guides.css">
 </head>
 <body>
-  <header><nav aria-label="Navigation"><a href="../index.html">openHAB / PUBLIC</a><a href="https://github.com/Der-Modellmann/Openhab-Public">GitHub</a></nav></header>
-  <main><article>{body}</article>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="https://github.com/Der-Modellmann/Openhab-Public">GitHub</a></nav></header>
+  <main id="inhalt"><article>{body}</article>
   <aside aria-label="Weitere Anleitungen"><h2>Weiterlesen</h2><ul><li><a href="mqtt-tasmota.html">Tasmota über MQTT</a></li><li><a href="wled.html">WLED steuern</a></li><li><a href="{REPO}README.md">Alle Beispiele und Dateiverweise</a></li></ul></aside></main>
   <footer><a href="{REPO}{slug}.md">Markdown-Quelle auf GitHub</a> · Konfiguration unter MIT-Lizenz</footer>
 </body>

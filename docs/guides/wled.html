@@ -14,8 +14,9 @@
   <link rel="stylesheet" href="../guides.css">
 </head>
 <body>
-  <header><nav aria-label="Navigation"><a href="../index.html">openHAB / PUBLIC</a><a href="https://github.com/Der-Modellmann/Openhab-Public">GitHub</a></nav></header>
-  <main><article><h1>openHAB 5: WLED-Farbe und Helligkeit steuern</h1>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="https://github.com/Der-Modellmann/Openhab-Public">GitHub</a></nav></header>
+  <main id="inhalt"><article><h1>openHAB 5: WLED-Farbe und Helligkeit steuern</h1>
 <p><strong>Ziel:</strong> Ein WLED-Segment über das WLED-Binding bedienen. Das Beispiel reduziert die vorhandene <a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/things/WLED_Werkstatt_Stufe_RGB.things">Thing-Konfiguration</a> und <a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/items/WLED_Werkstattstufe_RGB.items">Items</a> auf zwei Bedienelemente.</p>
 <h2>Voraussetzungen</h2>
 <p>Eine laufende openHAB-5-Installation mit WLED-Binding und ein aus dem openHAB-Netz erreichbares WLED-Gerät. Segment 0 muss auf dem Gerät vorhanden sein. Bereits automatisch angelegte Things können ebenfalls verwendet werden; dann die tatsächlichen Channel-UIDs im Item-Link einsetzen und keine doppelten Things anlegen.</p>
