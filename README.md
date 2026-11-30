@@ -1,36 +1,34 @@
-# openHAB Smart Home Configuration and Home Automation Example
+# openHAB 5 examples: MQTT, Tasmota, WLED and energy automation
 
-This is a sanitized, reusable **openHAB 5 smart home configuration** for home
-automation, building automation and DIY IoT projects. It contains practical
-openHAB Things, Items, rules, JavaScript automations, sitemaps and scripts for
-MQTT, Tasmota, Chromecast, WLED, SMA energy monitoring, solar forecasting,
-heating, sensors, cameras and robot devices.
+Practical file-based smart home examples from an openHAB configuration: connect devices, explore rules and adapt one integration at a time.
 
-The project is useful as an **openHAB example configuration**, a starting point
-for **openHAB rules and DSL**, and a reference for **smart home automation in
-German or English environments**.
+**[Start here: choose an example](guides/README.md)** · [Projektwebsite / Website](https://der-modellmann.github.io/Openhab-Public/) · [Deutsch](#deutsch)
 
-The configuration in this repository is provided under the MIT License. This
-does not replace or relicense openHAB itself or third-party components; their
-original licenses continue to apply.
+## Pick a useful starting point
 
-Topics covered include openHAB configuration, openHAB 5 rules and Things,
-home automation, smart home, Hausautomation, Gebäudeautomation, MQTT, Tasmota,
-Chromecast, WLED, SMA energy monitoring, SolarForecast, heating automation and
-DIY IoT.
+| I want to… | Start here |
+| --- | --- |
+| Switch a Tasmota relay and read its actual state | [Minimal MQTT + Tasmota tutorial](guides/mqtt-tasmota.md) |
+| Control WLED colour and brightness | [Minimal WLED tutorial](guides/wled.md) |
+| Explore SMA, solar forecasting or cellar ventilation | [Example map with source files and dependencies](guides/README.md) |
+| Set up the Google TV dashboard | [Dashboard setup guide](html/google-tv-dashboard/README.md) |
 
-Project website: [openHAB Smart Home Configuration](https://der-modellmann.github.io/Openhab-Public/)
+The two minimal tutorials are documentation examples, not hardware-tested releases. The larger configuration contains installation-specific dependencies; start with one device and check its states before enabling rules.
 
-What was removed or replaced:
-- passwords, tokens, API keys, usernames, email addresses, MAC addresses and other secrets
-- personal names, calendar names and device labels that identified residents
-- location names, addresses, postal codes, GPS coordinates and private network details
-- runtime data, auth caches, debug dumps, generated feeds, backups and vendored dependencies
+## About this configuration
 
-Before using this setup yourself:
-- replace placeholder values in `services/` and `things/`
-- restore your own credentials locally instead of committing them
-- review `html/` helper scripts before enabling any external sync jobs
+This public reference includes Things, Items, DSL rules, JavaScript automation, sitemaps and helper scripts for MQTT, Tasmota, Chromecast, WLED, SMA, solar forecasting, heating, sensors and cameras.
+
+MIT-licensed configuration; openHAB and third-party components retain their own licenses. Private values have been replaced with placeholders. Supply your own addresses and credentials locally.
+
+## Before you copy
+
+- Install the bindings required by the selected example.
+- Keep Thing UIDs and Item channel links consistent.
+- Review dependencies and placeholders in `services/`, `things/` and helper scripts.
+- Keep credentials out of commits.
+
+Questions or improvements? [Open an issue](https://github.com/Der-Modellmann/Openhab-Public/issues) with the example path, openHAB version and relevant logs. German and English are welcome.
 
 ## Configuration Overview
 
@@ -104,6 +102,8 @@ scripts. All credentials and runtime values must be supplied locally by the
 person installing the example.
 
 ## Deutsch
+
+**[Hier anfangen: Beispiele und Dateiverweise](guides/README.md)** · [Tasmota über MQTT](guides/mqtt-tasmota.md) · [WLED steuern](guides/wled.md)
 
 Dies ist eine bereinigte und wiederverwendbare **openHAB-5-Konfiguration** fuer
 Smart Home, Hausautomation und DIY-IoT. Sie enthaelt Things, Items, DSL-Regeln,
