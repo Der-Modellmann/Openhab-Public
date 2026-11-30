@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>openHAB 5: Tasmota über MQTT schalten</title>
+  <meta name="description" content="Ein Tasmota-Relais mit openHAB 5 verbinden: Broker, MQTT-Topics, Thing, Item und Rückmeldung Schritt für Schritt.">
+  <link rel="canonical" href="https://der-modellmann.github.io/Openhab-Public/guides/mqtt-tasmota.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="openHAB 5: Tasmota über MQTT schalten">
+  <meta property="og:description" content="Ein Tasmota-Relais mit openHAB 5 verbinden: Broker, MQTT-Topics, Thing, Item und Rückmeldung Schritt für Schritt.">
+  <meta property="og:url" content="https://der-modellmann.github.io/Openhab-Public/guides/mqtt-tasmota.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../guides.css">
+</head>
+<body>
+  <header><nav aria-label="Navigation"><a href="../index.html">openHAB / PUBLIC</a><a href="https://github.com/Der-Modellmann/Openhab-Public">GitHub</a></nav></header>
+  <main><article><h1>openHAB 5: Tasmota über MQTT schalten</h1>
+<p><strong>Ziel:</strong> Ein einzelnes Tasmota-Relais in openHAB schalten und den vom Gerät gemeldeten Zustand zurücklesen. Dieses reduzierte Beispiel stammt aus dem <a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/things/UpSonoff1.things">umfangreicheren Tasmota-Thing</a>.</p>
+<h2>Voraussetzungen</h2>
+<ul>
+<li>Eine laufende openHAB-5-Installation mit MQTT-Binding.</li>
+<li>Ein erreichbarer MQTT-Broker und ein bereits damit verbundenes Tasmota-Gerät.</li>
+<li>Ein einzelnes Relais; bei mehreren Relais können andere Topics wie POWER1 nötig sein.</li>
+<li>Tasmota-Topic <code>demo_light</code> und FullTopic <code>%prefix%/%topic%/</code>. Bei abweichender Konfiguration alle Topics entsprechend ändern.</li>
+</ul>
+<h2>1. Broker und Thing</h2>
+<p>Datei <code>conf/things/demo_tasmota.things</code> auf deinem openHAB-System:</p>
+<pre><code class="language-java">Bridge mqtt:broker:demo &quot;Demo MQTT broker&quot; [
+    host=&quot;192.0.2.20&quot;,
+    secure=false,
+    username=&quot;REPLACE_LOCALLY&quot;,
+    password=&quot;REPLACE_LOCALLY&quot;
+] {
+    Thing topic demo_light &quot;Tasmota demo light&quot; [
+        availabilityTopic=&quot;tele/demo_light/LWT&quot;,
+        payloadAvailable=&quot;Online&quot;,
+        payloadNotAvailable=&quot;Offline&quot;
+    ] {
+        Channels:
+            Type switch : power [
+                stateTopic=&quot;stat/demo_light/POWER&quot;,
+                commandTopic=&quot;cmnd/demo_light/POWER&quot;,
+                on=&quot;ON&quot;,
+                off=&quot;OFF&quot;
+            ]
+    }
+}
+</code></pre>
+<p>Die Beispieladresse durch deinen Broker ersetzen und dessen Zugangsdaten lokal eintragen. Das Beispiel nimmt eine unverschlüsselte lokale Broker-Verbindung an; bei TLS müssen die Broker-Einstellungen angepasst werden. Besteht schon eine Broker-Bridge, nur das Thing dort ergänzen und den Channel-Link unten an deren UID anpassen.</p>
+<h2>2. Item</h2>
+<p>Datei <code>conf/items/demo_tasmota.items</code>:</p>
+<pre><code class="language-java">Switch Demo_Tasmota_Light &quot;Tasmota demo light&quot; {
+    channel=&quot;mqtt:topic:demo:demo_light:power&quot;,
+    autoupdate=&quot;false&quot;
+}
+</code></pre>
+<p>Das Item enthält keine fremden Gruppen oder Sprachassistenten-Metadaten. Mit deaktiviertem Autoupdate stammt die angezeigte Rückmeldung vom Gerät.</p>
+<h2>3. Prüfen</h2>
+<ol>
+<li>Broker-Thing und Geräte-Thing müssen ONLINE sein.</li>
+<li>Das Item in der MainUI öffnen und ON/OFF senden.</li>
+<li>Mit einem MQTT-Client kontrollieren: Befehl auf <code>cmnd/demo_light/POWER</code>, Rückmeldung auf <code>stat/demo_light/POWER</code>.</li>
+<li>Bleibt der Zustand NULL, in der Tasmota-Konsole <code>Power</code> abfragen und Topics prüfen. Ein gesendeter Befehl allein belegt noch keine erfolgreiche Schaltung.</li>
+</ol>
+<p><strong>Häufige Ursachen:</strong> falsches FullTopic, ein anderes Relais-Topic, Broker-Zugangsdaten oder ein Channel-Link mit abweichender UID.</p>
+<h2>English</h2>
+<p>Minimal file-based example for one Tasmota relay: replace the broker address and credentials, match the device Topic/FullTopic, then check commands and device feedback separately. No JSONPATH or MAP transformation is needed for this reduced switch example.</p>
+<p><strong>Prüfstand:</strong> Dokumentationsbeispiel, anhand der Quellen geprüft; kein Hardwaretest im Rahmen dieser Änderung.</p>
+<p>Quellen: <a href="https://www.openhab.org/addons/bindings/mqtt/">openHAB MQTT binding</a>, <a href="https://tasmota.github.io/docs/MQTT/">Tasmota MQTT</a>.</p>
+<p><a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/README.md">Weitere Beispiele</a></p></article>
+  <aside aria-label="Weitere Anleitungen"><h2>Weiterlesen</h2><ul><li><a href="mqtt-tasmota.html">Tasmota über MQTT</a></li><li><a href="wled.html">WLED steuern</a></li><li><a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/README.md">Alle Beispiele und Dateiverweise</a></li></ul></aside></main>
+  <footer><a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/mqtt-tasmota.md">Markdown-Quelle auf GitHub</a> · Konfiguration unter MIT-Lizenz</footer>
+</body>
+</html>

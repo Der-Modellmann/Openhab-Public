@@ -1,0 +1,17 @@
+:root { color-scheme: light; color: #14251f; background: #f2efe7; font: 16px/1.65 "Trebuchet MS", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, main, footer { max-width: 860px; margin: auto; padding: 24px; }
+header { border-bottom: 1px solid #d8ddd5; }
+nav { display: flex; justify-content: space-between; gap: 20px; font-weight: bold; }
+a { color: #174d3e; text-underline-offset: .15em; }
+a:focus-visible { outline: 3px solid #d66b43; outline-offset: 4px; }
+h1 { font: 700 clamp(2rem, 6vw, 3.3rem)/1.15 Georgia, serif; letter-spacing: -.025em; }
+h2 { margin-top: 2rem; line-height: 1.25; }
+p, li { overflow-wrap: anywhere; }
+pre { max-width: 100%; padding: 20px; overflow-x: auto; color: #14251f; background: #fbfaf6; border: 1px solid #d8ddd5; border-radius: 4px; }
+code { font: .9em/1.6 Consolas, monospace; }
+:not(pre) > code { overflow-wrap: anywhere; }
+aside { margin-top: 40px; border-top: 1px solid #d8ddd5; }
+footer { color: #46564d; font-size: .9rem; }
+@media (max-width: 520px) { header, main, footer { padding: 18px; } pre { padding: 12px; } }

@@ -29,7 +29,7 @@
     "programmingLanguage": ["openHAB DSL", "JavaScript", "Python", "Shell"],
     "license": "https://github.com/Der-Modellmann/Openhab-Public/blob/main/LICENSE",
     "runtimePlatform": "openHAB 5",
-    "dateModified": "2026-07-31",
+    "dateModified": "2026-11-30",
     "isAccessibleForFree": true,
     "keywords": "openHAB 5, smart home, home automation, MQTT, Tasmota, WLED, JavaScript rules, DSL rules"
   }
@@ -132,7 +132,7 @@
         <div class="eyebrow">Open source home automation / openHAB 5</div>
         <h1 id="hero-title">A real-world <em>smart home</em>, made reusable.</h1>
         <p class="lead">A sanitized openHAB configuration for people who want to build, learn and automate. Things, Items, rules and integrations in one practical reference project.</p>
-        <div class="actions"><a class="button" href="https://github.com/Der-Modellmann/Openhab-Public">Explore the repository</a><a class="button alt" href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/README.md">Read the overview</a></div>
+        <div class="actions"><a class="button" href="#examples">Choose an example</a><a class="button alt" href="https://github.com/Der-Modellmann/Openhab-Public">Explore the repository</a></div>
       </div>
       <aside class="console" aria-label="Configuration preview">
         <div class="console-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
@@ -141,7 +141,7 @@
 <span class="key">items</span>: <span class="value">2,169</span>
 <span class="key">rules</span>: <span class="value">108 DSL</span>
 <span class="key">automations</span>: JavaScript
-<span class="key">status</span>: <span class="value">sanitized &amp; ready</span></pre>
+<span class="key">status</span>: <span class="value">adapt to your setup</span></pre>
       </aside>
     </section>
 
@@ -151,6 +151,17 @@
       <div class="stat"><strong>108</strong><span>DSL rules</span></div>
       <div class="stat"><strong>MIT</strong><span>License</span></div>
     </div>
+
+    <section id="examples" aria-labelledby="examples-title">
+      <div class="section-head"><h2 id="examples-title">Start with one device.</h2><p class="section-note">Small walkthroughs with prerequisites, configuration and checks. German instructions with English summaries.</p></div>
+      <div class="grid">
+        <article class="card"><h3>MQTT + Tasmota</h3><p>Connect one relay and check device feedback.<br><a href="guides/mqtt-tasmota.html">Tasmota-Anleitung lesen</a></p></article>
+        <article class="card"><h3>WLED</h3><p>Control one segment's colour and brightness.<br><a href="guides/wled.html">WLED-Anleitung lesen</a></p></article>
+        <article class="card"><h3>Energy + climate</h3><p>Find SMA, solar forecasting and ventilation source files.<br><a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/README.md">Browse the example map</a></p></article>
+        <article class="card"><h3>Google TV dashboard</h3><p>Explore the existing component setup instructions.<br><a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/html/google-tv-dashboard/README.md">Read the dashboard guide</a></p></article>
+      </div>
+      <p class="section-note">The small walkthroughs are documentation examples, not hardware-tested releases. Replace placeholders and check your binding version before use.</p>
+    </section>
 
     <section id="included" aria-labelledby="included-title">
       <div class="section-head"><h2 id="included-title">What is inside?</h2><p class="section-note">A broad, honest starting point for DIY smart home, building automation and IoT projects.</p></div>
