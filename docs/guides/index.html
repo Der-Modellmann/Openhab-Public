@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anleitungen für openHAB 5 · Der-Modellmann</title>
+  <meta name="description" content="Zwölf verständliche Anleitungen zu Items, MQTT, Tasmota, WLED, Regeln, Astro, JavaScript und Messwertverläufen.">
+  <link rel="canonical" href="https://der-modellmann.github.io/Openhab-Public/guides/index.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Anleitungen für openHAB 5">
+  <meta property="og:description" content="Zwölf verständliche Anleitungen zu Items, MQTT, Tasmota, WLED, Regeln, Astro, JavaScript und Messwertverläufen.">
+  <meta property="og:url" content="https://der-modellmann.github.io/Openhab-Public/guides/index.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../guides.css?v=20261130-3">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="index.html">Anleitungen</a></nav></header>
+  <main id="inhalt"><p class="breadcrumb"><a href="../index.html">Projektübersicht</a></p><h1>Anleitungen für openHAB 5</h1><p>Wenn du neu anfängst, starte mit dem ersten Item und der kleinen Bedienseite. Für die anderen Themen findest du die nötigen Voraussetzungen direkt bei der Anleitung.</p><p>Mit <code>conf/</code> ist der Konfigurationsordner deiner eigenen openHAB-Installation gemeint. Test-Items haben eigene Namen und können neben den bestehenden Items angelegt werden.</p><div class="tutorial-group"><h2>Einstieg</h2><ul class="tutorial-list">
+<li><a href="erste-schritte.html">Das erste Item und eine kleine Regel</a><p>Mit einer virtuellen Lampe beginnen und Befehle von Zuständen unterscheiden.</p><span class="small-note">Ohne zusätzliche Hardware</span></li>
+<li><a href="bedienseite.html">Eine kleine Bedienseite mit einer Sitemap</a><p>Schalter und Rückmeldungen in Basic UI anzeigen.</p><span class="small-note">Baut auf dem ersten Item auf</span></li>
+</ul></div>
+<div class="tutorial-group"><h2>Geräte anbinden</h2><ul class="tutorial-list">
+<li><a href="mqtt-tasmota.html">Tasmota über MQTT schalten</a><p>Ein Relais verbinden und die tatsächliche Rückmeldung auswerten.</p><span class="small-note">MQTT-Broker und Tasmota-Gerät</span></li>
+<li><a href="mqtt-sensor.html">Temperatur und Luftfeuchtigkeit aus MQTT lesen</a><p>Aus einer JSON-Nachricht zwei Zahlen für openHAB gewinnen.</p><span class="small-note">MQTT und JSONPath</span></li>
+<li><a href="mqtt-erreichbarkeit.html">Erkennen, ob ein MQTT-Gerät erreichbar ist</a><p>LWT-Nachrichten ansehen und den Gerätestatus sichtbar machen.</p><span class="small-note">Ergänzt das Tasmota-Beispiel</span></li>
+<li><a href="wled.html">WLED-Farbe und Helligkeit steuern</a><p>Ein LED-Segment mit zwei Items bedienen.</p><span class="small-note">WLED-Binding und WLED-Gerät</span></li>
+</ul></div>
+<div class="tutorial-group"><h2>Automatisieren</h2><ul class="tutorial-list">
+<li><a href="schwellwert.html">Eine Temperaturgrenze mit Hysterese</a><p>Zwei Grenzen verhindern ständiges Ein- und Ausschalten.</p><span class="small-note">Test mit virtuellen Items</span></li>
+<li><a href="automatisch-aus.html">Einen Schalter nach 30 Sekunden ausschalten</a><p>Einen einfachen Nachlauf mit der Expire-Funktion einrichten.</p><span class="small-note">Test mit einem virtuellen Item</span></li>
+<li><a href="sonnenuntergang.html">Bei Sonnenuntergang eine Testlampe einschalten</a><p>Astro-Zeiten anzeigen und auf Sonnenereignisse reagieren.</p><span class="small-note">Astro-Binding</span></li>
+<li><a href="javascript-regel.html">Die erste JavaScript-Regel</a><p>Eine Regel aus einer Datei laden und Befehle auswerten.</p><span class="small-note">JavaScript Scripting</span></li>
+</ul></div>
+<div class="tutorial-group"><h2>Verlauf und Fehlersuche</h2><ul class="tutorial-list">
+<li><a href="messwerte.html">Einen Messwert aufzeichnen und als Verlauf anzeigen</a><p>Mit RRD4J erste Speicherpunkte sammeln und ein Diagramm anzeigen.</p><span class="small-note">RRD4J und Basic UI</span></li>
+<li><a href="fehlersuche.html">Wenn ein Beispiel nicht funktioniert</a><p>Verbindung, Channel, Item, Regel und Anzeige nacheinander prüfen.</p><span class="small-note">Auch als Checkliste verwendbar</span></li>
+</ul></div><p class="usage-note">Die Sammlung ist für textbasierte Konfiguration gedacht. Befehle und Updates werden Schritt für Schritt geprüft. Eine vollständige Laufzeitprüfung in einer separaten openHAB-Installation steht aus.</p></main>
+  <footer><a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/README.md">Übersicht auf GitHub</a> · Der-Modellmann</footer>
+</body>
+</html>

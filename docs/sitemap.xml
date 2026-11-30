@@ -1,15 +1,45 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://der-modellmann.github.io/Openhab-Public/</loc>
-    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://der-modellmann.github.io/Openhab-Public/guides/index.html</loc>
+  </url>
+  <url>
+    <loc>https://der-modellmann.github.io/Openhab-Public/guides/erste-schritte.html</loc>
+  </url>
+  <url>
+    <loc>https://der-modellmann.github.io/Openhab-Public/guides/bedienseite.html</loc>
   </url>
   <url>
     <loc>https://der-modellmann.github.io/Openhab-Public/guides/mqtt-tasmota.html</loc>
-    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://der-modellmann.github.io/Openhab-Public/guides/mqtt-sensor.html</loc>
+  </url>
+  <url>
+    <loc>https://der-modellmann.github.io/Openhab-Public/guides/mqtt-erreichbarkeit.html</loc>
   </url>
   <url>
     <loc>https://der-modellmann.github.io/Openhab-Public/guides/wled.html</loc>
-    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://der-modellmann.github.io/Openhab-Public/guides/schwellwert.html</loc>
+  </url>
+  <url>
+    <loc>https://der-modellmann.github.io/Openhab-Public/guides/automatisch-aus.html</loc>
+  </url>
+  <url>
+    <loc>https://der-modellmann.github.io/Openhab-Public/guides/sonnenuntergang.html</loc>
+  </url>
+  <url>
+    <loc>https://der-modellmann.github.io/Openhab-Public/guides/javascript-regel.html</loc>
+  </url>
+  <url>
+    <loc>https://der-modellmann.github.io/Openhab-Public/guides/messwerte.html</loc>
+  </url>
+  <url>
+    <loc>https://der-modellmann.github.io/Openhab-Public/guides/fehlersuche.html</loc>
   </url>
 </urlset>

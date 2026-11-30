@@ -9,7 +9,7 @@
   <meta name="author" content="Der-Modellmann">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://der-modellmann.github.io/Openhab-Public/">
-  <link rel="stylesheet" href="guides.css?v=20261130-2">
+  <link rel="stylesheet" href="guides.css?v=20261130-3">
   <meta property="og:type" content="website">
   <meta property="og:title" content="openHAB 5 – Konfiguration und Beispiele">
   <meta property="og:description" content="Anleitungen, Dateiverweise und Automationen aus einer privaten openHAB-Installation – für die öffentliche Nutzung bereinigt.">
@@ -61,18 +61,30 @@
 
       <section id="examples" aria-labelledby="examples-title">
         <h2 id="examples-title">Anleitungen</h2>
-        <p class="section-description">Zwei überschaubare Beispiele mit Voraussetzungen, Konfiguration und Prüfschritten.</p>
-        <div class="guide-list">
-          <article class="guide-row">
-            <div><p class="topic-label">MQTT · Tasmota</p><h3><a href="guides/mqtt-tasmota.html">Ein Relais schalten</a></h3></div>
-            <p>Broker und Gerät verbinden, ein Item anlegen und den tatsächlich gemeldeten Schaltzustand prüfen.</p>
-          </article>
-          <article class="guide-row">
-            <div><p class="topic-label">WLED</p><h3><a href="guides/wled.html">Farbe und Helligkeit steuern</a></h3></div>
-            <p>Ein LED-Segment mit dem WLED-Binding einbinden und über zwei Items bedienen.</p>
-          </article>
-        </div>
-        <p class="small-note">Die Beispiele wurden anhand der Dokumentation geprüft. Ein Hardwaretest dieser reduzierten Anleitungen steht noch aus.</p>
+<!-- tutorials:start -->
+<p class="section-description">Zwölf Anleitungen mit kleinen Beispielen und konkreten Prüfschritten. Beginne beim Einstieg oder wähle direkt ein Thema.</p>
+<div class="tutorial-group"><h3>Einstieg</h3><ul class="tutorial-list">
+<li><a href="guides/erste-schritte.html">Das erste Item und eine kleine Regel</a><p>Mit einer virtuellen Lampe beginnen und Befehle von Zuständen unterscheiden.</p><span class="small-note">Ohne zusätzliche Hardware</span></li>
+<li><a href="guides/bedienseite.html">Eine kleine Bedienseite mit einer Sitemap</a><p>Schalter und Rückmeldungen in Basic UI anzeigen.</p><span class="small-note">Baut auf dem ersten Item auf</span></li>
+</ul></div>
+<div class="tutorial-group"><h3>Geräte anbinden</h3><ul class="tutorial-list">
+<li><a href="guides/mqtt-tasmota.html">Tasmota über MQTT schalten</a><p>Ein Relais verbinden und die tatsächliche Rückmeldung auswerten.</p><span class="small-note">MQTT-Broker und Tasmota-Gerät</span></li>
+<li><a href="guides/mqtt-sensor.html">Temperatur und Luftfeuchtigkeit aus MQTT lesen</a><p>Aus einer JSON-Nachricht zwei Zahlen für openHAB gewinnen.</p><span class="small-note">MQTT und JSONPath</span></li>
+<li><a href="guides/mqtt-erreichbarkeit.html">Erkennen, ob ein MQTT-Gerät erreichbar ist</a><p>LWT-Nachrichten ansehen und den Gerätestatus sichtbar machen.</p><span class="small-note">Ergänzt das Tasmota-Beispiel</span></li>
+<li><a href="guides/wled.html">WLED-Farbe und Helligkeit steuern</a><p>Ein LED-Segment mit zwei Items bedienen.</p><span class="small-note">WLED-Binding und WLED-Gerät</span></li>
+</ul></div>
+<div class="tutorial-group"><h3>Automatisieren</h3><ul class="tutorial-list">
+<li><a href="guides/schwellwert.html">Eine Temperaturgrenze mit Hysterese</a><p>Zwei Grenzen verhindern ständiges Ein- und Ausschalten.</p><span class="small-note">Test mit virtuellen Items</span></li>
+<li><a href="guides/automatisch-aus.html">Einen Schalter nach 30 Sekunden ausschalten</a><p>Einen einfachen Nachlauf mit der Expire-Funktion einrichten.</p><span class="small-note">Test mit einem virtuellen Item</span></li>
+<li><a href="guides/sonnenuntergang.html">Bei Sonnenuntergang eine Testlampe einschalten</a><p>Astro-Zeiten anzeigen und auf Sonnenereignisse reagieren.</p><span class="small-note">Astro-Binding</span></li>
+<li><a href="guides/javascript-regel.html">Die erste JavaScript-Regel</a><p>Eine Regel aus einer Datei laden und Befehle auswerten.</p><span class="small-note">JavaScript Scripting</span></li>
+</ul></div>
+<div class="tutorial-group"><h3>Verlauf und Fehlersuche</h3><ul class="tutorial-list">
+<li><a href="guides/messwerte.html">Einen Messwert aufzeichnen und als Verlauf anzeigen</a><p>Mit RRD4J erste Speicherpunkte sammeln und ein Diagramm anzeigen.</p><span class="small-note">RRD4J und Basic UI</span></li>
+<li><a href="guides/fehlersuche.html">Wenn ein Beispiel nicht funktioniert</a><p>Verbindung, Channel, Item, Regel und Anzeige nacheinander prüfen.</p><span class="small-note">Auch als Checkliste verwendbar</span></li>
+</ul></div>
+<p class="small-note"><a href="guides/index.html">Alle Anleitungen auf einer eigenen Seite</a></p>
+<!-- tutorials:end -->
       </section>
 
       <section id="included" aria-labelledby="included-title">
@@ -105,7 +117,7 @@
       <section id="english" lang="en" aria-labelledby="english-title">
         <h2 id="english-title">About this project</h2>
         <p>A public, sanitized file-based openHAB 5 configuration with MQTT, Tasmota, WLED, SMA, solar forecasting, heating and JavaScript automation examples.</p>
-        <p>The <a href="guides/mqtt-tasmota.html">Tasmota</a> and <a href="guides/wled.html">WLED walkthroughs</a> are in German with English summaries. For the larger setup, start with the <a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/README.md">example map</a>. Adapt one integration at a time; the reduced tutorials have not been hardware-tested.</p>
+        <p>The <a href="guides/index.html">twelve tutorials</a> cover beginner steps, MQTT devices, rules, lighting and persistence. The instructions are in German; the Tasmota and WLED guides also include English summaries. For the larger setup, start with the <a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/README.md">example map</a>. Adapt one integration at a time; the reduced tutorials have not been hardware-tested.</p>
       </section>
     </main>
   </div>

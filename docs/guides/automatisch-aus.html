@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Einen Schalter nach 30 Sekunden ausschalten | openHAB 5 · Der-Modellmann</title>
+  <meta name="description" content="Einen einfachen Nachlauf mit der Expire-Funktion einrichten.">
+  <link rel="canonical" href="https://der-modellmann.github.io/Openhab-Public/guides/automatisch-aus.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Einen Schalter nach 30 Sekunden ausschalten">
+  <meta property="og:description" content="Einen einfachen Nachlauf mit der Expire-Funktion einrichten.">
+  <meta property="og:url" content="https://der-modellmann.github.io/Openhab-Public/guides/automatisch-aus.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../guides.css?v=20261130-3">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="index.html">Anleitungen</a></nav></header>
+  <main id="inhalt"><p class="breadcrumb"><a href="index.html">Alle Anleitungen</a></p><article><p class="small-note guide-category">Automatisieren · Test mit einem virtuellen Item</p><h1 id="einen-schalter-nach-30-sekunden-ausschalten">Einen Schalter nach 30 Sekunden ausschalten</h1><details class="guide-contents"><summary>Inhalt dieser Anleitung</summary><div class="toc">
+<ul>
+<li><a href="#das-item-anlegen">Das Item anlegen</a></li>
+<li><a href="#zwei-buttons-zum-testen">Zwei Buttons zum Testen</a></li>
+<li><a href="#diese-drei-falle-prufen">Diese drei Fälle prüfen</a></li>
+<li><a href="#auf-ein-gerat-ubertragen">Auf ein Gerät übertragen</a></li>
+</ul>
+</div>
+</details>
+<p>Für einen einfachen Nachlauf reicht oft die eingebaute Expire-Funktion. Du brauchst weder eine zusätzliche Timer-Regel noch ein weiteres Binding.</p>
+<p>Wir verwenden einen virtuellen Schalter. So kannst du das Verhalten ausprobieren, ohne eine Lampe oder Steckdose zu schalten.</p>
+<h2 id="das-item-anlegen">Das Item anlegen</h2>
+<p>Datei <code>conf/items/guide_nachlauf.items</code>:</p>
+<pre><code class="language-java">Switch Guide_Timer_Light &quot;Testlicht mit Nachlauf&quot; {
+    expire=&quot;30s,command=OFF&quot; [ignoreStateUpdate=true]
+}
+</code></pre>
+<p>Die Angabe bedeutet: Nach 30 Sekunden wird der Befehl OFF gesendet. Ein weiterer ON-Befehl startet die Zeit erneut. OFF beendet den Nachlauf.</p>
+<p><code>ignoreStateUpdate=true</code> verhindert, dass reine Zustandsmeldungen die Zeit ständig verlängern. Bei einem Gerät, das regelmäßig seinen Zustand meldet, wäre das sonst leicht zu übersehen.</p>
+<h2 id="zwei-buttons-zum-testen">Zwei Buttons zum Testen</h2>
+<p>Ergänze in einem Frame der <a href="bedienseite.html">Test-Sitemap</a>:</p>
+<pre><code class="language-java">Switch item=Guide_Timer_Light mappings=[ON=&quot;30 Sekunden an&quot;, OFF=&quot;Aus&quot;]
+Text item=Guide_Timer_Light
+</code></pre>
+<p>Die beschrifteten Buttons sind hier nützlich: Du kannst auch dann nochmals ON senden, wenn der Schalter bereits an ist.</p>
+<h2 id="diese-drei-falle-prufen">Diese drei Fälle prüfen</h2>
+<ol>
+<li><strong>Einmal starten:</strong> ON drücken. Nach ungefähr 30 Sekunden sollte der Zustand OFF sein.</li>
+<li><strong>Verlängern:</strong> ON drücken, 20 Sekunden warten und erneut ON drücken. Das Ausschalten sollte etwa 30 Sekunden nach dem zweiten Befehl erfolgen.</li>
+<li><strong>Abbrechen:</strong> ON und kurz danach OFF drücken. Das Item bleibt aus.</li>
+</ol>
+<p>Zum leichteren Verständnis zunächst keine andere Regel auf dieses Item reagieren lassen.</p>
+<h2 id="auf-ein-gerat-ubertragen">Auf ein Gerät übertragen</h2>
+<p>Später kannst du dem Item zusätzlich den passenden Channel-Link geben. Prüfe dann, ob der OFF-Befehl tatsächlich am Gerät ankommt. Der angezeigte Zustand allein ersetzt diese Prüfung nicht; die <a href="mqtt-tasmota.html">Tasmota-Anleitung</a> trennt Befehl und Rückmeldung.</p>
+<p>Ein laufender Nachlauf ist kein dauerhaft gespeicherter Zeitplan. Verlasse dich nach Neustart oder Neuladen der Konfiguration nicht darauf, dass der Rest des Countdowns erhalten bleibt. Für längere oder wichtige Abschaltungen braucht man ein eigenes Wiederanlaufkonzept.</p>
+<p>Wenn dein Item sofort wieder angeht, suche nach anderen Regeln oder Befehlen. Wenn es niemals ausgeht, prüfe, ob die Metadaten geladen wurden und ob ON-Befehle den Timer ständig neu starten.</p>
+<p>Quelle: <a href="https://www.openhab.org/docs/configuration/items.html#parameter-expire">Expire in der Item-Konfiguration</a>.</p></article><p class="usage-note">Prüfstand: Anhand der Dokumentation geprüft. Die Beispiele dieser Sammlung wurden nicht in einer separaten openHAB-Testinstallation ausgeführt. Prüfe sie zunächst mit Test-Items und deiner Add-on-Version.</p><nav class="guide-next" aria-label="Weitere Anleitungen"><a href="index.html">Zur Übersicht</a><a href="sonnenuntergang.html">Weiterlesen: Bei Sonnenuntergang eine Testlampe einschalten</a></nav></main>
+  <footer><a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/automatisch-aus.md">Markdown-Quelle auf GitHub</a> · Konfiguration unter MIT-Lizenz</footer>
+</body>
+</html>

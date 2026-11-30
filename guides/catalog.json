@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "erste-schritte",
+    "title": "Das erste Item und eine kleine Regel",
+    "description": "Mit einer virtuellen Lampe beginnen und Befehle von Zuständen unterscheiden.",
+    "group": "Einstieg",
+    "requirement": "Ohne zusätzliche Hardware"
+  },
+  {
+    "slug": "bedienseite",
+    "title": "Eine kleine Bedienseite mit einer Sitemap",
+    "description": "Schalter und Rückmeldungen in Basic UI anzeigen.",
+    "group": "Einstieg",
+    "requirement": "Baut auf dem ersten Item auf"
+  },
+  {
+    "slug": "mqtt-tasmota",
+    "title": "Tasmota über MQTT schalten",
+    "description": "Ein Relais verbinden und die tatsächliche Rückmeldung auswerten.",
+    "group": "Geräte anbinden",
+    "requirement": "MQTT-Broker und Tasmota-Gerät"
+  },
+  {
+    "slug": "mqtt-sensor",
+    "title": "Temperatur und Luftfeuchtigkeit aus MQTT lesen",
+    "description": "Aus einer JSON-Nachricht zwei Zahlen für openHAB gewinnen.",
+    "group": "Geräte anbinden",
+    "requirement": "MQTT und JSONPath"
+  },
+  {
+    "slug": "mqtt-erreichbarkeit",
+    "title": "Erkennen, ob ein MQTT-Gerät erreichbar ist",
+    "description": "LWT-Nachrichten ansehen und den Gerätestatus sichtbar machen.",
+    "group": "Geräte anbinden",
+    "requirement": "Ergänzt das Tasmota-Beispiel"
+  },
+  {
+    "slug": "wled",
+    "title": "WLED-Farbe und Helligkeit steuern",
+    "description": "Ein LED-Segment mit zwei Items bedienen.",
+    "group": "Geräte anbinden",
+    "requirement": "WLED-Binding und WLED-Gerät"
+  },
+  {
+    "slug": "schwellwert",
+    "title": "Eine Temperaturgrenze mit Hysterese",
+    "description": "Zwei Grenzen verhindern ständiges Ein- und Ausschalten.",
+    "group": "Automatisieren",
+    "requirement": "Test mit virtuellen Items"
+  },
+  {
+    "slug": "automatisch-aus",
+    "title": "Einen Schalter nach 30 Sekunden ausschalten",
+    "description": "Einen einfachen Nachlauf mit der Expire-Funktion einrichten.",
+    "group": "Automatisieren",
+    "requirement": "Test mit einem virtuellen Item"
+  },
+  {
+    "slug": "sonnenuntergang",
+    "title": "Bei Sonnenuntergang eine Testlampe einschalten",
+    "description": "Astro-Zeiten anzeigen und auf Sonnenereignisse reagieren.",
+    "group": "Automatisieren",
+    "requirement": "Astro-Binding"
+  },
+  {
+    "slug": "javascript-regel",
+    "title": "Die erste JavaScript-Regel",
+    "description": "Eine Regel aus einer Datei laden und Befehle auswerten.",
+    "group": "Automatisieren",
+    "requirement": "JavaScript Scripting"
+  },
+  {
+    "slug": "messwerte",
+    "title": "Einen Messwert aufzeichnen und als Verlauf anzeigen",
+    "description": "Mit RRD4J erste Speicherpunkte sammeln und ein Diagramm anzeigen.",
+    "group": "Verlauf und Fehlersuche",
+    "requirement": "RRD4J und Basic UI"
+  },
+  {
+    "slug": "fehlersuche",
+    "title": "Wenn ein Beispiel nicht funktioniert",
+    "description": "Verbindung, Channel, Item, Regel und Anzeige nacheinander prüfen.",
+    "group": "Verlauf und Fehlersuche",
+    "requirement": "Auch als Checkliste verwendbar"
+  }
+]

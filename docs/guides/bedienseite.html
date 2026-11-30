@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eine kleine Bedienseite mit einer Sitemap | openHAB 5 · Der-Modellmann</title>
+  <meta name="description" content="Schalter und Rückmeldungen in Basic UI anzeigen.">
+  <link rel="canonical" href="https://der-modellmann.github.io/Openhab-Public/guides/bedienseite.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Eine kleine Bedienseite mit einer Sitemap">
+  <meta property="og:description" content="Schalter und Rückmeldungen in Basic UI anzeigen.">
+  <meta property="og:url" content="https://der-modellmann.github.io/Openhab-Public/guides/bedienseite.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../guides.css?v=20261130-3">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="index.html">Anleitungen</a></nav></header>
+  <main id="inhalt"><p class="breadcrumb"><a href="index.html">Alle Anleitungen</a></p><article><p class="small-note guide-category">Einstieg · Baut auf dem ersten Item auf</p><h1 id="eine-kleine-bedienseite-mit-einer-sitemap">Eine kleine Bedienseite mit einer Sitemap</h1><details class="guide-contents"><summary>Inhalt dieser Anleitung</summary><div class="toc">
+<ul>
+<li><a href="#die-datei-schreiben">Die Datei schreiben</a></li>
+<li><a href="#die-seite-offnen">Die Seite öffnen</a></li>
+<li><a href="#spater-ein-gerat-erganzen">Später ein Gerät ergänzen</a></li>
+<li><a href="#wenn-etwas-fehlt">Wenn etwas fehlt</a></li>
+</ul>
+</div>
+</details>
+<p>Für zwei Schalter oder einen schnellen Test muss man keine große Oberfläche bauen. Eine Sitemap ist eine Textdatei, die Basic UI als Bedienseite anzeigt.</p>
+<p>Voraussetzung sind die Items aus <a href="erste-schritte.html">Das erste Item</a> und die installierte Oberfläche <strong>Basic UI</strong>. Diese Seite verändert keine Geräte.</p>
+<h2 id="die-datei-schreiben">Die Datei schreiben</h2>
+<p>Lege <code>conf/sitemaps/guide.sitemap</code> an:</p>
+<pre><code class="language-java">sitemap guide label=&quot;Meine Testseite&quot; {
+    Frame label=&quot;Erster Versuch&quot; {
+        Switch item=Guide_Test_Light
+        Text item=Guide_Test_Note
+    }
+}
+</code></pre>
+<p>Dateiname und Name hinter <code>sitemap</code> müssen zusammenpassen: hier zweimal <code>guide</code>. Item-Namen werden ohne Anführungszeichen geschrieben und müssen exakt stimmen.</p>
+<h2 id="die-seite-offnen">Die Seite öffnen</h2>
+<p>Öffne auf deinem openHAB-Server den Pfad:</p>
+<pre><code class="language-text">/basicui/app?sitemap=guide
+</code></pre>
+<p>Bei einer lokalen Standardinstallation könnte die vollständige Adresse beispielsweise <code>http://openhab:8080/basicui/app?sitemap=guide</code> sein. Verwende den Hostnamen, Port und gegebenenfalls das Protokoll deiner eigenen Installation.</p>
+<p>Du solltest einen Schalter und die Rückmeldung sehen. Nach ON beziehungsweise OFF ändert die Regel aus dem ersten Tutorial den Text. Ein leeres Textfeld vor dem ersten Befehl ist normal.</p>
+<h2 id="spater-ein-gerat-erganzen">Später ein Gerät ergänzen</h2>
+<p>Ist die <a href="mqtt-tasmota.html">Tasmota-Anleitung</a> eingerichtet, ergänze im Frame:</p>
+<pre><code class="language-java">Switch item=Demo_Tasmota_Light
+</code></pre>
+<p>Ein Sitemap-Schalter verbindet sich nicht selbst mit MQTT. Er bedient nur das Item; dessen Channel-Link stellt die Verbindung zum Gerät her.</p>
+<h2 id="wenn-etwas-fehlt">Wenn etwas fehlt</h2>
+<ul>
+<li><strong>404 beim Öffnen:</strong> Prüfe, ob Basic UI installiert ist und ob du die richtige Serveradresse verwendest.</li>
+<li><strong>Sitemap wird nicht gefunden:</strong> Datei muss <code>guide.sitemap</code> heißen, nicht <code>guide.sitemap.txt</code>.</li>
+<li><strong>Unbekanntes Item:</strong> Lade zuerst die zugehörige Items-Datei und prüfe die Großschreibung.</li>
+<li><strong>Seite bleibt alt:</strong> Neu laden. Bei Syntaxfehlern lohnt sich der Blick in <code>openhab.log</code>.</li>
+</ul>
+<p>Die Sitemap ist eine eigene Oberfläche. Eine Seite in der MainUI wird dadurch nicht automatisch angelegt.</p>
+<p>Quelle: <a href="https://www.openhab.org/docs/ui/sitemaps.html">Sitemaps</a>.</p></article><p class="usage-note">Prüfstand: Anhand der Dokumentation geprüft. Die Beispiele dieser Sammlung wurden nicht in einer separaten openHAB-Testinstallation ausgeführt. Prüfe sie zunächst mit Test-Items und deiner Add-on-Version.</p><nav class="guide-next" aria-label="Weitere Anleitungen"><a href="index.html">Zur Übersicht</a><a href="mqtt-tasmota.html">Weiterlesen: Tasmota über MQTT schalten</a></nav></main>
+  <footer><a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/bedienseite.md">Markdown-Quelle auf GitHub</a> · Konfiguration unter MIT-Lizenz</footer>
+</body>
+</html>

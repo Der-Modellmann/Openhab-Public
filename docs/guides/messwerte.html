@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Einen Messwert aufzeichnen und als Verlauf anzeigen | openHAB 5 · Der-Modellmann</title>
+  <meta name="description" content="Mit RRD4J erste Speicherpunkte sammeln und ein Diagramm anzeigen.">
+  <link rel="canonical" href="https://der-modellmann.github.io/Openhab-Public/guides/messwerte.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Einen Messwert aufzeichnen und als Verlauf anzeigen">
+  <meta property="og:description" content="Mit RRD4J erste Speicherpunkte sammeln und ein Diagramm anzeigen.">
+  <meta property="og:url" content="https://der-modellmann.github.io/Openhab-Public/guides/messwerte.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../guides.css?v=20261130-3">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="index.html">Anleitungen</a></nav></header>
+  <main id="inhalt"><p class="breadcrumb"><a href="index.html">Alle Anleitungen</a></p><article><p class="small-note guide-category">Verlauf und Fehlersuche · RRD4J und Basic UI</p><h1 id="einen-messwert-aufzeichnen-und-als-verlauf-anzeigen">Einen Messwert aufzeichnen und als Verlauf anzeigen</h1><details class="guide-contents"><summary>Inhalt dieser Anleitung</summary><div class="toc">
+<ul>
+<li><a href="#einen-testwert-anlegen">Einen Testwert anlegen</a></li>
+<li><a href="#das-speichern-einschalten">Das Speichern einschalten</a></li>
+<li><a href="#die-testseite-erweitern">Die Testseite erweitern</a></li>
+<li><a href="#wenn-die-linie-fehlt">Wenn die Linie fehlt</a></li>
+</ul>
+</div>
+</details>
+<p>Ein aktueller Zustand beantwortet nicht, was vor einer Stunde passiert ist. Für einen einfachen Zahlenverlauf verwenden wir RRD4J und zunächst einen Testwert.</p>
+<p>Benötigt werden <strong>RRD4J Persistence</strong> und für die hier gezeigte Anzeige <strong>Basic UI</strong>. RRD4J ist für solche Zeitreihen geeignet; für Texte und ein exaktes Ereignisarchiv wählt man einen anderen Dienst.</p>
+<h2 id="einen-testwert-anlegen">Einen Testwert anlegen</h2>
+<p>In <code>conf/items/guide_verlauf.items</code>:</p>
+<pre><code class="language-java">Number Guide_History_Temperature &quot;Testtemperatur [%.1f °C]&quot;
+</code></pre>
+<p>Der Wert ist bewusst nicht mit einem Sensor verbunden. Du stellst ihn später selbst ein.</p>
+<h2 id="das-speichern-einschalten">Das Speichern einschalten</h2>
+<p>Falls noch keine <code>conf/persistence/rrd4j.persist</code> existiert, lege sie so an:</p>
+<pre><code class="language-java">Strategies {
+    everyMinute : &quot;0 * * * * ?&quot;
+}
+
+Items {
+    Guide_History_Temperature : strategy = everyChange, everyMinute
+}
+</code></pre>
+<p><strong>Eine vorhandene Datei nicht ersetzen.</strong> Ergänze dort den Item-Eintrag im bestehenden Items-Block. Gibt es <code>everyMinute</code> schon, verwendest du die vorhandene Definition. Eine globale Regel mit <code>*</code> kann das Item bereits einschließen.</p>
+<p>Die minütliche Strategie sorgt auch bei gleichbleibendem Wert für regelmäßige Daten. Es wird kein <code>restoreOnStartup</code> benötigt, um nur einen Verlauf anzusehen.</p>
+<h2 id="die-testseite-erweitern">Die Testseite erweitern</h2>
+<p>In einen Frame der <a href="bedienseite.html">Sitemap</a>:</p>
+<pre><code class="language-java">Setpoint item=Guide_History_Temperature minValue=0 maxValue=35 step=1
+Chart item=Guide_History_Temperature period=D service=&quot;rrd4j&quot; refresh=60000
+</code></pre>
+<p>Setze zum Beispiel 18, warte einige Minuten, stelle auf 23 und später auf 20. Nach mehreren Speicherpunkten sollte ein Verlauf sichtbar werden. Für den ersten kurzen Versuch kann eine Tagesansicht noch recht leer aussehen.</p>
+<h2 id="wenn-die-linie-fehlt">Wenn die Linie fehlt</h2>
+<ul>
+<li>Hat das Item überhaupt einen Zahlenzustand? NULL liefert keinen brauchbaren Messpunkt.</li>
+<li>Ist RRD4J installiert und die Persistenzdatei ohne Fehler geladen?</li>
+<li>Wurde nach dem ersten Wert mindestens ein Speicherintervall abgewartet?</li>
+<li>Verwendet die Anzeige ausdrücklich den Dienst <code>rrd4j</code>?</li>
+</ul>
+<p>Erwarte keine unbegrenzte Rohdatenhistorie. RRD4J verdichtet ältere Werte. Kurze Spitzen sind deshalb in älteren Zeitabschnitten möglicherweise nicht mehr einzeln sichtbar.</p>
+<p>Das Repository hat bereits eine <a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/persistence/rrd4j.persist">RRD4J-Konfiguration</a>, die viele Items einschließt. Für einen echten Sensor kannst du nach erfolgreichem Test dessen Namen in Persistenz und Chart einsetzen.</p>
+<p>Quellen: <a href="https://www.openhab.org/addons/persistence/rrd4j/">RRD4J</a>, <a href="https://www.openhab.org/docs/ui/sitemaps.html">Sitemap-Diagramme</a>.</p></article><p class="usage-note">Prüfstand: Anhand der Dokumentation geprüft. Die Beispiele dieser Sammlung wurden nicht in einer separaten openHAB-Testinstallation ausgeführt. Prüfe sie zunächst mit Test-Items und deiner Add-on-Version.</p><nav class="guide-next" aria-label="Weitere Anleitungen"><a href="index.html">Zur Übersicht</a><a href="fehlersuche.html">Weiterlesen: Wenn ein Beispiel nicht funktioniert</a></nav></main>
+  <footer><a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/messwerte.md">Markdown-Quelle auf GitHub</a> · Konfiguration unter MIT-Lizenz</footer>
+</body>
+</html>

@@ -1,15 +1,42 @@
-# Start here / Hier anfangen
+# Anleitungen für openHAB 5
 
-Choose one small part of this configuration first. The complete repository models a particular home; copying it wholesale introduces unrelated devices and dependencies.
+Die Sammlung beginnt mit virtuellen Items und führt zu Geräteanbindungen, Regeln und Messwertverläufen. Wähle ein Thema aus; notwendige Vorarbeiten sind in jeder Anleitung verlinkt.
 
-## Two small tutorials / Zwei kleine Anleitungen
+**[Anleitungen auf der Website lesen](https://der-modellmann.github.io/Openhab-Public/guides/index.html)**
 
-| Goal / Ziel | Start |
-| --- | --- |
-| Switch a Tasmota relay through MQTT / Tasmota über MQTT schalten | [MQTT + Tasmota](mqtt-tasmota.md) |
-| Control WLED colour and brightness / WLED-Farbe und Helligkeit steuern | [WLED](wled.md) |
+## Einstieg
 
-These are reduced documentation examples derived from the repository. They have been checked against the linked binding documentation, but have **not been tested on hardware as part of this documentation update**. Validate them in your own installation before extending them.
+- [Das erste Item und eine kleine Regel](erste-schritte.md) – Mit einer virtuellen Lampe beginnen und Befehle von Zuständen unterscheiden.
+- [Eine kleine Bedienseite mit einer Sitemap](bedienseite.md) – Schalter und Rückmeldungen in Basic UI anzeigen.
+
+## Geräte anbinden
+
+- [Tasmota über MQTT schalten](mqtt-tasmota.md) – Ein Relais verbinden und die tatsächliche Rückmeldung auswerten.
+- [Temperatur und Luftfeuchtigkeit aus MQTT lesen](mqtt-sensor.md) – Aus einer JSON-Nachricht zwei Zahlen für openHAB gewinnen.
+- [Erkennen, ob ein MQTT-Gerät erreichbar ist](mqtt-erreichbarkeit.md) – LWT-Nachrichten ansehen und den Gerätestatus sichtbar machen.
+- [WLED-Farbe und Helligkeit steuern](wled.md) – Ein LED-Segment mit zwei Items bedienen.
+
+## Automatisieren
+
+- [Eine Temperaturgrenze mit Hysterese](schwellwert.md) – Zwei Grenzen verhindern ständiges Ein- und Ausschalten.
+- [Einen Schalter nach 30 Sekunden ausschalten](automatisch-aus.md) – Einen einfachen Nachlauf mit der Expire-Funktion einrichten.
+- [Bei Sonnenuntergang eine Testlampe einschalten](sonnenuntergang.md) – Astro-Zeiten anzeigen und auf Sonnenereignisse reagieren.
+- [Die erste JavaScript-Regel](javascript-regel.md) – Eine Regel aus einer Datei laden und Befehle auswerten.
+
+## Verlauf und Fehlersuche
+
+- [Einen Messwert aufzeichnen und als Verlauf anzeigen](messwerte.md) – Mit RRD4J erste Speicherpunkte sammeln und ein Diagramm anzeigen.
+- [Wenn ein Beispiel nicht funktioniert](fehlersuche.md) – Verbindung, Channel, Item, Regel und Anzeige nacheinander prüfen.
+
+## Vor dem Ausprobieren
+
+Alle Pfade mit `conf/` beziehen sich auf den Konfigurationsordner deiner eigenen openHAB-Installation. Die meisten Übungen verwenden virtuelle Items. Gerätebeispiele benötigen die jeweils genannten Bindings und lokale Anpassungen.
+
+Die Texte und Schnittstellen wurden anhand der verlinkten Dokumentation geprüft. Eine vollständige Laufzeitprüfung der Beispiele in einer separaten openHAB-Installation steht aus. Die Anleitungen enthalten Prüfschritte, mit denen du das Verhalten selbst kontrollieren kannst.
+
+## English
+
+Twelve German tutorials cover virtual Items, Basic UI, MQTT/Tasmota, JSON sensor messages, availability, WLED, hysteresis, automatic switch-off, Astro, JavaScript, RRD4J and troubleshooting. See each tutorial for prerequisites and validation steps.
 
 ## Explore the existing configuration / Vorhandene Konfiguration erkunden
 

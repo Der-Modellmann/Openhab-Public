@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eine Temperaturgrenze mit Hysterese | openHAB 5 · Der-Modellmann</title>
+  <meta name="description" content="Zwei Grenzen verhindern ständiges Ein- und Ausschalten.">
+  <link rel="canonical" href="https://der-modellmann.github.io/Openhab-Public/guides/schwellwert.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Eine Temperaturgrenze mit Hysterese">
+  <meta property="og:description" content="Zwei Grenzen verhindern ständiges Ein- und Ausschalten.">
+  <meta property="og:url" content="https://der-modellmann.github.io/Openhab-Public/guides/schwellwert.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../guides.css?v=20261130-3">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="index.html">Anleitungen</a></nav></header>
+  <main id="inhalt"><p class="breadcrumb"><a href="index.html">Alle Anleitungen</a></p><article><p class="small-note guide-category">Automatisieren · Test mit virtuellen Items</p><h1 id="eine-temperaturgrenze-mit-hysterese">Eine Temperaturgrenze mit Hysterese</h1><details class="guide-contents"><summary>Inhalt dieser Anleitung</summary><div class="toc">
+<ul>
+<li><a href="#testwerte-und-anzeige-anlegen">Testwerte und Anzeige anlegen</a></li>
+<li><a href="#die-regel">Die Regel</a></li>
+<li><a href="#ohne-sensor-testen">Ohne Sensor testen</a></li>
+</ul>
+</div>
+</details>
+<p>Eine einzige Schaltgrenze führt bei schwankenden Messwerten leicht zu ständigem Ein und Aus. Hier geht eine virtuelle Anzeige unter 5 °C an und erst ab 7 °C wieder aus. Dazwischen behält sie ihren Zustand.</p>
+<p>Das Beispiel schaltet kein Gerät. Es braucht nur openHAB 5 und Rules DSL.</p>
+<h2 id="testwerte-und-anzeige-anlegen">Testwerte und Anzeige anlegen</h2>
+<p>Datei <code>conf/items/guide_grenze.items</code>:</p>
+<pre><code class="language-java">Number Guide_Limit_Temperature &quot;Testtemperatur [%.1f °C]&quot;
+Switch Guide_Limit_Cold &quot;Untertemperatur&quot;
+</code></pre>
+<p>Das Number-Item enthält hier einen nackten Celsiuswert. Für ein reales <code>Number:Temperature</code>-Item ist eine Einheitenumrechnung nötig; dessen Zustand nicht unverändert in dieses Beispiel einsetzen.</p>
+<h2 id="die-regel">Die Regel</h2>
+<p>In <code>conf/rules/guide_grenze.rules</code>:</p>
+<pre><code class="language-java">rule &quot;Guide Temperaturgrenze&quot;
+when
+    Item Guide_Limit_Temperature received update
+then
+    val current = Guide_Limit_Temperature.state
+    if (!(current instanceof Number)) {
+        logWarn(&quot;guide.grenze&quot;, &quot;Keine Temperatur: {}&quot;, current)
+        return
+    }
+
+    val temperature = (current as Number).doubleValue
+    if (temperature &lt; 5) {
+        Guide_Limit_Cold.postUpdate(ON)
+    } else if (temperature &gt;= 7) {
+        Guide_Limit_Cold.postUpdate(OFF)
+    }
+end
+</code></pre>
+<p><code>received update</code> reagiert auch, wenn derselbe Wert nochmals ankommt. Die Regel setzt nur einen Zustand mit <code>postUpdate</code>.</p>
+<h2 id="ohne-sensor-testen">Ohne Sensor testen</h2>
+<p>Ergänze in einem Frame deiner <a href="bedienseite.html">Sitemap</a>:</p>
+<pre><code class="language-java">Switch item=Guide_Limit_Temperature mappings=[4=&quot;4 °C&quot;, 6=&quot;6 °C&quot;, 7=&quot;7 °C&quot;]
+Text item=Guide_Limit_Cold
+</code></pre>
+<p>Die Buttons senden Zahlen an das virtuelle Item. Sein normales Autoupdate übernimmt sie als Zustand.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Eingabe nacheinander</th>
+<th>Anzeige</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 °C</td>
+<td>OFF</td>
+</tr>
+<tr>
+<td>4 °C</td>
+<td>ON</td>
+</tr>
+<tr>
+<td>6 °C</td>
+<td>bleibt ON</td>
+</tr>
+<tr>
+<td>7 °C</td>
+<td>OFF</td>
+</tr>
+<tr>
+<td>6 °C</td>
+<td>bleibt OFF</td>
+</tr>
+</tbody>
+</table></div>
+<p>Beginne mit 7 °C. Beim ersten Wert innerhalb der Zwischenzone bleibt die Anzeige sonst noch NULL: Es gab noch keine Entscheidung.</p>
+<p>Bei NULL oder UNDEF wird die bisherige Anzeige absichtlich nicht verändert. Für eine echte Anlage muss man zusätzlich festlegen, wie veraltete oder fehlende Messwerte behandelt werden. Diese Übung allein ist kein vollständiger Frostschutz.</p>
+<p>Weiter geht es mit <a href="messwerte.html">Messwerte aufzeichnen</a>. Im Repository nutzt der <a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/rules/Aussentemperatur_Alarm.rules">Außentemperaturalarm</a> bereits ein Temperatur-Item mit Einheit.</p>
+<p>Quelle: <a href="https://www.openhab.org/docs/configuration/rules-dsl.html">Rules DSL</a>, <a href="https://www.openhab.org/docs/concepts/units-of-measurement.html">Einheiten</a>.</p></article><p class="usage-note">Prüfstand: Anhand der Dokumentation geprüft. Die Beispiele dieser Sammlung wurden nicht in einer separaten openHAB-Testinstallation ausgeführt. Prüfe sie zunächst mit Test-Items und deiner Add-on-Version.</p><nav class="guide-next" aria-label="Weitere Anleitungen"><a href="index.html">Zur Übersicht</a><a href="automatisch-aus.html">Weiterlesen: Einen Schalter nach 30 Sekunden ausschalten</a></nav></main>
+  <footer><a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/schwellwert.md">Markdown-Quelle auf GitHub</a> · Konfiguration unter MIT-Lizenz</footer>
+</body>
+</html>

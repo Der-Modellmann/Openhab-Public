@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Die erste JavaScript-Regel | openHAB 5 · Der-Modellmann</title>
+  <meta name="description" content="Eine Regel aus einer Datei laden und Befehle auswerten.">
+  <link rel="canonical" href="https://der-modellmann.github.io/Openhab-Public/guides/javascript-regel.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Die erste JavaScript-Regel">
+  <meta property="og:description" content="Eine Regel aus einer Datei laden und Befehle auswerten.">
+  <meta property="og:url" content="https://der-modellmann.github.io/Openhab-Public/guides/javascript-regel.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../guides.css?v=20261130-3">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="index.html">Anleitungen</a></nav></header>
+  <main id="inhalt"><p class="breadcrumb"><a href="index.html">Alle Anleitungen</a></p><article><p class="small-note guide-category">Automatisieren · JavaScript Scripting</p><h1 id="die-erste-javascript-regel">Die erste JavaScript-Regel</h1><details class="guide-contents"><summary>Inhalt dieser Anleitung</summary><div class="toc">
+<ul>
+<li><a href="#items-anlegen">Items anlegen</a></li>
+<li><a href="#das-script-speichern">Das Script speichern</a></li>
+<li><a href="#den-schalter-bedienen">Den Schalter bedienen</a></li>
+<li><a href="#wenn-das-script-nicht-lauft">Wenn das Script nicht läuft</a></li>
+</ul>
+</div>
+</details>
+<p>Du schaltest ein virtuelles Item. Ein kurzes JavaScript schreibt dazu eine Rückmeldung. Damit lässt sich prüfen, ob das Scripting-Add-on Dateien lädt und auf Befehle reagiert.</p>
+<p>Du brauchst openHAB 5 und das Add-on <strong>JavaScript Scripting</strong>. Gemeint ist die aktuelle GraalJS-Umgebung, nicht die alte Nashorn-Erweiterung.</p>
+<h2 id="items-anlegen">Items anlegen</h2>
+<p>Datei <code>conf/items/guide_js.items</code>:</p>
+<pre><code class="language-java">Switch Guide_JS_Switch &quot;JavaScript-Test&quot;
+String Guide_JS_Result &quot;Ergebnis [%s]&quot;
+</code></pre>
+<p>Die beiden Namen unterscheiden sich absichtlich von den Items der <a href="erste-schritte.html">ersten DSL-Regel</a>. So können beide Beispiele nebeneinander bestehen.</p>
+<h2 id="das-script-speichern">Das Script speichern</h2>
+<p>Lege <code>conf/automation/js/guide_first_rule.js</code> an:</p>
+<pre><code class="language-javascript">const { rules, triggers, items } = require('openhab');
+
+rules.JSRule({
+  name: 'Guide JavaScript Test',
+  description: 'Schreibt die Rückmeldung zu einem Testschalter.',
+  triggers: [
+    triggers.ItemCommandTrigger('Guide_JS_Switch')
+  ],
+  execute: (event) =&gt; {
+    const command = String(event.receivedCommand);
+    const message = command === 'ON' ? 'Test ist an' : 'Test ist aus';
+    items.getItem('Guide_JS_Result').postUpdate(message);
+    console.info('Guide JavaScript: ' + command);
+  }
+});
+</code></pre>
+<p>Das Add-on lädt JavaScript-Dateien aus diesem Ordner. Der Code registriert eine Regel; die Funktion unter <code>execute</code> läuft erst bei einem passenden Befehl.</p>
+<p>Verwendet wird der Befehl aus <code>event</code>, nicht der möglicherweise noch alte Zustand des Items. Bei einem Command-Trigger kann die automatische Zustandsänderung etwas später erfolgen.</p>
+<h2 id="den-schalter-bedienen">Den Schalter bedienen</h2>
+<p>Ergänze auf deiner <a href="bedienseite.html">Sitemap</a>:</p>
+<pre><code class="language-java">Switch item=Guide_JS_Switch
+Text item=Guide_JS_Result
+</code></pre>
+<p>ON soll <strong>Test ist an</strong>, OFF soll <strong>Test ist aus</strong> ergeben. In <code>openhab.log</code> erscheint außerdem die Nachricht mit dem jeweiligen Befehl.</p>
+<h2 id="wenn-das-script-nicht-lauft">Wenn das Script nicht läuft</h2>
+<p>Kontrolliere zuerst die Dateiendung und den Ordner. Eine Datei unter <code>conf/scripts/</code> wird nicht auf dieselbe Weise als JavaScript-Regel registriert.</p>
+<p>Steht im Log, dass ein Item nicht gefunden wurde, vergleiche die Namen Zeichen für Zeichen. Wurde die Datei bereits mit einem Syntaxfehler gespeichert, korrigiere und speichere sie erneut.</p>
+<p>Führe diese Datei nicht zum Funktionstest einfach mit Node.js aus: <code>require('openhab')</code> gehört hier zur openHAB-Scripting-Umgebung. Eine reine JavaScript-Syntaxprüfung kann keine funktionierende openHAB-Anbindung belegen.</p>
+<p>Weiterführende Beispiele liegen unter <a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/automation/js">automation/js</a>.</p>
+<p>Quelle: <a href="https://www.openhab.org/addons/automation/jsscripting/">JavaScript Scripting</a>.</p></article><p class="usage-note">Prüfstand: Anhand der Dokumentation geprüft. Die Beispiele dieser Sammlung wurden nicht in einer separaten openHAB-Testinstallation ausgeführt. Prüfe sie zunächst mit Test-Items und deiner Add-on-Version.</p><nav class="guide-next" aria-label="Weitere Anleitungen"><a href="index.html">Zur Übersicht</a><a href="messwerte.html">Weiterlesen: Einen Messwert aufzeichnen und als Verlauf anzeigen</a></nav></main>
+  <footer><a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/javascript-regel.md">Markdown-Quelle auf GitHub</a> · Konfiguration unter MIT-Lizenz</footer>
+</body>
+</html>

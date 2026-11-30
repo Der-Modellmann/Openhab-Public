@@ -8,12 +8,13 @@ Practical file-based smart home examples from an openHAB configuration: connect 
 
 | I want to… | Start here |
 | --- | --- |
+| Learn with virtual Items, a small UI and simple rules | [Tutorial collection](guides/README.md) |
 | Switch a Tasmota relay and read its actual state | [Minimal MQTT + Tasmota tutorial](guides/mqtt-tasmota.md) |
 | Control WLED colour and brightness | [Minimal WLED tutorial](guides/wled.md) |
 | Explore SMA, solar forecasting or cellar ventilation | [Example map with source files and dependencies](guides/README.md) |
 | Set up the Google TV dashboard | [Dashboard setup guide](html/google-tv-dashboard/README.md) |
 
-The two minimal tutorials are documentation examples, not hardware-tested releases. The larger configuration contains installation-specific dependencies; start with one device and check its states before enabling rules.
+The collection now includes twelve tutorials in German, from a first virtual Item to MQTT sensors, Astro, JavaScript and persistence. They are documentation examples; a full runtime test in a separate openHAB installation has not been performed. The larger configuration contains installation-specific dependencies; start with one device and check its states before enabling rules.
 
 ## About this configuration
 
