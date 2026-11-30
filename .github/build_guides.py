@@ -37,7 +37,7 @@ def build():
   <meta property="og:description" content="{escape(description, quote=True)}">
   <meta property="og:url" content="{canonical}">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="../guides.css">
+  <link rel="stylesheet" href="../guides.css?v=20261130-2">
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt</a>
