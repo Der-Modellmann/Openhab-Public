@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Begriffe einfach erklärt | openHAB 5 · Der-Modellmann</title>
+  <meta name="description" content="Deutsche Erklärungen zu openHAB und MQTT mit Beispielen und Links zum Nachlesen.">
+  <link rel="canonical" href="https://der-modellmann.github.io/Openhab-Public/guides/begriffe.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Begriffe einfach erklärt">
+  <meta property="og:description" content="Deutsche Erklärungen zu openHAB und MQTT mit Beispielen und Links zum Nachlesen.">
+  <meta property="og:url" content="https://der-modellmann.github.io/Openhab-Public/guides/begriffe.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../guides.css?v=20261130-3">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><div class="nav-links"><a href="index.html">Anleitungen</a><a href="begriffe.html">Begriffe</a></div></nav></header>
+  <main id="inhalt"><p class="breadcrumb"><a href="index.html">Alle Anleitungen</a></p><article><p class="small-note guide-category">Nachschlagen · Ohne Vorkenntnisse</p><h1 id="begriffe-einfach-erklart">Begriffe einfach erklärt</h1><details class="guide-contents"><summary>Inhalt dieser Anleitung</summary><div class="toc">
+<ul>
+<li><a href="#item">Item</a></li>
+<li><a href="#thing">Thing</a></li>
+<li><a href="#channel">Channel</a></li>
+<li><a href="#bridge">Bridge</a></li>
+<li><a href="#uid">UID</a></li>
+<li><a href="#add-on-und-binding">Add-on und Binding</a></li>
+<li><a href="#mainui">MainUI</a></li>
+<li><a href="#basic-ui-und-sitemap">Basic UI und Sitemap</a></li>
+<li><a href="#konfigurationsordner">Konfigurationsordner</a></li>
+<li><a href="#rules-dsl">Rules DSL</a></li>
+<li><a href="#trigger">Trigger</a></li>
+<li><a href="#befehl-und-update">Befehl und Update</a></li>
+<li><a href="#autoupdate">Autoupdate</a></li>
+<li><a href="#null-und-undef">NULL und UNDEF</a></li>
+<li><a href="#mqtt">MQTT</a></li>
+<li><a href="#mqtt-broker">MQTT-Broker</a></li>
+<li><a href="#mqtt-client">MQTT-Client</a></li>
+<li><a href="#topic-und-payload">Topic und Payload</a></li>
+<li><a href="#tasmota-und-fulltopic">Tasmota und FullTopic</a></li>
+<li><a href="#json">JSON</a></li>
+<li><a href="#jsonpath">JSONPath</a></li>
+<li><a href="#telemetrie">Telemetrie</a></li>
+<li><a href="#lwt-und-keepalive">LWT und Keepalive</a></li>
+<li><a href="#retained">Retained</a></li>
+<li><a href="#tls">TLS</a></li>
+<li><a href="#wled-segment-und-preset">WLED, Segment und Preset</a></li>
+<li><a href="#astro">Astro</a></li>
+<li><a href="#hysterese">Hysterese</a></li>
+<li><a href="#expire">Expire</a></li>
+<li><a href="#javascript-scripting">JavaScript Scripting</a></li>
+<li><a href="#graaljs-und-nashorn">GraalJS und Nashorn</a></li>
+<li><a href="#nodejs">Node.js</a></li>
+<li><a href="#log-und-syntaxfehler">Log und Syntaxfehler</a></li>
+<li><a href="#persistence-und-rrd4j">Persistence und RRD4J</a></li>
+<li><a href="#cron">Cron</a></li>
+<li><a href="#platzhalter">Platzhalter</a></li>
+</ul>
+</div>
+</details>
+<p>Du musst diese Seite nicht von Anfang bis Ende lesen. Die verlinkten Wörter in den Anleitungen führen direkt zur passenden Stelle. Unter jeder Erklärung steht, wo du genauer nachlesen kannst. Die openHAB- und Herstellerhandbücher sind überwiegend auf Englisch.</p>
+<h2 id="item">Item</h2>
+<p>Ein Item ist ein benannter Wert oder Schalter in openHAB. <code>Guide_Test_Light</code> ist zum Beispiel der Name eines Switch-Items. Ein Item kann mit einem Gerät verbunden sein oder nur zum Testen dienen. Number steht für eine Zahl, String für Text und DateTime für einen Zeitpunkt.</p>
+<p><a href="erste-schritte.html">Erstes Beispiel ohne Gerät</a> · <a href="https://www.openhab.org/docs/configuration/items.html">Item-Typen und Schreibweise im openHAB-Handbuch</a></p>
+<h2 id="thing">Thing</h2>
+<p>Ein Thing beschreibt eine Geräte- oder Dienstanbindung in openHAB, etwa eine MQTT-Steckdose. Seine Verbindung kann ONLINE oder OFFLINE sein. Ein Thing ersetzt noch keinen bedienbaren Schalter; dafür wird ein Item mit einem Channel verbunden.</p>
+<p><a href="https://www.openhab.org/docs/concepts/things.html">Things im openHAB-Handbuch</a></p>
+<h2 id="channel">Channel</h2>
+<p>Ein Channel ist eine einzelne Funktion oder ein Wert eines Things: zum Beispiel „Relais schalten“ oder „Temperatur lesen“. Der Channel-Link verbindet diesen Kanal mit einem Item. Eine Channel-UID ist die vollständige Kennung dieses Kanals.</p>
+<p><a href="https://www.openhab.org/docs/concepts/things.html">Things, Channels und Verknüpfungen</a></p>
+<h2 id="bridge">Bridge</h2>
+<p>Eine Bridge ist in openHAB ein übergeordnetes Thing für eine gemeinsame Verbindung. Beim MQTT-Beispiel enthält sie die Verbindung zum Broker. Die Geräte-Things verwenden diese Bridge, statt jeweils eine eigene Brokerverbindung einzurichten.</p>
+<p><a href="https://www.openhab.org/docs/concepts/things.html">Erklärung im Things-Handbuch</a> · <a href="mqtt-tasmota.html">Broker-Bridge im Beispiel</a></p>
+<h2 id="uid">UID</h2>
+<p>UID bedeutet eindeutige Kennung. <code>mqtt:topic:demo:demo_light:power</code> bezeichnet beispielsweise einen bestimmten Channel. Das ist etwas anderes als eine frei gewählte Beschriftung. Ein abweichendes Zeichen kann dazu führen, dass der Link zum falschen oder zu keinem Channel zeigt.</p>
+<p><a href="https://www.openhab.org/docs/configuration/things.html">Thing-Konfiguration und Kennungen</a></p>
+<h2 id="add-on-und-binding">Add-on und Binding</h2>
+<p>Ein Add-on ist eine Erweiterung für openHAB. Ein Binding ist eine bestimmte Art von Add-on: Es bindet Geräte oder Dienste an. Das MQTT-Binding kümmert sich zum Beispiel um MQTT-Verbindungen. Weitere Add-ons stellen Oberflächen, Programmiersprachen oder Datenverarbeitung bereit.</p>
+<p>Benötigte Erweiterungen findest du im Add-on Store der MainUI. Suche nach dem Namen aus der jeweiligen Anleitung.</p>
+<p><a href="https://www.openhab.org/docs/configuration/addons.html">Add-ons installieren</a></p>
+<h2 id="mainui">MainUI</h2>
+<p>Die MainUI ist die Verwaltungsoberfläche, die du im Browser an deinem openHAB-Server öffnest. Dort prüfst du unter anderem Things, Items und installierte Erweiterungen. In Dateien angelegte Konfiguration wird dort angezeigt; Änderungen daran gehören weiterhin in die Dateien.</p>
+<p><a href="https://www.openhab.org/docs/tutorial/first_steps">Einstieg in die Oberfläche</a></p>
+<h2 id="basic-ui-und-sitemap">Basic UI und Sitemap</h2>
+<p>Basic UI ist eine zusätzliche Bedienoberfläche. Eine Sitemap ist die Textdatei, aus der Basic UI eine Seite mit Schaltern, Texten und Diagrammen erstellt. Sie ist keine automatisch erzeugte MainUI-Seite.</p>
+<p>In einer Sitemap fasst ein <code>Frame</code> Elemente unter einer Überschrift zusammen. <code>Setpoint</code> verändert eine Zahl schrittweise, <code>Chart</code> zeigt einen Verlauf. <code>mappings</code> legt fest, welche beschrifteten Buttons welche Befehle senden.</p>
+<p><a href="bedienseite.html">Eine kleine Sitemap bauen</a> · <a href="https://www.openhab.org/docs/ui/sitemaps.html">Alle Sitemap-Elemente im Handbuch</a></p>
+<h2 id="konfigurationsordner">Konfigurationsordner</h2>
+<p>Hier liegen deine openHAB-Dateien, zum Beispiel die Unterordner <code>items</code>, <code>things</code> und <code>rules</code>. Bei openHABian ist das meist <code>/etc/openhab</code>. Eine Freigabe auf deinem PC oder eine Docker-Installation kann anders aussehen. <code>conf/items/test.items</code> meint in den Anleitungen: Datei <code>test.items</code> im Unterordner <code>items</code> dieses Konfigurationsordners.</p>
+<p><a href="https://www.openhab.org/docs/configuration/">Dateibasierte Konfiguration</a></p>
+<h2 id="rules-dsl">Rules DSL</h2>
+<p>Rules DSL ist eine Sprache für openHAB-Regeln in <code>.rules</code>-Dateien. Zwischen <code>when</code> und <code>then</code> steht, wann die Regel startet. Nach <code>then</code> steht, was sie ausführt. Das ist eine andere Schreibweise als JavaScript; Code aus den beiden Sprachen lässt sich nicht einfach mischen.</p>
+<p><a href="erste-schritte.html">Erste DSL-Regel</a> · <a href="https://www.openhab.org/docs/configuration/rules-dsl.html">Rules-DSL-Handbuch</a></p>
+<h2 id="trigger">Trigger</h2>
+<p>Ein Trigger ist der Auslöser einer Regel. Das kann ein Befehl an ein Item, ein geänderter Wert oder ein Sonnenuntergang sein. Ein Command-Trigger wartet auf einen Befehl; ein Update-Trigger auf eine Zustandsmeldung.</p>
+<p><a href="https://www.openhab.org/docs/configuration/rules-dsl.html">Regelauslöser im Handbuch</a></p>
+<h2 id="befehl-und-update">Befehl und Update</h2>
+<p>Ein Befehl ist ein Auftrag: „Schalte ein“. Ein Update ist eine Zustandsmeldung: „Der Zustand ist ON“. <code>sendCommand</code> sendet einen Auftrag, <code>postUpdate</code> trägt einen Zustand ein. <code>received command</code> reagiert auf einen Befehl, <code>received update</code> auf eine Meldung und <code>changed</code> nur auf einen tatsächlich anderen Zustand.</p>
+<p><a href="erste-schritte.html">Den Unterschied ausprobieren</a> · <a href="https://www.openhab.org/docs/configuration/rules-dsl.html">Regeltrigger nachlesen</a></p>
+<h2 id="autoupdate">Autoupdate</h2>
+<p>Autoupdate versucht nach einem Befehl vorherzusagen, welchen Zustand das Item haben wird. Deshalb kann ein Schalter bereits ON anzeigen, bevor eine Geräterückmeldung angekommen ist. Mit <code>autoupdate="false"</code> wartet das Item auf ein Update, etwa vom Binding.</p>
+<p><a href="https://www.openhab.org/docs/configuration/items.html#parameter-autoupdate">Autoupdate in der Item-Dokumentation</a></p>
+<h2 id="null-und-undef">NULL und UNDEF</h2>
+<p>NULL heißt bei einem Item: Es gibt noch keinen initialisierten Zustand. UNDEF bedeutet: Der Zustand ist undefiniert oder konnte nicht sinnvoll bestimmt werden. Beides ist etwas anderes als die Zahl 0 oder der Schaltzustand OFF.</p>
+<p><a href="https://www.openhab.org/docs/concepts/items.html">Item-Zustände</a></p>
+<h2 id="mqtt">MQTT</h2>
+<p>MQTT ist ein Verfahren zum Austausch kleiner Nachrichten. Geräte und Programme schicken Nachrichten über eine Vermittlungsstelle, den Broker. Der Broker verteilt sie an die Teilnehmer, die das passende Topic abonniert haben.</p>
+<p><a href="https://www.openhab.org/addons/bindings/mqtt/">MQTT-Anbindung in openHAB</a></p>
+<h2 id="mqtt-broker">MQTT-Broker</h2>
+<p>Der Broker nimmt MQTT-Nachrichten entgegen und verteilt sie. Tasmota und openHAB verbinden sich beide mit ihm. Mosquitto ist ein verbreitetes Brokerprogramm. Das Installieren des MQTT-Bindings allein installiert noch keinen Broker.</p>
+<p><a href="https://www.openhab.org/addons/bindings/mqtt/">MQTT-Konfiguration in openHAB</a> · <a href="https://mosquitto.org/">Mosquitto-Projekt</a></p>
+<h2 id="mqtt-client">MQTT-Client</h2>
+<p>Ein Client ist ein Teilnehmer, der sich mit dem Broker verbindet. Ein Tasmota-Gerät ist ebenso ein Client wie openHAB. Mit einem zusätzlichen Programm kannst du Nachrichten ansehen, um Fehler zu suchen.</p>
+<p>Ein Beispiel mit grafischer Oberfläche ist <a href="https://mqtt-explorer.com/">MQTT Explorer</a>. Verbinde ihn mit deinem Broker und abonniere zunächst nur das Topic aus der Anleitung. Dafür brauchst du dessen Adresse und gegebenenfalls Zugangsdaten.</p>
+<h2 id="topic-und-payload">Topic und Payload</h2>
+<p>Das Topic ist die Adresse einer MQTT-Nachricht, etwa <code>tele/demo_light/LWT</code>. Die Payload ist ihr Inhalt, zum Beispiel <code>Online</code>. „Abonnieren“ bedeutet: Nachrichten für dieses Topic empfangen. „Veröffentlichen“ bedeutet: eine Nachricht dorthin senden.</p>
+<p>Groß- und Kleinschreibung zählen. Schrägstriche gliedern ein Topic; es ist aber kein Dateipfad auf deinem PC.</p>
+<p><a href="https://tasmota.github.io/docs/MQTT/">Topics und Nachrichten bei Tasmota</a></p>
+<h2 id="tasmota-und-fulltopic">Tasmota und FullTopic</h2>
+<p>Tasmota ist eine alternative Gerätesoftware, unter anderem für passende WLAN-Schalter und Sensoren. Unsere Anleitung setzt ein bereits eingerichtetes Tasmota-Gerät voraus; das Installieren von openHAB macht aus einem beliebigen WLAN-Gerät kein Tasmota-Gerät.</p>
+<p>FullTopic ist bei Tasmota das Muster für MQTT-Topics. Aus <code>%prefix%/%topic%/</code> werden mit dem Gerätenamen und einem Nachrichtenpräfix die tatsächlichen Topics. Passt das Muster nicht zum Beispiel, musst du die Topics entsprechend ändern.</p>
+<p><a href="https://tasmota.github.io/docs/Getting-Started/">Tasmota-Einstieg</a> · <a href="https://tasmota.github.io/docs/MQTT/">MQTT und FullTopic</a></p>
+<h2 id="json">JSON</h2>
+<p>JSON ist eine Schreibweise für strukturierte Daten. In <code>{"Temperature":21.4}</code> steht zum Namen Temperature der Wert 21.4. Geschweifte Klammern, Anführungszeichen und Punkte haben eine Bedeutung und dürfen nicht beliebig verändert werden.</p>
+<p><a href="https://developer.mozilla.org/de/docs/Learn_web_development/Core/Scripting/JSON">JSON auf Deutsch erklärt bei MDN</a></p>
+<h2 id="jsonpath">JSONPath</h2>
+<p>Mit JSONPath wählst du einen bestimmten Wert aus JSON aus. <code>$.HTU21.Temperature</code> heißt: Gehe zum Eintrag HTU21 und darin zum Wert Temperature. In openHAB wird für die gezeigten MQTT-Transformationen das JSONPath-Add-on benötigt.</p>
+<p>Eine Transformation ist hier einfach eine Umwandlung der empfangenen Nachricht in den gesuchten Wert.</p>
+<p><a href="mqtt-sensor.html">Sensorbeispiel</a> · <a href="https://www.openhab.org/addons/transformations/jsonpath/">JSONPath-Transformation in openHAB</a></p>
+<h2 id="telemetrie">Telemetrie</h2>
+<p>Telemetrie sind vom Gerät übermittelte Mess- oder Statusdaten. Ein Sensor kann Temperatur und Luftfeuchte regelmäßig gemeinsam melden. Bei Tasmota liegen solche Nachrichten üblicherweise unter Topics mit dem Präfix <code>tele/</code>.</p>
+<p><a href="https://tasmota.github.io/docs/MQTT/">Tasmota-Nachrichten und Topics</a></p>
+<h2 id="lwt-und-keepalive">LWT und Keepalive</h2>
+<p>LWT steht für Last Will and Testament. Ein MQTT-Client hinterlegt beim Broker eine Nachricht für den Fall, dass seine Verbindung unerwartet abbricht. So kann der Broker einen Ausfall melden, obwohl das Gerät selbst nichts mehr senden kann.</p>
+<p>Keepalive hilft dem Broker zu erkennen, ob die Verbindung noch lebt. Deshalb erscheint eine Offline-Meldung nach dem Stromziehen nicht unbedingt sofort.</p>
+<p><a href="mqtt-erreichbarkeit.html">Erreichbarkeit ausprobieren</a> · <a href="https://tasmota.github.io/docs/MQTT/">LWT und Keepalive bei Tasmota</a></p>
+<h2 id="retained">Retained</h2>
+<p>Eine retained Nachricht bleibt als letzter gespeicherter Wert für ihr Topic beim Broker liegen. Neue Abonnenten können sie sofort erhalten. Sie muss deshalb nicht gerade frisch vom Gerät gesendet worden sein.</p>
+<p>Ein alter gespeicherter Temperaturwert ist kein Lebenszeichen des Sensors.</p>
+<p><a href="https://tasmota.github.io/docs/MQTT/">Retained-Nachrichten bei Tasmota</a></p>
+<h2 id="tls">TLS</h2>
+<p>TLS verschlüsselt eine Netzwerkverbindung. Bei MQTT müssen Broker und Client passende Einstellungen verwenden; eine verschlüsselte Verbindung wird nicht dadurch eingerichtet, dass nur eine Portnummer geändert wird. Die einfachen Brokerbeispiele dieser Sammlung nehmen ein lokales, unverschlüsseltes Testnetz an.</p>
+<p><a href="https://www.openhab.org/addons/bindings/mqtt/">MQTT-Verbindungseinstellungen in openHAB</a></p>
+<h2 id="wled-segment-und-preset">WLED, Segment und Preset</h2>
+<p>WLED ist eine Software zum Steuern geeigneter LED-Controller. Ein Segment ist ein separat steuerbarer Bereich der angeschlossenen LEDs. Segment 0 ist die Kennung, auf die sich das Einsteigerbeispiel bezieht.</p>
+<p>Ein Preset speichert eine Beleuchtungseinstellung. Effekt bezeichnet eine Animation, Palette eine Zusammenstellung von Farben.</p>
+<p><a href="https://kno.wled.ge/basics/getting-started/">WLED-Schnellstart</a> · <a href="https://www.openhab.org/addons/bindings/wled/">WLED-Binding in openHAB</a></p>
+<h2 id="astro">Astro</h2>
+<p>Das Astro-Binding berechnet Sonnen- und Mondinformationen für einen Standort. Es liefert sowohl Uhrzeiten als auch Ereignisse, auf die Regeln reagieren können. Ein Ereignis „Sonnenuntergang startet“ ist etwas anderes als ein Item, in dem nur die Uhrzeit des Sonnenuntergangs steht.</p>
+<p><a href="sonnenuntergang.html">Astro-Beispiel</a> · <a href="https://www.openhab.org/addons/bindings/astro/">Astro-Binding</a></p>
+<h2 id="hysterese">Hysterese</h2>
+<p>Hysterese bedeutet hier: Einschalten und Ausschalten haben unterschiedliche Grenzen. Unter 5 °C geht die Anzeige an, ab 7 °C wieder aus. Zwischen 5 und 7 °C bleibt der bisherige Zustand erhalten. So wird nicht bei jeder kleinen Schwankung hin- und hergeschaltet.</p>
+<p><a href="schwellwert.html">Die beiden Grenzen Schritt für Schritt testen</a></p>
+<h2 id="expire">Expire</h2>
+<p>Expire ist eine Zeitbegrenzung an einem Item. Nach der eingestellten Zeit wird ein Zustand gesetzt oder ein Befehl gesendet. Je nach Einstellung können neue Befehle oder Updates die Zeit erneut starten.</p>
+<p><a href="automatisch-aus.html">Nachlauf mit 30 Sekunden</a> · <a href="https://www.openhab.org/docs/configuration/items.html#parameter-expire">Expire-Metadaten nachlesen</a></p>
+<h2 id="javascript-scripting">JavaScript Scripting</h2>
+<p>JavaScript ist eine Programmiersprache. Das Add-on JavaScript Scripting stellt sie für Regeln in openHAB bereit. Es lädt die gezeigten Dateien aus <code>automation/js/</code> und stellt Funktionen wie <code>require('openhab')</code> zur Verfügung.</p>
+<p><a href="javascript-regel.html">Erste JavaScript-Regel</a> · <a href="https://www.openhab.org/addons/automation/jsscripting/">Scripting-Add-on</a></p>
+<h2 id="graaljs-und-nashorn">GraalJS und Nashorn</h2>
+<p>Beides sind Umgebungen, die JavaScript ausführen können. Die aktuelle JavaScript-Scripting-Erweiterung verwendet GraalJS. Nashorn gehört zu älteren openHAB-Beispielen. Ähnlich aussehender alter Code passt deshalb nicht immer zur aktuellen Umgebung.</p>
+<p><a href="https://www.openhab.org/addons/automation/jsscripting/">Welche Umgebung das Add-on verwendet</a></p>
+<h2 id="nodejs">Node.js</h2>
+<p>Node.js führt JavaScript außerhalb des Browsers aus. Es ist aber nicht die openHAB-Regelumgebung. Dass JavaScript auf dem PC ohne Syntaxfehler läuft, beweist noch nicht, dass die openHAB-Items, Trigger und Bibliotheken funktionieren.</p>
+<p><a href="javascript-regel.html">JavaScript in der richtigen openHAB-Umgebung ausführen</a></p>
+<h2 id="log-und-syntaxfehler">Log und Syntaxfehler</h2>
+<p>Ein Log ist ein Protokoll dessen, was das Programm meldet. In <code>openhab.log</code> findest du zum Beispiel Ladefehler und Regelausgaben, in <code>events.log</code> je nach Konfiguration Befehle und Zustandsereignisse.</p>
+<p>Ein Syntaxfehler ist ein Fehler in der Schreibweise des Codes, zum Beispiel eine fehlende Klammer. Er ist etwas anderes als eine falsche Brokeradresse: Dort kann die Datei korrekt geschrieben sein, aber die Verbindung trotzdem scheitern.</p>
+<p><a href="fehlersuche.html">Fehlersuche</a> · <a href="https://www.openhab.org/docs/administration/logging.html">openHAB-Logs</a></p>
+<h2 id="persistence-und-rrd4j">Persistence und RRD4J</h2>
+<p>Persistence, auf Deutsch Persistenz, bedeutet: Zustände über längere Zeit speichern. RRD4J ist einer der dafür verfügbaren Dienste. Damit lassen sich Zahlenverläufe anzeigen; ältere Daten werden verdichtet. Ein Chart ist die grafische Anzeige eines solchen Verlaufs.</p>
+<p><code>restoreOnStartup</code> bedeutet, gespeicherte Zustände beim Start wiederherzustellen. Es ist nicht erforderlich, nur um ein Diagramm zu zeichnen.</p>
+<p><a href="messwerte.html">Messwerte aufzeichnen</a> · <a href="https://www.openhab.org/docs/configuration/persistence.html">Persistence-Grundlagen</a> · <a href="https://www.openhab.org/addons/persistence/rrd4j/">RRD4J</a></p>
+<h2 id="cron">Cron</h2>
+<p>Ein Cron-Ausdruck beschreibt wiederkehrende Zeitpunkte. <code>0 * * * * ?</code> bedeutet in den gezeigten openHAB-Beispielen: zu Sekunde 0 jeder Minute. Die Schreibweise hat hier ein Sekundenfeld und unterscheidet sich deshalb von vielen Linux-Cron-Beispielen.</p>
+<p><a href="https://www.openhab.org/docs/configuration/rules-dsl.html">Cron-Auslöser in openHAB-Regeln</a></p>
+<h2 id="platzhalter">Platzhalter</h2>
+<p>Ein Platzhalter ist ein Beispielwert, den du anpassen musst. <code>192.0.2.20</code> und <code>REPLACE_LOCALLY</code> sind keine funktionierenden Zugangsdaten für deine Anlage. Ersetze sie lokal durch die Adresse und Zugangsdaten deines eigenen Systems.</p>
+<p><a href="mqtt-tasmota.html">Mit dem Tasmota-Beispiel beginnen</a></p>
+<p><a href="index.html">Zurück zu allen Anleitungen</a></p></article><nav class="guide-next" aria-label="Weitere Anleitungen"><a href="index.html">Zur Übersicht</a><a href="erste-schritte.html">Weiterlesen: Das erste Item und eine kleine Regel</a></nav></main>
+  <footer><a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/begriffe.md">Markdown-Quelle auf GitHub</a> · Konfiguration unter MIT-Lizenz</footer>
+</body>
+</html>

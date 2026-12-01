@@ -4,6 +4,8 @@ Die Sammlung beginnt mit virtuellen Items und führt zu Geräteanbindungen, Rege
 
 **[Anleitungen auf der Website lesen](https://der-modellmann.github.io/Openhab-Public/guides/index.html)**
 
+**Ein Wort ist neu? [Begriffe einfach erklärt](begriffe.md)** – kurze Erklärungen auf Deutsch und Links zum Weiterlesen.
+
 ## Einstieg
 
 - [Das erste Item und eine kleine Regel](erste-schritte.md) – Mit einer virtuellen Lampe beginnen und Befehle von Zuständen unterscheiden.

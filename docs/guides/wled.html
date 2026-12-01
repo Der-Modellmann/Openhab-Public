@@ -15,7 +15,7 @@
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="index.html">Anleitungen</a></nav></header>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><div class="nav-links"><a href="index.html">Anleitungen</a><a href="begriffe.html">Begriffe</a></div></nav></header>
   <main id="inhalt"><p class="breadcrumb"><a href="index.html">Alle Anleitungen</a></p><article><p class="small-note guide-category">Geräte anbinden · WLED-Binding und WLED-Gerät</p><h1 id="openhab-5-wled-farbe-und-helligkeit-steuern">openHAB 5: WLED-Farbe und Helligkeit steuern</h1><details class="guide-contents"><summary>Inhalt dieser Anleitung</summary><div class="toc">
 <ul>
 <li><a href="#voraussetzungen">Voraussetzungen</a></li>
@@ -26,9 +26,9 @@
 </ul>
 </div>
 </details>
-<p><strong>Ziel:</strong> Ein WLED-Segment über das WLED-Binding bedienen. Das Beispiel reduziert die vorhandene <a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/things/WLED_Werkstatt_Stufe_RGB.things">Thing-Konfiguration</a> und <a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/items/WLED_Werkstattstufe_RGB.items">Items</a> auf zwei Bedienelemente.</p>
+<p><strong>Ziel:</strong> Ein <a href="begriffe.html#wled-segment-und-preset">WLED-Segment</a> über das <a href="begriffe.html#add-on-und-binding">WLED-Binding</a> bedienen. Das Beispiel reduziert die vorhandene <a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/things/WLED_Werkstatt_Stufe_RGB.things">Thing-Konfiguration</a> und <a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/items/WLED_Werkstattstufe_RGB.items">Items</a> auf zwei Bedienelemente.</p>
 <h2 id="voraussetzungen">Voraussetzungen</h2>
-<p>Eine laufende openHAB-5-Installation mit WLED-Binding und ein aus dem openHAB-Netz erreichbares WLED-Gerät. Segment 0 muss auf dem Gerät vorhanden sein. Bereits automatisch angelegte Things können ebenfalls verwendet werden; dann die tatsächlichen Channel-UIDs im Item-Link einsetzen und keine doppelten Things anlegen.</p>
+<p>Eine laufende openHAB-5-Installation mit WLED-Binding und ein aus dem openHAB-Netz erreichbares WLED-Gerät. Segment 0 muss auf dem Gerät vorhanden sein. Bereits automatisch angelegte <a href="begriffe.html#thing">Things</a> können ebenfalls verwendet werden; dann die tatsächlichen <a href="begriffe.html#channel">Channel-UIDs</a> im Item-Link einsetzen und keine doppelten Things anlegen.</p>
 <h2 id="1-thing-anlegen">1. Thing anlegen</h2>
 <p>Datei <code>conf/things/demo_wled.things</code>:</p>
 <pre><code class="language-java">Bridge wled:json:demo &quot;Demo WLED&quot; [
@@ -39,7 +39,7 @@
     ]
 }
 </code></pre>
-<p>Die Beispieladresse durch die lokale Adresse deines WLED-Geräts ersetzen.</p>
+<p>Die <a href="begriffe.html#platzhalter">Beispieladresse</a> durch die lokale Adresse deines WLED-Geräts ersetzen.</p>
 <h2 id="2-items-verbinden">2. Items verbinden</h2>
 <p>Datei <code>conf/items/demo_wled.items</code>:</p>
 <pre><code class="language-java">Color Demo_WLED_Color &quot;WLED colour&quot; {
@@ -51,12 +51,12 @@ Dimmer Demo_WLED_Brightness &quot;WLED brightness [%d %%]&quot; {
 </code></pre>
 <h2 id="3-ergebnis-prufen">3. Ergebnis prüfen</h2>
 <ol>
-<li>In der MainUI den Status von Bridge und Segment prüfen.</li>
-<li>Die beiden Items öffnen, Helligkeit verändern und eine Farbe wählen.</li>
+<li>In der <a href="begriffe.html#mainui">MainUI</a> den Status von <a href="begriffe.html#bridge">Bridge</a> und Segment prüfen.</li>
+<li>Die beiden <a href="begriffe.html#item">Items</a> öffnen, Helligkeit verändern und eine Farbe wählen.</li>
 <li>Kontrollieren, ob sich das richtige Segment verändert und der Zustand zurückgemeldet wird.</li>
 <li>Falls das Gerät unerreichbar ist: WLED-Weboberfläche aus dem openHAB-Netz prüfen. Bei fehlender Steuerung Channel-UID und Segmentindex vergleichen.</li>
 </ol>
-<p>Das Beispiel braucht keine DSL-Regel und keine zusätzlichen Gruppen. Für Effekte, Paletten und Presets zuerst die Channel-Typen deiner Binding-Version prüfen; die umfassendere Konfiguration enthält zusätzliche, versionsabhängige Items.</p>
+<p>Das Beispiel braucht keine <a href="begriffe.html#rules-dsl">DSL-Regel</a> und keine zusätzlichen Gruppen. Für Effekte, Paletten und Presets zuerst die Channel-Typen deiner Binding-Version prüfen; die umfassendere Konfiguration enthält zusätzliche, versionsabhängige Items.</p>
 <h2 id="english">English</h2>
 <p>Minimal colour and brightness controls for one WLED segment. Replace the address, verify segment 0 exists and keep the Thing UID consistent with both Item links. Start here before adding effects or custom rules.</p>
 <p><strong>Prüfstand:</strong> Dokumentationsbeispiel, anhand der Quellen geprüft; kein Hardwaretest im Rahmen dieser Änderung.</p>

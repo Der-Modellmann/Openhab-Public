@@ -1,8 +1,8 @@
 # Eine kleine Bedienseite mit einer Sitemap
 
-Für zwei Schalter oder einen schnellen Test muss man keine große Oberfläche bauen. Eine Sitemap ist eine Textdatei, die Basic UI als Bedienseite anzeigt.
+Für zwei Schalter oder einen schnellen Test muss man keine große Oberfläche bauen. Eine [Sitemap](begriffe.md#basic-ui-und-sitemap) ist eine Textdatei, die Basic UI als Bedienseite anzeigt.
 
-Voraussetzung sind die Items aus [Das erste Item](erste-schritte.md) und die installierte Oberfläche **Basic UI**. Diese Seite verändert keine Geräte.
+Voraussetzung sind die [Items](begriffe.md#item) aus [Das erste Item](erste-schritte.md) und die installierte Oberfläche **Basic UI**. Diese Seite verändert keine Geräte.
 
 ## Die Datei schreiben
 
@@ -39,7 +39,7 @@ Ist die [Tasmota-Anleitung](mqtt-tasmota.md) eingerichtet, ergänze im Frame:
 Switch item=Demo_Tasmota_Light
 ```
 
-Ein Sitemap-Schalter verbindet sich nicht selbst mit MQTT. Er bedient nur das Item; dessen Channel-Link stellt die Verbindung zum Gerät her.
+Ein Sitemap-Schalter verbindet sich nicht selbst mit [MQTT](begriffe.md#mqtt). Er bedient nur das Item; dessen [Channel-Link](begriffe.md#channel) stellt die Verbindung zum Gerät her.
 
 ## Wenn etwas fehlt
 
@@ -48,6 +48,6 @@ Ein Sitemap-Schalter verbindet sich nicht selbst mit MQTT. Er bedient nur das It
 - **Unbekanntes Item:** Lade zuerst die zugehörige Items-Datei und prüfe die Großschreibung.
 - **Seite bleibt alt:** Neu laden. Bei Syntaxfehlern lohnt sich der Blick in `openhab.log`.
 
-Die Sitemap ist eine eigene Oberfläche. Eine Seite in der MainUI wird dadurch nicht automatisch angelegt.
+Die Sitemap ist eine eigene Oberfläche. Eine Seite in der [MainUI](begriffe.md#mainui) wird dadurch nicht automatisch angelegt.
 
 Quelle: [Sitemaps](https://www.openhab.org/docs/ui/sitemaps.html).

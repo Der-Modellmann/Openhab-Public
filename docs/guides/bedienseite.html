@@ -15,7 +15,7 @@
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="index.html">Anleitungen</a></nav></header>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><div class="nav-links"><a href="index.html">Anleitungen</a><a href="begriffe.html">Begriffe</a></div></nav></header>
   <main id="inhalt"><p class="breadcrumb"><a href="index.html">Alle Anleitungen</a></p><article><p class="small-note guide-category">Einstieg · Baut auf dem ersten Item auf</p><h1 id="eine-kleine-bedienseite-mit-einer-sitemap">Eine kleine Bedienseite mit einer Sitemap</h1><details class="guide-contents"><summary>Inhalt dieser Anleitung</summary><div class="toc">
 <ul>
 <li><a href="#die-datei-schreiben">Die Datei schreiben</a></li>
@@ -25,8 +25,8 @@
 </ul>
 </div>
 </details>
-<p>Für zwei Schalter oder einen schnellen Test muss man keine große Oberfläche bauen. Eine Sitemap ist eine Textdatei, die Basic UI als Bedienseite anzeigt.</p>
-<p>Voraussetzung sind die Items aus <a href="erste-schritte.html">Das erste Item</a> und die installierte Oberfläche <strong>Basic UI</strong>. Diese Seite verändert keine Geräte.</p>
+<p>Für zwei Schalter oder einen schnellen Test muss man keine große Oberfläche bauen. Eine <a href="begriffe.html#basic-ui-und-sitemap">Sitemap</a> ist eine Textdatei, die Basic UI als Bedienseite anzeigt.</p>
+<p>Voraussetzung sind die <a href="begriffe.html#item">Items</a> aus <a href="erste-schritte.html">Das erste Item</a> und die installierte Oberfläche <strong>Basic UI</strong>. Diese Seite verändert keine Geräte.</p>
 <h2 id="die-datei-schreiben">Die Datei schreiben</h2>
 <p>Lege <code>conf/sitemaps/guide.sitemap</code> an:</p>
 <pre><code class="language-java">sitemap guide label=&quot;Meine Testseite&quot; {
@@ -47,7 +47,7 @@
 <p>Ist die <a href="mqtt-tasmota.html">Tasmota-Anleitung</a> eingerichtet, ergänze im Frame:</p>
 <pre><code class="language-java">Switch item=Demo_Tasmota_Light
 </code></pre>
-<p>Ein Sitemap-Schalter verbindet sich nicht selbst mit MQTT. Er bedient nur das Item; dessen Channel-Link stellt die Verbindung zum Gerät her.</p>
+<p>Ein Sitemap-Schalter verbindet sich nicht selbst mit <a href="begriffe.html#mqtt">MQTT</a>. Er bedient nur das Item; dessen <a href="begriffe.html#channel">Channel-Link</a> stellt die Verbindung zum Gerät her.</p>
 <h2 id="wenn-etwas-fehlt">Wenn etwas fehlt</h2>
 <ul>
 <li><strong>404 beim Öffnen:</strong> Prüfe, ob Basic UI installiert ist und ob du die richtige Serveradresse verwendest.</li>
@@ -55,7 +55,7 @@
 <li><strong>Unbekanntes Item:</strong> Lade zuerst die zugehörige Items-Datei und prüfe die Großschreibung.</li>
 <li><strong>Seite bleibt alt:</strong> Neu laden. Bei Syntaxfehlern lohnt sich der Blick in <code>openhab.log</code>.</li>
 </ul>
-<p>Die Sitemap ist eine eigene Oberfläche. Eine Seite in der MainUI wird dadurch nicht automatisch angelegt.</p>
+<p>Die Sitemap ist eine eigene Oberfläche. Eine Seite in der <a href="begriffe.html#mainui">MainUI</a> wird dadurch nicht automatisch angelegt.</p>
 <p>Quelle: <a href="https://www.openhab.org/docs/ui/sitemaps.html">Sitemaps</a>.</p></article><p class="usage-note">Prüfstand: Anhand der Dokumentation geprüft. Die Beispiele dieser Sammlung wurden nicht in einer separaten openHAB-Testinstallation ausgeführt. Prüfe sie zunächst mit Test-Items und deiner Add-on-Version.</p><nav class="guide-next" aria-label="Weitere Anleitungen"><a href="index.html">Zur Übersicht</a><a href="mqtt-tasmota.html">Weiterlesen: Tasmota über MQTT schalten</a></nav></main>
   <footer><a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/bedienseite.md">Markdown-Quelle auf GitHub</a> · Konfiguration unter MIT-Lizenz</footer>
 </body>

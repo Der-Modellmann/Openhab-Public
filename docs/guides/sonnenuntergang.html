@@ -15,7 +15,7 @@
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="index.html">Anleitungen</a></nav></header>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><div class="nav-links"><a href="index.html">Anleitungen</a><a href="begriffe.html">Begriffe</a></div></nav></header>
   <main id="inhalt"><p class="breadcrumb"><a href="index.html">Alle Anleitungen</a></p><article><p class="small-note guide-category">Automatisieren · Astro-Binding</p><h1 id="bei-sonnenuntergang-eine-testlampe-einschalten">Bei Sonnenuntergang eine Testlampe einschalten</h1><details class="guide-contents"><summary>Inhalt dieser Anleitung</summary><div class="toc">
 <ul>
 <li><a href="#standort-und-thing">Standort und Thing</a></li>
@@ -25,7 +25,7 @@
 </ul>
 </div>
 </details>
-<p>Das Astro-Binding berechnet Sonnenaufgang und Sonnenuntergang für einen Standort. Hier reagiert eine virtuelle Lampe auf diese Ereignisse.</p>
+<p>Das <a href="begriffe.html#add-on-und-binding">Astro-Binding</a> berechnet Sonnenaufgang und Sonnenuntergang für einen Standort. Hier reagiert eine virtuelle Lampe auf diese Ereignisse.</p>
 <p>Du brauchst openHAB 5 und das <strong>Astro-Binding</strong>. Ein echtes Licht wird noch nicht verbunden.</p>
 <h2 id="standort-und-thing">Standort und Thing</h2>
 <p>Datei <code>conf/things/guide_astro.things</code>:</p>
@@ -35,7 +35,7 @@
 ]
 </code></pre>
 <p>Die Koordinaten zeigen beispielhaft auf Berlin. Ersetze sie lokal durch deinen Standort, wenn du die tatsächlichen Zeiten brauchst. Private Koordinaten nicht ins öffentliche Repository übernehmen.</p>
-<p>Dieses Thing heißt <code>astro:sun:guide</code>. Ein vorhandenes Thing wie <code>astro:sun:local</code> kannst du stattdessen nutzen; dann müssen alle folgenden Links und Trigger dazu passen.</p>
+<p>Dieses <a href="begriffe.html#thing">Thing</a> heißt <code>astro:sun:guide</code>. Ein vorhandenes Thing wie <code>astro:sun:local</code> kannst du stattdessen nutzen; dann müssen alle folgenden Links und <a href="begriffe.html#trigger">Trigger</a> dazu passen.</p>
 <h2 id="zeiten-und-lampe">Zeiten und Lampe</h2>
 <p>Datei <code>conf/items/guide_astro.items</code>:</p>
 <pre><code class="language-java">DateTime Guide_Sunrise &quot;Aufgang [%1$tH:%1$tM]&quot; {
@@ -64,9 +64,9 @@ then
     logInfo(&quot;guide.astro&quot;, &quot;Sonnenaufgang: Testlampe aus&quot;)
 end
 </code></pre>
-<p>Der Channel <code>set#start</code> liefert eine Uhrzeit. <code>set#event</code> liefert das Ereignis für den Regeltrigger. Diese beiden Aufgaben nicht verwechseln.</p>
+<p>Der <a href="begriffe.html#channel">Channel</a> <code>set#start</code> liefert eine Uhrzeit. <code>set#event</code> liefert das Ereignis für den Regeltrigger. Diese beiden Aufgaben nicht verwechseln.</p>
 <h2 id="das-ergebnis-prufen">Das Ergebnis prüfen</h2>
-<p>Zeige die beiden DateTime-Items als Text und die Lampe als Schalter auf deiner <a href="bedienseite.html">Sitemap</a> an. Kontrolliere zuerst, ob Datum und Zeiten zum Standort und zur Zeitzone deines Systems passen.</p>
+<p>Zeige die beiden <a href="begriffe.html#item">DateTime-Items</a> als Text und die Lampe als Schalter auf deiner <a href="bedienseite.html">Sitemap</a> an. Kontrolliere zuerst, ob Datum und Zeiten zum Standort und zur Zeitzone deines Systems passen.</p>
 <p>Beim nächsten Sonnenuntergang muss die Lampe ON werden und ein Eintrag mit <code>guide.astro</code> erscheinen; beim Aufgang entsprechend OFF. Das manuelle Schalten prüft nur das Item, nicht den Astro-Trigger.</p>
 <p>Die Regeln holen vergangene Ereignisse nicht nach. Wenn du sie am Abend erst nach Sonnenuntergang anlegst oder openHAB neu startest, wird die Lampe dadurch nicht sofort eingeschaltet. Eine Wiederherstellung des gewünschten Zustands wäre ein zusätzlicher Schritt.</p>
 <p>Im Repository findest du weitere <a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/items/Astro.items">Astro-Items</a>.</p>

@@ -15,7 +15,7 @@
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="index.html">Anleitungen</a></nav></header>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><div class="nav-links"><a href="index.html">Anleitungen</a><a href="begriffe.html">Begriffe</a></div></nav></header>
   <main id="inhalt"><p class="breadcrumb"><a href="index.html">Alle Anleitungen</a></p><article><p class="small-note guide-category">Einstieg · Ohne zusätzliche Hardware</p><h1 id="das-erste-item-und-eine-kleine-regel">Das erste Item und eine kleine Regel</h1><details class="guide-contents"><summary>Inhalt dieser Anleitung</summary><div class="toc">
 <ul>
 <li><a href="#zwei-items-anlegen">Zwei Items anlegen</a></li>
@@ -25,14 +25,14 @@
 </ul>
 </div>
 </details>
-<p>Ein Item lässt sich auch ohne Gerät ausprobieren. Hier schaltest du eine virtuelle Lampe und siehst, wie eine Regel darauf reagiert.</p>
-<p>Du brauchst eine laufende openHAB-5-Installation und Schreibzugriff auf deren Konfigurationsordner. Auf openHABian liegt er normalerweise unter <code>/etc/openhab</code>; in anderen Installationen kann der Pfad abweichen. Mit <code>conf/</code> ist im Folgenden immer dieser Ordner gemeint.</p>
+<p>Ein <a href="begriffe.html#item">Item</a> lässt sich auch ohne Gerät ausprobieren. Hier schaltest du eine virtuelle Lampe und siehst, wie eine Regel darauf reagiert.</p>
+<p>Du brauchst eine laufende openHAB-5-Installation und Schreibzugriff auf deren <a href="begriffe.html#konfigurationsordner">Konfigurationsordner</a>. Auf openHABian liegt er normalerweise unter <code>/etc/openhab</code>; in anderen Installationen kann der Pfad abweichen. Mit <a href="begriffe.html#konfigurationsordner"><code>conf/</code></a> ist im Folgenden immer dieser Ordner gemeint.</p>
 <h2 id="zwei-items-anlegen">Zwei Items anlegen</h2>
 <p>Lege <code>conf/items/guide_einstieg.items</code> an:</p>
 <pre><code class="language-java">Switch Guide_Test_Light &quot;Testlampe&quot;
 String Guide_Test_Note &quot;Rückmeldung [%s]&quot;
 </code></pre>
-<p>Der Name links, etwa <code>Guide_Test_Light</code>, ist die feste Kennung. Der Text in Anführungszeichen ist die Beschriftung. Die Testlampe hat keinen Channel-Link und steuert deshalb kein Gerät.</p>
+<p>Der Name links, etwa <code>Guide_Test_Light</code>, ist die feste Kennung. Der Text in Anführungszeichen ist die Beschriftung. Die Testlampe hat keinen <a href="begriffe.html#channel">Channel-Link</a> und steuert deshalb kein Gerät.</p>
 <p>Speichere die Datei. Beide Items sollten unter <strong>Einstellungen → Items</strong> erscheinen. Falls sie fehlen, kontrolliere Dateiendung, Schreibrechte und <code>openhab.log</code>. Datei-Items bearbeitest du weiter in der Datei; lege dieselben Namen nicht zusätzlich in der Oberfläche an.</p>
 <h2 id="auf-einen-befehl-reagieren">Auf einen Befehl reagieren</h2>
 <p>In <code>conf/rules/guide_einstieg.rules</code> kommt:</p>
@@ -44,12 +44,12 @@ then
     logInfo(&quot;guide.einstieg&quot;, &quot;Testlampe bekam {}&quot;, receivedCommand)
 end
 </code></pre>
-<p><code>received command</code> reagiert auf einen Befehl. <code>postUpdate</code> trägt nur einen Zustand ein. Ein <code>sendCommand</code> dagegen sendet einen Befehl, den ein verbundenes Gerät oder eine andere Regel auswerten kann.</p>
+<p><a href="begriffe.html#befehl-und-update"><code>received command</code></a> reagiert auf einen Befehl. <a href="begriffe.html#befehl-und-update"><code>postUpdate</code></a> trägt nur einen Zustand ein. Ein <a href="begriffe.html#befehl-und-update"><code>sendCommand</code></a> dagegen sendet einen Befehl, den ein verbundenes Gerät oder eine andere Regel auswerten kann.</p>
 <h2 id="ausprobieren">Ausprobieren</h2>
 <p>Mit der <a href="bedienseite.html">kleinen Bedienseite</a> bekommst du einen Schalter für die Testlampe. Schalte ihn einmal ein und aus. Die Rückmeldung muss erst <strong>Befehl: ON</strong>, dann <strong>Befehl: OFF</strong> anzeigen. In <code>openhab.log</code> erscheinen die passenden Einträge mit <code>guide.einstieg</code>.</p>
 <p>Wenn die Lampe schaltet, der Text aber leer bleibt, prüfe zuerst das Laden der Rules-Datei. Ein Tippfehler im Item-Namen reicht aus, damit die Regel nicht geladen wird.</p>
 <h2 id="und-ein-echtes-gerat">Und ein echtes Gerät?</h2>
-<p>Dafür kommen Thing und Channel dazu: Das Thing beschreibt die Anbindung, der Channel einen einzelnen Wert oder eine Funktion, das Item macht diese Funktion in openHAB nutzbar. Im <a href="mqtt-tasmota.html">Tasmota-Beispiel</a> ist dieser Weg vollständig zu sehen.</p>
+<p>Dafür kommen <a href="begriffe.html#thing">Thing</a> und Channel dazu: Das Thing beschreibt die Anbindung, der Channel einen einzelnen Wert oder eine Funktion, das Item macht diese Funktion in openHAB nutzbar. Im <a href="mqtt-tasmota.html">Tasmota-Beispiel</a> ist dieser Weg vollständig zu sehen.</p>
 <p>Quelle: <a href="https://www.openhab.org/docs/configuration/items.html">Items</a>, <a href="https://www.openhab.org/docs/configuration/rules-dsl.html">Rules DSL</a>.</p></article><p class="usage-note">Prüfstand: Anhand der Dokumentation geprüft. Die Beispiele dieser Sammlung wurden nicht in einer separaten openHAB-Testinstallation ausgeführt. Prüfe sie zunächst mit Test-Items und deiner Add-on-Version.</p><nav class="guide-next" aria-label="Weitere Anleitungen"><a href="index.html">Zur Übersicht</a><a href="bedienseite.html">Weiterlesen: Eine kleine Bedienseite mit einer Sitemap</a></nav></main>
   <footer><a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/erste-schritte.md">Markdown-Quelle auf GitHub</a> · Konfiguration unter MIT-Lizenz</footer>
 </body>

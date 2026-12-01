@@ -15,7 +15,7 @@
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="index.html">Anleitungen</a></nav></header>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><div class="nav-links"><a href="index.html">Anleitungen</a><a href="begriffe.html">Begriffe</a></div></nav></header>
   <main id="inhalt"><p class="breadcrumb"><a href="index.html">Alle Anleitungen</a></p><article><p class="small-note guide-category">Verlauf und Fehlersuche · RRD4J und Basic UI</p><h1 id="einen-messwert-aufzeichnen-und-als-verlauf-anzeigen">Einen Messwert aufzeichnen und als Verlauf anzeigen</h1><details class="guide-contents"><summary>Inhalt dieser Anleitung</summary><div class="toc">
 <ul>
 <li><a href="#einen-testwert-anlegen">Einen Testwert anlegen</a></li>
@@ -25,8 +25,8 @@
 </ul>
 </div>
 </details>
-<p>Ein aktueller Zustand beantwortet nicht, was vor einer Stunde passiert ist. Für einen einfachen Zahlenverlauf verwenden wir RRD4J und zunächst einen Testwert.</p>
-<p>Benötigt werden <strong>RRD4J Persistence</strong> und für die hier gezeigte Anzeige <strong>Basic UI</strong>. RRD4J ist für solche Zeitreihen geeignet; für Texte und ein exaktes Ereignisarchiv wählt man einen anderen Dienst.</p>
+<p>Ein aktueller Zustand beantwortet nicht, was vor einer Stunde passiert ist. Für einen einfachen Zahlenverlauf verwenden wir <a href="begriffe.html#persistence-und-rrd4j">RRD4J</a> und zunächst einen Testwert.</p>
+<p>Benötigt werden <strong>RRD4J Persistence</strong> und für die hier gezeigte Anzeige <strong><a href="begriffe.html#basic-ui-und-sitemap">Basic UI</a></strong>. RRD4J ist für solche Zeitreihen geeignet; für Texte und ein exaktes Ereignisarchiv wählt man einen anderen Dienst.</p>
 <h2 id="einen-testwert-anlegen">Einen Testwert anlegen</h2>
 <p>In <code>conf/items/guide_verlauf.items</code>:</p>
 <pre><code class="language-java">Number Guide_History_Temperature &quot;Testtemperatur [%.1f °C]&quot;
@@ -42,8 +42,8 @@ Items {
     Guide_History_Temperature : strategy = everyChange, everyMinute
 }
 </code></pre>
-<p><strong>Eine vorhandene Datei nicht ersetzen.</strong> Ergänze dort den Item-Eintrag im bestehenden Items-Block. Gibt es <code>everyMinute</code> schon, verwendest du die vorhandene Definition. Eine globale Regel mit <code>*</code> kann das Item bereits einschließen.</p>
-<p>Die minütliche Strategie sorgt auch bei gleichbleibendem Wert für regelmäßige Daten. Es wird kein <code>restoreOnStartup</code> benötigt, um nur einen Verlauf anzusehen.</p>
+<p><strong>Eine vorhandene Datei nicht ersetzen.</strong> Ergänze dort den Item-Eintrag im bestehenden Items-Block. Gibt es <code>everyMinute</code> schon, verwendest du die vorhandene Definition. Eine globale Regel mit <code>*</code> kann das <a href="begriffe.html#item">Item</a> bereits einschließen.</p>
+<p>Die minütliche Strategie sorgt auch bei gleichbleibendem Wert für regelmäßige Daten. Es wird kein <a href="begriffe.html#persistence-und-rrd4j"><code>restoreOnStartup</code></a> benötigt, um nur einen Verlauf anzusehen.</p>
 <h2 id="die-testseite-erweitern">Die Testseite erweitern</h2>
 <p>In einen Frame der <a href="bedienseite.html">Sitemap</a>:</p>
 <pre><code class="language-java">Setpoint item=Guide_History_Temperature minValue=0 maxValue=35 step=1
@@ -52,7 +52,7 @@ Chart item=Guide_History_Temperature period=D service=&quot;rrd4j&quot; refresh=
 <p>Setze zum Beispiel 18, warte einige Minuten, stelle auf 23 und später auf 20. Nach mehreren Speicherpunkten sollte ein Verlauf sichtbar werden. Für den ersten kurzen Versuch kann eine Tagesansicht noch recht leer aussehen.</p>
 <h2 id="wenn-die-linie-fehlt">Wenn die Linie fehlt</h2>
 <ul>
-<li>Hat das Item überhaupt einen Zahlenzustand? NULL liefert keinen brauchbaren Messpunkt.</li>
+<li>Hat das Item überhaupt einen Zahlenzustand? <a href="begriffe.html#null-und-undef">NULL</a> liefert keinen brauchbaren Messpunkt.</li>
 <li>Ist RRD4J installiert und die Persistenzdatei ohne Fehler geladen?</li>
 <li>Wurde nach dem ersten Wert mindestens ein Speicherintervall abgewartet?</li>
 <li>Verwendet die Anzeige ausdrücklich den Dienst <code>rrd4j</code>?</li>

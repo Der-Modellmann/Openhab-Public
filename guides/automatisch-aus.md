@@ -1,6 +1,6 @@
 # Einen Schalter nach 30 Sekunden ausschalten
 
-Für einen einfachen Nachlauf reicht oft die eingebaute Expire-Funktion. Du brauchst weder eine zusätzliche Timer-Regel noch ein weiteres Binding.
+Für einen einfachen Nachlauf reicht oft die eingebaute [Expire-Funktion](begriffe.md#expire). Du brauchst weder eine zusätzliche Timer-Regel noch ein weiteres [Binding](begriffe.md#add-on-und-binding).
 
 Wir verwenden einen virtuellen Schalter. So kannst du das Verhalten ausprobieren, ohne eine Lampe oder Steckdose zu schalten.
 
@@ -20,7 +20,7 @@ Die Angabe bedeutet: Nach 30 Sekunden wird der Befehl OFF gesendet. Ein weiterer
 
 ## Zwei Buttons zum Testen
 
-Ergänze in einem Frame der [Test-Sitemap](bedienseite.md):
+Ergänze in einem [Frame](begriffe.md#basic-ui-und-sitemap) der [Test-Sitemap](bedienseite.md):
 
 ```java
 Switch item=Guide_Timer_Light mappings=[ON="30 Sekunden an", OFF="Aus"]
@@ -33,13 +33,13 @@ Die beschrifteten Buttons sind hier nützlich: Du kannst auch dann nochmals ON s
 
 1. **Einmal starten:** ON drücken. Nach ungefähr 30 Sekunden sollte der Zustand OFF sein.
 2. **Verlängern:** ON drücken, 20 Sekunden warten und erneut ON drücken. Das Ausschalten sollte etwa 30 Sekunden nach dem zweiten Befehl erfolgen.
-3. **Abbrechen:** ON und kurz danach OFF drücken. Das Item bleibt aus.
+3. **Abbrechen:** ON und kurz danach OFF drücken. Das [Item](begriffe.md#item) bleibt aus.
 
 Zum leichteren Verständnis zunächst keine andere Regel auf dieses Item reagieren lassen.
 
 ## Auf ein Gerät übertragen
 
-Später kannst du dem Item zusätzlich den passenden Channel-Link geben. Prüfe dann, ob der OFF-Befehl tatsächlich am Gerät ankommt. Der angezeigte Zustand allein ersetzt diese Prüfung nicht; die [Tasmota-Anleitung](mqtt-tasmota.md) trennt Befehl und Rückmeldung.
+Später kannst du dem Item zusätzlich den passenden [Channel-Link](begriffe.md#channel) geben. Prüfe dann, ob der OFF-Befehl tatsächlich am Gerät ankommt. Der angezeigte Zustand allein ersetzt diese Prüfung nicht; die [Tasmota-Anleitung](mqtt-tasmota.md) trennt Befehl und Rückmeldung.
 
 Ein laufender Nachlauf ist kein dauerhaft gespeicherter Zeitplan. Verlasse dich nach Neustart oder Neuladen der Konfiguration nicht darauf, dass der Rest des Countdowns erhalten bleibt. Für längere oder wichtige Abschaltungen braucht man ein eigenes Wiederanlaufkonzept.
 

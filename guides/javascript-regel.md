@@ -1,8 +1,8 @@
 # Die erste JavaScript-Regel
 
-Du schaltest ein virtuelles Item. Ein kurzes JavaScript schreibt dazu eine Rückmeldung. Damit lässt sich prüfen, ob das Scripting-Add-on Dateien lädt und auf Befehle reagiert.
+Du schaltest ein virtuelles [Item](begriffe.md#item). Ein kurzes [JavaScript](begriffe.md#javascript-scripting) schreibt dazu eine Rückmeldung. Damit lässt sich prüfen, ob das [Scripting-Add-on](begriffe.md#add-on-und-binding) Dateien lädt und auf Befehle reagiert.
 
-Du brauchst openHAB 5 und das Add-on **JavaScript Scripting**. Gemeint ist die aktuelle GraalJS-Umgebung, nicht die alte Nashorn-Erweiterung.
+Du brauchst openHAB 5 und das Add-on **JavaScript Scripting**. Gemeint ist die aktuelle [GraalJS-Umgebung](begriffe.md#graaljs-und-nashorn), nicht die alte Nashorn-Erweiterung.
 
 ## Items anlegen
 
@@ -39,7 +39,7 @@ rules.JSRule({
 
 Das Add-on lädt JavaScript-Dateien aus diesem Ordner. Der Code registriert eine Regel; die Funktion unter `execute` läuft erst bei einem passenden Befehl.
 
-Verwendet wird der Befehl aus `event`, nicht der möglicherweise noch alte Zustand des Items. Bei einem Command-Trigger kann die automatische Zustandsänderung etwas später erfolgen.
+Verwendet wird der Befehl aus `event`, nicht der möglicherweise noch alte Zustand des Items. Bei einem [Command-Trigger](begriffe.md#trigger) kann die automatische Zustandsänderung etwas später erfolgen.
 
 ## Den Schalter bedienen
 
@@ -56,9 +56,9 @@ ON soll **Test ist an**, OFF soll **Test ist aus** ergeben. In `openhab.log` ers
 
 Kontrolliere zuerst die Dateiendung und den Ordner. Eine Datei unter `conf/scripts/` wird nicht auf dieselbe Weise als JavaScript-Regel registriert.
 
-Steht im Log, dass ein Item nicht gefunden wurde, vergleiche die Namen Zeichen für Zeichen. Wurde die Datei bereits mit einem Syntaxfehler gespeichert, korrigiere und speichere sie erneut.
+Steht im [Log](begriffe.md#log-und-syntaxfehler), dass ein Item nicht gefunden wurde, vergleiche die Namen Zeichen für Zeichen. Wurde die Datei bereits mit einem Syntaxfehler gespeichert, korrigiere und speichere sie erneut.
 
-Führe diese Datei nicht zum Funktionstest einfach mit Node.js aus: `require('openhab')` gehört hier zur openHAB-Scripting-Umgebung. Eine reine JavaScript-Syntaxprüfung kann keine funktionierende openHAB-Anbindung belegen.
+Führe diese Datei nicht zum Funktionstest einfach mit [Node.js](begriffe.md#nodejs) aus: `require('openhab')` gehört hier zur openHAB-Scripting-Umgebung. Eine reine JavaScript-Syntaxprüfung kann keine funktionierende openHAB-Anbindung belegen.
 
 Weiterführende Beispiele liegen unter [automation/js](../automation/js).
 

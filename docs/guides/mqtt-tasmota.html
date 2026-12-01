@@ -15,7 +15,7 @@
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="index.html">Anleitungen</a></nav></header>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><div class="nav-links"><a href="index.html">Anleitungen</a><a href="begriffe.html">Begriffe</a></div></nav></header>
   <main id="inhalt"><p class="breadcrumb"><a href="index.html">Alle Anleitungen</a></p><article><p class="small-note guide-category">Geräte anbinden · MQTT-Broker und Tasmota-Gerät</p><h1 id="openhab-5-tasmota-uber-mqtt-schalten">openHAB 5: Tasmota über MQTT schalten</h1><details class="guide-contents"><summary>Inhalt dieser Anleitung</summary><div class="toc">
 <ul>
 <li><a href="#voraussetzungen">Voraussetzungen</a></li>
@@ -29,9 +29,9 @@
 <p><strong>Ziel:</strong> Ein einzelnes Tasmota-Relais in openHAB schalten und den vom Gerät gemeldeten Zustand zurücklesen. Dieses reduzierte Beispiel stammt aus dem <a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/things/UpSonoff1.things">umfangreicheren Tasmota-Thing</a>.</p>
 <h2 id="voraussetzungen">Voraussetzungen</h2>
 <ul>
-<li>Eine laufende openHAB-5-Installation mit MQTT-Binding.</li>
-<li>Ein erreichbarer MQTT-Broker und ein bereits damit verbundenes Tasmota-Gerät.</li>
-<li>Ein einzelnes Relais; bei mehreren Relais können andere Topics wie POWER1 nötig sein.</li>
+<li>Eine laufende openHAB-5-Installation mit <a href="begriffe.html#add-on-und-binding">MQTT-Binding</a>.</li>
+<li>Ein erreichbarer <a href="begriffe.html#mqtt-broker">MQTT-Broker</a> und ein bereits damit verbundenes <a href="begriffe.html#tasmota-und-fulltopic">Tasmota-Gerät</a>.</li>
+<li>Ein einzelnes Relais; bei mehreren Relais können andere <a href="begriffe.html#topic-und-payload">Topics</a> wie POWER1 nötig sein.</li>
 <li>Tasmota-Topic <code>demo_light</code> und FullTopic <code>%prefix%/%topic%/</code>. Bei abweichender Konfiguration alle Topics entsprechend ändern.</li>
 </ul>
 <h2 id="1-broker-und-thing">1. Broker und Thing</h2>
@@ -57,7 +57,7 @@
     }
 }
 </code></pre>
-<p>Die Beispieladresse durch deinen Broker ersetzen und dessen Zugangsdaten lokal eintragen. Das Beispiel nimmt eine unverschlüsselte lokale Broker-Verbindung an; bei TLS müssen die Broker-Einstellungen angepasst werden. Besteht schon eine Broker-Bridge, nur das Thing dort ergänzen und den Channel-Link unten an deren UID anpassen.</p>
+<p>Die <a href="begriffe.html#platzhalter">Beispieladresse</a> durch deinen Broker ersetzen und dessen Zugangsdaten lokal eintragen. Das Beispiel nimmt eine unverschlüsselte lokale Broker-Verbindung an; bei <a href="begriffe.html#tls">TLS</a> müssen die Broker-Einstellungen angepasst werden. Besteht schon eine <a href="begriffe.html#bridge">Broker-Bridge</a>, nur das <a href="begriffe.html#thing">Thing</a> dort ergänzen und den <a href="begriffe.html#channel">Channel-Link</a> unten an deren <a href="begriffe.html#uid">UID</a> anpassen.</p>
 <h2 id="2-item">2. Item</h2>
 <p>Datei <code>conf/items/demo_tasmota.items</code>:</p>
 <pre><code class="language-java">Switch Demo_Tasmota_Light &quot;Tasmota demo light&quot; {
@@ -65,13 +65,13 @@
     autoupdate=&quot;false&quot;
 }
 </code></pre>
-<p>Das Item enthält keine fremden Gruppen oder Sprachassistenten-Metadaten. Mit deaktiviertem Autoupdate stammt die angezeigte Rückmeldung vom Gerät.</p>
+<p>Das <a href="begriffe.html#item">Item</a> enthält keine fremden Gruppen oder Sprachassistenten-Metadaten. Mit deaktiviertem <a href="begriffe.html#autoupdate">Autoupdate</a> stammt die angezeigte Rückmeldung vom Gerät.</p>
 <h2 id="3-prufen">3. Prüfen</h2>
 <ol>
 <li>Broker-Thing und Geräte-Thing müssen ONLINE sein.</li>
-<li>Das Item in der MainUI öffnen und ON/OFF senden.</li>
-<li>Mit einem MQTT-Client kontrollieren: Befehl auf <code>cmnd/demo_light/POWER</code>, Rückmeldung auf <code>stat/demo_light/POWER</code>.</li>
-<li>Bleibt der Zustand NULL, in der Tasmota-Konsole <code>Power</code> abfragen und Topics prüfen. Ein gesendeter Befehl allein belegt noch keine erfolgreiche Schaltung.</li>
+<li>Das Item in der <a href="begriffe.html#mainui">MainUI</a> öffnen und ON/OFF senden.</li>
+<li>Mit einem <a href="begriffe.html#mqtt-client">MQTT-Client</a> kontrollieren: Befehl auf <code>cmnd/demo_light/POWER</code>, Rückmeldung auf <code>stat/demo_light/POWER</code>.</li>
+<li>Bleibt der Zustand <a href="begriffe.html#null-und-undef">NULL</a>, in der Tasmota-Konsole <code>Power</code> abfragen und Topics prüfen. Ein gesendeter Befehl allein belegt noch keine erfolgreiche Schaltung.</li>
 </ol>
 <p><strong>Häufige Ursachen:</strong> falsches FullTopic, ein anderes Relais-Topic, Broker-Zugangsdaten oder ein Channel-Link mit abweichender UID.</p>
 <h2 id="english">English</h2>

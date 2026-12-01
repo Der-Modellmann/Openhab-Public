@@ -15,7 +15,7 @@
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="index.html">Anleitungen</a></nav></header>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><div class="nav-links"><a href="index.html">Anleitungen</a><a href="begriffe.html">Begriffe</a></div></nav></header>
   <main id="inhalt"><p class="breadcrumb"><a href="index.html">Alle Anleitungen</a></p><article><p class="small-note guide-category">Geräte anbinden · MQTT und JSONPath</p><h1 id="temperatur-und-luftfeuchtigkeit-aus-mqtt-lesen">Temperatur und Luftfeuchtigkeit aus MQTT lesen</h1><details class="guide-contents"><summary>Inhalt dieser Anleitung</summary><div class="toc">
 <ul>
 <li><a href="#erst-die-nachricht-prufen">Erst die Nachricht prüfen</a></li>
@@ -25,10 +25,10 @@
 </ul>
 </div>
 </details>
-<p>Viele Tasmota-Sensoren schicken mehrere Messwerte gemeinsam als JSON. Du liest zunächst die Nachricht und holst danach genau die benötigten Zahlen heraus.</p>
-<p>Du brauchst das <strong>MQTT-Binding</strong>, die <strong>JSONPath-Transformation</strong> und eine funktionierende Broker-Bridge aus der <a href="mqtt-tasmota.html">Tasmota-Anleitung</a>. Diese muss <code>mqtt:broker:demo</code> heißen; andernfalls die UID im Beispiel ändern.</p>
+<p>Viele <a href="begriffe.html#tasmota-und-fulltopic">Tasmota-Sensoren</a> schicken mehrere Messwerte gemeinsam als <a href="begriffe.html#json">JSON</a>. Du liest zunächst die Nachricht und holst danach genau die benötigten Zahlen heraus.</p>
+<p>Du brauchst das <strong><a href="begriffe.html#add-on-und-binding">MQTT-Binding</a></strong>, die <strong><a href="begriffe.html#jsonpath">JSONPath-Transformation</a></strong> und eine funktionierende <a href="begriffe.html#bridge">Broker-Bridge</a> aus der <a href="mqtt-tasmota.html">Tasmota-Anleitung</a>. Diese muss <code>mqtt:broker:demo</code> heißen; andernfalls die <a href="begriffe.html#uid">UID</a> im Beispiel ändern.</p>
 <h2 id="erst-die-nachricht-prufen">Erst die Nachricht prüfen</h2>
-<p>Abonniere mit einem MQTT-Client das Sensortopic deines Geräts. Dieses Beispiel nimmt <code>tele/guide_sensor/SENSOR</code> und folgende Nachricht an:</p>
+<p>Abonniere mit einem <a href="begriffe.html#mqtt-client">MQTT-Client</a> das <a href="begriffe.html#topic-und-payload">Sensortopic</a> deines Geräts. Dieses Beispiel nimmt <code>tele/guide_sensor/SENSOR</code> und folgende Nachricht an:</p>
 <pre><code class="language-json">{&quot;HTU21&quot;:{&quot;Temperature&quot;:21.4,&quot;Humidity&quot;:58.2}}
 </code></pre>
 <p>Der Sensorname kann bei dir anders heißen, etwa <code>AM2301</code>. Maßgeblich ist die empfangene Nachricht. <code>$.HTU21.Temperature</code> passt nur zum gezeigten Aufbau.</p>
@@ -46,7 +46,7 @@
         ]
 }
 </code></pre>
-<p>Das Thing nutzt die bestehende Bridge. Lege dafür keine zweite Bridge mit derselben UID an.</p>
+<p>Das <a href="begriffe.html#thing">Thing</a> nutzt die bestehende Bridge. Lege dafür keine zweite Bridge mit derselben UID an.</p>
 <h2 id="zwei-items-verbinden">Zwei Items verbinden</h2>
 <p>In <code>conf/items/guide_sensor.items</code>:</p>
 <pre><code class="language-java">Number Guide_Sensor_Temperature &quot;Temperatur [%.1f °C]&quot; {
@@ -56,11 +56,11 @@ Number Guide_Sensor_Humidity &quot;Luftfeuchte [%.1f %%]&quot; {
     channel=&quot;mqtt:topic:guide_sensor:humidity&quot;
 }
 </code></pre>
-<p>Hier kommen bewusst normale Number-Items zum Einsatz. Die Beschriftung rechnet keine Einheiten um: Das Gerät muss Temperatur in Celsius und Feuchte in Prozent liefern.</p>
+<p>Hier kommen bewusst normale <a href="begriffe.html#item">Number-Items</a> zum Einsatz. Die Beschriftung rechnet keine Einheiten um: Das Gerät muss Temperatur in Celsius und Feuchte in Prozent liefern.</p>
 <h2 id="die-ruckmeldung-kontrollieren">Die Rückmeldung kontrollieren</h2>
-<p>Warte auf die nächste Telemetrie-Nachricht. Für die Beispielnachricht müssen die Zustände <strong>21.4</strong> und <strong>58.2</strong> erscheinen. In einer Sitemap kannst du sie mit <code>Text item=Guide_Sensor_Temperature</code> und <code>Text item=Guide_Sensor_Humidity</code> anzeigen.</p>
+<p>Warte auf die nächste <a href="begriffe.html#telemetrie">Telemetrie-Nachricht</a>. Für die Beispielnachricht müssen die Zustände <strong>21.4</strong> und <strong>58.2</strong> erscheinen. In einer <a href="begriffe.html#basic-ui-und-sitemap">Sitemap</a> kannst du sie mit <code>Text item=Guide_Sensor_Temperature</code> und <code>Text item=Guide_Sensor_Humidity</code> anzeigen.</p>
 <p>Zum reinen Konfigurationstest darfst du die gezeigte JSON-Nachricht mit einem MQTT-Client auf ein eigenes Testtopic senden. Verwende dafür keine fremden oder produktiven Sensortopics. Ein solcher Test prüft die Verarbeitung, nicht den Sensor.</p>
-<p><strong>Thing ONLINE, Item NULL?</strong> Prüfe zuerst Nachricht und Topic, danach JSONPath und installierte Transformation. ONLINE bestätigt hier nur die Anbindung; es garantiert keinen empfangenen Messwert.</p>
+<p><strong>Thing ONLINE, <a href="begriffe.html#item">Item</a> <a href="begriffe.html#null-und-undef">NULL</a>?</strong> Prüfe zuerst Nachricht und Topic, danach JSONPath und installierte Transformation. ONLINE bestätigt hier nur die Anbindung; es garantiert keinen empfangenen Messwert.</p>
 <p>Im Repository gibt es eine umfangreichere <a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/things/KellerKlimaSensor.things">Sensorkonfiguration</a>.</p>
 <p>Quellen: <a href="https://www.openhab.org/addons/bindings/mqtt/">MQTT-Binding</a>, <a href="https://www.openhab.org/addons/transformations/jsonpath/">JSONPath</a>.</p></article><p class="usage-note">Prüfstand: Anhand der Dokumentation geprüft. Die Beispiele dieser Sammlung wurden nicht in einer separaten openHAB-Testinstallation ausgeführt. Prüfe sie zunächst mit Test-Items und deiner Add-on-Version.</p><nav class="guide-next" aria-label="Weitere Anleitungen"><a href="index.html">Zur Übersicht</a><a href="mqtt-erreichbarkeit.html">Weiterlesen: Erkennen, ob ein MQTT-Gerät erreichbar ist</a></nav></main>
   <footer><a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/mqtt-sensor.md">Markdown-Quelle auf GitHub</a> · Konfiguration unter MIT-Lizenz</footer>

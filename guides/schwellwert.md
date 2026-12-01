@@ -2,7 +2,7 @@
 
 Eine einzige Schaltgrenze führt bei schwankenden Messwerten leicht zu ständigem Ein und Aus. Hier geht eine virtuelle Anzeige unter 5 °C an und erst ab 7 °C wieder aus. Dazwischen behält sie ihren Zustand.
 
-Das Beispiel schaltet kein Gerät. Es braucht nur openHAB 5 und Rules DSL.
+Das Beispiel schaltet kein Gerät. Es braucht nur openHAB 5 und [Rules DSL](begriffe.md#rules-dsl).
 
 ## Testwerte und Anzeige anlegen
 
@@ -13,7 +13,7 @@ Number Guide_Limit_Temperature "Testtemperatur [%.1f °C]"
 Switch Guide_Limit_Cold "Untertemperatur"
 ```
 
-Das Number-Item enthält hier einen nackten Celsiuswert. Für ein reales `Number:Temperature`-Item ist eine Einheitenumrechnung nötig; dessen Zustand nicht unverändert in dieses Beispiel einsetzen.
+Das [Number-Item](begriffe.md#item) enthält hier einen nackten Celsiuswert. Für ein reales `Number:Temperature`-Item ist eine Einheitenumrechnung nötig; dessen Zustand nicht unverändert in dieses Beispiel einsetzen.
 
 ## Die Regel
 
@@ -39,18 +39,18 @@ then
 end
 ```
 
-`received update` reagiert auch, wenn derselbe Wert nochmals ankommt. Die Regel setzt nur einen Zustand mit `postUpdate`.
+[`received update`](begriffe.md#befehl-und-update) reagiert auch, wenn derselbe Wert nochmals ankommt. Die Regel setzt nur einen Zustand mit [`postUpdate`](begriffe.md#befehl-und-update).
 
 ## Ohne Sensor testen
 
-Ergänze in einem Frame deiner [Sitemap](bedienseite.md):
+Ergänze in einem [Frame](begriffe.md#basic-ui-und-sitemap) deiner [Sitemap](bedienseite.md):
 
 ```java
 Switch item=Guide_Limit_Temperature mappings=[4="4 °C", 6="6 °C", 7="7 °C"]
 Text item=Guide_Limit_Cold
 ```
 
-Die Buttons senden Zahlen an das virtuelle Item. Sein normales Autoupdate übernimmt sie als Zustand.
+Die Buttons senden Zahlen an das virtuelle Item. Sein normales [Autoupdate](begriffe.md#autoupdate) übernimmt sie als Zustand.
 
 | Eingabe nacheinander | Anzeige |
 | --- | --- |
@@ -60,7 +60,7 @@ Die Buttons senden Zahlen an das virtuelle Item. Sein normales Autoupdate übern
 | 7 °C | OFF |
 | 6 °C | bleibt OFF |
 
-Beginne mit 7 °C. Beim ersten Wert innerhalb der Zwischenzone bleibt die Anzeige sonst noch NULL: Es gab noch keine Entscheidung.
+Beginne mit 7 °C. Beim ersten Wert innerhalb der Zwischenzone bleibt die Anzeige sonst noch [NULL](begriffe.md#null-und-undef): Es gab noch keine Entscheidung.
 
 Bei NULL oder UNDEF wird die bisherige Anzeige absichtlich nicht verändert. Für eine echte Anlage muss man zusätzlich festlegen, wie veraltete oder fehlende Messwerte behandelt werden. Diese Übung allein ist kein vollständiger Frostschutz.
 

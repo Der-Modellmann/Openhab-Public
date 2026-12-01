@@ -1,10 +1,10 @@
 # openHAB 5: WLED-Farbe und Helligkeit steuern
 
-**Ziel:** Ein WLED-Segment über das WLED-Binding bedienen. Das Beispiel reduziert die vorhandene [Thing-Konfiguration](../things/WLED_Werkstatt_Stufe_RGB.things) und [Items](../items/WLED_Werkstattstufe_RGB.items) auf zwei Bedienelemente.
+**Ziel:** Ein [WLED-Segment](begriffe.md#wled-segment-und-preset) über das [WLED-Binding](begriffe.md#add-on-und-binding) bedienen. Das Beispiel reduziert die vorhandene [Thing-Konfiguration](../things/WLED_Werkstatt_Stufe_RGB.things) und [Items](../items/WLED_Werkstattstufe_RGB.items) auf zwei Bedienelemente.
 
 ## Voraussetzungen
 
-Eine laufende openHAB-5-Installation mit WLED-Binding und ein aus dem openHAB-Netz erreichbares WLED-Gerät. Segment 0 muss auf dem Gerät vorhanden sein. Bereits automatisch angelegte Things können ebenfalls verwendet werden; dann die tatsächlichen Channel-UIDs im Item-Link einsetzen und keine doppelten Things anlegen.
+Eine laufende openHAB-5-Installation mit WLED-Binding und ein aus dem openHAB-Netz erreichbares WLED-Gerät. Segment 0 muss auf dem Gerät vorhanden sein. Bereits automatisch angelegte [Things](begriffe.md#thing) können ebenfalls verwendet werden; dann die tatsächlichen [Channel-UIDs](begriffe.md#channel) im Item-Link einsetzen und keine doppelten Things anlegen.
 
 ## 1. Thing anlegen
 
@@ -20,7 +20,7 @@ Bridge wled:json:demo "Demo WLED" [
 }
 ```
 
-Die Beispieladresse durch die lokale Adresse deines WLED-Geräts ersetzen.
+Die [Beispieladresse](begriffe.md#platzhalter) durch die lokale Adresse deines WLED-Geräts ersetzen.
 
 ## 2. Items verbinden
 
@@ -37,12 +37,12 @@ Dimmer Demo_WLED_Brightness "WLED brightness [%d %%]" {
 
 ## 3. Ergebnis prüfen
 
-1. In der MainUI den Status von Bridge und Segment prüfen.
-2. Die beiden Items öffnen, Helligkeit verändern und eine Farbe wählen.
+1. In der [MainUI](begriffe.md#mainui) den Status von [Bridge](begriffe.md#bridge) und Segment prüfen.
+2. Die beiden [Items](begriffe.md#item) öffnen, Helligkeit verändern und eine Farbe wählen.
 3. Kontrollieren, ob sich das richtige Segment verändert und der Zustand zurückgemeldet wird.
 4. Falls das Gerät unerreichbar ist: WLED-Weboberfläche aus dem openHAB-Netz prüfen. Bei fehlender Steuerung Channel-UID und Segmentindex vergleichen.
 
-Das Beispiel braucht keine DSL-Regel und keine zusätzlichen Gruppen. Für Effekte, Paletten und Presets zuerst die Channel-Typen deiner Binding-Version prüfen; die umfassendere Konfiguration enthält zusätzliche, versionsabhängige Items.
+Das Beispiel braucht keine [DSL-Regel](begriffe.md#rules-dsl) und keine zusätzlichen Gruppen. Für Effekte, Paletten und Presets zuerst die Channel-Typen deiner Binding-Version prüfen; die umfassendere Konfiguration enthält zusätzliche, versionsabhängige Items.
 
 ## English
 

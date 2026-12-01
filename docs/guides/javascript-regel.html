@@ -15,7 +15,7 @@
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="index.html">Anleitungen</a></nav></header>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><div class="nav-links"><a href="index.html">Anleitungen</a><a href="begriffe.html">Begriffe</a></div></nav></header>
   <main id="inhalt"><p class="breadcrumb"><a href="index.html">Alle Anleitungen</a></p><article><p class="small-note guide-category">Automatisieren · JavaScript Scripting</p><h1 id="die-erste-javascript-regel">Die erste JavaScript-Regel</h1><details class="guide-contents"><summary>Inhalt dieser Anleitung</summary><div class="toc">
 <ul>
 <li><a href="#items-anlegen">Items anlegen</a></li>
@@ -25,8 +25,8 @@
 </ul>
 </div>
 </details>
-<p>Du schaltest ein virtuelles Item. Ein kurzes JavaScript schreibt dazu eine Rückmeldung. Damit lässt sich prüfen, ob das Scripting-Add-on Dateien lädt und auf Befehle reagiert.</p>
-<p>Du brauchst openHAB 5 und das Add-on <strong>JavaScript Scripting</strong>. Gemeint ist die aktuelle GraalJS-Umgebung, nicht die alte Nashorn-Erweiterung.</p>
+<p>Du schaltest ein virtuelles <a href="begriffe.html#item">Item</a>. Ein kurzes <a href="begriffe.html#javascript-scripting">JavaScript</a> schreibt dazu eine Rückmeldung. Damit lässt sich prüfen, ob das <a href="begriffe.html#add-on-und-binding">Scripting-Add-on</a> Dateien lädt und auf Befehle reagiert.</p>
+<p>Du brauchst openHAB 5 und das Add-on <strong>JavaScript Scripting</strong>. Gemeint ist die aktuelle <a href="begriffe.html#graaljs-und-nashorn">GraalJS-Umgebung</a>, nicht die alte Nashorn-Erweiterung.</p>
 <h2 id="items-anlegen">Items anlegen</h2>
 <p>Datei <code>conf/items/guide_js.items</code>:</p>
 <pre><code class="language-java">Switch Guide_JS_Switch &quot;JavaScript-Test&quot;
@@ -52,7 +52,7 @@ rules.JSRule({
 });
 </code></pre>
 <p>Das Add-on lädt JavaScript-Dateien aus diesem Ordner. Der Code registriert eine Regel; die Funktion unter <code>execute</code> läuft erst bei einem passenden Befehl.</p>
-<p>Verwendet wird der Befehl aus <code>event</code>, nicht der möglicherweise noch alte Zustand des Items. Bei einem Command-Trigger kann die automatische Zustandsänderung etwas später erfolgen.</p>
+<p>Verwendet wird der Befehl aus <code>event</code>, nicht der möglicherweise noch alte Zustand des Items. Bei einem <a href="begriffe.html#trigger">Command-Trigger</a> kann die automatische Zustandsänderung etwas später erfolgen.</p>
 <h2 id="den-schalter-bedienen">Den Schalter bedienen</h2>
 <p>Ergänze auf deiner <a href="bedienseite.html">Sitemap</a>:</p>
 <pre><code class="language-java">Switch item=Guide_JS_Switch
@@ -61,8 +61,8 @@ Text item=Guide_JS_Result
 <p>ON soll <strong>Test ist an</strong>, OFF soll <strong>Test ist aus</strong> ergeben. In <code>openhab.log</code> erscheint außerdem die Nachricht mit dem jeweiligen Befehl.</p>
 <h2 id="wenn-das-script-nicht-lauft">Wenn das Script nicht läuft</h2>
 <p>Kontrolliere zuerst die Dateiendung und den Ordner. Eine Datei unter <code>conf/scripts/</code> wird nicht auf dieselbe Weise als JavaScript-Regel registriert.</p>
-<p>Steht im Log, dass ein Item nicht gefunden wurde, vergleiche die Namen Zeichen für Zeichen. Wurde die Datei bereits mit einem Syntaxfehler gespeichert, korrigiere und speichere sie erneut.</p>
-<p>Führe diese Datei nicht zum Funktionstest einfach mit Node.js aus: <code>require('openhab')</code> gehört hier zur openHAB-Scripting-Umgebung. Eine reine JavaScript-Syntaxprüfung kann keine funktionierende openHAB-Anbindung belegen.</p>
+<p>Steht im <a href="begriffe.html#log-und-syntaxfehler">Log</a>, dass ein Item nicht gefunden wurde, vergleiche die Namen Zeichen für Zeichen. Wurde die Datei bereits mit einem Syntaxfehler gespeichert, korrigiere und speichere sie erneut.</p>
+<p>Führe diese Datei nicht zum Funktionstest einfach mit <a href="begriffe.html#nodejs">Node.js</a> aus: <code>require('openhab')</code> gehört hier zur openHAB-Scripting-Umgebung. Eine reine JavaScript-Syntaxprüfung kann keine funktionierende openHAB-Anbindung belegen.</p>
 <p>Weiterführende Beispiele liegen unter <a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/automation/js">automation/js</a>.</p>
 <p>Quelle: <a href="https://www.openhab.org/addons/automation/jsscripting/">JavaScript Scripting</a>.</p></article><p class="usage-note">Prüfstand: Anhand der Dokumentation geprüft. Die Beispiele dieser Sammlung wurden nicht in einer separaten openHAB-Testinstallation ausgeführt. Prüfe sie zunächst mit Test-Items und deiner Add-on-Version.</p><nav class="guide-next" aria-label="Weitere Anleitungen"><a href="index.html">Zur Übersicht</a><a href="messwerte.html">Weiterlesen: Einen Messwert aufzeichnen und als Verlauf anzeigen</a></nav></main>
   <footer><a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/javascript-regel.md">Markdown-Quelle auf GitHub</a> · Konfiguration unter MIT-Lizenz</footer>

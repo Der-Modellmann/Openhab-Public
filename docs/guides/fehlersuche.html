@@ -15,7 +15,7 @@
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="index.html">Anleitungen</a></nav></header>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><div class="nav-links"><a href="index.html">Anleitungen</a><a href="begriffe.html">Begriffe</a></div></nav></header>
   <main id="inhalt"><p class="breadcrumb"><a href="index.html">Alle Anleitungen</a></p><article><p class="small-note guide-category">Verlauf und Fehlersuche · Auch als Checkliste verwendbar</p><h1 id="wenn-ein-beispiel-nicht-funktioniert">Wenn ein Beispiel nicht funktioniert</h1><details class="guide-contents"><summary>Inhalt dieser Anleitung</summary><div class="toc">
 <ul>
 <li><a href="#an-welcher-stelle-bleibt-es-stehen">An welcher Stelle bleibt es stehen?</a></li>
@@ -26,8 +26,8 @@
 </ul>
 </div>
 </details>
-<p>Am schnellsten kommt man weiter, wenn man den Weg eines Werts in kleinen Schritten prüft: Gerät, Verbindung, Thing, Channel, Item, Regel, Anzeige.</p>
-<p>Ändere zunächst nur eine Stelle. Wenn gleichzeitig Topic, Item-Name und Regel geändert werden, ist danach schwer zu erkennen, was geholfen hat.</p>
+<p>Am schnellsten kommt man weiter, wenn man den Weg eines Werts in kleinen Schritten prüft: Gerät, Verbindung, <a href="begriffe.html#thing">Thing</a>, <a href="begriffe.html#channel">Channel</a>, <a href="begriffe.html#item">Item</a>, Regel, Anzeige.</p>
+<p>Ändere zunächst nur eine Stelle. Wenn gleichzeitig <a href="begriffe.html#topic-und-payload">Topic</a>, Item-Name und Regel geändert werden, ist danach schwer zu erkennen, was geholfen hat.</p>
 <h2 id="an-welcher-stelle-bleibt-es-stehen">An welcher Stelle bleibt es stehen?</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -39,19 +39,19 @@
 <tbody>
 <tr>
 <td>Ein Item fehlt vollständig</td>
-<td>Items-Datei geladen? Richtiger Ordner und Endung? Syntaxfehler im Log?</td>
+<td>Items-Datei geladen? Richtiger Ordner und Endung? <a href="begriffe.html#log-und-syntaxfehler">Syntaxfehler</a> im Log?</td>
 </tr>
 <tr>
 <td>Thing ist OFFLINE</td>
-<td>Die Statusdetails öffnen. Broker, Netzwerk und Zugangsdaten prüfen.</td>
+<td>Die Statusdetails öffnen. <a href="begriffe.html#mqtt-broker">Broker</a>, Netzwerk und Zugangsdaten prüfen.</td>
 </tr>
 <tr>
-<td>Thing ist ONLINE, Item bleibt NULL</td>
+<td>Thing ist ONLINE, Item bleibt <a href="begriffe.html#null-und-undef">NULL</a></td>
 <td>Gibt es eine echte Nachricht auf dem Channel-Topic? Stimmt der Channel-Link?</td>
 </tr>
 <tr>
 <td>Zahlenwert bleibt leer</td>
-<td>JSON-Nachricht und Pfad vergleichen. Ist JSONPath installiert?</td>
+<td><a href="begriffe.html#json">JSON-Nachricht</a> und Pfad vergleichen. Ist <a href="begriffe.html#jsonpath">JSONPath</a> installiert?</td>
 </tr>
 <tr>
 <td>Anzeige ändert sich, Gerät reagiert nicht</td>
@@ -59,33 +59,33 @@
 </tr>
 <tr>
 <td>Regel bleibt still</td>
-<td>Passt der Trigger zu command, update oder change?</td>
+<td>Passt der <a href="begriffe.html#trigger">Trigger</a> zu command, update oder change?</td>
 </tr>
 <tr>
 <td>Regel läuft doppelt</td>
-<td>Gleicher Code zusätzlich in MainUI oder zweiter Datei vorhanden?</td>
+<td>Gleicher Code zusätzlich in <a href="begriffe.html#mainui">MainUI</a> oder zweiter Datei vorhanden?</td>
 </tr>
 <tr>
 <td>Verlauf fehlt</td>
-<td>Numerischer Zustand, Persistenzdienst und erste Speicherpunkte prüfen.</td>
+<td>Numerischer Zustand, <a href="begriffe.html#persistence-und-rrd4j">Persistenzdienst</a> und erste Speicherpunkte prüfen.</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="befehle-und-zustande-auseinanderhalten">Befehle und Zustände auseinanderhalten</h2>
 <p>Ein Befehl wie ON ist ein Auftrag. Ein Update meldet einen Zustand. Eine Änderung ist ein Update mit einem anderen Zustand als vorher.</p>
-<p>Die <a href="erste-schritte.html">kleine Einstiegsregel</a> reagiert auf einen Befehl. Sendest du ihr nur ein Update, muss diese Regel nicht laufen. Umgekehrt bedeutet eine sichtbare ON-Anzeige bei normalem Autoupdate noch nicht, dass die Steckdose den Befehl bestätigt hat.</p>
+<p>Die <a href="erste-schritte.html">kleine Einstiegsregel</a> reagiert auf einen Befehl. Sendest du ihr nur ein Update, muss diese Regel nicht laufen. Umgekehrt bedeutet eine sichtbare ON-Anzeige bei normalem <a href="begriffe.html#autoupdate">Autoupdate</a> noch nicht, dass die Steckdose den Befehl bestätigt hat.</p>
 <h2 id="die-passenden-logs-lesen">Die passenden Logs lesen</h2>
 <p><code>openhab.log</code> enthält unter anderem Ladefehler und Meldungen aus Regeln. <code>events.log</code> zeigt je nach Logging-Konfiguration Befehle und Zustandsereignisse.</p>
 <p>Bei einer üblichen openHABian-Installation liegen sie unter <code>/var/log/openhab/</code>. Andere Installationen nutzen andere Pfade oder Container-Logs. Eine vorhandene Loganzeige ist genauso geeignet; für die ersten Schritte brauchst du keine geänderten Log-Level.</p>
 <p>Suche nach dem betroffenen Item-Namen und dem Zeitpunkt deines Tests. Beginne beim ersten Fehler nach dem Speichern der Datei: Spätere Meldungen können nur Folgefehler sein.</p>
 <h2 id="mqtt-getrennt-prufen">MQTT getrennt prüfen</h2>
-<p>Mit einem MQTT-Client lassen sich dieselben Topics wie im Thing abonnieren. Kommt dort keine Nachricht, hilft eine geänderte Sitemap nicht weiter. Kommt JSON an, vergleiche den tatsächlichen Inhalt mit der Transformation.</p>
-<p>Veröffentliche Testnachrichten nur auf eigenen Testtopics. Ein scheinbar plausibler retained Wert kann ein fehlendes Gerät verdecken.</p>
+<p>Mit einem <a href="begriffe.html#mqtt-client">MQTT-Client</a> lassen sich dieselben Topics wie im Thing abonnieren. Kommt dort keine Nachricht, hilft eine geänderte <a href="begriffe.html#basic-ui-und-sitemap">Sitemap</a> nicht weiter. Kommt JSON an, vergleiche den tatsächlichen Inhalt mit der Transformation.</p>
+<p>Veröffentliche Testnachrichten nur auf eigenen Testtopics. Ein scheinbar plausibler <a href="begriffe.html#retained">retained</a> Wert kann ein fehlendes Gerät verdecken.</p>
 <h2 id="eine-hilfreiche-fehlermeldung-schreiben">Eine hilfreiche Fehlermeldung schreiben</h2>
 <p>Für ein <a href="https://github.com/Der-Modellmann/Openhab-Public/issues">Issue</a> reichen meist:</p>
 <ul>
 <li>Link zur Anleitung und der betroffene Schritt.</li>
-<li>openHAB-Version und verwendete Add-ons.</li>
+<li>openHAB-Version und verwendete <a href="begriffe.html#add-on-und-binding">Add-ons</a>.</li>
 <li>Erwartetes und tatsächliches Ergebnis.</li>
 <li>Der kleine relevante Dateiausschnitt und die erste passende Logmeldung.</li>
 </ul>

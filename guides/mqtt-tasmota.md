@@ -4,9 +4,9 @@
 
 ## Voraussetzungen
 
-- Eine laufende openHAB-5-Installation mit MQTT-Binding.
-- Ein erreichbarer MQTT-Broker und ein bereits damit verbundenes Tasmota-Gerät.
-- Ein einzelnes Relais; bei mehreren Relais können andere Topics wie POWER1 nötig sein.
+- Eine laufende openHAB-5-Installation mit [MQTT-Binding](begriffe.md#add-on-und-binding).
+- Ein erreichbarer [MQTT-Broker](begriffe.md#mqtt-broker) und ein bereits damit verbundenes [Tasmota-Gerät](begriffe.md#tasmota-und-fulltopic).
+- Ein einzelnes Relais; bei mehreren Relais können andere [Topics](begriffe.md#topic-und-payload) wie POWER1 nötig sein.
 - Tasmota-Topic `demo_light` und FullTopic `%prefix%/%topic%/`. Bei abweichender Konfiguration alle Topics entsprechend ändern.
 
 ## 1. Broker und Thing
@@ -36,7 +36,7 @@ Bridge mqtt:broker:demo "Demo MQTT broker" [
 }
 ```
 
-Die Beispieladresse durch deinen Broker ersetzen und dessen Zugangsdaten lokal eintragen. Das Beispiel nimmt eine unverschlüsselte lokale Broker-Verbindung an; bei TLS müssen die Broker-Einstellungen angepasst werden. Besteht schon eine Broker-Bridge, nur das Thing dort ergänzen und den Channel-Link unten an deren UID anpassen.
+Die [Beispieladresse](begriffe.md#platzhalter) durch deinen Broker ersetzen und dessen Zugangsdaten lokal eintragen. Das Beispiel nimmt eine unverschlüsselte lokale Broker-Verbindung an; bei [TLS](begriffe.md#tls) müssen die Broker-Einstellungen angepasst werden. Besteht schon eine [Broker-Bridge](begriffe.md#bridge), nur das [Thing](begriffe.md#thing) dort ergänzen und den [Channel-Link](begriffe.md#channel) unten an deren [UID](begriffe.md#uid) anpassen.
 
 ## 2. Item
 
@@ -49,14 +49,14 @@ Switch Demo_Tasmota_Light "Tasmota demo light" {
 }
 ```
 
-Das Item enthält keine fremden Gruppen oder Sprachassistenten-Metadaten. Mit deaktiviertem Autoupdate stammt die angezeigte Rückmeldung vom Gerät.
+Das [Item](begriffe.md#item) enthält keine fremden Gruppen oder Sprachassistenten-Metadaten. Mit deaktiviertem [Autoupdate](begriffe.md#autoupdate) stammt die angezeigte Rückmeldung vom Gerät.
 
 ## 3. Prüfen
 
 1. Broker-Thing und Geräte-Thing müssen ONLINE sein.
-2. Das Item in der MainUI öffnen und ON/OFF senden.
-3. Mit einem MQTT-Client kontrollieren: Befehl auf `cmnd/demo_light/POWER`, Rückmeldung auf `stat/demo_light/POWER`.
-4. Bleibt der Zustand NULL, in der Tasmota-Konsole `Power` abfragen und Topics prüfen. Ein gesendeter Befehl allein belegt noch keine erfolgreiche Schaltung.
+2. Das Item in der [MainUI](begriffe.md#mainui) öffnen und ON/OFF senden.
+3. Mit einem [MQTT-Client](begriffe.md#mqtt-client) kontrollieren: Befehl auf `cmnd/demo_light/POWER`, Rückmeldung auf `stat/demo_light/POWER`.
+4. Bleibt der Zustand [NULL](begriffe.md#null-und-undef), in der Tasmota-Konsole `Power` abfragen und Topics prüfen. Ein gesendeter Befehl allein belegt noch keine erfolgreiche Schaltung.
 
 **Häufige Ursachen:** falsches FullTopic, ein anderes Relais-Topic, Broker-Zugangsdaten oder ein Channel-Link mit abweichender UID.
 

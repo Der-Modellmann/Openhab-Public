@@ -15,7 +15,7 @@
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="index.html">Anleitungen</a></nav></header>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><div class="nav-links"><a href="index.html">Anleitungen</a><a href="begriffe.html">Begriffe</a></div></nav></header>
   <main id="inhalt"><p class="breadcrumb"><a href="index.html">Alle Anleitungen</a></p><article><p class="small-note guide-category">Geräte anbinden · Ergänzt das Tasmota-Beispiel</p><h1 id="erkennen-ob-ein-mqtt-gerat-erreichbar-ist">Erkennen, ob ein MQTT-Gerät erreichbar ist</h1><details class="guide-contents"><summary>Inhalt dieser Anleitung</summary><div class="toc">
 <ul>
 <li><a href="#lwt-nachrichten-ansehen">LWT-Nachrichten ansehen</a></li>
@@ -26,12 +26,12 @@
 </div>
 </details>
 <p>Ein alter Temperaturwert kann noch in openHAB stehen, obwohl der Sensor längst offline ist. Deshalb lohnt sich ein eigener Blick auf die Erreichbarkeit.</p>
-<p>Die <a href="mqtt-tasmota.html">Tasmota-Anleitung</a> enthält bereits ein Availability-Topic am Thing. Dieses Tutorial zeigt, wie du die zugrunde liegende Nachricht zusätzlich als Text sichtbar machst.</p>
+<p>Die <a href="mqtt-tasmota.html">Tasmota-Anleitung</a> enthält bereits ein <a href="begriffe.html#topic-und-payload">Availability-Topic</a> am <a href="begriffe.html#thing">Thing</a>. Dieses Tutorial zeigt, wie du die zugrunde liegende Nachricht zusätzlich als Text sichtbar machst.</p>
 <h2 id="lwt-nachrichten-ansehen">LWT-Nachrichten ansehen</h2>
-<p>Abonniere im MQTT-Client <code>tele/demo_light/LWT</code>. Bei der angenommenen Tasmota-Konfiguration heißen die Nachrichten <code>Online</code> und <code>Offline</code>. Topic und Großschreibung müssen zum Gerät passen.</p>
-<p>Bei einem unerwarteten Verbindungsabbruch veröffentlicht der Broker den vorher vereinbarten Last Will. Das passiert nicht zwingend sofort: Die Erkennung hängt unter anderem vom MQTT-Keepalive ab.</p>
+<p>Abonniere im <a href="begriffe.html#mqtt-client">MQTT-Client</a> <code>tele/demo_light/LWT</code>. Bei der angenommenen Tasmota-Konfiguration heißen die Nachrichten <code>Online</code> und <code>Offline</code>. Topic und Großschreibung müssen zum Gerät passen.</p>
+<p>Bei einem unerwarteten Verbindungsabbruch veröffentlicht der <a href="begriffe.html#mqtt-broker">Broker</a> den vorher vereinbarten <a href="begriffe.html#lwt-und-keepalive">Last Will</a>. Das passiert nicht zwingend sofort: Die Erkennung hängt unter anderem vom MQTT-Keepalive ab.</p>
 <h2 id="einen-lesekanal-erganzen">Einen Lesekanal ergänzen</h2>
-<p>Öffne die Things-Datei aus der Tasmota-Anleitung. Ergänze <strong>innerhalb ihres bestehenden Geräte-Things unter Channels</strong>:</p>
+<p>Öffne die Things-Datei aus der Tasmota-Anleitung. Ergänze <strong>innerhalb ihres bestehenden Geräte-Things unter <a href="begriffe.html#channel">Channels</a></strong>:</p>
 <pre><code class="language-java">Type string : availability [
     stateTopic=&quot;tele/demo_light/LWT&quot;
 ]
@@ -51,12 +51,12 @@ payloadNotAvailable=&quot;Offline&quot;
 <p>Mit <code>Text item=Guide_Device_Availability</code> lässt sich der Text auf der <a href="bedienseite.html">Test-Sitemap</a> anzeigen.</p>
 <h2 id="einen-ausfall-prufen">Einen Ausfall prüfen</h2>
 <ol>
-<li>Kontrolliere zunächst <strong>Online</strong> im MQTT-Client und Item.</li>
+<li>Kontrolliere zunächst <strong>Online</strong> im MQTT-Client und <a href="begriffe.html#item">Item</a>.</li>
 <li>Trenne nur dein Testgerät vom Netzwerk oder Strom.</li>
 <li>Warte auf die Erkennung durch den Broker. Danach sollten Nachricht und Thing-Status den Ausfall zeigen.</li>
 <li>Verbinde das Gerät wieder. Prüfe, ob <strong>Online</strong> zurückkommt.</li>
 </ol>
-<p>Eine retained Nachricht kann direkt beim Abonnieren erscheinen. Sie ist kein Beweis, dass gerade ein neuer Sensorwert angekommen ist. Ebenso bedeutet <strong>Online</strong> nicht automatisch, dass ein einzelner Temperatursensor brauchbare Werte liefert.</p>
+<p>Eine <a href="begriffe.html#retained">retained</a> Nachricht kann direkt beim Abonnieren erscheinen. Sie ist kein Beweis, dass gerade ein neuer Sensorwert angekommen ist. Ebenso bedeutet <strong>Online</strong> nicht automatisch, dass ein einzelner Temperatursensor brauchbare Werte liefert.</p>
 <p>Wenn das Item leer bleibt, schaue nach, ob überhaupt eine LWT-Nachricht für genau dieses Topic existiert. Erfinde keine Offline-Nachricht auf einem produktiven Topic, um den Fehler zu überdecken.</p>
 <p>Quellen: <a href="https://www.openhab.org/addons/bindings/mqtt/">MQTT-Binding</a>, <a href="https://tasmota.github.io/docs/MQTT/">Tasmota MQTT</a>.</p></article><p class="usage-note">Prüfstand: Anhand der Dokumentation geprüft. Die Beispiele dieser Sammlung wurden nicht in einer separaten openHAB-Testinstallation ausgeführt. Prüfe sie zunächst mit Test-Items und deiner Add-on-Version.</p><nav class="guide-next" aria-label="Weitere Anleitungen"><a href="index.html">Zur Übersicht</a><a href="wled.html">Weiterlesen: WLED-Farbe und Helligkeit steuern</a></nav></main>
   <footer><a href="https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/mqtt-erreichbarkeit.md">Markdown-Quelle auf GitHub</a> · Konfiguration unter MIT-Lizenz</footer>

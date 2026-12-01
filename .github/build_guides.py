@@ -12,7 +12,11 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = 'https://der-modellmann.github.io/Openhab-Public/'
 REPO = 'https://github.com/Der-Modellmann/Openhab-Public/blob/main/guides/'
 CATALOG = json.loads((ROOT / 'guides/catalog.json').read_text(encoding='utf-8'))
-SLUGS = {guide['slug'] for guide in CATALOG}
+REFERENCES = [{'slug': 'begriffe', 'title': 'Begriffe einfach erklärt',
+               'description': 'Deutsche Erklärungen zu openHAB und MQTT mit Beispielen und Links zum Nachlesen.',
+               'group': 'Nachschlagen', 'requirement': 'Ohne Vorkenntnisse'}]
+PAGES = CATALOG + REFERENCES
+SLUGS = {guide['slug'] for guide in PAGES}
 STYLE = '20261130-3'
 
 
@@ -68,7 +72,7 @@ def shell(title, description, canonical, body, footer):
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><a href="index.html">Anleitungen</a></nav></header>
+  <header><nav aria-label="Navigation"><a class="brand" href="../index.html">openHAB<span class="brand-divider">/</span><span class="brand-author">Der-Modellmann</span></a><div class="nav-links"><a href="index.html">Anleitungen</a><a href="begriffe.html">Begriffe</a></div></nav></header>
   <main id="inhalt">{body}</main>
   <footer>{footer}</footer>
 </body>
@@ -77,11 +81,11 @@ def shell(title, description, canonical, body, footer):
 
 
 def build():
-    if len(SLUGS) != len(CATALOG):
+    if len(SLUGS) != len(PAGES):
         raise ValueError('Duplicate tutorial slug')
     output = ROOT / 'docs/guides'
     output.mkdir(exist_ok=True)
-    for position, guide in enumerate(CATALOG):
+    for position, guide in enumerate(PAGES):
         slug = guide['slug']
         if not re.fullmatch(r'[a-z0-9-]+', slug):
             raise ValueError(f'Invalid slug: {slug}')
@@ -97,7 +101,9 @@ def build():
         intro = f'<p class="small-note guide-category">{escape(guide["group"])} · {escape(guide["requirement"])}</p>'
         article = f'<p class="breadcrumb"><a href="index.html">Alle Anleitungen</a></p><article>{intro}{heading}</h1>{contents}{remainder}</article>'
         note = '<p class="usage-note">Prüfstand: Anhand der Dokumentation geprüft. Die Beispiele dieser Sammlung wurden nicht in einer separaten openHAB-Testinstallation ausgeführt. Prüfe sie zunächst mit Test-Items und deiner Add-on-Version.</p>'
-        following = CATALOG[(position + 1) % len(CATALOG)]
+        if slug == 'begriffe':
+            note = ''
+        following = CATALOG[(position + 1) % len(CATALOG)] if slug != 'begriffe' else CATALOG[0]
         navigation = f'<nav class="guide-next" aria-label="Weitere Anleitungen"><a href="index.html">Zur Übersicht</a><a href="{following["slug"]}.html">Weiterlesen: {escape(following["title"])}</a></nav>'
         page = shell(guide['title'], guide['description'], PUBLIC + f'guides/{slug}.html',
                      article + note + navigation,
@@ -108,6 +114,7 @@ def build():
     description = 'Zwölf verständliche Anleitungen zu Items, MQTT, Tasmota, WLED, Regeln, Astro, JavaScript und Messwertverläufen.'
     body = ('<p class="breadcrumb"><a href="../index.html">Projektübersicht</a></p>'
             '<h1>Anleitungen für openHAB 5</h1>'
+            '<p>Neu bei openHAB? Im <a href="begriffe.html">Begriffslexikon</a> findest du kurze deutsche Erklärungen. Verlinkte Fachwörter in den Anleitungen führen direkt zur passenden Stelle.</p>'
             '<p>Wenn du neu anfängst, starte mit dem ersten Item und der kleinen Bedienseite. Für die anderen Themen findest du die nötigen Voraussetzungen direkt bei der Anleitung.</p>'
             '<p>Mit <code>conf/</code> ist der Konfigurationsordner deiner eigenen openHAB-Installation gemeint. Test-Items haben eigene Namen und können neben den bestehenden Items angelegt werden.</p>'
             + listing()
@@ -120,6 +127,7 @@ def build():
     text = home.read_text(encoding='utf-8')
     content = ('<!-- tutorials:start -->\n'
                '<p class="section-description">Zwölf Anleitungen mit kleinen Beispielen und konkreten Prüfschritten. Beginne beim Einstieg oder wähle direkt ein Thema.</p>\n'
+               '<p><a href="guides/begriffe.html">Fachbegriffe einfach erklärt</a> – zum Nachschlagen während des Lesens.</p>\n'
                + listing('guides/', 'h3')
                + '\n<p class="small-note"><a href="guides/index.html">Alle Anleitungen auf einer eigenen Seite</a></p>\n'
                '<!-- tutorials:end -->')
@@ -129,7 +137,7 @@ def build():
     home.write_text(text, encoding='utf-8')
 
     sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
-    for path in ['', 'guides/index.html'] + [f'guides/{guide["slug"]}.html' for guide in CATALOG]:
+    for path in ['', 'guides/index.html'] + [f'guides/{guide["slug"]}.html' for guide in PAGES]:
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = PUBLIC + path
     ET.indent(sitemap)
     ET.ElementTree(sitemap).write(ROOT / 'docs/sitemap.xml', encoding='utf-8', xml_declaration=True)

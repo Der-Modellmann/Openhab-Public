@@ -1,8 +1,8 @@
 # Einen Messwert aufzeichnen und als Verlauf anzeigen
 
-Ein aktueller Zustand beantwortet nicht, was vor einer Stunde passiert ist. Für einen einfachen Zahlenverlauf verwenden wir RRD4J und zunächst einen Testwert.
+Ein aktueller Zustand beantwortet nicht, was vor einer Stunde passiert ist. Für einen einfachen Zahlenverlauf verwenden wir [RRD4J](begriffe.md#persistence-und-rrd4j) und zunächst einen Testwert.
 
-Benötigt werden **RRD4J Persistence** und für die hier gezeigte Anzeige **Basic UI**. RRD4J ist für solche Zeitreihen geeignet; für Texte und ein exaktes Ereignisarchiv wählt man einen anderen Dienst.
+Benötigt werden **RRD4J Persistence** und für die hier gezeigte Anzeige **[Basic UI](begriffe.md#basic-ui-und-sitemap)**. RRD4J ist für solche Zeitreihen geeignet; für Texte und ein exaktes Ereignisarchiv wählt man einen anderen Dienst.
 
 ## Einen Testwert anlegen
 
@@ -28,9 +28,9 @@ Items {
 }
 ```
 
-**Eine vorhandene Datei nicht ersetzen.** Ergänze dort den Item-Eintrag im bestehenden Items-Block. Gibt es `everyMinute` schon, verwendest du die vorhandene Definition. Eine globale Regel mit `*` kann das Item bereits einschließen.
+**Eine vorhandene Datei nicht ersetzen.** Ergänze dort den Item-Eintrag im bestehenden Items-Block. Gibt es `everyMinute` schon, verwendest du die vorhandene Definition. Eine globale Regel mit `*` kann das [Item](begriffe.md#item) bereits einschließen.
 
-Die minütliche Strategie sorgt auch bei gleichbleibendem Wert für regelmäßige Daten. Es wird kein `restoreOnStartup` benötigt, um nur einen Verlauf anzusehen.
+Die minütliche Strategie sorgt auch bei gleichbleibendem Wert für regelmäßige Daten. Es wird kein [`restoreOnStartup`](begriffe.md#persistence-und-rrd4j) benötigt, um nur einen Verlauf anzusehen.
 
 ## Die Testseite erweitern
 
@@ -45,7 +45,7 @@ Setze zum Beispiel 18, warte einige Minuten, stelle auf 23 und später auf 20. N
 
 ## Wenn die Linie fehlt
 
-- Hat das Item überhaupt einen Zahlenzustand? NULL liefert keinen brauchbaren Messpunkt.
+- Hat das Item überhaupt einen Zahlenzustand? [NULL](begriffe.md#null-und-undef) liefert keinen brauchbaren Messpunkt.
 - Ist RRD4J installiert und die Persistenzdatei ohne Fehler geladen?
 - Wurde nach dem ersten Wert mindestens ein Speicherintervall abgewartet?
 - Verwendet die Anzeige ausdrücklich den Dienst `rrd4j`?

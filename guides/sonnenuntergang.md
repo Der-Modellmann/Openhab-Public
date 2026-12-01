@@ -1,6 +1,6 @@
 # Bei Sonnenuntergang eine Testlampe einschalten
 
-Das Astro-Binding berechnet Sonnenaufgang und Sonnenuntergang für einen Standort. Hier reagiert eine virtuelle Lampe auf diese Ereignisse.
+Das [Astro-Binding](begriffe.md#add-on-und-binding) berechnet Sonnenaufgang und Sonnenuntergang für einen Standort. Hier reagiert eine virtuelle Lampe auf diese Ereignisse.
 
 Du brauchst openHAB 5 und das **Astro-Binding**. Ein echtes Licht wird noch nicht verbunden.
 
@@ -17,7 +17,7 @@ Thing astro:sun:guide "Sonne am Teststandort" [
 
 Die Koordinaten zeigen beispielhaft auf Berlin. Ersetze sie lokal durch deinen Standort, wenn du die tatsächlichen Zeiten brauchst. Private Koordinaten nicht ins öffentliche Repository übernehmen.
 
-Dieses Thing heißt `astro:sun:guide`. Ein vorhandenes Thing wie `astro:sun:local` kannst du stattdessen nutzen; dann müssen alle folgenden Links und Trigger dazu passen.
+Dieses [Thing](begriffe.md#thing) heißt `astro:sun:guide`. Ein vorhandenes Thing wie `astro:sun:local` kannst du stattdessen nutzen; dann müssen alle folgenden Links und [Trigger](begriffe.md#trigger) dazu passen.
 
 ## Zeiten und Lampe
 
@@ -55,11 +55,11 @@ then
 end
 ```
 
-Der Channel `set#start` liefert eine Uhrzeit. `set#event` liefert das Ereignis für den Regeltrigger. Diese beiden Aufgaben nicht verwechseln.
+Der [Channel](begriffe.md#channel) `set#start` liefert eine Uhrzeit. `set#event` liefert das Ereignis für den Regeltrigger. Diese beiden Aufgaben nicht verwechseln.
 
 ## Das Ergebnis prüfen
 
-Zeige die beiden DateTime-Items als Text und die Lampe als Schalter auf deiner [Sitemap](bedienseite.md) an. Kontrolliere zuerst, ob Datum und Zeiten zum Standort und zur Zeitzone deines Systems passen.
+Zeige die beiden [DateTime-Items](begriffe.md#item) als Text und die Lampe als Schalter auf deiner [Sitemap](bedienseite.md) an. Kontrolliere zuerst, ob Datum und Zeiten zum Standort und zur Zeitzone deines Systems passen.
 
 Beim nächsten Sonnenuntergang muss die Lampe ON werden und ein Eintrag mit `guide.astro` erscheinen; beim Aufgang entsprechend OFF. Das manuelle Schalten prüft nur das Item, nicht den Astro-Trigger.
 
